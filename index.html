@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리 주인 데뷔시키기 · 12개 마을 2.5D RPG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles_v2.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="fade-overlay"></div>
+    <div id="toast-banner"></div>
+
+    <!-- JRPG 4면 코너 아르누보 장식 프레임 -->
+    <div class="rpg-viewport-frame" aria-hidden="true">
+      <svg class="corner-flourish bl" viewBox="0 0 180 60" fill="none">
+        <path d="M6 54 L6 12 M6 54 L165 54" stroke="rgba(236,220,192,0.52)" stroke-width="1.2"/>
+        <path d="M165 54 C155 54 150 47 156 43 C161 40 166 45 162 49" stroke="rgba(236,220,192,0.68)" stroke-width="1.2" fill="none"/>
+        <circle cx="171" cy="54" r="1.8" fill="rgba(245,232,204,0.85)"/>
+      </svg>
+      <svg class="corner-flourish br" viewBox="0 0 180 60" fill="none">
+        <path d="M174 54 L174 12 M174 54 L15 54" stroke="rgba(236,220,192,0.52)" stroke-width="1.2"/>
+        <path d="M15 54 C25 54 30 47 24 43 C19 40 14 45 18 49" stroke="rgba(236,220,192,0.68)" stroke-width="1.2" fill="none"/>
+        <circle cx="9" cy="54" r="1.8" fill="rgba(245,232,204,0.85)"/>
+      </svg>
+    </div>
+
+    <!-- 타이틀 화면 (12-14 새 디자인: 라벤더 밤하늘 · 벚꽃 · 필 버튼) -->
+    <div id="title-screen">
+      <div class="ts-sky" aria-hidden="true">
+        <div class="ts-stars"></div>
+        <div class="ts-moon"></div>
+        <div class="ts-glow"></div>
+      </div>
+      <div class="ts-art" aria-hidden="true"></div>
+      <div class="ts-cast" aria-hidden="true">
+        <img class="ts-heroine" src="assets/outfits/flowy_white_shirt_jeans@loose_long_wave.png" alt="" />
+        <img class="ts-seri" src="assets/seri_idle.png" alt="" />
+      </div>
+      <div class="ts-petals" aria-hidden="true"></div>
+
+      <div class="ts-corner">
+        <button id="ts-bgm-btn" class="ts-round" title="배경음악" aria-label="배경음악">♪</button>
+        <button id="ts-settings-btn" class="ts-round" title="설정" aria-label="설정">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+        </button>
+      </div>
+
+      <div class="title-card ts-panel">
+        <div class="ts-kicker"><span>음악사 속으로 떠나는 뮤직 RPG</span></div>
+        <h1 class="ts-title">우리 주인<br />데뷔시키기</h1>
+        <div class="ts-en">OUR OWNER&rsquo;S DEBUT</div>
+        <p class="ts-quote">&ldquo;그 음악, 그 사람들과<br />나도 같은 시대를 살아간다.&rdquo;</p>
+
+        <div class="ts-buttons">
+          <div class="name-input-group ts-name" id="ts-name-group">
+            <label for="player-name-input">주인의 이름을 알려 주세요</label>
+            <input id="player-name-input" type="text" value="다현" maxlength="12" placeholder="이름" />
+          </div>
+          <button id="start-game-btn" class="primary-btn ts-btn ts-btn-main"><span class="ts-play">▶</span> 새로운 여정</button>
+          <button id="ts-settings-open" class="ts-btn ts-btn-sub" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>
+            설정
+          </button>
+        </div>
+      </div>
+
+      <div id="ts-settings" class="ts-settings" role="dialog" aria-label="설정">
+        <div class="ts-settings-card">
+          <h3>설정</h3>
+          <label class="ts-row"><span>배경음악</span><button type="button" id="ts-opt-bgm" class="ts-toggle">켜기</button></label>
+          <label class="ts-row"><span>대화 타이핑 소리</span><button type="button" id="ts-opt-type" class="ts-toggle">켜짐</button></label>
+          <div class="ts-keys">
+            <div><b>W A S D</b> 걷기</div>
+            <div><b>E</b> 말 걸기 · 들어가기</div>
+            <div><b>F</b> 세리 앞발 톡</div>
+            <div><b>C</b> 도감</div>
+            <div><b>클릭 · A~L · MIDI</b> 연주</div>
+          </div>
+          <button type="button" id="ts-settings-close" class="ts-btn ts-btn-sub">닫기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 좌측 상단 JRPG 지역 타이틀 + 미니맵 + 퀘스트 바 -->
+    <div id="hud-top-left">
+      <div class="region-header">
+        <div id="hud-loc-title" class="region-title">D00 · 작업실</div>
+        <div class="region-underline">
+          <span class="ornament-curl"></span>
+          <span class="ornament-line"></span>
+          <span class="ornament-dot"></span>
+        </div>
+        <div id="hud-loc-sub" class="region-sub">늦은 밤 · 따뜻한 호박색 스탠드 조명</div>
+      </div>
+
+      <div id="minimap-wrap" class="rpg-minimap-block" style="display:none;">
+        <div class="minimap-row">
+          <div class="minimap-frame">
+            <canvas id="minimap-canvas" width="192" height="106"></canvas>
+          </div>
+          <button id="btn-quest-ribbon" class="quest-ribbon-btn" title="퀘스트 및 수첩 열기">
+            <span class="quest-ribbon-icon">⚑</span>
+            <span class="quest-ribbon-label">QUEST</span>
+          </button>
+        </div>
+        <button id="btn-quest-bar" class="quest-status-bar">
+          <span class="quest-diamond">◆</span>
+          <span id="hud-quest-text" class="quest-bar-text">퀘스트 · 음악 수첩</span>
+          <span class="quest-qmark">?</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 우측 상단 JRPG 원형 메달 아이콘 3개 + 카운터 + 드롭다운 메뉴 -->
+    <div id="hud-top-right">
+      <div class="medal-row">
+        <button id="btn-notebook" class="rpg-medal-btn" title="음악 수첩 · 단서 기록">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v18H7.5A2.5 2.5 0 0 0 5 22V4.5z"/>
+            <path d="M5 18.5A2.5 2.5 0 0 1 7.5 16H19"/>
+            <path d="M9.5 7.5h5M9.5 11h4"/>
+          </svg>
+        </button>
+        <button id="btn-wardrobe" class="rpg-medal-btn" title="옷장 & 헤어 스타일">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4 7h3l2-2.5h6L17 7h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+            <circle cx="12" cy="13" r="3.5"/>
+          </svg>
+        </button>
+        <button id="btn-menu-toggle" class="rpg-medal-btn menu-medal" title="메뉴 (음반장 · 12마을 · 건반 · BGM)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <span class="medal-sub">MENU</span>
+        </button>
+      </div>
+
+      <div class="rpg-counter-pill" title="모은 기억 소절 / 단서 수">
+        <span class="gold-coin-icon">♪</span>
+        <span id="hud-note-count">1</span>
+      </div>
+
+      <!-- MENU 클릭 시 열리는 깔끔한 JRPG 퀵 드로어 -->
+      <div id="rpg-menu-drawer" class="rpg-menu-drawer">
+        <button id="btn-worldmap" class="drawer-item">🗺️ 12개 음악 마을 지도</button>
+        <button id="btn-records" class="drawer-item">💿 대중음악사 음반장 (LP)</button>
+        <button id="btn-synth-toggle" class="drawer-item">🎹 합성음 피아노 건반</button>
+        <div class="drawer-divider"></div>
+        <div class="bgm-bar">
+          <select id="bgm-select" aria-label="BGM 선택"></select>
+          <button id="bgm-toggle-btn" class="bgm-small-btn" title="재생/일시정지">▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 좌측 하단 미니멀 키캡 가이드 (참고 이미지 99% 동일) -->
+    <div id="hud-bottom-left">
+      <div class="key-group">
+        <span class="rpg-keycap">W</span>
+        <span class="rpg-keycap">A</span>
+        <span class="rpg-keycap">S</span>
+        <span class="rpg-keycap">D</span>
+        <span class="key-label">이동</span>
+      </div>
+      <div class="key-group">
+        <span class="rpg-keycap">E</span>
+        <span class="key-label">대화·입장</span>
+      </div>
+      <div class="key-group">
+        <span class="rpg-keycap">F</span>
+        <span class="key-label">세리 톡♪</span>
+      </div>
+    </div>
+
+    <!-- JRPG 시네마틱 대화창 (프레임 없는 상반신 포트레이트 + 다이아몬드 네임플레이트 + 다크 글라스 박스) -->
+    <div id="dialogue-box">
+      <div id="portrait-frame" class="portrait-frame">
+        <div class="portrait-fallback">🎹</div>
+      </div>
+      <div id="dialogue-panel" class="dialogue-panel">
+        <div class="nameplate-wrap">
+          <div id="dialogue-speaker" class="dialogue-speaker">다현</div>
+        </div>
+        <div id="dialogue-text" class="dialogue-text"></div>
+        <div id="dialogue-choices" class="dialogue-choices"></div>
+        <div class="dialogue-next-indicator" aria-hidden="true">❖</div>
+      </div>
+    </div>
+
+    <!-- Web Audio + Web MIDI 합성음 건반 -->
+    <div id="synth-drawer">
+      <div class="synth-header">
+        <div id="synth-mode-label" class="synth-title">🎹 가벼운 합성음 건반</div>
+        <div class="synth-controls">
+          <span id="midi-status-badge" class="midi-badge">🎹 MIDI 대기 중</span>
+          <button id="btn-sonny-t1" class="synth-btn">🎷 소니 테이크 1</button>
+          <button id="btn-sonny-t2" class="synth-btn">🎷 소니 테이크 2</button>
+          <button id="btn-rec-take" class="synth-btn">⏺ 테이크 녹음</button>
+          <button id="btn-play-take" class="synth-btn">▶ 내 테이크 듣기</button>
+          <button id="btn-close-synth" class="synth-btn">✕ 닫기</button>
+        </div>
+      </div>
+      <div id="piano-keys"></div>
+    </div>
+
+    <!-- 수첩 모달 -->
+    <div id="notebook-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>📓 음악 수첩 · 세리 단서 기록</h2>
+          <button class="hud-btn close-modal-btn">닫기</button>
+        </div>
+        <div id="notebook-list" class="note-list"></div>
+      </div>
+    </div>
+
+    <!-- 12개 마을 지도 모달 -->
+    <div id="worldmap-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>🗺️ 12개 음악 마을 전체 지도</h2>
+          <button class="hud-btn close-modal-btn">닫기</button>
+        </div>
+        <div id="town-grid" class="town-grid"></div>
+      </div>
+    </div>
+
+    <!-- 옷장 / 거울 모달 -->
+    <div id="wardrobe-modal" class="modal-backdrop">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>👗 거울 & 옷장 (헤어 · 의상 선택)</h2>
+          <button class="hud-btn close-modal-btn">닫기</button>
+        </div>
+        <p style="font-size:13px;color:#d7cfbe;margin-bottom:14px;">
+          공통 소지품(은색 카시오 시계 · 크림/연분홍 운동화 · 검정 가죽 플랩 크로스백)은 모든 의상에서 항상 유지됩니다.
+        </p>
+        <div style="margin-bottom:16px;">
+          <h3 style="font-size:14px;color:#ffd98e;margin-bottom:8px;">헤어 스타일</h3>
+          <div id="wardrobe-hair-list" class="town-grid"></div>
+        </div>
+        <div>
+          <h3 style="font-size:14px;color:#ffd98e;margin-bottom:8px;">의상 스타일</h3>
+          <div id="wardrobe-outfit-list" class="town-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 음반장 & YouTube IFrame 미니 LP 턴테이블 모달 -->
+    <div id="records-modal" class="modal-backdrop">
+      <div class="modal-card" style="width:min(860px,94vw);">
+        <div class="modal-header">
+          <h2>💿 대중음악사 음반장 · 미니 LP 턴테이블</h2>
+          <button class="hud-btn close-modal-btn" id="btn-close-records">닫기</button>
+        </div>
+        <div class="turntable-box">
+          <div class="turntable-top">
+            <div id="lp-spinning-disc" class="lp-disc"><div class="lp-label">LP</div></div>
+            <div class="turntable-info">
+              <div id="lp-now-title" class="lp-title">아래 음반장에서 들을 곡을 선택하세요</div>
+              <div id="lp-now-meta" class="lp-meta">Chrome에 YouTube Premium 로그인 시 광고 없이 인게임에서 바로 감상할 수 있습니다.</div>
+              <div id="lp-now-point" class="lp-point"></div>
+              <div class="lp-actions">
+                <div id="lp-cue-buttons" class="synth-controls"></div>
+                <a id="btn-open-ytmusic" class="ytmusic-btn" href="#" target="_blank" rel="noopener" style="display:none;">🎵 YouTube Music에서 열기</a>
+              </div>
+            </div>
+          </div>
+          <div id="yt-file-warning" class="yt-warning" style="display:none;">
+            ※ 로컬 파일(file://)로 열면 유튜브 보안 정책상 임베드가 제한될 수 있습니다. 터미널에서 <code>python3 -m http.server</code>로 열거나 오른쪽 [YouTube Music에서 열기] 버튼을 이용해 주세요.
+          </div>
+          <div id="yt-turntable-iframe" class="yt-frame-wrap"></div>
+        </div>
+        <div id="records-list" class="town-grid" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/wardrobe.js"></script>
+  <script src="data/records.js"></script>
+  <script src="data/towns.js"></script>
+  <script src="data/dialogue.js"></script>
+  <script src="data/indoors.js"></script>
+  <script src="data/artists_408.js"></script>
+  <script src="engine/player_text.js"></script>
+  <script src="audio/synth.js"></script>
+  <script src="audio/bgm.js"></script>
+  <script src="audio/turntable.js"></script>
+  <script src="engine/game.js"></script>
+  <script src="engine/cameo_car_patch.js"></script>
+  <script src="engine/artists_patch.js"></script>
+  <script src="engine/save_patch.js"></script>
+  <script src="data/motion_sprites.js"></script>
+  <script src="data/town_extras.js"></script>
+  <script src="data/story_main.js"></script>
+  <script src="data/story_chapters_3_10.js"></script>
+  <script src="data/story_quests.js"></script>
+  <script src="engine/motion_patch.js"></script>
+  <script src="engine/codex_ui.js"></script>
+  <script src="engine/polish.js"></script>
+  <script src="engine/story_patch.js"></script>
+  <script src="engine/title_v2.js"></script>
+</body>
+</html>

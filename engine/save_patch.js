@@ -1,0 +1,224 @@
+// 《우리 주인 데뷔시키기》 localStorage + Wix 서버(postMessage) 자동 저장 / 불러오기 드롭인 패치
+// 사용법: index.html에서 engine/game.js (및 다른 패치) 아래에 <script src="engine/save_patch.js"></script>
+//
+// 저장 내용: 이름 · 현재 씬/위치 · flags · 숨은 이큐현 발견 · 음악 수첩 · 단서 발견 · 헤어/의상 · 408 아티스트 선택
+// 자동 저장: 씬 이동 직후 · 대화 종료 시 · 아티스트 선택 시 · 20초마다 · 탭을 닫거나 숨길 때
+// 타이틀: 저장이 있으면 '이어하기' 버튼 표시, 새로 시작하면 덮어쓰기 확인
+// 메뉴: '지금 저장' · '저장 지우고 처음부터'
+
+(function attachSavePatch() {
+  const SAVE_KEY = 'wjds_save_v1';
+  const SAVE_VERSION = 1;
+  const AUTOSAVE_MS = 20000;
+
+  const storage = (() => {
+    try {
+      const k = '__wjds_probe__';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      return window.localStorage;
+    } catch (e) {
+      return null; // 사파리 개인 정보 보호 모드 등
+    }
+  })();
+
+  function readSave() {
+    if (!storage) return null;
+    try {
+      const raw = storage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (!data || data.v !== SAVE_VERSION || !window.GAME_SCENES[data.sceneId]) return null;
+      return data;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function install() {
+    const game = window.gameInstance;
+    if (!game || game._savePatchInstalled) return;
+    game._savePatchInstalled = true;
+
+    const titleEl = document.getElementById('title-screen');
+    const inTitle = () => titleEl && titleEl.style.display !== 'none';
+
+    function collect() {
+      const clues = [];
+      Object.values(window.GAME_SCENES).forEach((sc) => {
+        (sc.clues || []).forEach((c) => { if (c.found) clues.push(`${sc.id}:${c.id}`); });
+      });
+      return {
+        v: SAVE_VERSION,
+        savedAt: new Date().toISOString(),
+        playerName: game.playerName,
+        sceneId: game.currentScene.id,
+        pos: { x: Math.round(game.player.x), y: Math.round(game.player.y) },
+        flags: Object.assign({}, game.flags),
+        foundCameos: Array.from(game.foundCameos || []),
+        notes: game.notes.slice(0, 500),
+        clues,
+        hair: game.selectedHair,
+        outfit: game.selectedOutfit,
+        artistMet: Object.assign({}, game.artistMet || {})
+      };
+    }
+
+    game.saveGame = function (silent = true) {
+      if (inTitle() || !this.currentScene) return false;
+      const payload = collect();
+      let savedLocal = false;
+      if (storage) {
+        try {
+          storage.setItem(SAVE_KEY, JSON.stringify(payload));
+          savedLocal = true;
+        } catch (e) {}
+      }
+      // Wix iframe 환경이면 부모 창(Wix Velo)에도 서버 저장 요청 전송
+      if (window.parent && window.parent !== window) {
+        try {
+          window.parent.postMessage({ type: 'WJDS_SAVE', payload }, '*');
+        } catch (e) {}
+      }
+      if (!silent) {
+        this.showToast(savedLocal || (window.parent !== window) ? '💾 저장했어요' : '저장 공간이 부족해 저장하지 못했어요');
+      }
+      return savedLocal || (window.parent !== window);
+    };
+
+    let pending = null;
+    game.requestAutosave = function () {
+      clearTimeout(pending);
+      pending = setTimeout(() => this.saveGame(true), 400);
+    };
+
+    game.applySave = function (data) {
+      this.playerName = data.playerName || this.playerName;
+      Object.assign(this.flags, data.flags || {});
+      this.foundCameos = new Set(data.foundCameos || []);
+      if (Array.isArray(data.notes) && data.notes.length) this.notes = data.notes.slice();
+      if (data.hair) this.selectedHair = data.hair;
+      if (data.outfit) this.selectedOutfit = data.outfit;
+      this.artistMet = Object.assign({}, data.artistMet || {});
+      const found = new Set(data.clues || []);
+      Object.values(window.GAME_SCENES).forEach((sc) => {
+        (sc.clues || []).forEach((c) => { c.found = found.has(`${sc.id}:${c.id}`); });
+      });
+      const cnt = document.getElementById('hud-note-count');
+      if (cnt) cnt.textContent = String(this.notes.length);
+      const qTxt = document.getElementById('hud-quest-text');
+      if (qTxt && this.notes[0]) qTxt.textContent = this.notes[0];
+      const nameInput = document.getElementById('player-name-input');
+      if (nameInput) nameInput.value = this.playerName;
+    };
+
+    function mountContinueButton(existing) {
+      const startBtn = document.getElementById('start-game-btn');
+      if (!startBtn || !existing || document.getElementById('continue-game-btn')) return;
+      const sc = window.GAME_SCENES[existing.sceneId];
+      const when = new Date(existing.savedAt);
+      const stamp = isNaN(when) ? '' : `${when.getMonth() + 1}/${when.getDate()} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`;
+
+      const cont = document.createElement('button');
+      cont.id = 'continue-game-btn';
+      cont.className = 'ts-btn ts-btn-sub';
+      cont.type = 'button';
+      const place = (sc && sc.title ? sc.title : '').replace(/^(?:C\d{1,2}|X\d|D\d{2}|P\d)\s*·\s*/, '');
+      cont.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg> 이어하기<span class="ts-save-meta">${existing.playerName} · ${place}${stamp ? ` · ${stamp}` : ''}</span>`;
+      startBtn.parentNode.insertBefore(cont, startBtn.nextSibling);
+
+      cont.addEventListener('click', () => {
+        const data = readSave() || existing;
+        if (!data) return;
+        game.applySave(data);
+        titleEl.style.display = 'none';
+        game.loadScene(data.sceneId, data.pos, false);
+        game.showToast(`저장된 여정을 불러왔어요 · ${window.GAME_SCENES[data.sceneId].title}`);
+      });
+
+      // 새로 시작 시 덮어쓰기 확인 (game.js 의 시작 처리보다 먼저 가로챔)
+      startBtn.addEventListener('click', (e) => {
+        if ((readSave() || existing) && !window.confirm('새로 시작하면 이전 저장이 덮어써져요. 계속할까요?')) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      }, true);
+    }
+
+    // ── Wix Velo 서버 저장 데이터 수신 (iframe 부모 창 연동) ────────
+    if (window.parent && window.parent !== window) {
+      window.addEventListener('message', (ev) => {
+        const msg = ev.data;
+        if (!msg || msg.type !== 'WJDS_LOAD_RESPONSE' || !msg.payload) return;
+        const remote = msg.payload;
+        if (remote.v !== SAVE_VERSION || !window.GAME_SCENES[remote.sceneId]) return;
+        const local = readSave();
+        const useRemote = !local || new Date(remote.savedAt || 0) >= new Date(local.savedAt || 0);
+        if (useRemote) {
+          if (storage) {
+            try { storage.setItem(SAVE_KEY, JSON.stringify(remote)); } catch (e) {}
+          }
+          mountContinueButton(remote);
+        }
+      });
+      try {
+        window.parent.postMessage({ type: 'WJDS_LOAD_REQUEST' }, '*');
+      } catch (e) {}
+    }
+
+    // ── 자동 저장 훅 ────────────────────────────────────────────
+    const origLoadScene = game.loadScene.bind(game);
+    game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
+      origLoadScene(sceneId, customSpawn, withFade);
+      setTimeout(() => this.saveGame(true), withFade ? 700 : 50);
+    };
+
+    const origAdvance = game.advanceDialogue.bind(game);
+    game.advanceDialogue = function () {
+      const wasOpen = !!this.dialogueState;
+      origAdvance();
+      if (wasOpen && !this.dialogueState) this.requestAutosave();
+    };
+
+    setInterval(() => game.saveGame(true), AUTOSAVE_MS);
+    window.addEventListener('beforeunload', () => game.saveGame(true));
+    document.addEventListener('visibilitychange', () => { if (document.hidden) game.saveGame(true); });
+
+    // ── 타이틀: 이어하기 ─────────────────────────────────────────
+    const existing = readSave();
+    if (existing) mountContinueButton(existing);
+
+    // ── 메뉴 드로어: 저장 / 삭제 ──────────────────────────────────
+    const drawer = document.getElementById('rpg-menu-drawer');
+    if (drawer) {
+      const divider = drawer.querySelector('.drawer-divider');
+      const saveBtn = document.createElement('button');
+      saveBtn.className = 'drawer-item';
+      saveBtn.id = 'btn-save-now';
+      saveBtn.textContent = storage ? '💾 지금 저장' : '💾 저장 불가 (브라우저 저장소 꺼짐)';
+      saveBtn.disabled = !storage;
+      saveBtn.addEventListener('click', () => { drawer.classList.remove('open'); game.saveGame(false); });
+
+      const resetBtn = document.createElement('button');
+      resetBtn.className = 'drawer-item';
+      resetBtn.id = 'btn-save-reset';
+      resetBtn.textContent = '🗑 저장 지우고 처음부터';
+      resetBtn.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        if (!window.confirm('저장된 여정을 지우고 타이틀로 돌아갈까요? 되돌릴 수 없어요.')) return;
+        if (storage) storage.removeItem(SAVE_KEY);
+        if (window.parent && window.parent !== window) {
+          try { window.parent.postMessage({ type: 'WJDS_RESET' }, '*'); } catch (e) {}
+        }
+        game.saveGame = () => false; // 새로고침 직전 자동 저장 방지
+        window.location.reload();
+      });
+
+      drawer.insertBefore(saveBtn, divider || null);
+      drawer.insertBefore(resetBtn, divider || null);
+    }
+  }
+
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => setTimeout(install, 0));
+  else setTimeout(install, 0);
+})();

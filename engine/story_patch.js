@@ -1,0 +1,612 @@
+// 《우리 주인 데뷔시키기》 본편 이야기 진행 드롭인 패치 (12-14 Claude)
+// 사용법: index.html 맨 끝(polish.js 다음)에 <script src="engine/story_patch.js"></script>
+//         데이터는 data/story_main.js (indoors.js 다음, game.js 앞)
+//
+// 하는 일
+//  ① 상호작용 지점 보이기/숨기기: showIf / hideIf (flags 이름), seriOnly (세리 조작 중에만)
+//  ② 대화 길 바꾸기: STORY.route[대화 id](flags) → 다른 대화 id
+//  ③ 대화 끝난 뒤 이어지는 일: STORY.onEnd[대화 id] (세리 조작, 장면 이동, 추격전, 일기)
+//  ④ 선택지에 setFlag('이름' 또는 '이름=값')·sound, 줄에 munan(흐릿한 '무난…' 글씨)·onShow 소리
+//  ⑤ 세리 조작 모드(P-2): WASD가 세리를 움직이고, 주인은 책상에 엎드린 그림
+//  ⑥ 추격전(P-5): 세리가 봉투를 물고 장면의 chase 지점을 차례로 달림
+//  ⑦ 장면별 인물 크기(spriteScale), 주인 특수 자세 그림(storyPose: 엎드려 잠·깨어나기 8칸)
+//  ⑧ 「산책」 소절 노트(🎼 버튼 · N 키), 세리 산책 일기 카드
+(function attachStoryPatch() {
+  const ST = window.STORY;
+  if (!ST) return;
+  const now = () => performance.now() / 1000;
+
+  function install() {
+    const game = window.gameInstance;
+    if (!game || game._storyPatchInstalled) return;
+    game._storyPatchInstalled = true;
+    const F = () => game.flags;
+
+    // ── 스타일 ──────────────────────────────────────────────────────────
+    const style = document.createElement('style');
+    style.textContent = `
+      #story-munan { position: fixed; right: 6vw; top: 22vh; z-index: 60; pointer-events: none;
+        font: 600 30px/1.2 'Nanum Myeongjo', 'Noto Serif KR', serif; letter-spacing: 0.3em;
+        color: rgba(235, 228, 214, 0); filter: blur(1.2px); transition: color 0.9s ease, transform 2.4s ease; }
+      #story-munan.show { color: rgba(235, 228, 214, 0.42); transform: translateY(-8px); }
+      #story-diary { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center;
+        background: rgba(18, 14, 12, 0.55); }
+      #story-diary.open { display: flex; animation: storyFade 0.5s ease; }
+      #story-diary .paper { width: min(520px, 86vw); padding: 34px 38px 26px; border-radius: 6px;
+        background: #f6eedc; color: #4a3a2c; box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+        background-image: repeating-linear-gradient(#f6eedc 0 31px, #e4d6bb 31px 32px); transform: rotate(-1.2deg); }
+      #story-diary .ttl { font: 700 15px/1.4 sans-serif; color: #a0603a; margin-bottom: 14px; }
+      #story-diary .txt { font: 400 21px/32px 'Nanum Pen Script', 'Gaegu', cursive, sans-serif; white-space: pre-line; }
+      #story-diary .paw { text-align: right; font-size: 26px; margin-top: 10px; }
+      #story-diary .hint { text-align: center; font: 12px sans-serif; color: #8a7a66; margin-top: 12px; }
+      #story-bars { position: fixed; inset: 0; z-index: 75; display: none; align-items: center; justify-content: center; background: rgba(10, 14, 26, 0.6); }
+      #story-bars.open { display: flex; }
+      #story-bars .box { width: min(720px, 92vw); max-height: 86vh; overflow: auto; padding: 24px 26px; border-radius: 14px;
+        background: rgba(22, 30, 50, 0.96); color: #f3ead6; border: 1px solid rgba(255, 220, 160, 0.35); }
+      #story-bars h3 { margin: 0 0 4px; font: 700 20px serif; color: #ffe2a8; }
+      #story-bars .sub { font-size: 12px; opacity: 0.7; margin-bottom: 14px; }
+      #story-bars .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+      #story-bars .bar { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.18); min-height: 64px; }
+      #story-bars .bar.got { background: rgba(255, 214, 140, 0.14); border: 1px solid rgba(255, 214, 140, 0.55); }
+      #story-bars .bar .c { font-size: 11px; opacity: 0.7; }
+      #story-bars .bar .n { font-size: 13px; font-weight: 700; margin: 2px 0; }
+      #story-bars .bar .v { font-size: 12px; color: #ffd690; }
+      #story-bars .close { margin-top: 16px; float: right; }
+      #story-media-bar { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+      #story-media-bar.show { display: flex; }
+      .story-media-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+        border: 1px solid rgba(255, 220, 150, 0.5); background: rgba(255, 214, 130, 0.14); color: #ffe6b3;
+        font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.18s ease, transform 0.12s ease; }
+      .story-media-btn:hover { background: rgba(255, 214, 130, 0.28); transform: translateY(-1px); }
+      .story-media-btn.secondary { border-color: rgba(168, 213, 255, 0.45); background: rgba(168, 213, 255, 0.12); color: #d7ecff; }
+      .story-media-btn.secondary:hover { background: rgba(168, 213, 255, 0.24); }
+      #story-ref-card { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
+        background: rgba(14, 20, 36, 0.92); border: 1px solid rgba(255, 220, 150, 0.35); color: #efe7d6; font-size: 12.5px; line-height: 1.55; }
+      #story-ref-card.open { display: block; animation: storyFade 0.2s ease; }
+      #story-ref-card .ref-meta { font-size: 11px; color: #f6d594; margin-bottom: 4px; }
+      #story-ref-card .ref-title { font-size: 14px; font-weight: 700; color: #fff4d6; margin-bottom: 6px; }
+      #story-ref-card .ref-point { color: #e2dac9; margin-bottom: 8px; }
+      #story-ref-card .ref-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      #story-ref-card .ref-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px;
+        background: rgba(255,255,255,0.08); color: #ffe8b8; text-decoration: none; font-size: 11.5px; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
+      #story-ref-card .ref-link:hover { background: rgba(255,255,255,0.18); }
+      @keyframes storyFade { from { opacity: 0; } to { opacity: 1; } }
+    `;
+    document.head.appendChild(style);
+
+    // ── 흐릿한 '무난…' 글씨 (소리 없음, 말하는 사람 없음) ─────────────────
+    const munanEl = document.createElement('div');
+    munanEl.id = 'story-munan';
+    munanEl.textContent = '무난…';
+    document.body.appendChild(munanEl);
+    let munanTimer = null;
+    game.showMunan = function () {
+      clearTimeout(munanTimer);
+      munanEl.style.right = `${4 + Math.random() * 6}vw`;
+      munanEl.style.top = `${16 + Math.random() * 14}vh`;
+      munanEl.classList.add('show');
+      munanTimer = setTimeout(() => munanEl.classList.remove('show'), 1900);
+    };
+
+    // ── 소리 (임시 선율) ────────────────────────────────────────────────
+    game.playStorySound = function (name) {
+      const s = ST.sounds && ST.sounds[name];
+      const synth = window.gameSynth;
+      if (!s || !synth) return;
+      if (synth.ensureContext) synth.ensureContext();
+      const beat = 60 / (s.bpm || 90);
+      let t = 0;
+      if (window.gameBgm && window.gameBgm.duckTemporarily) window.gameBgm.duckTemporarily((s.notes.reduce((a, n) => a + n[1], 0) * beat + 0.8) * 1000);
+      s.notes.forEach(([midi, beats], i) => {
+        const last = i === s.notes.length - 1;
+        if (midi > 0) {
+          const dur = last && s.cut ? beats * beat * 0.5 : beats * beat * 0.95;
+          setTimeout(() => synth.playPiano(synth.midiToFreq(midi), dur, last && s.cut ? 0.22 : 0.26), t * 1000);
+        }
+        t += beats * beat;
+      });
+    };
+
+    // ── 플래그 · 보이기 규칙 ────────────────────────────────────────────
+    function setFlagExpr(expr) {
+      if (!expr) return;
+      const i = expr.indexOf('=');
+      if (i < 0) F()[expr] = true;
+      else F()[expr.slice(0, i)] = expr.slice(i + 1);
+    }
+    function visible(it) {
+      const f = F();
+      if (it.showIf && !f[it.showIf]) return false;
+      if (it.hideIf && f[it.hideIf]) return false;
+      if (game.seriMode) return !!it.seriOnly;
+      if (it.seriOnly) return false;
+      return true;
+    }
+    function poseActive(p) {
+      if (!p) return false;
+      const f = F();
+      if (p.showIf && !f[p.showIf]) return false;
+      if (p.hideIf && f[p.hideIf]) return false;
+      return true;
+    }
+
+    // ── 「산책」 소절 노트 ──────────────────────────────────────────────
+    const barsEl = document.createElement('div');
+    barsEl.id = 'story-bars';
+    document.body.appendChild(barsEl);
+    function barsCount() { return ST.bars.filter((b) => F()['bar_' + b.id]).length; }
+    game.openBarsNote = function () {
+      const f = F();
+      const cells = ST.bars.map((b) => {
+        const v = f['bar_' + b.id];
+        return `<div class="bar ${v ? 'got' : ''}"><div class="c">${b.chapter}</div><div class="n">${v ? b.name : '· · ·'}</div><div class="v">${v ? (typeof v === 'string' ? v : '얻음') : ''}</div></div>`;
+      }).join('');
+      barsEl.innerHTML = `<div class="box"><h3>🎼 「산책」 작업 노트</h3><div class="sub">마을마다 한 소절씩. 열한 소절이 모이면 한 곡이 돼요. (${barsCount()}/${ST.bars.length})</div><div class="grid">${cells}</div><button class="hud-btn close">닫기</button></div>`;
+      barsEl.classList.add('open');
+      barsEl.querySelector('.close').addEventListener('click', () => barsEl.classList.remove('open'));
+    };
+    barsEl.addEventListener('click', (e) => { if (e.target === barsEl) barsEl.classList.remove('open'); });
+    const medalRow = document.querySelector('#hud-top-right .medal-row');
+    if (medalRow) {
+      const b = document.createElement('button');
+      b.id = 'btn-bars';
+      b.className = 'rpg-medal-btn';
+      b.title = '「산책」 작업 노트 (N)';
+      b.innerHTML = '<span style="font-size:20px;line-height:1">🎼</span>';
+      b.addEventListener('click', () => game.openBarsNote());
+      medalRow.insertBefore(b, document.getElementById('btn-menu-toggle'));
+    }
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() !== 'n' || e.repeat || e.metaKey || e.ctrlKey) return;
+      const title = document.getElementById('title-screen');
+      if (title && title.style.display !== 'none') return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (barsEl.classList.contains('open')) { barsEl.classList.remove('open'); return; }
+      if (game.dialogueState || game.synthOpen) return;
+      game.openBarsNote();
+    });
+
+    // ── 세리 산책 일기 카드 ─────────────────────────────────────────────
+    const diaryEl = document.createElement('div');
+    diaryEl.id = 'story-diary';
+    document.body.appendChild(diaryEl);
+    let diaryCb = null;
+    game.showDiary = function (key, cb) {
+      const d = ST.diary[key];
+      if (!d) { if (cb) cb(); return; }
+      diaryEl.innerHTML = `<div class="paper"><div class="ttl">🐾 ${d.title}</div><div class="txt">${d.text}</div><div class="paw">🐾</div><div class="hint">눌러서 닫기</div></div>`;
+      diaryEl.classList.add('open');
+      diaryCb = cb || null;
+      game._diaryOpen = true;
+      F()['diary_' + key] = true;
+      game.addNote(`[세리 일기] ${d.text.replace(/\n/g, ' ')}`);
+    };
+    function closeDiary() {
+      if (!diaryEl.classList.contains('open')) return;
+      diaryEl.classList.remove('open');
+      game._diaryOpen = false;
+      const cb = diaryCb; diaryCb = null;
+      if (cb) cb();
+    }
+    diaryEl.addEventListener('click', closeDiary);
+    window.addEventListener('keydown', (e) => {
+      if (!diaryEl.classList.contains('open')) return;
+      const k = e.key.toLowerCase();
+      if (k === 'e' || k === 'enter' || k === ' ' || k === 'escape') { e.stopImmediatePropagation(); e.preventDefault(); closeDiary(); }
+    }, true);
+
+    // ── 이어지는 일 ─────────────────────────────────────────────────────
+    const ACTIONS = {
+      startSeriMode() { startSeriMode(); },
+      gotoStudio1967() {
+        stopSeriMode();
+        game.loadScene('p_studio_1967', null, true);
+      },
+      startChase() { startChase(); },
+      chaseDone() { game.openDialogue('p5_got'); }
+    };
+    function runAction(name) {
+      if (!name) return;
+      if (name.startsWith('diary:')) { game.showDiary(name.slice(6)); return; }
+      if (name.startsWith('dlg:')) { game.openDialogue(name.slice(4)); return; }
+      if (name.startsWith('toast:')) { game.showToast(name.slice(6)); return; }
+      if (name.startsWith('diaryGo:')) {
+        // diaryGo:일기키|장면|x,y  — 일기를 처음 볼 때만 보여 주고 다음 장면으로
+        const [key, scene, xy] = name.slice(8).split('|');
+        const [x, y] = (xy || '').split(',').map(Number);
+        const go = () => game.loadScene(scene, isFinite(x) ? { x, y } : null, true);
+        if (F()['diary_' + key]) go(); else game.showDiary(key, go);
+        return;
+      }
+      if (name === 'seriToLeave') {
+        const sc = game.currentScene;
+        if (sc && sc.leavePoint) seriHold = { x: sc.leavePoint.x, y: sc.leavePoint.y };
+        return;
+      }
+      if (ACTIONS[name]) ACTIONS[name]();
+    }
+
+    // 세리 조작 모드
+    game.seriMode = false;
+    let seriCtrl = null;
+    function startSeriMode() {
+      game.seriMode = true;
+      if (game.currentScene && game.currentScene.id === 'studio_d00') { game.seri.x = 800; game.seri.y = 610; }
+      seriCtrl = { x: game.seri.x, y: game.seri.y };
+      game._seriCtrl = seriCtrl;
+      game.setSeriBubble('🐾 !', 2.0);
+      game.showToast('🐾 세리 차례! 주인을 깨워 산책을 가자. (WASD로 세리 움직이기 · [E])');
+    }
+    function stopSeriMode() { game.seriMode = false; seriCtrl = null; }
+
+    // 추격전
+    let chase = null;
+    function startChase() {
+      const sc = game.currentScene;
+      if (!sc || !sc.chase) return;
+      chase = { i: 0, pts: sc.chase, arrived: false };
+      game.setSeriBubble('🐾 (봉투 물고 후다닥!)', 2.6);
+      game.showToast('세리를 쫓아가자! 가까이 가면 또 달아나요.');
+    }
+
+    // 세리가 문 앞에서 기다리기
+    let seriHold = null;
+
+    // 깨어나기 그림 (8칸)
+    const poseImg = new Image();
+    let poseReady = false;
+    poseImg.onload = () => { poseReady = true; };
+    poseImg.src = 'assets/story/owner_wake_desk_8.png';
+    let wakeAnim = null; // { t0 }
+
+    // ── 장면 들어갈 때 ──────────────────────────────────────────────────
+    function onEnter(sc) {
+      const f = F();
+      chase = null; seriHold = null; wakeAnim = null;
+      if (!sc) return;
+      if (!sc._allInteractables) sc._allInteractables = sc.interactables.slice();
+      if (sc.id === 'studio_d00') {
+        if (f.p_asleep && !f.p_played) startSeriMode(); else stopSeriMode();
+      } else {
+        stopSeriMode();
+      }
+      if (sc.id === 'p_studio_1967') {
+        seriHold = f.p_outside ? null : { x: 1390, y: 640 };
+        if (!f.p_woke) {
+          f.p_inWake = true;
+          wakeAnim = { t0: now() + 0.6 };
+        }
+      }
+      if (sc.arrive && !f[sc.arrive.flag]) {
+        f[sc.arrive.flag] = true;
+        if (sc.arrive.seriTo) seriHold = { x: sc.arrive.seriTo.x, y: sc.arrive.seriTo.y, keep: true };
+        setTimeout(() => game.openDialogue(sc.arrive.dialogueId), 1300);
+      } else if (sc.leavePoint && sc.interactables && (sc._allInteractables || []).some((it) => it.showIf && f[it.showIf] && it.dialogueId && /leave/.test(it.dialogueId))) {
+        seriHold = { x: sc.leavePoint.x, y: sc.leavePoint.y };
+      }
+      if (sc.id === 'p_london_1967') {
+        f.p_outside = true;
+        if (f.p_chase && !f.p_gotEnvelope) setTimeout(startChase, 900);
+      }
+    }
+
+    const origLoad = game.loadScene.bind(game);
+    game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
+      origLoad(sceneId, customSpawn, withFade);
+      const sc = window.GAME_SCENES[sceneId];
+      if (!sc) return;
+      if (!sc._allInteractables) sc._allInteractables = sc.interactables.slice();
+      setTimeout(() => onEnter(sc), withFade ? 380 : 0);
+    };
+
+    // ── 대화 ────────────────────────────────────────────────────────────
+    const origOpen = game.openDialogue.bind(game);
+    game.openDialogue = function (id) {
+      const r = ST.route && ST.route[id];
+      let target = id;
+      if (r) {
+        const to = r(F());
+        if (to) target = to;
+      }
+      origOpen(target);
+    };
+
+    // ── 대화 중 실제 음원 듣기 · 음악사 자료 카드 ───────────────────────
+    const dlgPanel = document.getElementById('dialogue-panel');
+    const dlgChoices = document.getElementById('dialogue-choices');
+    const mediaBar = document.createElement('div');
+    mediaBar.id = 'story-media-bar';
+    const refCard = document.createElement('div');
+    refCard.id = 'story-ref-card';
+    if (dlgPanel && dlgChoices) {
+      dlgPanel.insertBefore(mediaBar, dlgChoices);
+      dlgPanel.insertBefore(refCard, dlgChoices);
+    }
+    [mediaBar, refCard].forEach((el) => {
+      el.addEventListener('click', (e) => e.stopPropagation());
+    });
+
+    const AUTO_RECORD_KEYWORDS = [
+      ['st_louis_blues', /St\.?\s*Louis\s*Blues|세인트\s*루이스\s*블루스/i],
+      ['down_by_the_riverside', /Down\s*by\s*the\s*Riverside|강가로\s*내려가|로제타\s*사프/i],
+      ['hound_dog', /Hound\s*Dog|하운드\s*독|빅\s*마마\s*손턴/i],
+      ['struttin_with_some_barbecue', /Struttin|바비큐|릴\s*하딘/i],
+      ['take_the_a_train', /Take\s*the\s*['"“”]?A['"“”]?\s*Train|A\s*트레인|스트레이혼|엘링턴/i],
+      ['st_thomas', /St\.?\s*Thomas/i],
+      ['so_what', /So\s*What|Kind\s*of\s*Blue/i],
+      ['without_a_song', /Without\s*a\s*Song|The\s*Bridge/i],
+      ['whats_going_on', /What'?s\s*Going\s*On/i],
+      ['dock_of_the_bay', /Dock\s*of\s*the\s*Bay/i],
+      ['its_too_late', /It'?s\s*Too\s*Late|Tapestry/i],
+      ['a_case_of_you', /A\s*Case\s*of\s*You/i],
+      ['purple_haze', /Purple\s*Haze/i],
+      ['get_back', /Get\s*Back/i],
+      ['king_tubby_rockers', /King\s*Tubby|Rockers\s*Uptown/i],
+      ['water_no_get_enemy', /Water\s*No\s*Get\s*Enemy/i],
+      ['i_feel_love', /I\s*Feel\s*Love/i],
+      ['doctor_who_theme', /Doctor\s*Who|닥터\s*후/i],
+      ['behind_the_mask', /Behind\s*the\s*Mask|Solid\s*State\s*Survivor/i],
+      ['rappers_delight', /Rapper'?s\s*Delight/i],
+      ['dont_cry', /Don'?t\s*Cry|Donuts/i],
+      ['billie_jean', /Billie\s*Jean|Thriller/i],
+      ['when_doves_cry', /When\s*Doves\s*Cry/i],
+      ['lag_ja_gale', /Lag\s*Ja\s*Gale|라타\s*망게슈카르/i],
+      ['raga_yaman', /Raga\s*Yaman|라비\s*샹카르/i],
+      ['miin', /〈미인〉|신중현/i],
+      ['i_know', /〈난\s*알아요〉|서태지/i]
+    ];
+
+    function findRecordForLine(line) {
+      const recs = window.GAME_RECORDS;
+      if (!recs || !line) return null;
+      if (line.recordId) {
+        const hit = recs.find((r) => r.id === line.recordId);
+        if (hit) return hit;
+      }
+      const hay = `${line.text || ''} ${line.addNote || ''}`;
+      for (let i = 0; i < AUTO_RECORD_KEYWORDS.length; i++) {
+        const [recId, rx] = AUTO_RECORD_KEYWORDS[i];
+        if (rx.test(hay)) {
+          const hit = recs.find((r) => r.id === recId);
+          if (hit) return hit;
+        }
+      }
+      return null;
+    }
+
+    function openRecordFromDialogue(rec, startSec) {
+      const modal = document.getElementById('records-modal');
+      if (modal) modal.classList.add('open');
+      if (window.gameTurntable && typeof window.gameTurntable.playRecord === 'function') {
+        window.gameTurntable.playRecord(rec, startSec || 0);
+      }
+    }
+
+    function renderMediaAttachments(line) {
+      mediaBar.innerHTML = '';
+      mediaBar.classList.remove('show');
+      refCard.innerHTML = '';
+      refCard.classList.remove('open');
+      const rec = findRecordForLine(line);
+      if (!rec) return;
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'story-media-btn';
+      playBtn.textContent = `🎧 원곡 듣기 · ${rec.title}`;
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openRecordFromDialogue(rec, 0);
+      });
+
+      const refBtn = document.createElement('button');
+      refBtn.type = 'button';
+      refBtn.className = 'story-media-btn secondary';
+      refBtn.textContent = '📖 실제 음악사 자료';
+      refBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        refCard.classList.toggle('open');
+      });
+
+      mediaBar.appendChild(playBtn);
+      mediaBar.appendChild(refBtn);
+      mediaBar.classList.add('show');
+
+      const cuesHtml = (rec.cues || []).map((c, idx) =>
+        `<button type="button" class="ref-link" data-cue-idx="${idx}">⏭ ${c.label}</button>`
+      ).join('');
+      const ytMusicUrl = `https://music.youtube.com/watch?v=${rec.youtubeId}`;
+      refCard.innerHTML = `
+        <div class="ref-meta">${rec.townCode} · ${rec.townName} · ${rec.year}</div>
+        <div class="ref-title">${rec.artist} — ${rec.title}</div>
+        <div class="ref-point">💡 <b>청취 포인트:</b> ${rec.point}</div>
+        <div class="ref-links">
+          ${cuesHtml}
+          <a class="ref-link" href="${ytMusicUrl}" target="_blank" rel="noopener">🎵 YouTube Music 열기</a>
+        </div>
+      `;
+      refCard.querySelectorAll('[data-cue-idx]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const c = rec.cues[Number(btn.dataset.cueIdx)];
+          openRecordFromDialogue(rec, c ? c.sec : 0);
+        });
+      });
+    }
+
+    const origRender = game.renderDialogueLine.bind(game);
+    game.renderDialogueLine = function () {
+      origRender();
+      const ds = this.dialogueState;
+      const line = ds && ds.lines[ds.index];
+      if (!line) {
+        mediaBar.classList.remove('show');
+        refCard.classList.remove('open');
+        return;
+      }
+      renderMediaAttachments(line);
+      if (line.munan) setTimeout(() => game.showMunan(), 500);
+      // ✎ 표시 처음 볼 때 한 번만 설명
+      if (/✎/.test(line.speaker || '') && !F().seen_pen) {
+        F().seen_pen = true;
+        setTimeout(() => game.showToast('✎ 표시는 실제 기록에 상상을 더한 게임 속 장면이에요.'), 600);
+      }
+      if (line.onShow === 'playSanchaek4') setTimeout(() => game.playStorySound('sanchaek4'), 250);
+      if (line.onShow === 'playStLouis') setTimeout(() => game.playStorySound('stlouis'), 250);
+      if (typeof line.onShow === 'string' && line.onShow.startsWith('sound:')) setTimeout(() => game.playStorySound(line.onShow.slice(6)), 250);
+      if (typeof line.onShow === 'string' && line.onShow.startsWith('barGained:')) {
+        const b = ST.bars.find((x) => x.id === line.onShow.slice(10));
+        if (b) setTimeout(() => game.showToast(`🎼 「산책」에 소절이 생겼어요 — ${b.chapter} · ${b.name} (${barsCount()}/${ST.bars.length}) · N으로 보기`), 400);
+      }
+      if (line.choices) {
+        const btns = document.querySelectorAll('#dialogue-choices .choice-btn');
+        line.choices.forEach((ch, i) => {
+          const btn = btns[i];
+          if (!btn || (!ch.setFlag && !ch.sound)) return;
+          btn.addEventListener('click', () => {
+            if (ch.setFlag) setFlagExpr(ch.setFlag);
+            if (ch.sound) game.playStorySound(ch.sound);
+          }, { capture: true });
+        });
+      }
+    };
+
+    const origAdvance = game.advanceDialogue.bind(game);
+    game.advanceDialogue = function () {
+      const id = this.dialogueState && this.dialogueState.id;
+      origAdvance();
+      if (id && !this.dialogueState && ST.onEnd && ST.onEnd[id]) {
+        const act = ST.onEnd[id];
+        setTimeout(() => runAction(act), 120);
+      }
+    };
+
+    // E 키·탭 막기: 일기 카드가 열려 있을 때
+    const origTry = game.tryInteract.bind(game);
+    game.tryInteract = function () {
+      if (this._diaryOpen) return;
+      origTry();
+    };
+
+    // ── 매 프레임 ───────────────────────────────────────────────────────
+    const origUpdate = game.update.bind(game);
+    game.update = function (dt) {
+      const sc = this.currentScene;
+      if (!sc) return origUpdate(dt);
+      if (!sc._allInteractables) sc._allInteractables = sc.interactables.slice();
+      sc.interactables = sc._allInteractables.filter(visible);
+
+      // 깨어나는 중엔 움직이지 않음
+      const freeze = !!wakeAnim || this._diaryOpen;
+      const keysBackup = freeze ? this.keys : null;
+      if (freeze) this.keys = {};
+
+      let deskPos = null;
+      if (this.seriMode && seriCtrl) {
+        deskPos = { x: this.player.x, y: this.player.y, f: this.player.facing };
+        this.player.x = seriCtrl.x; this.player.y = seriCtrl.y;
+      }
+      const seriBefore = { x: this.seri.x, y: this.seri.y };
+
+      origUpdate(dt);
+
+      if (freeze) this.keys = keysBackup;
+
+      if (this.seriMode && seriCtrl) {
+        // 움직인 '주인' 자리 = 세리 자리
+        const mx = this.player.x - seriCtrl.x; const my = this.player.y - seriCtrl.y;
+        seriCtrl.x = this.player.x; seriCtrl.y = this.player.y;
+        this.seri.x = seriCtrl.x; this.seri.y = seriCtrl.y;
+        if (Math.abs(mx) > 0.01) this.seri.facing = mx > 0 ? 1 : -1;
+        if (Math.hypot(mx, my) > 0.01) this.seri.walkPhase += dt * 11;
+        this.seri.comfortMode = false;
+        this.player.x = deskPos.x; this.player.y = deskPos.y; this.player.facing = deskPos.f;
+        this.player.idleTime = 0;
+      } else if (chase) {
+        const p = chase.pts[chase.i];
+        const dx = p.x - seriBefore.x; const dy = p.y - seriBefore.y; const d = Math.hypot(dx, dy);
+        const sp = 330 * dt;
+        if (d > 6) {
+          this.seri.x = seriBefore.x + (dx / d) * Math.min(d, sp);
+          this.seri.y = seriBefore.y + (dy / d) * Math.min(d, sp);
+          this.seri.facing = dx >= 0 ? 1 : -1;
+          this.seri.walkPhase += dt * 16;
+        } else {
+          this.seri.x = p.x; this.seri.y = p.y;
+          if (Math.hypot(this.player.x - p.x, this.player.y - p.y) < 190 && !this.dialogueState) {
+            chase.i += 1;
+            if (chase.i >= chase.pts.length) {
+              chase = null;
+              runAction('chaseDone');
+            } else {
+              const lines = ['🐾 (빗물 웅덩이 첨벙!)', '🐾 (전화 부스 뒤로 쏙!)', '🐾 (계단 아래까지 후다닥!)'];
+              this.setSeriBubble(lines[(chase.i - 1) % lines.length], 2.2);
+            }
+          } else if (this.seri.bubbleTimer <= 0) {
+            this.setSeriBubble('🐾 (봉투 물고 꼬리 붕붕)', 1.6);
+          }
+        }
+      } else if (seriHold) {
+        const hx = seriHold.x - seriBefore.x; const hy = seriHold.y - seriBefore.y; const hd = Math.hypot(hx, hy);
+        if (hd > 4) {
+          const step = Math.min(hd, 380 * dt);
+          this.seri.x = seriBefore.x + (hx / hd) * step;
+          this.seri.y = seriBefore.y + (hy / hd) * step;
+          this.seri.facing = hx >= 0 ? 1 : -1;
+          this.seri.walkPhase += dt * 15;
+        } else {
+          this.seri.x = seriHold.x; this.seri.y = seriHold.y;
+        }
+        if (!this.dialogueState && Math.hypot(this.player.x - seriHold.x, this.player.y - seriHold.y) < 170) seriHold = null;
+      }
+
+      // 깨어나기 8칸 → 끝나면 일어서서 대화
+      if (wakeAnim && now() - wakeAnim.t0 > 2.6) {
+        wakeAnim = null;
+        F().p_inWake = false;
+        F().p_woke = true;
+        setTimeout(() => game.openDialogue('p3_wake'), 250);
+      }
+    };
+
+    // ── 그리기: 장면별 크기 · 특수 자세 ─────────────────────────────────
+    const origDraw = game.drawCharacterSprite.bind(game);
+    game.drawCharacterSprite = function (ctx, x, y, facing, phase, type, color, label, cameoOutfit) {
+      const sc = this.currentScene;
+      if (type === 'heroine' && sc && sc.storyPose && (poseActive(sc.storyPose) || (this.seriMode && sc.id === 'studio_d00')) && poseReady) {
+        const p = sc.storyPose;
+        let fr = typeof p.frame === 'number' ? p.frame : 0;
+        if (p.frame === 'anim') {
+          const k = wakeAnim ? Math.max(0, now() - wakeAnim.t0) / 2.4 : 1;
+          fr = Math.max(0, Math.min(7, Math.floor(k * 8)));
+        }
+        const fw = poseImg.width / 8; const fh = poseImg.height;
+        const h = p.h; const w = h * (fw / fh);
+        const breathe = 1 + Math.sin(now() * 1.6) * 0.012;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.scale(1, breathe);
+        ctx.drawImage(poseImg, fr * fw, 0, fw, fh, -w / 2, -h, w, h);
+        ctx.restore();
+        if (sc.id === 'studio_d00' && this.seriMode) this.drawSpeechPill(ctx, p.x + 40, p.y - h - 6, 'z z z', 'rgba(28,24,40,0.7)', '#d9d4ff');
+        return;
+      }
+      const k = sc && sc.spriteScale;
+      if (k && k !== 1) {
+        ctx.save();
+        ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y);
+        origDraw(ctx, x, y, facing, phase, type, color, label, cameoOutfit);
+        ctx.restore();
+        return;
+      }
+      return origDraw(ctx, x, y, facing, phase, type, color, label, cameoOutfit);
+    };
+
+    // 처음 들어온 장면에도 규칙 적용
+    if (game.currentScene) onEnter(game.currentScene);
+  }
+
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => setTimeout(install, 0));
+  else setTimeout(install, 0);
+})();

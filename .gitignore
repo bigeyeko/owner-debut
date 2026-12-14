@@ -1,0 +1,12 @@
+# macOS / 백업 / 내부 개발 문서 제외
+.DS_Store
+**/.DS_Store
+_묶음/
+*.zip
+*백업*
+CLAUDE.md
+HANDOFF.md
+ART_DIRECTION.md
+WORLD_MAP_BLUEPRINT.md
+README*.md
+tools/

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><title>NPC 그림 갤러리</title>
+<style>body{font-family:sans-serif;background:#2f3b33;color:#f4efe3;margin:20px}h1{font-size:20px}p{opacity:.8}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.c{background:#40503f;border-radius:12px;padding:8px;text-align:center}.c img{height:190px;max-width:100%;object-fit:contain}.c b{display:block;margin-top:4px}</style>
+<h1>Gemini NPC 그림 152장</h1><p>번호(g336 등)를 data/motion_sprites.js 의 artists 나 npcs 에 적으면 게임에 붙어요.</p>
+<div class="g" id="g"></div>
+<script>
+const ns=[336,337,338,339,340,341,342,343,344,345,346,347,348,349,350,351];for(let i=376;i<=511;i++)ns.push(i);
+document.getElementById('g').innerHTML=ns.map(n=>`<div class="c"><img src="g${n}.png" loading="lazy" onerror="this.parentNode.remove()"><b>g${n}</b></div>`).join('');
+</script></html>
