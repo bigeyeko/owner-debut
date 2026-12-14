@@ -606,8 +606,8 @@
   if (!S || !ST) return;
 
   const W = 1376, H = 774;                 // 16:9 실내 (그림 2720×1530 을 맞춰 깔기)
-  const EXIT = { x: 688, y: 745 };
-  const SPAWN = { x: 688, y: 630 };
+  const EXIT = { x: 688, y: 712 };
+  const SPAWN = { x: 688, y: 625 };
 
   function room(id, o) {
     const outdoor = S[o.from];
@@ -623,10 +623,11 @@
       worldHeight: H,
       bgImage: `assets/story/${id}.webp`,
       lighting: o.light || 'cozy-night',
+      depth: Object.assign({ horizon: 300, refY: 580, refH: 180, baseH: 135 }, o.depth || {}),
       architecture: { style: 'story-room', floorColor: '#5a4030', wallColor: '#3a2c28', furniture: [] },
       spawn: { x: SPAWN.x, y: SPAWN.y },
       seriSpawn: { x: SPAWN.x - 90, y: SPAWN.y + 15 },
-      walkBounds: { minX: 150, maxX: 1230, minY: o.minY || 520, maxY: 745 },
+      walkBounds: { minX: 150, maxX: 1230, minY: o.minY || 520, maxY: 705 },
       obstacles: o.obstacles || [],
       interactables: (o.items || []).concat([
         { id: `${id}_exit`, type: 'door', x: EXIT.x, y: EXIT.y, radius: 75, prompt: `↓ [E] ${o.exitLabel}`, action: 'transition', targetScene: o.from, targetSpawn: back, highlightColor: '#ffe8a3' }
@@ -655,7 +656,7 @@
   if (lon) {
     const hall = room('p6_london_hall', {
       from: 'p_london_1967', door: { x: 3040, y: 900 },
-      title: '1967 · 런던 작은 홀', subtitle: '프롤로그 · 비 오는 밤, 업라이트 피아노',
+      depth: { refH: 240 }, title: '1967 · 런던 작은 홀', subtitle: '프롤로그 · 비 오는 밤, 업라이트 피아노',
       exitLabel: '비 오는 거리로 나가기',
       items: [
         { id: 'p6_piano', type: 'instrument', x: 300, y: 600, radius: 120, prompt: '[E] 업라이트 피아노 곁으로', action: 'dialogue', dialogueId: 'p6_hall', showIf: 'p_toHall', hideIf: 'p_jammed', highlightColor: '#ffd27d' },
@@ -680,7 +681,7 @@
   if (c1) {
     const bessie = moveNpc(c1, 'npc_c1_bessie', 560, 585);
     const rosetta = moveNpc(c1, 'npc_c1_rosetta', 760, 575);
-    const bigmama = moveNpc(c1, 'npc_c1_bigmama', 520, 615);
+    const bigmama = moveNpc(c1, 'npc_c1_bigmama', 930, 600);
     const tent = room('c1_recording_tent', {
       from: 'roots_d01', door: { x: 820, y: 1460 },
       title: '천막 녹음 무대', subtitle: '1장 · 1920년대 · 황동 녹음 나팔',
@@ -690,7 +691,7 @@
     });
     const church = room('c1_small_church', {
       from: 'roots_d01', door: { x: 1020, y: 760 },
-      title: '작은 교회', subtitle: '1장 · 돌벽 가스펠 교회 · 스테인드글라스 햇살',
+      depth: { refH: 175 }, title: '작은 교회', subtitle: '1장 · 돌벽 가스펠 교회 · 스테인드글라스 햇살',
       exitLabel: '뿌리의 교차로로 나가기', light: 'golden-afternoon',
       obstacles: [
         { x: 0, y: 510, w: 480, h: 264 },
@@ -701,10 +702,10 @@
     });
     const club = room('c1_club_backstage', {
       from: 'roots_d01', door: { x: 2880, y: 960 },
-      title: '블루스 클럽 무대 뒤', subtitle: '1장 · 붉은 벽돌 · 전구 거울 · 벨벳 커튼',
+      depth: { refH: 290 }, title: '블루스 클럽 무대 뒤', subtitle: '1장 · 붉은 벽돌 · 전구 거울 · 벨벳 커튼',
       exitLabel: '뿌리의 교차로로 나가기',
       items: [
-        { id: 'c1r_bigmama', type: 'npc', x: 520, y: 615, radius: 120, prompt: '[E] 빅 마마 손턴', action: 'dialogue', dialogueId: 'c1_bigmama', highlightColor: '#f4a261' },
+        { id: 'c1r_bigmama', type: 'npc', x: 930, y: 600, radius: 120, prompt: '[E] 빅 마마 손턴', action: 'dialogue', dialogueId: 'c1_bigmama', highlightColor: '#f4a261' },
         { id: 'c1_ros_club', type: 'object', x: 1080, y: 600, radius: 120, prompt: '[E] 커튼 너머 무대에 악보·피크 놓기', action: 'dialogue', dialogueId: 'c1_ros_club', showIf: 'c1_ros_carry', hideIf: 'c1_ros_club', highlightColor: '#a8d5ff' }
       ],
       npcs: bigmama ? [bigmama] : []
@@ -724,21 +725,21 @@
     moveNpc(c2, 'npc_c2_billie', 0, 0); // 축음기는 실내 물건으로
     const pier = room('c2_pier_club', {
       from: 'harbor_d02', door: { x: 640, y: 1860 },
-      title: '선착장 재즈 클럽', subtitle: '2장 · 그랜드 피아노 · 석양의 항구',
+      depth: { refH: 245 }, title: '선착장 재즈 클럽', subtitle: '2장 · 그랜드 피아노 · 석양의 항구',
       exitLabel: '푸른 항구로 나가기',
       items: [{ id: 'c2r_lil', type: 'npc', x: 420, y: 600, radius: 125, prompt: '[E] 피아노 앞 · 릴 하딘', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' }],
       npcs: lil ? [lil] : []
     });
     const ell = room('c2_ellington_hall', {
       from: 'harbor_d02', door: { x: 3120, y: 620 },
-      title: '엘링턴 악단 연습실', subtitle: '2장 · 반원형 보면대 · 블랙 그랜드 피아노',
+      depth: { refH: 260 }, title: '엘링턴 악단 연습실', subtitle: '2장 · 반원형 보면대 · 블랙 그랜드 피아노',
       exitLabel: '푸른 항구로 나가기', light: 'golden-afternoon',
       items: [{ id: 'c2r_duke', type: 'npc', x: 820, y: 590, radius: 125, prompt: '[E] 듀크 엘링턴 & 빌리 스트레이혼', action: 'dialogue', dialogueId: 'c2_ellington', highlightColor: '#90dbf4' }],
       npcs: duke ? [duke] : []
     });
     const bar = room('c2_listening_bar', {
       from: 'harbor_d02', door: { x: 3320, y: 1620 },
-      title: '항구 리스닝 바', subtitle: '2장 · 나팔 축음기 · 78회전 음반장',
+      depth: { refH: 235 }, title: '항구 리스닝 바', subtitle: '2장 · 나팔 축음기 · 78회전 음반장',
       exitLabel: '푸른 항구로 나가기',
       items: [{ id: 'c2r_phono', type: 'object', x: 660, y: 570, radius: 125, prompt: '[E] 축음기 · 빌리 홀리데이 & 엘라 피츠제럴드 음반', action: 'dialogue', dialogueId: 'c2_billie_ella', highlightColor: '#f4a261' }]
     });

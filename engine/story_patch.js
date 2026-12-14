@@ -592,7 +592,11 @@
         if (sc.id === 'studio_d00' && this.seriMode) this.drawSpeechPill(ctx, p.x + 40, p.y - h - 6, 'z z z', 'rgba(28,24,40,0.7)', '#d9d4ff');
         return;
       }
-      const k = sc && sc.spriteScale;
+      let k = (sc && sc.spriteScale) || 1;
+      // 원근: 화면 앞(아래)으로 올수록 크게. depth = { horizon, refY, refH, baseH } (월드 좌표, 사람 키 px)
+      const dp = sc && sc.depth;
+      if (dp) k *= Math.min(2.6, Math.max(0.4, (dp.refH * (y - dp.horizon)) / ((dp.refY - dp.horizon) * (dp.baseH || 135))));
+      if (dp && type === 'seri') k *= dp.seri || 0.78; // 진돗개 머리끝 ≈ 사람 키의 40%
       if (k && k !== 1) {
         ctx.save();
         ctx.translate(x, y); ctx.scale(k, k); ctx.translate(-x, -y);
