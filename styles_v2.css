@@ -3,7 +3,47 @@
    라벤더 밤하늘 · 벚꽃 분홍 · 크림 유리. styles.css 위에 덮어씀.
    되돌리려면 index.html 의 styles_v2.css 줄만 지우면 됨.
    ───────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'NEXON Lv2 Gothic';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv2 Gothic.woff') format('woff');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'NEXON Lv2 Gothic';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON Lv2 Gothic Bold.woff') format('woff');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Netmarble';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.1/netmarbleL.woff') format('woff');
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Netmarble';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.1/netmarbleM.woff') format('woff');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Netmarble';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.1/netmarbleB.woff') format('woff');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'RIDIBatang';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_twelve@1.0/RIDIBatang.woff') format('woff');
+  font-weight: normal; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'OmuDaye';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2304-01@1.0/omyu_pretty.woff2') format('woff2');
+  font-weight: normal; font-style: normal; font-display: swap;
+}
 :root {
+  --ui-font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --dialogue-font: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
+  --choice-font: 'Netmarble', 'Pretendard', sans-serif;
+  --poetic-font: 'RIDIBatang', 'Gowun Batang', serif;
+  --seri-font: 'OmuDaye', 'Pretendard', sans-serif;
   --ink: #3b3352;
   --ink-soft: #6d6589;
   --ink-faint: #9a93b3;
@@ -406,3 +446,41 @@ input.hud-btn, select.hud-btn { border-radius: 12px !important; }
 /* 못 만난 아티스트 실루엣: 검정 대신 연보라 */
 .codex-card:not(.met) .pic img,
 .codex-detail img[style*="brightness(0)"] { filter: brightness(0) invert(70%) sepia(25%) saturate(420%) hue-rotate(210deg) opacity(0.6) !important; }
+
+/* ════════════════ 인게임 역할·장면별 폰트 시스템 (시작화면 제외) ════════════════ */
+/* 1. UI · HUD · 메뉴 · 버튼 · 지도 · 도감 · 모달: 깔끔한 Pretendard */
+#hud-top-left, #hud-top-right, #hud-bottom-left, #rpg-menu-drawer, #rpg-controls-hint,
+.modal-card, .hud-btn, .synth-btn, .drawer-item, .dialogue-speaker,
+.quest-status-bar, .quest-ribbon-btn, .rpg-counter-pill, .bgm-bar select {
+  font-family: var(--ui-font);
+}
+/* 2. 일반 대화창 본문: 경쾌하고 가독성 좋은 넥슨 Lv2 고딕 */
+.dialogue-text {
+  font-family: var(--dialogue-font);
+  letter-spacing: -0.01em;
+  line-height: 1.68;
+}
+/* 3. 선택지 버튼: 둥글고 톡톡 튀는 넷마블체 */
+.choice-btn {
+  font-family: var(--choice-font);
+  font-weight: 500;
+}
+/* 4. 세리 대사: 발랄한 오뮤 다예쁨체 */
+.dialogue-panel.tone-seri .dialogue-text {
+  font-family: var(--seri-font);
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  line-height: 1.62;
+}
+/* 5. 감성 독백 · 괄호 지문 · 이큐현 한마디 · 수첩 인용문: 서정 명조(리디바탕) */
+.dialogue-panel.tone-poetic .dialogue-text,
+.nb-joke-quote,
+.nb-joke-overlap,
+.note-item {
+  font-family: var(--poetic-font);
+  letter-spacing: 0.01em;
+}
+.dialogue-panel.tone-poetic .dialogue-text {
+  font-size: 17.5px;
+  line-height: 1.75;
+}

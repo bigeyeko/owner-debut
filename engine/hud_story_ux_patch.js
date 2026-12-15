@@ -582,6 +582,29 @@
       origAdv();
       syncQuestBar();
     };
+
+    // 4. 화자/장면별 대화창 폰트 톤 자동 전환 (세리 = 오뮤 다예쁨체, 독백/지문/이큐현 = 리디바탕, 일반 = 넥슨 Lv2)
+    function syncDialogueTone() {
+      const panel = document.getElementById('dialogue-panel');
+      const spEl = document.getElementById('dialogue-speaker');
+      const txEl = document.getElementById('dialogue-text');
+      if (!panel || !spEl || !txEl) return;
+      const sp = (spEl.textContent || '').trim();
+      const tx = (txEl.textContent || '').trim();
+      const isSeri = sp.includes('세리');
+      const isPoetic = !isSeri && (tx.startsWith('(') || sp.includes('이큐현') || sp.includes('이규현'));
+      panel.classList.toggle('tone-seri', isSeri);
+      panel.classList.toggle('tone-poetic', isPoetic);
+    }
+    const dlgSpeakerEl = document.getElementById('dialogue-speaker');
+    const dlgTextEl = document.getElementById('dialogue-text');
+    if (dlgSpeakerEl && dlgTextEl && typeof MutationObserver !== 'undefined') {
+      const toneObs = new MutationObserver(syncDialogueTone);
+      toneObs.observe(dlgSpeakerEl, { childList: true, characterData: true, subtree: true });
+      toneObs.observe(dlgTextEl, { childList: true, characterData: true, subtree: true });
+      syncDialogueTone();
+    }
+
     setTimeout(syncQuestBar, 150);
   }
 
