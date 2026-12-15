@@ -1,4 +1,4 @@
-// 《우리 주인 데뷔시키기》 12개 고화질 마을 맵 · 실제 도로 보행 판정 · 건물 명패 · 실시간 길찾기 & 미니맵 패치
+// 《우리 주인 데뷔시키기》 12개 고화질 마을 맵 · 실제 도로 보행 판정 · 이큐현 차량 경로 · NPC 자유 산책 · 건물 명패 · 길찾기 & 미니맵 패치
 (function attachRoadNavPatch() {
   // ── 1. 폴리곤 보행 판정 유틸 ──────────────────────────────────────────
   function pointInPoly(px, py, poly) {
@@ -27,7 +27,42 @@
     return Math.hypot(x - sc.spawn.x, y - sc.spawn.y);
   }
 
-  // ── 2. 12개 야외 마을 고화질 맵 · 도로 폴리곤 · 좌표 정밀 매핑 ────────
+  function sampleRoadPoints(sc, count, seedOffset) {
+    const polys = sc && sc._roadPolygons;
+    if (!polys || !polys.length) return [];
+    const W = sc.worldWidth, H = sc.worldHeight;
+    const pts = [];
+    let seed = (seedOffset || 17) * 9301 + 49297;
+    const rand = () => {
+      seed = (seed * 16807) % 2147483647;
+      return (seed - 1) / 2147483646;
+    };
+    let tries = 0;
+    while (pts.length < count && tries < count * 80) {
+      tries++;
+      const x = (0.10 + rand() * 0.80) * W;
+      const y = (0.20 + rand() * 0.68) * H;
+      if (isOnRoad(sc, x, y)) pts.push({ x: Math.round(x), y: Math.round(y) });
+    }
+    if (!pts.length && sc.spawn) pts.push({ x: sc.spawn.x, y: sc.spawn.y });
+    return pts;
+  }
+
+  function nearestRoadPoint(sc, x, y, fallbackPts, idx) {
+    if (isOnRoad(sc, x, y)) return { x: Math.round(x), y: Math.round(y) };
+    if (fallbackPts && fallbackPts.length) {
+      let best = fallbackPts[idx % fallbackPts.length];
+      let bestD = Infinity;
+      for (let i = 0; i < fallbackPts.length; i++) {
+        const d = Math.hypot(fallbackPts[i].x - x, fallbackPts[i].y - y);
+        if (d < bestD) { bestD = d; best = fallbackPts[i]; }
+      }
+      return { x: best.x, y: best.y };
+    }
+    return sc.spawn ? { x: sc.spawn.x, y: sc.spawn.y } : { x, y };
+  }
+
+  // ── 2. 12개 야외 마을 고화질 맵 · 도로 폴리곤 · 이큐현 차량 · 좌표 매핑 ─
   const HD_TOWNS = {
     roots_d01: {
       bgBust: 'assets/cities/roots.webp?v=hd1',
@@ -52,7 +87,10 @@
         npc_c1_bigmama: [0.71, 0.43],
         npc_c1_stroll:  [0.48, 0.30]
       },
-      cameo: [0.86, 0.36]
+      cameo: [0.82, 0.42],
+      car: [0.87, 0.42],
+      carPath: [[0.94, 0.39]],
+      carExit: [1.03, 0.37]
     },
 
     harbor_d02: {
@@ -76,7 +114,10 @@
         npc_c2_lil:       [0.32, 0.80],
         npc_c2_billie:    [0.24, 0.50]
       },
-      cameo: [0.76, 0.45]
+      cameo: [0.72, 0.47],
+      car: [0.78, 0.44],
+      carPath: [[0.88, 0.39]],
+      carExit: [1.03, 0.39]
     },
 
     ny_street_1959: {
@@ -100,7 +141,10 @@
         npc_sonny_bridge: [0.84, 0.50],
         npc_joao_static:  [0.50, 0.78]
       },
-      cameo: [0.26, 0.58]
+      cameo: [0.27, 0.56],
+      car: [0.24, 0.65],
+      carPath: [[0.20, 0.80]],
+      carExit: [0.15, 1.04]
     },
 
     market_c4: {
@@ -123,22 +167,20 @@
         npc_c4_marvin: [0.32, 0.36],
         npc_c4_stevie: [0.58, 0.68]
       },
-      cameo: [0.22, 0.66]
+      cameo: [0.23, 0.68],
+      car: [0.18, 0.76],
+      carPath: [[0.10, 0.86]],
+      carExit: [-0.03, 0.98]
     },
 
     wind_c5: {
       bgBust: 'assets/cities/soul.webp?v=hd1',
       spawn: [0.50, 0.58],
       polygons: [
-        // 중앙 흙길 광장 & 우물 주변
         [[0.22, 0.42], [0.76, 0.38], [0.82, 0.58], [0.68, 0.76], [0.26, 0.72]],
-        // 좌상단 창가의 작은 집 진입로
         [[0.18, 0.32], [0.42, 0.32], [0.44, 0.48], [0.20, 0.50]],
-        // 우상단 포크 야외 무대(작은 공연장) 앞마당
         [[0.60, 0.28], [0.88, 0.28], [0.88, 0.48], [0.62, 0.48]],
-        // 좌하단 나무 다리 길
         [[0.12, 0.66], [0.40, 0.62], [0.42, 0.86], [0.14, 0.88]],
-        // 우하단 언덕 전망대 & 정자 벤치 길
         [[0.58, 0.62], [0.88, 0.64], [0.90, 0.88], [0.62, 0.88]]
       ],
       interactables: {
@@ -151,24 +193,21 @@
       npcs: {
         npc_c5_carole: [0.75, 0.39]
       },
-      cameo: [0.24, 0.76]
+      cameo: [0.28, 0.73],
+      car: [0.22, 0.77],
+      carPath: [[0.14, 0.79]],
+      carExit: [-0.03, 0.82]
     },
 
     electric_c6: {
       bgBust: 'assets/cities/rock.webp?v=hd1',
       spawn: [0.52, 0.56],
       polygons: [
-        // 중앙 조약돌 사거리 & 메인 대로
         [[0.20, 0.44], [0.82, 0.34], [0.86, 0.64], [0.22, 0.72]],
-        // 상단 중앙 공중전화 부스 골목
         [[0.42, 0.18], [0.58, 0.18], [0.60, 0.48], [0.42, 0.48]],
-        // 좌상단 골목 녹음실 계단 앞
         [[0.20, 0.38], [0.44, 0.36], [0.46, 0.54], [0.22, 0.56]],
-        // 우상단 앰프 골목 기타샵(피아노 부스) 앞
         [[0.62, 0.28], [0.88, 0.28], [0.88, 0.48], [0.62, 0.48]],
-        // 좌하단 지하 공연장 계단 앞
         [[0.16, 0.64], [0.44, 0.62], [0.46, 0.88], [0.16, 0.88]],
-        // 우하단 벽돌 안뜰 출입구
         [[0.58, 0.60], [0.88, 0.62], [0.88, 0.88], [0.60, 0.88]]
       ],
       interactables: {
@@ -181,20 +220,19 @@
       npcs: {
         npc_c6_beatles: [0.32, 0.49]
       },
-      cameo: [0.74, 0.76]
+      cameo: [0.70, 0.72],
+      car: [0.76, 0.75],
+      carPath: [[0.86, 0.76]],
+      carExit: [1.03, 0.78]
     },
 
     global_c7: {
       bgBust: 'assets/cities/global.webp?v=hd1',
       spawn: [0.52, 0.54],
       polygons: [
-        // 중앙 햇살 사암 산책로 광장
         [[0.18, 0.38], [0.84, 0.36], [0.88, 0.62], [0.16, 0.64]],
-        // 좌상단 카리브 덥 스튜디오 & 스피커 데크 앞
         [[0.18, 0.32], [0.44, 0.32], [0.44, 0.50], [0.18, 0.50]],
-        // 우상단 서아프리카·쿠바 안뜰 무대 앞
         [[0.60, 0.30], [0.86, 0.30], [0.86, 0.50], [0.60, 0.50]],
-        // 하단 석조 항구 부두 (브라질 음반 부두 & 선착장)
         [[0.22, 0.60], [0.78, 0.60], [0.82, 0.84], [0.24, 0.84]]
       ],
       interactables: {
@@ -207,20 +245,19 @@
       npcs: {
         npc_c7_tubby: [0.31, 0.44]
       },
-      cameo: [0.70, 0.74]
+      cameo: [0.74, 0.54],
+      car: [0.80, 0.53],
+      carPath: [[0.88, 0.52]],
+      carExit: [1.03, 0.51]
     },
 
     light_c8: {
       bgBust: 'assets/cities/electronic.webp?v=hd1',
       spawn: [0.50, 0.55],
       polygons: [
-        // 중앙 고지대 석조 안뜰 광장
         [[0.24, 0.38], [0.76, 0.38], [0.82, 0.62], [0.18, 0.62]],
-        // 좌상단 테이프 절단실 입구 앞
         [[0.22, 0.34], [0.44, 0.34], [0.44, 0.48], [0.22, 0.48]],
-        // 우상단 패치 케이블 신스 돔 앞
         [[0.56, 0.34], [0.78, 0.34], [0.78, 0.50], [0.56, 0.50]],
-        // 하단 중앙 야간 데크 테라스 & 좌우 아치 다리
         [[0.18, 0.60], [0.84, 0.60], [0.84, 0.86], [0.18, 0.86]]
       ],
       interactables: {
@@ -233,20 +270,19 @@
       npcs: {
         npc_c8_donna: [0.50, 0.79]
       },
-      cameo: [0.76, 0.70]
+      cameo: [0.71, 0.69],
+      car: [0.77, 0.70],
+      carPath: [[0.86, 0.70]],
+      carExit: [1.03, 0.70]
     },
 
     hiphop_c9: {
       bgBust: 'assets/cities/future.webp?v=hd1',
       spawn: [0.48, 0.58],
       polygons: [
-        // 중앙 햇살 콘크리트 블록 안뜰 광장
         [[0.20, 0.40], [0.78, 0.40], [0.84, 0.78], [0.18, 0.78]],
-        // 좌상단 두 턴테이블 데크 천막 앞
         [[0.20, 0.36], [0.46, 0.36], [0.46, 0.54], [0.20, 0.54]],
-        // 우상단 벽돌 비트 작업실 입구 앞
         [[0.52, 0.36], [0.78, 0.36], [0.78, 0.54], [0.52, 0.54]],
-        // 하단 도로 & 이야기의 벽 앞 보도
         [[0.12, 0.72], [0.88, 0.72], [0.88, 0.90], [0.12, 0.90]]
       ],
       interactables: {
@@ -259,18 +295,18 @@
       npcs: {
         npc_c9_herc: [0.34, 0.47]
       },
-      cameo: [0.22, 0.78]
+      cameo: [0.24, 0.78],
+      car: [0.18, 0.81],
+      carPath: [[0.10, 0.81]],
+      carExit: [-0.03, 0.81]
     },
 
     pop_c10: {
       bgBust: 'assets/cities/pop.webp?v=hd1',
       spawn: [0.54, 0.64],
       polygons: [
-        // 중앙 별빛 분수 광장 & 야자수 테라초 대로
         [[0.18, 0.46], [0.86, 0.44], [0.90, 0.82], [0.14, 0.84]],
-        // 좌상단 아르데코 방송 스튜디오(옥상 무대) 입구
         [[0.24, 0.40], [0.48, 0.40], [0.48, 0.58], [0.24, 0.58]],
-        // 우상단 야외 콘서트 무대 파빌리온 앞
         [[0.64, 0.38], [0.88, 0.38], [0.88, 0.58], [0.64, 0.58]]
       ],
       interactables: {
@@ -282,20 +318,19 @@
       npcs: {
         npc_c10_mj: [0.76, 0.50]
       },
-      cameo: [0.24, 0.74]
+      cameo: [0.26, 0.72],
+      car: [0.20, 0.75],
+      carPath: [[0.12, 0.76]],
+      carExit: [-0.03, 0.78]
     },
 
     echo_x1: {
       bgBust: 'assets/cities/crossroads.webp?v=hd1',
       spawn: [0.48, 0.58],
       polygons: [
-        // 중앙 대각선 사암 중앙 홀 & 콘코스
         [[0.16, 0.40], [0.86, 0.38], [0.88, 0.72], [0.16, 0.74]],
-        // 좌상단 기악 청취 파빌리온 홀 앞
         [[0.18, 0.34], [0.44, 0.34], [0.44, 0.52], [0.18, 0.52]],
-        // 우상단 역 구내 소극장 아치 앞
         [[0.62, 0.34], [0.88, 0.34], [0.88, 0.52], [0.62, 0.52]],
-        // 우하단 기차 승강장 플랫폼
         [[0.38, 0.68], [0.88, 0.68], [0.88, 0.88], [0.38, 0.88]]
       ],
       interactables: {
@@ -307,18 +342,18 @@
       npcs: {
         npc_x1_ravi: [0.32, 0.45]
       },
-      cameo: [0.74, 0.78]
+      cameo: [0.74, 0.58],
+      car: [0.80, 0.58],
+      carPath: [[0.88, 0.58]],
+      carExit: [1.03, 0.58]
     },
 
     eastasia_x2: {
       bgBust: 'assets/cities/eastasia.webp?v=hd1',
       spawn: [0.50, 0.62],
       polygons: [
-        // 중앙 벚꽃 돌길 보행자 대로
         [[0.12, 0.48], [0.88, 0.46], [0.90, 0.74], [0.12, 0.76]],
-        // 우상단 도쿄 스튜디오 & 수입 레코드점 앞
         [[0.50, 0.40], [0.82, 0.40], [0.82, 0.60], [0.50, 0.60]],
-        // 좌하단 한국 인디 라이브 무대 & 바이닐 카페 앞
         [[0.14, 0.68], [0.48, 0.68], [0.48, 0.88], [0.14, 0.88]]
       ],
       interactables: {
@@ -330,15 +365,68 @@
       npcs: {
         npc_x2_ymo: [0.64, 0.53]
       },
-      cameo: [0.78, 0.66]
+      cameo: [0.74, 0.62],
+      car: [0.80, 0.62],
+      carPath: [[0.89, 0.61]],
+      carExit: [1.03, 0.60]
     }
+  };
+
+  // NPC가 적은 마을(C4 · X1 · X2)에도 자유 산책 주민/음악가 보강
+  const EXTRA_ROAM_NPCS = {
+    market_c4: [
+      { id: 'npc_roam_c4_1', name: '디트로이트 코러스 가수', color: '#c98a3c', bubble: '♪', dialogueId: 'roam_c4_1' },
+      { id: 'npc_roam_c4_2', name: '음반 상자 나르는 청년', color: '#5da271', bubble: '♫', dialogueId: 'roam_c4_2' },
+      { id: 'npc_roam_c4_3', name: '멤피스 혼 섹션 연주자', color: '#8f5d47', bubble: '🎺', dialogueId: 'roam_c4_3' }
+    ],
+    echo_x1: [
+      { id: 'npc_roam_x1_1', name: '승강장 여행객', color: '#b56576', bubble: '♪', dialogueId: 'roam_x1_1' },
+      { id: 'npc_roam_x1_2', name: '타블라 연습생', color: '#c98a3c', bubble: '♫', dialogueId: 'roam_x1_2' },
+      { id: 'npc_roam_x1_3', name: '극장 악보 배달원', color: '#5b7fa6', bubble: '♬', dialogueId: 'roam_x1_3' }
+    ],
+    eastasia_x2: [
+      { id: 'npc_roam_x2_1', name: '바이닐 수집가', color: '#e07a9a', bubble: '♪', dialogueId: 'roam_x2_1' },
+      { id: 'npc_roam_x2_2', name: '신스팝 팬 청년', color: '#5b7fa6', bubble: '♫', dialogueId: 'roam_x2_2' },
+      { id: 'npc_roam_x2_3', name: '인디 밴드 베이시스트', color: '#6f8f5a', bubble: '🎸', dialogueId: 'roam_x2_3' }
+    ]
+  };
+
+  const EXTRA_ROAM_DIALOGUES = {
+    roam_c4_1: [
+      { speaker: '디트로이트 코러스 가수', portrait: 'npc', text: '오늘은 화음이 유독 맑게 울리네요! 세리도 박자 맞추고 있는 건가요?' },
+      { speaker: '세리', portrait: 'seri', text: '(꼬리를 두 번 탁탁 흔들며 귀를 쫑긋 세운다.)' }
+    ],
+    roam_c4_2: [
+      { speaker: '음반 상자 나르는 청년', portrait: 'npc', text: '방금 찍어 나온 45회전 싱글들이에요. 디트로이트 쪽이랑 멤피스 쪽 소리가 완전히 다르답니다.' }
+    ],
+    roam_c4_3: [
+      { speaker: '멤피스 혼 섹션 연주자', portrait: 'npc', text: '한 번에 쭉 녹음할 때 나오는 뜨거움이 있거든요. 광장 끝 스튜디오 쪽에서 관악기 소리 들려요!' }
+    ],
+    roam_x1_1: [
+      { speaker: '승강장 여행객', portrait: 'npc', text: '이 역은 카이로에서 온 선율도, 뭄바이에서 온 노래도 다 한 플랫폼에서 만나요.' }
+    ],
+    roam_x1_2: [
+      { speaker: '타블라 연습생', portrait: 'npc', text: '타-게-나-틴… 리듬 주기가 길어서 처음엔 헷갈리는데, 몸에 익으면 춤추듯 편해요!' },
+      { speaker: '세리', portrait: 'seri', text: '(앞발로 바닥을 톡톡 두드려 본다.)' }
+    ],
+    roam_x1_3: [
+      { speaker: '극장 악보 배달원', portrait: 'npc', text: '소극장 쪽에서 곧 녹음이 시작된대요. 목소리가 정말 맑게 울리는 곳이에요.' }
+    ],
+    roam_x2_1: [
+      { speaker: '바이닐 수집가', portrait: 'npc', text: '벚꽃 잎 날리는 이 거리에선 수입 음반 찾는 재미가 쏠쏠해요. 1970~80년대 명반이 가득하거든요.' }
+    ],
+    roam_x2_2: [
+      { speaker: '신스팝 팬 청년', portrait: 'npc', text: '도쿄 스튜디오 쪽에서 시퀀서 소리가 들려요! 세리도 전자음 소리가 신기한가 보네요.' }
+    ],
+    roam_x2_3: [
+      { speaker: '인디 밴드 베이시스트', portrait: 'npc', text: '한국 음악사 무대 쪽도 꼭 들러 보세요. 우리말 억양이 리듬이랑 붙을 때 진짜 멋있거든요.' }
+    ]
   };
 
   // ── 3. 건물 명패 · 길찾기 라벨 정리 유틸 ──────────────────────────────
   function cleanLabel(it) {
     if (!it) return '';
     if (it.eraTag && it.type === 'era_door') {
-      // eraTag + 핵심 이름 조합
       const raw = (it.prompt || '')
         .replace(/^→\s*/, '')
         .replace(/\[E\]\s*/g, '')
@@ -374,17 +462,21 @@
 
   function isStoryPriority(it) {
     if (!it) return false;
-    // 현재 스토리 플래그 조건으로 새로 열린 문/목표(예: 작은 홀 p6_hall 등)를 최우선으로!
     if (it.showIf && !/^sq_/.test(it.id || '')) return true;
     if (it.id && /^p\d_|^c\d+_to_/.test(it.id)) return true;
     return false;
   }
 
-  // ── 4. 씬 적용 ────────────────────────────────────────────────────────
+  // ── 4. 씬 적용 (도로 폴리곤 · 이큐현 차량 · 자유 산책 NPC) ────────────
   function applyTownDefs() {
     const scenes = window.GAME_SCENES;
+    const dlgs = window.GAME_DIALOGUES || (window.GAME_DIALOGUES = {});
+    Object.assign(dlgs, EXTRA_ROAM_DIALOGUES);
     if (!scenes) return;
-    Object.entries(HD_TOWNS).forEach(([id, cfg]) => {
+
+    const townIds = Object.keys(HD_TOWNS);
+    townIds.forEach((id, townIdx) => {
+      const cfg = HD_TOWNS[id];
       const sc = scenes[id];
       if (!sc) return;
       const W = sc.worldWidth, H = sc.worldHeight;
@@ -394,6 +486,7 @@
         sc._roadPolygons = cfg.polygons.map((poly) => poly.map(([px, py]) => [px * W, py * H]));
         sc.obstacles = [];
       }
+
       if (cfg.interactables) {
         const lists = [sc.interactables, sc._allInteractables].filter(Boolean);
         const seen = new Set();
@@ -409,28 +502,77 @@
           });
         });
       }
-      if (cfg.npcs && sc.npcs) {
-        sc.npcs.forEach((n) => {
-          const pt = cfg.npcs[n.id];
-          if (pt) {
-            n.x = Math.round(pt[0] * W);
-            n.y = Math.round(pt[1] * H);
-            if (n.waypoints && n.waypoints.length) {
-              n.waypoints = [
-                { x: n.x, y: n.y },
-                { x: n.x + 55, y: n.y + 30 }
-              ];
-            }
+
+      sc.npcs = sc.npcs || [];
+      if (EXTRA_ROAM_NPCS[id]) {
+        EXTRA_ROAM_NPCS[id].forEach((en) => {
+          if (!sc.npcs.some((o) => o.id === en.id)) {
+            sc.npcs.push(Object.assign({ x: sc.spawn.x, y: sc.spawn.y, speed: 34, waypoints: [] }, en));
           }
         });
       }
+
+      const roadPool = sampleRoadPoints(sc, 36, townIdx + 5);
+
+      sc.npcs.forEach((n, idx) => {
+        const pinnedPt = cfg.npcs && cfg.npcs[n.id];
+        if (pinnedPt) {
+          n.x = Math.round(pinnedPt[0] * W);
+          n.y = Math.round(pinnedPt[1] * H);
+          if (n.speed && n.speed > 0 && roadPool.length >= 2) {
+            const wp2 = nearestRoadPoint(sc, n.x + 180, n.y + 80, roadPool, idx + 3);
+            n.waypoints = [{ x: n.x, y: n.y }, wp2];
+          } else {
+            n.waypoints = [{ x: n.x, y: n.y }];
+          }
+        } else {
+          const startPt = nearestRoadPoint(sc, n.x, n.y, roadPool, idx * 3 + 1);
+          n.x = startPt.x;
+          n.y = startPt.y;
+          const wps = [{ x: startPt.x, y: startPt.y }];
+          for (let k = 1; k <= 2; k++) {
+            const cand = roadPool[(idx * 5 + k * 7) % roadPool.length];
+            if (cand && Math.hypot(cand.x - startPt.x, cand.y - startPt.y) > 90) {
+              const midX = Math.round((startPt.x + cand.x) * 0.5);
+              const midY = Math.round((startPt.y + cand.y) * 0.5);
+              wps.push(isOnRoad(sc, midX, midY) ? { x: midX, y: midY } : { x: cand.x, y: cand.y });
+            }
+          }
+          if (wps.length >= 2) {
+            n.waypoints = wps;
+            n.speed = 26 + ((idx * 7) % 18);
+            n.pauseAt = 1.8 + ((idx * 11) % 24) * 0.1;
+            n._isStroller = true;
+          }
+        }
+      });
+
       if (cfg.cameo && sc.cameo) {
         const cx = Math.round(cfg.cameo[0] * W);
         const cy = Math.round(cfg.cameo[1] * H);
         sc.cameo.x = cx;
         sc.cameo.y = cy;
-        if (sc.cameo.patrol) sc.cameo.patrol = [{ x: cx, y: cy }, { x: cx + 45, y: cy + 20 }];
-        if (sc.cameo.car) { sc.cameo.car.x = cx + 85; sc.cameo.car.y = cy + 26; }
+        if (sc.cameo.patrol) sc.cameo.patrol = [{ x: cx, y: cy }, { x: cx + 38, y: cy + 16 }];
+        if (sc.cameo.car) {
+          const carPt = cfg.car || [cfg.cameo[0] + 0.04, cfg.cameo[1] + 0.01];
+          const carX = Math.round(carPt[0] * W);
+          const carY = Math.round(carPt[1] * H);
+          sc.cameo.car.x = carX;
+          sc.cameo.car.y = carY;
+          if (cfg.carPath) {
+            sc.cameo.car.path = cfg.carPath.map(([px, py]) => ({ x: Math.round(px * W), y: Math.round(py * H) }));
+          }
+          if (cfg.carExit) {
+            const ex = Math.round(cfg.carExit[0] * W);
+            const ey = Math.round(cfg.carExit[1] * H);
+            sc.cameo.car.exitX = ex;
+            sc.cameo.car.exitY = ey;
+            sc.cameo.car._exitX0 = ex;
+            sc.cameo.car._exitY0 = ey;
+            sc.cameo.car.flip = ex > carX;
+          }
+          sc.cameo.car._route = null;
+        }
       }
     });
   }
@@ -520,7 +662,6 @@
     injectNavStyles();
     applyTownDefs();
 
-    // 고화질 맵 이미지 프리로드 갱신
     Object.keys(HD_TOWNS).forEach((id) => {
       const sc = window.GAME_SCENES && window.GAME_SCENES[id];
       if (!sc || !sc.bgImage) return;
@@ -529,11 +670,9 @@
       im.src = sc.bgImage;
     });
 
-    // 길찾기 상태
     game._pinnedNavId = null;
     let lastNavSignature = '';
 
-    // 미니맵 아래 건물 길찾기 박스 생성
     const minimapWrap = document.getElementById('minimap-wrap');
     let navBox = document.getElementById('nav-landmark-box');
     if (minimapWrap && !navBox) {
@@ -567,10 +706,8 @@
         if (pinned) return pinned;
         game._pinnedNavId = null;
       }
-      // 1순위: 현재 스토리 진행으로 열린 목표 (예: 작은 홀 등)
       const storyHit = list.find((it) => isStoryPriority(it));
       if (storyHit) return storyHit;
-      // 2순위: 건물 문/입구
       const doorHit = list.find((it) => it.type === 'door' || it.type === 'era_door');
       if (doorHit) return doorHit;
       return list[0];
@@ -621,7 +758,6 @@
           });
         });
       } else {
-        // 거리 텍스트만 가볍게 갱신
         list.forEach((it) => {
           const el = listEl.querySelector(`[data-dist-id="${it.id}"]`);
           if (el) {
@@ -632,7 +768,6 @@
       }
     }
 
-    // 씬 전환 시 수동 핀 해제
     const origLoad = game.loadScene.bind(game);
     game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
       this._pinnedNavId = null;
@@ -640,15 +775,34 @@
       origLoad(sceneId, customSpawn, withFade);
     };
 
-    // update() 래핑: 도로 폴리곤 보행 판정 + 부드러운 벽면 슬라이딩
     const origUpdate = game.update.bind(game);
+    const REACT_BUBBLES = ['♪', '👋', '🐾?', '♫', '✨'];
     game.update = function (dt) {
       const sc = this.currentScene;
       const prevX = this.player.x;
       const prevY = this.player.y;
-      origUpdate(dt);
-      if (!sc || !sc._roadPolygons || this.seriMode) return;
 
+      if (sc && sc.npcs && !this.dialogueState && !this.synthOpen) {
+        sc.npcs.forEach((npc, idx) => {
+          const d = Math.hypot(npc.x - this.player.x, npc.y - this.player.y);
+          if (d < 155) {
+            npc._facing = this.player.x >= npc.x ? 1 : -1;
+            if (npc._isStroller) npc._pauseTimer = Math.max(npc._pauseTimer || 0, 0.45);
+            if (!npc._reactedNear) {
+              npc._reactedNear = true;
+              npc._origBubble = npc._origBubble != null ? npc._origBubble : npc.bubble;
+              npc.bubble = REACT_BUBBLES[idx % REACT_BUBBLES.length];
+            }
+          } else if (d > 210 && npc._reactedNear) {
+            npc._reactedNear = false;
+            if (npc._origBubble != null) npc.bubble = npc._origBubble;
+          }
+        });
+      }
+
+      origUpdate(dt);
+
+      if (!sc || !sc._roadPolygons || this.seriMode) return;
       const nx = this.player.x;
       const ny = this.player.y;
       if (nx === prevX && ny === prevY) return;
@@ -660,23 +814,18 @@
         } else if (isOnRoad(sc, prevX, prevY)) {
           this.player.x = prevX;
           this.player.y = prevY;
-        } else {
-          // 예전 세이브 등으로 도로 밖에 서 있는 경우: 스폰(도로 중앙) 쪽으로 나오는 이동은 허용
-          if (distToRoadCenter(sc, nx, ny) > distToRoadCenter(sc, prevX, prevY)) {
-            this.player.x = prevX;
-            this.player.y = prevY;
-          }
+        } else if (distToRoadCenter(sc, nx, ny) > distToRoadCenter(sc, prevX, prevY)) {
+          this.player.x = prevX;
+          this.player.y = prevY;
         }
       }
     };
 
-    // ── 6. 건물 명패 · 목적지 비콘 · 화면 밖 나침반 화살표 렌더링 ──────
     function drawWorldNameplatesAndBeacon(ctx, sc, target) {
       if (!sc || sc.mode !== 'wide-roam') return;
       const list = getNavCandidates(sc);
-      if (!list.length) return;
-
       const t = performance.now() * 0.004;
+
       ctx.save();
       ctx.setTransform(game.dpr, 0, 0, game.dpr, 0, 0);
       ctx.scale(game.camera.zoom, game.camera.zoom);
@@ -684,7 +833,6 @@
 
       list.forEach((it) => {
         const isTarget = target && target.id === it.id;
-        // 목표 지점 바닥 펄스 비콘 링
         if (isTarget) {
           const r1 = 38 + (Math.sin(t * 1.4) * 0.5 + 0.5) * 18;
           ctx.save();
@@ -696,7 +844,6 @@
           ctx.restore();
         }
 
-        // 이미 가까워서 [E] 프롬프트가 떠 있는 대상은 명패 중복 생략
         if (!game.dialogueState && game.activeInteractable && game.activeInteractable.id === it.id) return;
 
         const label = `${isTarget ? '★ ' : ''}${iconFor(it)} ${cleanLabel(it)}`;
@@ -710,7 +857,6 @@
         const pw = tw + 22;
         const ph = 28;
 
-        // 그림자 & 반투명 다크 네임플레이트
         ctx.fillStyle = isTarget ? 'rgba(34, 24, 12, 0.88)' : 'rgba(18, 22, 36, 0.78)';
         ctx.strokeStyle = isTarget ? 'rgba(255, 218, 122, 0.95)' : 'rgba(255, 232, 180, 0.45)';
         ctx.lineWidth = isTarget ? 2.0 : 1.3;
@@ -719,7 +865,6 @@
         ctx.fill();
         ctx.stroke();
 
-        // 아래쪽 작은 꼬리 삼각형
         ctx.fillStyle = isTarget ? 'rgba(255, 218, 122, 0.92)' : 'rgba(255, 232, 180, 0.45)';
         ctx.beginPath();
         ctx.moveTo(it.x - 5, floatY + ph / 2);
@@ -735,6 +880,33 @@
         ctx.restore();
       });
 
+      if (!game.dialogueState && sc.npcs) {
+        sc.npcs.forEach((npc) => {
+          if (!npc.name) return;
+          const d = Math.hypot(npc.x - game.player.x, npc.y - game.player.y);
+          if (d > 340) return;
+          if (game.activeInteractable && game.activeInteractable.id === npc.id) return;
+          ctx.save();
+          ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
+          const tw = ctx.measureText(npc.name).width;
+          const pw = tw + 16;
+          const ph = 20;
+          const ny = npc.y + 18;
+          ctx.fillStyle = 'rgba(16, 20, 32, 0.72)';
+          ctx.strokeStyle = 'rgba(165, 224, 190, 0.48)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.roundRect(npc.x - pw / 2, ny - ph / 2, pw, ph, 10);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = '#d8f5e3';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(npc.name, npc.x, ny + 0.5);
+          ctx.restore();
+        });
+      }
+
       ctx.restore();
     }
 
@@ -747,7 +919,6 @@
       const marginX = 92;
       const marginY = 76;
 
-      // 이미 화면 안에 잘 보이면 생략
       if (sx >= marginX && sx <= vw - marginX && sy >= marginY && sy <= vh - marginY) return;
 
       const cx = vw / 2;
@@ -770,13 +941,11 @@
       ctx.save();
       ctx.setTransform(game.dpr, 0, 0, game.dpr, 0, 0);
 
-      // 나침반 화살표 배지
       const pulse = 1 + Math.sin(performance.now() * 0.006) * 0.07;
       ctx.save();
       ctx.translate(ax, ay);
       ctx.scale(pulse, pulse);
 
-      // 화살표 원형 베이스
       ctx.fillStyle = 'rgba(26, 20, 12, 0.88)';
       ctx.strokeStyle = '#ffd87a';
       ctx.lineWidth = 2.2;
@@ -785,7 +954,6 @@
       ctx.fill();
       ctx.stroke();
 
-      // 방향 삼각형
       ctx.rotate(angle);
       ctx.fillStyle = '#ffe394';
       ctx.beginPath();
@@ -797,7 +965,6 @@
       ctx.fill();
       ctx.restore();
 
-      // 화살표 옆 목적지 텍스트 알약
       ctx.font = '700 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
       const tw = ctx.measureText(label).width;
       const pw = tw + 18;
@@ -822,7 +989,6 @@
       ctx.restore();
     }
 
-    // render() 래핑
     const origRender = game.render.bind(game);
     game.render = function () {
       origRender();
@@ -837,7 +1003,6 @@
       drawOffscreenWayfinder(this.ctx, sc, target);
     };
 
-    // renderMinimap() 업그레이드: 건물 마커 + 목표 별표 + 점선 길안내
     const origMinimap = game.renderMinimap.bind(game);
     game.renderMinimap = function (sc) {
       origMinimap(sc);
@@ -850,7 +1015,6 @@
       const list = getNavCandidates(sc);
       const target = resolveNavTarget(sc);
 
-      // 1. 플레이어 → 목표 점선 가이드
       if (target) {
         mctx.save();
         mctx.strokeStyle = 'rgba(255, 224, 120, 0.9)';
@@ -864,7 +1028,6 @@
         mctx.restore();
       }
 
-      // 2. 모든 건물/상호작용 마커 (금빛 마름모)
       list.forEach((it) => {
         const mx = it.x * sx;
         const my = it.y * sy;
@@ -889,7 +1052,6 @@
         mctx.restore();
       });
 
-      // 3. 플레이어 위치 다시 최상단에 선명하게 표시
       mctx.save();
       mctx.fillStyle = '#ffffff';
       mctx.strokeStyle = '#1a1510';

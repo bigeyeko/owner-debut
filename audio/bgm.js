@@ -43,11 +43,12 @@ class BgmManager {
   constructor() {
     this.audio = new Audio();
     this.audio.loop = true;
-    this.baseVolume = 0.42;
-    this.audio.volume = this.baseVolume;
+    const savedVol = parseFloat(localStorage.getItem('owner_debut_bgm_vol'));
+    this.baseVolume = Number.isFinite(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.42;
+    this.isMuted = localStorage.getItem('owner_debut_bgm_muted') === '1';
+    this.audio.volume = this.isMuted ? 0 : this.baseVolume;
     this.currentTrack = null;
     this.isPlaying = false;
-    this.isMuted = false;
     this.duckTimer = null;
     this.onChange = null;
   }
@@ -71,7 +72,7 @@ class BgmManager {
         })
         .catch(() => {
           this.isPlaying = false;
-          if (this.onChange) this.onChange(track, false, 'assets/audio/ 폴더에 음원 파일을 넣으면 재생됩니다');
+          if (this.onChange) this.onChange(track, false, '');
         });
     }
   }
@@ -81,7 +82,6 @@ class BgmManager {
     else if (sceneId === 'ny_rehearsal_d03') this.playTrack('gift');
   }
 
-  // 건반 연주 중 BGM 볼륨을 부드럽게 낮춤 (Audio Ducking)
   duckTemporarily(ms = 1400) {
     if (!this.isPlaying || this.isMuted) return;
     this.audio.volume = this.baseVolume * 0.25;
@@ -89,6 +89,26 @@ class BgmManager {
     this.duckTimer = setTimeout(() => {
       if (!this.isMuted) this.audio.volume = this.baseVolume;
     }, ms);
+  }
+
+  setVolume(val) {
+    const v = Math.max(0, Math.min(1, Number(val)));
+    this.baseVolume = v;
+    localStorage.setItem('owner_debut_bgm_vol', String(v));
+    if (v > 0 && this.isMuted) {
+      this.isMuted = false;
+      localStorage.setItem('owner_debut_bgm_muted', '0');
+    } else if (v === 0 && !this.isMuted) {
+      this.isMuted = true;
+      localStorage.setItem('owner_debut_bgm_muted', '1');
+    }
+    this.audio.volume = this.isMuted ? 0 : this.baseVolume;
+    if (!this.isMuted && !this.isPlaying) {
+      if (!this.currentTrack) this.playTrack('main_blue');
+      else this.audio.play().then(() => { this.isPlaying = true; if (this.onChange) this.onChange(this.currentTrack, true, ''); }).catch(() => {});
+    } else if (this.onChange) {
+      this.onChange(this.currentTrack, this.isPlaying, '');
+    }
   }
 
   togglePlay() {
@@ -99,19 +119,47 @@ class BgmManager {
     if (this.isPlaying) {
       this.audio.pause();
       this.isPlaying = false;
-      if (this.onChange) this.onChange(this.currentTrack, false, '일시정지');
+      if (this.onChange) this.onChange(this.currentTrack, false, '배경음악을 껐어요.');
     } else {
+      if (this.isMuted) {
+        this.isMuted = false;
+        localStorage.setItem('owner_debut_bgm_muted', '0');
+        this.audio.volume = this.baseVolume || 0.42;
+      }
       this.audio.play().then(() => {
         this.isPlaying = true;
-        if (this.onChange) this.onChange(this.currentTrack, true, '');
+        if (this.onChange) this.onChange(this.currentTrack, true, '배경음악을 켰어요.');
       }).catch(() => {});
     }
   }
 
   toggleMute() {
+    if (!this.currentTrack) {
+      this.isMuted = false;
+      localStorage.setItem('owner_debut_bgm_muted', '0');
+      this.playTrack('main_blue');
+      return;
+    }
     this.isMuted = !this.isMuted;
-    this.audio.volume = this.isMuted ? 0 : this.baseVolume;
-    if (this.onChange) this.onChange(this.currentTrack, this.isPlaying, this.isMuted ? '음소거' : '');
+    localStorage.setItem('owner_debut_bgm_muted', this.isMuted ? '1' : '0');
+    if (this.isMuted) {
+      this.audio.volume = 0;
+      if (this.onChange) this.onChange(this.currentTrack, this.isPlaying, '배경음악 끔');
+    } else {
+      if (this.baseVolume <= 0) {
+        this.baseVolume = 0.42;
+        localStorage.setItem('owner_debut_bgm_vol', '0.42');
+      }
+      this.audio.volume = this.baseVolume;
+      if (!this.isPlaying) {
+        this.audio.play().then(() => {
+          this.isPlaying = true;
+          if (this.onChange) this.onChange(this.currentTrack, true, '배경음악 켬');
+        }).catch(() => {});
+      } else if (this.onChange) {
+        this.onChange(this.currentTrack, this.isPlaying, '배경음악 켬');
+      }
+    }
   }
 }
 
