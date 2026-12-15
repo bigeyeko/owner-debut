@@ -628,6 +628,91 @@
       syncDialogueTone();
     }
 
+    // 5. 세리 3종 교감 바 (쓰다듬기 · 안아주기 · 간식주기)
+    const CARE_ACTIONS = {
+      pet: {
+        lines: ['으헤헤… 거기 좋다 멍!', '꼬리가 저절로 흔들려!', '주인 손이 세상에서 제일 따뜻해 ♪']
+      },
+      hug: {
+        lines: ['와아! 주인 안아 줘!', '꼬옥— 나도 주인 제일 좋아!', '심장 소리 들려? 두근두근해 멍!']
+      },
+      treat: {
+        lines: ['냠냠! 이거 진짜 맛있어!', '눈이 반짝반짝… 한 개만 더 주면 안 돼?', '간식 최고야 주인! 멍♪']
+      }
+    };
+    const careIdx = { pet: 0, hug: 0, treat: 0 };
+
+    let careBar = document.getElementById('seri-care-bar');
+    if (!careBar) {
+      careBar = document.createElement('div');
+      careBar.id = 'seri-care-bar';
+      careBar.setAttribute('role', 'toolbar');
+      careBar.setAttribute('aria-label', '세리 교감');
+      careBar.innerHTML = `
+        <span class="seri-care-title">🐾 세리 교감</span>
+        <button type="button" class="seri-care-btn" data-care="pet"><span class="sc-ico">🖐</span>쓰다듬기</button>
+        <button type="button" class="seri-care-btn" data-care="hug"><span class="sc-ico">🤗</span>안아주기</button>
+        <button type="button" class="seri-care-btn" data-care="treat"><span class="sc-ico">🦴</span>간식주기</button>
+        <button type="button" class="seri-care-close" aria-label="닫기">✕</button>
+      `;
+      const container = document.getElementById('game-container') || document.body;
+      container.appendChild(careBar);
+    }
+
+    function closeCareBar() {
+      if (careBar) careBar.classList.remove('open');
+    }
+
+    function doSeriCare(kind) {
+      const cfg = CARE_ACTIONS[kind];
+      if (!cfg) return;
+      closeCareBar();
+      if (window.gameSynth && window.gameSynth.playSeriPawNote) {
+        try { window.gameSynth.playSeriPawNote(); } catch (e) {}
+      }
+      const line = cfg.lines[careIdx[kind] % cfg.lines.length];
+      careIdx[kind] += 1;
+      game.seri.emote = kind;
+      game.seri.emoteUntil = performance.now() / 1000 + 2.8;
+      game.seri.wagBoost = 2.8;
+      if (typeof game.setSeriBubble === 'function') game.setSeriBubble(line, 2.8);
+      if (typeof game._triggerSeriEmoteFx === 'function') game._triggerSeriEmoteFx(kind);
+    }
+
+    careBar.querySelectorAll('[data-care]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        doSeriCare(btn.dataset.care);
+      });
+    });
+    const careClose = careBar.querySelector('.seri-care-close');
+    if (careClose) careClose.addEventListener('click', (e) => { e.stopPropagation(); closeCareBar(); });
+
+    const careHintBtn = document.getElementById('btn-seri-care-hint');
+    if (careHintBtn) {
+      careHintBtn.style.cursor = 'pointer';
+      careHintBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (game.dialogueState || game.synthOpen) return;
+        careBar.classList.toggle('open');
+      });
+    }
+
+    game.triggerSeriPawTrick = function () {
+      if (this.dialogueState || this.synthOpen) return;
+      careBar.classList.toggle('open');
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (!careBar.classList.contains('open')) return;
+      if (e.key === '1') { e.preventDefault(); doSeriCare('pet'); }
+      else if (e.key === '2') { e.preventDefault(); doSeriCare('hug'); }
+      else if (e.key === '3') { e.preventDefault(); doSeriCare('treat'); }
+      else if (e.key === 'Escape' || ['w', 'a', 's', 'd'].includes(e.key.toLowerCase())) {
+        closeCareBar();
+      }
+    });
+
     setTimeout(syncQuestBar, 150);
   }
 

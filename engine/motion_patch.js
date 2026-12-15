@@ -132,6 +132,11 @@
     }
     tryLoad('seriwalk', 'assets/seri_walk.png');
     tryLoad('seriidle', 'assets/seri_idle.png');
+    ['pet', 'hug', 'treat'].forEach((k) => {
+      const im = new Image();
+      im.onload = () => { imgs['seri_' + k] = im; };
+      im.src = `assets/seri_${k}.png?v=2`;
+    });
     Object.entries(CFG.artists || {}).forEach(([id, file]) => tryLoad('artist:' + id, /[/.]/.test(file) ? file : `assets/npcs/gallery/${file}.png`));
     tryLoad('npc:CAM001', 'assets/npcs/CAM001.png');
     Object.values(window.GAME_SCENES || {}).forEach((sc) => {
@@ -292,23 +297,47 @@
       ctx.restore();
     }
 
+    game._triggerSeriEmoteFx = function (kind) {
+      const m = st(this.seri);
+      m.hopT = now();
+      const sets = {
+        pet:   { chars: ['♥', '♡', '✨', '♥'], colors: ['#ff9ab8', '#ffc4d6', '#ffe39e'] },
+        hug:   { chars: ['♥', '✦', '♪', '♥'],  colors: ['#ffb0c8', '#ffe39e', '#d6bfff'] },
+        treat: { chars: ['★', '♪', '✨', '★'], colors: ['#ffd875', '#ffbe98', '#fff0a8'] }
+      };
+      const cfg = sets[kind] || sets.pet;
+      for (let i = 0; i < 4; i++) {
+        m.notes.push({
+          t0: now() + i * 0.14,
+          ch: cfg.chars[i % cfg.chars.length],
+          dx: (i - 1.5) * 18,
+          size: 16 + (i % 2) * 4,
+          color: cfg.colors[i % cfg.colors.length]
+        });
+      }
+    };
+
     function drawSeri(ctx, x, y, phase, m, t, cs, color, label, cameoOutfit) {
       const sheet = imgs.seriwalk;
       const single = imgs.seriidle || this.spriteSeri;
-      if (!single && !sheet) return origDraw(ctx, x, y, m.turn >= 0 ? 1 : -1, phase, 'seri', color, label, cameoOutfit);
-      const walking = m.moving;
-      let src = single || sheet; let sx = 0; let sw = src.width;
-      if (walking && sheet) {
+      const emoteKey = (this.seri.emote && this.seri.emoteUntil > t) ? this.seri.emote : null;
+      const emoteImg = emoteKey ? imgs['seri_' + emoteKey] : null;
+      if (!emoteImg && !single && !sheet) return origDraw(ctx, x, y, m.turn >= 0 ? 1 : -1, phase, 'seri', color, label, cameoOutfit);
+      const walking = m.moving && !emoteImg;
+      let src = emoteImg || single || sheet; let sx = 0; let sw = src.width;
+      if (!emoteImg && walking && sheet) {
         const n = (CFG.seriWalkFrames) || 4;
         sw = sheet.width / n;
         sx = (Math.floor((phase / TAU) * n) % n) * sw;
         src = sheet;
       }
-      const H = (CFG.seriHeight || 72) * cs; const W = H * (sw / src.height);   // 12-12 86→72: 주인(160) 대비 진돗개 키에 맞춤
+      const heightMult = emoteKey === 'hug' ? 1.2 : (emoteImg ? 1.06 : 1.0);
+      const H = (CFG.seriHeight || 72) * heightMult * cs; const W = H * (sw / src.height);
+      const hop = hopOffset(m, t);
       const s = Math.abs(Math.sin(phase * 1.15));
-      const wag = this.seri.wagBoost > 0 ? Math.abs(Math.sin(t * 16)) * 3 * cs : 0;
-      const bounce = (walking ? s * 5 * cs * m.moveAmt : 0) + wag;
-      const tilt = walking && src !== sheet ? Math.sin(phase * 1.15) * 0.05 * m.moveAmt : 0;
+      const wag = (emoteImg || this.seri.wagBoost > 0) ? Math.abs(Math.sin(t * 14)) * 3.5 * cs : 0;
+      const bounce = (walking ? s * 5 * cs * m.moveAmt : 0) + wag + hop.y * 0.45 * cs;
+      const tilt = emoteImg ? Math.sin(t * 10) * 0.045 : (walking && src !== sheet ? Math.sin(phase * 1.15) * 0.05 * m.moveAmt : 0);
       const breath = walking ? 0 : Math.sin(t * 3.1) * 0.018;
 
       ctx.save();
@@ -317,11 +346,12 @@
       ctx.save();
       ctx.translate(0, -bounce);
       ctx.rotate(tilt);
-      ctx.scale(turnScale(m), 1 + breath);
+      ctx.scale(turnScale(m) * hop.sx, (1 + breath) * hop.sy);
       ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 6, W, H);
       ctx.restore();
+      drawNotes(ctx, m, -H - 4 - bounce);
       if (this.seri.bubbleTimer > 0 && this.seri.bubble) {
-        this.drawSpeechPill(ctx, 0, -H - 8 - bounce, this.seri.bubble, '#fff7e0', '#38291d');
+        this.drawSpeechPill(ctx, 0, -H - 12 - bounce, this.seri.bubble, '#fff7e0', '#38291d');
       }
       ctx.restore();
     }
