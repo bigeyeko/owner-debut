@@ -474,6 +474,9 @@ class MusicWalkGame {
       if (!this.foundCameos.has(cid)) {
         this.foundCameos.add(cid);
         this.addNote(`[숨은 만남 ${this.foundCameos.size}/12] ${this.cameoState.spec.note}`);
+        if (typeof this.showToast === 'function') {
+          this.showToast(`📓 수첩에 이큐현의 한마디가 기록됐어요 (${this.foundCameos.size}/12)`);
+        }
       }
     }
     if (line.setFlag) this.flags[line.setFlag] = true;

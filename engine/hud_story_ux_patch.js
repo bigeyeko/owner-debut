@@ -138,6 +138,49 @@
       .nb-tag.bar { background: rgba(240, 178, 72, 0.22); color: #8c5a0a; }
       .nb-tag.diary { background: rgba(232, 136, 152, 0.2); color: #9c384b; }
       .nb-tag.cameo { background: rgba(94, 175, 134, 0.2); color: #246646; }
+      .nb-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+      .nb-tab-btn {
+        flex: 1; padding: 8px 12px; border-radius: 10px;
+        border: 1px solid rgba(130, 108, 175, 0.28);
+        background: rgba(255, 252, 246, 0.65); color: #5b4d78;
+        font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+        transition: background .15s, border-color .15s, color .15s;
+      }
+      .nb-tab-btn.on {
+        background: linear-gradient(135deg, rgba(114, 88, 176, 0.16), rgba(214, 165, 92, 0.18));
+        border-color: rgba(114, 88, 176, 0.52); color: #362756;
+      }
+      .nb-joke-summary {
+        font-size: 12.5px; color: #5e5078; margin-bottom: 10px;
+        display: flex; justify-content: space-between; align-items: center;
+      }
+      .nb-joke-card {
+        border: 1px solid rgba(130, 108, 175, 0.22);
+        background: rgba(255, 253, 248, 0.86);
+        border-radius: 12px; padding: 11px 13px; margin-bottom: 8px;
+        cursor: pointer; transition: border-color .15s, box-shadow .15s;
+      }
+      .nb-joke-card:hover { border-color: rgba(114, 88, 176, 0.48); box-shadow: 0 3px 10px rgba(70, 52, 110, 0.08); }
+      .nb-joke-card.locked {
+        cursor: default; opacity: 0.62;
+        background: rgba(242, 238, 230, 0.55);
+      }
+      .nb-joke-card.locked:hover { border-color: rgba(130, 108, 175, 0.22); box-shadow: none; }
+      .nb-joke-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+      .nb-joke-quote { font-size: 13.5px; line-height: 1.55; color: #2d2240; font-weight: 600; }
+      .nb-joke-toggle { font-size: 11.5px; color: #7a68a6; white-space: nowrap; margin-top: 2px; }
+      .nb-joke-detail {
+        display: none; margin-top: 10px; padding-top: 9px;
+        border-top: 1px dashed rgba(130, 108, 175, 0.28);
+        font-size: 12.5px; line-height: 1.6; color: #46395f;
+      }
+      .nb-joke-card.open .nb-joke-detail { display: block; }
+      .nb-joke-meta { margin-bottom: 4px; }
+      .nb-joke-meta b { color: #362756; margin-right: 6px; }
+      .nb-joke-overlap {
+        margin-top: 6px; padding: 8px 10px; border-radius: 8px;
+        background: rgba(236, 214, 174, 0.24); color: #3e3054;
+      }
     `;
     document.head.appendChild(st);
   }
@@ -412,25 +455,100 @@
       }
     }
 
-    game.openNotebookModal = function () {
+    const escNb = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    let activeNbTab = 'story';
+
+    function renderNotebookContent(g) {
       const list = document.getElementById('notebook-list');
       if (!list) return;
-      const goal = getCurrentObjective(this.currentScene, this.flags || {});
-      const cleaned = (this.notes || []).map(cleanNoteItem).filter((x) => x.text);
-      const itemsHtml = cleaned.map((item) => `
-        <div class="nb-clean-item">
-          <span class="nb-tag ${item.cls}">${item.tag}</span>
-          <span>${item.text}</span>
+      const jokes = Array.isArray(window.EQHYUN_JOKES) ? window.EQHYUN_JOKES : [];
+      const foundSet = g.foundCameos || new Set();
+      const collectedCount = jokes.filter((j) => foundSet.has(j.id)).length;
+
+      const tabsHtml = `
+        <div class="nb-tabs">
+          <button type="button" class="nb-tab-btn ${activeNbTab === 'story' ? 'on' : ''}" data-nb-tab="story">📖 이야기 기록</button>
+          <button type="button" class="nb-tab-btn ${activeNbTab === 'jokes' ? 'on' : ''}" data-nb-tab="jokes">💬 이큐현 한마디 (${collectedCount}/${jokes.length || 12})</button>
         </div>
-      `).join('');
-      list.innerHTML = `
-        <div class="nb-goal-card">
-          <div class="nb-goal-kicker">🎯 지금 할 일</div>
-          <div class="nb-goal-text">${goal}</div>
-        </div>
-        <div class="nb-section-ttl">📖 지금까지의 이야기 기록</div>
-        ${itemsHtml || '<div class="nb-clean-item">아직 기록된 이야기가 없어요.</div>'}
       `;
+
+      let bodyHtml = '';
+      if (activeNbTab === 'jokes') {
+        const cardsHtml = jokes.map((j, idx) => {
+          const unlocked = foundSet.has(j.id);
+          const num = String(idx + 1).padStart(2, '0');
+          if (!unlocked) {
+            return `
+              <div class="nb-joke-card locked">
+                <div class="nb-joke-head">
+                  <div class="nb-joke-quote">#${num} · ???</div>
+                  <span class="nb-joke-toggle">미수집</span>
+                </div>
+                <div style="font-size:12px;color:#7f7496;margin-top:4px;">아직 길에서 못 들은 한마디예요.</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="nb-joke-card" data-joke-card="${escNb(j.id)}">
+              <div class="nb-joke-head">
+                <div class="nb-joke-quote">“${escNb(j.line)}”</div>
+                <span class="nb-joke-toggle">펼치기 ▾</span>
+              </div>
+              <div class="nb-joke-detail">
+                <div class="nb-joke-meta"><b>들은 곳</b>${escNb(j.city)} · ${escNb(j.spot)}</div>
+                <div class="nb-joke-meta"><b>연결된 곡</b>〈${escNb(j.songTitle)}〉 — ${escNb(j.artist)}</div>
+                <div class="nb-joke-overlap"><b>겹치는 포인트</b><br/>${escNb(j.overlap)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          <div class="nb-joke-summary">
+            <span>길에서 스치듯 들은 대표님의 한마디가 자동으로 모입니다.</span>
+            <b>${collectedCount} / ${jokes.length || 12}</b>
+          </div>
+          ${cardsHtml || '<div class="nb-clean-item">아직 수집된 한마디가 없어요.</div>'}
+        `;
+      } else {
+        const goal = getCurrentObjective(g.currentScene, g.flags || {});
+        const cleaned = (g.notes || []).map(cleanNoteItem).filter((x) => x.text);
+        const itemsHtml = cleaned.map((item) => `
+          <div class="nb-clean-item">
+            <span class="nb-tag ${item.cls}">${item.tag}</span>
+            <span>${item.text}</span>
+          </div>
+        `).join('');
+        bodyHtml = `
+          <div class="nb-goal-card">
+            <div class="nb-goal-kicker">🎯 지금 할 일</div>
+            <div class="nb-goal-text">${goal}</div>
+          </div>
+          <div class="nb-section-ttl">📖 지금까지의 이야기 기록</div>
+          ${itemsHtml || '<div class="nb-clean-item">아직 기록된 이야기가 없어요.</div>'}
+        `;
+      }
+
+      list.innerHTML = tabsHtml + bodyHtml;
+
+      list.querySelectorAll('[data-nb-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeNbTab = btn.dataset.nbTab;
+          renderNotebookContent(g);
+        });
+      });
+      list.querySelectorAll('[data-joke-card]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const open = card.classList.toggle('open');
+          const tg = card.querySelector('.nb-joke-toggle');
+          if (tg) tg.textContent = open ? '접기 ▴' : '펼치기 ▾';
+        });
+      });
+    }
+
+    game.openNotebookModal = function (tab) {
+      if (tab === 'story' || tab === 'jokes') activeNbTab = tab;
+      renderNotebookContent(this);
       document.getElementById('notebook-modal').classList.add('open');
     };
 

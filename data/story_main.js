@@ -451,9 +451,9 @@
 
     // 숨은 이큐현 · 1장 장면 흥얼거림 (원곡 한 줄 그대로, 처음 한 번)
     cam001_c1_hum: [
-      { speaker: '이큐현', portrait: 'npc', text: '(먼 데를 보며 흥얼흥얼) 뚜뚜 뚜루루뚜 Beautiful Sunday ♪' },
-      { speaker: '이큐현', portrait: 'npc', text: '아, 차 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_c1_hummed' },
-      { speaker: '{player}', portrait: 'heroine', text: '(…방금 그분, 어디서 본 것 같은데.)' }
+      { speaker: '이큐현', portrait: 'npc', text: '(먼 데를 보며 흥얼흥얼) 뚜뚜 뚜루루뚜~ Beautiful Sunday ♪ …오늘 일요일도 아닌데 왜 이 노래가 입에 붙었지.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(이쪽을 보고 화들짝) 어, 이사님! 저 놀고 있던 거 아닙니다, 리듬 체크 중이었어요! …아, 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_c1_hummed' },
+      { speaker: '{player}', portrait: 'heroine', text: '(…방금 그분, 분명 아는 분 같은데 왜 차부터 빼러 가시지?)' }
     ]
   });
 
@@ -574,9 +574,9 @@
     ],
     // 숨은 이큐현 · 2장 장면 흥얼거림
     cam001_c2_hum: [
-      { speaker: '이큐현', portrait: 'npc', text: '(부두 끝 벤치에서 흥얼흥얼) 친구보다 더 누구보다 더 ♪' },
-      { speaker: '이큐현', portrait: 'npc', text: '아, 차 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_c2_hummed' },
-      { speaker: '{player}', portrait: 'heroine', text: '(…또 그분이다. 어디서 많이 본 뒷모습인데.)' }
+      { speaker: '이큐현', portrait: 'npc', text: '(부두 끝 벤치에서 흥얼흥얼) 친구보다 더~ 누구보다 더~ ♪ …크, 바닷바람 맞으니까 노래가 괜히 애틋해지네.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(고개를 돌리다 깜짝 놀라며) 어, 이사님! 세리가 저보다 먼저 알아봤네요. 아, 부두 앞에 세워 둔 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_c2_hummed' },
+      { speaker: '{player}', portrait: 'heroine', text: '(…또 그분이다. 노래 흥얼거리시다 들키면 꼭 차 빼러 가시네.)' }
     ]
   });
 

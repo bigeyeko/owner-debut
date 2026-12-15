@@ -141,53 +141,53 @@ window.GAME_DIALOGUES = {
     { speaker: '신중현 · 서태지와 아이들 · BTS (한국 음악사 별도 문)', portrait: 'npc', text: '우리 말의 강세와 호흡이 기타 리프·랩·노래 선율 위에서 어떻게 살아나는지 직접 시험해 봐!', addNote: 'X2 한국 음악사 별도 문: 한국어 강세와 호흡의 선율화 체험.' }
   ],
 
-  // ── 숨은 이큐현(CAM001) 12개 도시 원안 혼잣말 ──
+  // ── 숨은 이큐현(CAM001) 12개 도시 대사 (존댓말 · 이사님 호칭) ──
   cam001_c1: [
-    { speaker: '이큐현', portrait: 'npc', text: '빈 박이 있네. 저 자리가 좋다.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 빈 박이 있네요. 저 자리가 참 좋습니다.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(모자를 고쳐 쓰고 담장 뒤 브리티시그린 미니로 걸어가 조용히 사라졌다.)' }
   ],
   cam001_c2: [
-    { speaker: '이큐현', portrait: 'npc', text: '파도도 꼭 박자에 맞춰야 하는 건 아니네.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 파도도 꼭 박자에 맞춰야 하는 건 아니네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(기둥 뒤에서 열쇠를 꺼내 항구 골목의 다크그린 재규어를 타고 떠났다.)' }
   ],
   cam001_c3_eqhyun: [
-    { speaker: '이큐현', portrait: 'npc', text: '지금 건 적으면 안 되겠다. 한 번 더 들어야지.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '지금 건 적으면 안 되겠네요. 이사님, 한 번 더 들어봐야겠습니다.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(악보를 접고 모퉁이를 돌아 실버 BMW에 탑승해 사라졌다… 어디서 본 손동작인데?)' }
   ],
   cam001_c4: [
-    { speaker: '이큐현', portrait: 'npc', text: '이건 앞면보다 뒷면이 더 궁금한데.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 이건 앞면보다 뒷면이 더 궁금한데요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(빈 음반 봉투를 접어 들고 실버 벤츠로 걸어가 퇴장했다.)' }
   ],
   cam001_c5: [
-    { speaker: '이큐현', portrait: 'npc', text: '이 길 이름, 노래 제목으로 괜찮겠다.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 이 길 이름 노래 제목으로 괜찮겠네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(벤치에 놓은 열쇠를 되찾아 국방색 크루저를 타고 떠났다.)' }
   ],
   cam001_c6: [
-    { speaker: '이큐현', portrait: 'npc', text: '앰프는 껐는데, 아직 울리네.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '앰프는 껐는데, 아직 울리네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(말없이 열쇠를 쥐고 영국 미니쿠퍼에 타 조용히 골목을 빠져나갔다.)' }
   ],
   cam001_c7: [
-    { speaker: '이큐현', portrait: 'npc', text: '소리를 뺐는데, 더 오래 남네.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 소리를 뺐는데 더 오래 남네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(담장 뒤에 둔 국방색 TJ에 타 항구 길 밖으로 사라졌다.)' }
   ],
   cam001_c8: [
-    { speaker: '이큐현', portrait: 'npc', text: '똑같이 도는데 매번 다르게 들리네.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 똑같이 도는데 매번 다르게 들리네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(박자에 맞춰 열쇠를 돌리는 척하다 실버 포르쉐로 퇴장했다.)' }
   ],
   cam001_c9: [
-    { speaker: '이큐현', portrait: 'npc', text: '방금 그 부분, 또 돌아오네.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 방금 그 부분 또 돌아오네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(차 키를 찾아 담장 밖 실버 BMW를 타고 사라졌다.)' }
   ],
   cam001_c10: [
-    { speaker: '이큐현', portrait: 'npc', text: '큐는 저쪽인데… 난 주차부터.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 큐는 저쪽인데… 저는 주차부터 신경 쓰이네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(장비 길을 비켜 다크그린 재규어로 이동해 퇴장했다.)' }
   ],
   cam001_x1: [
-    { speaker: '이큐현', portrait: 'npc', text: '끝난 줄 알았는데, 아직 이야기가 남았네.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '끝난 줄 알았는데, 아직 이야기가 남았네요, 이사님.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(회랑 옆길의 국방색 크루저에 타 조용히 떠났다.)' }
   ],
   cam001_x2: [
-    { speaker: '이큐현', portrait: 'npc', text: '이 길, 나중에 다시 오게 되려나.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 이 길 나중에 다시 오게 될까요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(진열창에 비친 차를 확인하고 블랙 1세대 티뷰론으로 퇴장했다.)' }
   ]
 };

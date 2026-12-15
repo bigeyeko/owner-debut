@@ -1128,82 +1128,82 @@
   Object.assign(D, {
     cam001_c3_eqhyun: [
       { speaker: '이큐현', portrait: 'npc', text: '(다리 난간에 기대어 색소폰 소리를 듣더니, 허공에 네 박자를 짚다가 네 번째 박자에서 엄지를 톡 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '지금 건 적으면 안 되겠다. 한 번 더 들어야지.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말로 중얼중얼) 음… 방금 건 너무 좋아서 적으면 반칙이지. 한 번만 더 듣고 외워야겠다.' },
       { speaker: '{player}', portrait: 'heroine', text: '어, 저기요… 혹시 1장·2장에서도 뵀던 분 아니세요?' },
-      { speaker: '이큐현', portrait: 'npc', text: '(깜짝 놀란 듯 검은 가죽 수첩을 급히 주머니에 넣으며 웃는다.) 아, 저요? 에이, 닮은 사람일걸요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(깜짝 놀란 듯 검은 가죽 수첩을 급히 주머니에 넣으며 웃는다.) 아, 저요? 에이, 이사님, 다리 바람 때문에 닮아 보이신 걸 겁니다.' },
       { speaker: '세리', portrait: 'seri', text: '(킁킁— 낯익은 냄새가 나는지 꼬리를 한 번 까딱한다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '아 참, 모퉁이에 세워 둔 차 빼야 해서요! 먼저 가 볼게요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c3' },
+      { speaker: '이큐현', portrait: 'npc', text: '어이쿠, 모퉁이에 잠깐 대 놓은 차 빼야 해서요! 이사님, 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c3' },
       { speaker: '{player}', portrait: 'heroine', text: '(실버 BMW E30 쪽으로 총총 걸어가 사라졌다. …방금 네 번째 박자에서 엄지 접던 저 손동작, 어디서 본 것 같은데?)' }
     ],
     cam001_c4: [
-      { speaker: '이큐현', portrait: 'npc', text: '(레코드 상자 앞에서 빈 LP 봉투를 뒤집어 보며, 상자 모서리에 네 박자를 짚다가 마지막 박자에서 엄지를 톡 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '이건 앞면보다 뒷면이 더 궁금한데… 오, 거기 강아지 또 만났네.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(레코드 상자 앞에서 LP 봉투를 뒤집어 보며, 상자 모서리에 네 박자를 짚다가 마지막 박자에서 엄지를 톡 접는다.)' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말) 타이틀곡보다 수록곡이 더 좋은 음반이 진짜지… 어, 저 강아지 또 왔네.' },
       { speaker: '{player}', portrait: 'heroine', text: '어! 아까 뉴욕 다리 위에서도 그 손동작 하셨잖아요!' },
-      { speaker: '이큐현', portrait: 'npc', text: '(자기 오른손을 슬쩍 보며 멋쩍게 웃는다.) 아, 이거요? 오래된 버릇이라서요. 네 번째 박자 비우는 게 좋거든요.' },
-      { speaker: '이큐현', portrait: 'npc', text: '(검은 가죽 수첩 귀퉁이에 짧게 뭔가를 적고 접는다.) 어이쿠, 시장 입구 단속 떴다! 차 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c4' },
+      { speaker: '이큐현', portrait: 'npc', text: '(자기 오른손을 슬쩍 보며 멋쩍게 웃는다.) 아, 들켰네요, 이사님. 오래된 버릇이라서요. 네 번째 박자 비우는 게 마음이 편하더라고요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(검은 가죽 수첩 귀퉁이에 짧게 뭔가를 적고 접는다.) 어이쿠, 시장 입구 단속 떴다— 이사님, 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c4' },
       { speaker: '세리', portrait: 'seri', text: '(실버 벤츠 W211 쪽으로 빠르게 사라지는 뒷모습을 보고 고개를 갸웃한다. 🐾)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(분명 같은 사람인데… 왜 매번 차 빼러 간다고 사라지지? 검은 수첩에 뭘 적는 걸까.)' }
+      { speaker: '{player}', portrait: 'heroine', text: '(분명 같은 분인데… 왜 매번 차 빼러 간다고 사라지시지? 검은 수첩에 뭘 적으시는 걸까.)' }
     ],
     cam001_c5: [
-      { speaker: '이큐현', portrait: 'npc', text: '(언덕 벤치에 앉아 바람 소리를 들으며 흥얼흥얼) 바람 부는 언덕에… 어, 이 길 이름 노래 제목으로 괜찮겠다.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(언덕 벤치에 앉아 바람을 맞으며 흥얼흥얼) 바람이 불어오는 곳~ 그곳으로 가네~ ♪ …아, 여긴 진짜 바람이 너무 세서 모자 날아가겠네.' },
       { speaker: '{player}', portrait: 'heroine', text: '안녕하세요! 이번엔 또 여기 계시네요?' },
-      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩을 무릎 위에 덮으며 반갑게 고개를 끄덕인다.) 여기 바람이 참 좋네요. 노래, 가사는 좀 풀렸어요?' },
+      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩을 무릎 위에 덮으며 반갑게 고개를 끄덕인다.) 안녕하세요, 이사님! 여기 바람이 참 좋네요. 노래 가사는 좀 풀리셨어요?' },
       { speaker: '{player}', portrait: 'heroine', text: '어… 제가 가사 쓰고 있는 건 어떻게 아셨어요?' },
-      { speaker: '이큐현', portrait: 'npc', text: '(무릎 위에서 네 번째 박자에 엄지를 살짝 접으며 씨익 웃는다.) 눈빛 보면 딱 알죠. 음, 좋은 한 줄 나올 것 같은데요.' },
-      { speaker: '이큐현', portrait: 'npc', text: '어, 저 아래 랜드크루저 비상등 깜빡이네! 차 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c5' },
+      { speaker: '이큐현', portrait: 'npc', text: '(무릎 위에서 네 번째 박자에 엄지를 살짝 접으며 웃는다.) 눈빛 보면 딱 알죠, 이사님. 오늘 아주 좋은 한 줄 나오실 것 같은데요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(언덕 아래를 보고 화들짝) 어, 저 아래 랜드크루저 비상등 깜빡이네… 이사님, 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c5' },
       { speaker: '{player}', portrait: 'heroine', text: '(국방색 랜드크루저를 타고 언덕 아래로 사라졌다. …네 번째 박자 엄지 버릇, 이제 확실히 기억해 뒀어!)' }
     ],
     // 6장은 실패·침묵 구간이므로 이큐현 등장 금지 (안전용 빈 fallback 유지 안 함, 씬 배치 제거 권장)
     cam001_c7: [
       { speaker: '이큐현', portrait: 'npc', text: '(항구 담장에 기대어 덥 리버브 메아리를 듣더니, 담장 위에서 네 박자째 엄지를 톡 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '소리를 뺐는데, 더 오래 남네… 아, 지난번 그 언덕 지나서 여기까지 오셨네요!' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말) 다 채우는 것보다 쓱 비워 놓으니까 여운이 훨씬 기네… (이쪽을 보고 반갑게) 어, 이사님! 지난번 그 언덕 지나서 여기까지 오셨네요!' },
       { speaker: '{player}', portrait: 'heroine', text: '네! 지난번 전깃불거리에서는 안 보이시던데요?' },
-      { speaker: '이큐현', portrait: 'npc', text: '(잠깐 미소가 부드러워지며 고개를 끄덕인다.) 거긴… 혼자 건너야 하는 구간이었으니까요. 잘 건너오셨네요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(잠깐 미소가 부드러워지며 고개를 끄덕인다.) 거긴… 혼자 건너야 하는 구간이었으니까요. 정말 잘 건너오셨습니다, 이사님.' },
       { speaker: '세리', portrait: 'seri', text: '(이큐현의 신발 코끝에 코를 살짝 대고 꼬리를 한 번 흔든다. ♪)' },
-      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩에 체크 표시를 하나 긋고 열쇠를 꺼낸다.) 자, 항구 화물차 들어온다! 차 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c7' },
+      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩에 체크 표시를 하나 긋고 열쇠를 꺼낸다.) 어, 항구 화물차 들어오네… 이사님, 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c7' },
       { speaker: '{player}', portrait: 'heroine', text: '(담장 뒤 국방색 지프 TJ를 타고 항구 밖으로 사라졌다. …대체 정체가 뭐지, 저분?)' }
     ],
     cam001_c8: [
       { speaker: '이큐현', portrait: 'npc', text: '(공방 유리창에 비친 불빛을 보며 손가락으로 박자를 맞추다 네 번째 박자에 엄지를 톡 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '똑같이 도는데 매번 다르게 들리네. 신기하죠?' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말) 똑같은 루프가 계속 도는데 왜 들을 때마다 다르게 들리지… 신기하네. (이쪽을 보며) 아, 이사님! 여기도 오셨군요.' },
       { speaker: '{player}', portrait: 'heroine', text: '안녕하세요! 이번엔 또 무슨 차 세워 두셨어요?' },
-      { speaker: '이큐현', portrait: 'npc', text: '(피식 웃으며 열쇠를 살짝 들어 보인다.) 아, 이제 먼저 물어보시네요? 오늘은 저쪽 실버 포르쉐요.' },
-      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩을 톡톡 두드린다.) 기계가 아무리 정확해도, 결국 사람 숨이 들어가야 기억에 남더라고요.' },
-      { speaker: '이큐현', portrait: 'npc', text: '어이쿠, 저기 견인차 소리 난다! 얼른 차 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c8' },
-      { speaker: '{player}', portrait: 'heroine', text: '(실버 포르쉐 911 쪽으로 빠르게 퇴장했다. …왠지 나보다 내 노래를 더 잘 아는 사람 같다.)' }
+      { speaker: '이큐현', portrait: 'npc', text: '(피식 웃으며 열쇠를 살짝 들어 보인다.) 하하, 이제 차부터 물어보시네요, 이사님? 오늘은 저쪽 실버 포르쉐입니다.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩을 톡톡 두드린다.) 기계가 아무리 칼같이 정확해도, 결국 사람 숨결이 들어가야 기억에 남더라고요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(멀리서 들리는 소리에 화들짝) 어이쿠, 저기 견인차 소리 난다— 이사님, 얼른 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c8' },
+      { speaker: '{player}', portrait: 'heroine', text: '(실버 포르쉐 911 쪽으로 빠르게 퇴장했다. …왠지 나보다 내 노래를 더 잘 아는 분 같다.)' }
     ],
     cam001_c9: [
       { speaker: '이큐현', portrait: 'npc', text: '(공원 담장 밖에서 턴테이블 브레이크에 맞춰 고개를 까딱거리다 네 박자째 엄지를 톡 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '방금 그 부분, 또 돌아오네. 좋은 조각은 몇 번이든 다시 불러 써도 안 질리죠.' },
-      { speaker: '{player}', portrait: 'heroine', text: '저기… 혹시 이름이라도 여쭤봐도 돼요? 거의 매 마을마다 뵀잖아요.' },
-      { speaker: '이큐현', portrait: 'npc', text: '(살짝 웃으며 검은 수첩을 덮는다.) 여기선 그냥 지나가는 이큐현이라고 불러요. 진짜 인사는… 나중에 훨씬 가까운 데서 하게 될걸요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말) 오, 방금 그 구간 또 돌아오네. 맛있는 반찬은 몇 번 리필해도 안 질리지… (이쪽을 보며) 아, 이사님! 비트 꽤 신나죠?' },
+      { speaker: '{player}', portrait: 'heroine', text: '저기… 혹시 성함이라도 여쭤봐도 돼요? 거의 매 마을마다 뵀잖아요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(살짝 웃으며 검은 수첩을 덮는다.) 여기선 그냥 지나가는 이큐현이라고 불러 주세요, 이사님. 진짜 인사는… 나중에 훨씬 가까운 데서 드리게 될 겁니다.' },
       { speaker: '세리', portrait: 'seri', text: '(무슨 뜻인지 안다는 듯 작게 컹! 하고 꼬리를 흔든다. 🐾)' },
-      { speaker: '이큐현', portrait: 'npc', text: '아, 공원 앞 이중주차! 실버 BMW 얼른 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c9' },
-      { speaker: '{player}', portrait: 'heroine', text: '(담장 밖 실버 BMW E30을 타고 사라졌다. "훨씬 가까운 데서 진짜 인사"라니… 무슨 말일까?)' }
+      { speaker: '이큐현', portrait: 'npc', text: '(공원 앞을 보고 깜짝) 아, 공원 앞 이중주차! 이사님, 실버 BMW 얼른 빼고 오겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c9' },
+      { speaker: '{player}', portrait: 'heroine', text: '(담장 밖 실버 BMW E30을 타고 사라졌다. "훨씬 가까운 데서 진짜 인사"라니… 무슨 말씀일까?)' }
     ],
     cam001_c10: [
       { speaker: '이큐현', portrait: 'npc', text: '(방송국 바깥 거리, 조명 트럭 옆에서 검은 수첩의 마지막 장을 넘기며 네 박자째 엄지를 톡 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '큐는 저쪽 야외 무대인데… 난 주차부터 신경 쓰이네. 어, 드디어 마지막 마을까지 오셨네요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말) 다들 무대 불빛 보는데 난 주차 자리부터 보이네, 직업병인가… (이쪽을 보고 환하게) 어, 이사님! 드디어 마지막 마을까지 오셨네요.' },
       { speaker: '{player}', portrait: 'heroine', text: '네! 대기실 안에는 안 계시더니 바깥 거리에 계셨네요?' },
-      { speaker: '이큐현', portrait: 'npc', text: '(환하게 웃으며 손을 흔든다.) 대기실은 주인공 자리죠. 나는 바깥에서 박수 칠 사람이고.' },
-      { speaker: '이큐현', portrait: 'npc', text: '오늘 노래 끝까지 잘 마쳐요. 그럼 조만간 커피 한 잔 앞에서 제대로 인사합시다.' },
-      { speaker: '이큐현', portrait: 'npc', text: '아, 장비 트럭 들어온다! 다크그린 재규어 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c10' },
+      { speaker: '이큐현', portrait: 'npc', text: '(환하게 웃으며 손을 흔든다.) 대기실은 주인공 자리죠. 저는 바깥에서 박수 칠 사람이고요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '이사님, 오늘 노래 끝까지 잘 마치세요. 그럼 조만간 커피 한 잔 앞에서 제대로 인사드리겠습니다.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(트럭 경적 소리에 화들짝) 아, 장비 트럭 들어온다! 이사님, 다크그린 재규어 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_c10' },
       { speaker: '{player}', portrait: 'heroine', text: '(다크그린 재규어를 타고 별빛 거리 너머로 사라졌다. …진짜로 어딘가에서 다시 만날 것 같은 기분이 든다.)' }
     ],
     cam001_x1: [
       { speaker: '이큐현', portrait: 'npc', text: '(역 회랑 기둥에 기대어 시타르 울림을 듣다가 네 번째 박자에서 엄지를 천천히 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '끝난 줄 알았는데, 아직 이야기가 남았네. 여기까지 찾아오셨군요.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말) 끝난 줄 알았는데, 쿠키 영상처럼 이야기가 더 남았네… (이쪽을 보며) 어, 이사님! 여기까지 찾아오셨군요.' },
       { speaker: '{player}', portrait: 'heroine', text: '여기에도 계실 줄 알았어요! 이번엔 국방색 크루저죠?' },
-      { speaker: '이큐현', portrait: 'npc', text: '(소리 내어 웃는다.) 이야, 이제 차종까지 다 외우셨네. 세리랑 같이 여행 많이 하셨나 보다.' },
-      { speaker: '이큐현', portrait: 'npc', text: '여긴 박자를 재촉하지 않아서 좋죠? 천천히 듣고 가요. 난 차 빼러 가 볼게요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_x1' },
+      { speaker: '이큐현', portrait: 'npc', text: '(소리 내어 웃는다.) 하하, 이사님 이제 제 차종까지 다 외우셨네요! 세리랑 같이 여행 정말 많이 하셨나 봅니다.' },
+      { speaker: '이큐현', portrait: 'npc', text: '여긴 박자를 재촉하지 않아서 참 좋죠? 천천히 듣고 가세요, 이사님. 저는 차 빼러 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_x1' },
       { speaker: '{player}', portrait: 'heroine', text: '(회랑 옆길의 국방색 랜드크루저를 타고 여유롭게 사라졌다.)' }
     ],
     cam001_x2: [
       { speaker: '이큐현', portrait: 'npc', text: '(레코드 가게 진열창 앞에서 유리 너머 반사된 자기 차를 확인하며 네 박자째 엄지를 톡 접는다.)' },
-      { speaker: '이큐현', portrait: 'npc', text: '이 길, 나중에 다시 오게 되려나… 어, 여긴 우리 말이 들리니까 좀 더 반갑죠?' },
+      { speaker: '이큐현', portrait: 'npc', text: '(혼잣말) 이 골목, 왠지 나중에 또 오게 될 것 같은데… (이쪽을 보고 미소) 어, 이사님! 여긴 우리말 노래가 들리니까 확실히 더 반갑죠?' },
       { speaker: '{player}', portrait: 'heroine', text: '맞아요! 한국 록이랑 90년대 노래들 들으니까 집 근처에 온 기분이에요.' },
-      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩을 주머니에 쏙 넣으며 미소 짓는다.) 진짜 집도 이제 코앞이에요. 오늘 하루도 고생 많았어요.' },
-      { speaker: '이큐현', portrait: 'npc', text: '어, 저기 블랙 티뷰론 앞에 배달 오토바이 왔다! 차 빼야 해서요!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_x2' },
+      { speaker: '이큐현', portrait: 'npc', text: '(검은 수첩을 주머니에 쏙 넣으며 미소 짓는다.) 진짜 집도 이제 코앞이에요. 이사님, 오늘 하루도 정말 고생 많으셨습니다.' },
+      { speaker: '이큐현', portrait: 'npc', text: '(유리창 너머를 보고 화들짝) 어, 저기 블랙 티뷰론 앞에 배달 오토바이 왔다— 이사님, 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_seen_x2' },
       { speaker: '{player}', portrait: 'heroine', text: '(블랙 1세대 티뷰론을 타고 골목을 빠져나갔다. 이제 정말 익숙한 뒷모습이다.)' }
     ]
   });

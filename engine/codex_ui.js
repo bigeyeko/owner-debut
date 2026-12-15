@@ -203,28 +203,49 @@
     function renderCameo() {
       const root = modal.querySelector('#codex-cameo');
       const found = game.foundCameos || new Set();
+      const jokesById = window.EQHYUN_JOKES_BY_ID || {};
       const n = cameos.filter((c) => found.has(c.cameo.id)).length;
       root.innerHTML = `
         <div class="codex-total">
-          <span>찾은 이큐현 <b>${n} / ${cameos.length}</b></span>
+          <span>수집한 이큐현 한마디 <b>${n} / ${cameos.length}</b></span>
           <div class="codex-bar"><i style="width:${pct(n, cameos.length)}%"></i></div>
-          <span>${n === cameos.length ? '전부 찾았어요! 어디서 들어본 것 같은데요… ✦' : '꼭 찾지 않아도 괜찮아요. 지나가다 눈에 띄면 말을 걸어 보세요.'}</span>
+          <span>${n === cameos.length ? '전부 모았어요! 어디서 들어본 노래들이 겹치지 않나요… ✦' : '길에서 스치듯 발견해 말을 걸면 한마디가 자동으로 수집됩니다.'}</span>
         </div>
         <div class="cameo-list">
           ${cameos.map((c, i) => {
             const ok = found.has(c.cameo.id);
-            return `<div class="cameo-item ${ok ? 'found' : ''}">
-              <div class="hd"><span class="bx">${ok ? '✓' : ''}</span><span class="tt">${esc(c.code)} · ${esc(c.name)}</span></div>
-              ${ok
-                ? `<div>${esc(c.cameo.note || '')}</div>`
-                : `<div style="color:#9d968a">아직 못 만났어요.</div>
-                   ${c.hint ? `<button class="hint-btn" data-i="${i}">살짝 힌트</button><div class="hint" data-hint="${i}" style="display:none">${esc(c.hint)}</div>` : ''}`}
+            const j = jokesById[c.cameo.id];
+            if (!ok) {
+              return `<div class="cameo-item">
+                <div class="hd"><span class="bx"></span><span class="tt">#${String(i + 1).padStart(2, '0')} · ???</span></div>
+                <div style="color:#9d968a">아직 길에서 못 들은 한마디예요.</div>
+                ${c.hint ? `<button class="hint-btn" data-i="${i}">장소 힌트</button><div class="hint" data-hint="${i}" style="display:none">${esc(c.name)} · ${esc(c.hint)}</div>` : ''}
+              </div>`;
+            }
+            return `<div class="cameo-item found" data-cameo-card="${i}" style="cursor:pointer">
+              <div class="hd"><span class="bx">✓</span><span class="tt">${esc(c.name)}</span><span style="margin-left:auto;font-size:11px;color:#d6b87c" data-toggle-lbl="${i}">펼치기 ▾</span></div>
+              <div style="margin-top:4px;color:#f5ecd8;line-height:1.5">“${esc(j ? j.line : (c.cameo.note || ''))}”</div>
+              ${j ? `<div data-cameo-detail="${i}" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(236,214,174,.28);font-size:12.5px;line-height:1.6;color:#d7cfbe">
+                <div><b style="color:#ffd98e">들은 곳</b> · ${esc(j.city)} (${esc(j.spot)})</div>
+                <div><b style="color:#ffd98e">연결된 곡</b> · 〈${esc(j.songTitle)}〉 — ${esc(j.artist)}</div>
+                <div style="margin-top:5px;padding:7px 9px;border-radius:8px;background:rgba(236,214,174,.1);color:#efe6d4"><b style="color:#ffd98e">겹치는 포인트</b><br/>${esc(j.overlap)}</div>
+              </div>` : ''}
             </div>`;
           }).join('')}
         </div>`;
-      root.querySelectorAll('.hint-btn').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('.hint-btn').forEach((b) => b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const h = root.querySelector(`[data-hint="${b.dataset.i}"]`);
         if (h) { h.style.display = 'block'; b.remove(); }
+      }));
+      root.querySelectorAll('[data-cameo-card]').forEach((card) => card.addEventListener('click', () => {
+        const idx = card.dataset.cameoCard;
+        const det = root.querySelector(`[data-cameo-detail="${idx}"]`);
+        const lbl = root.querySelector(`[data-toggle-lbl="${idx}"]`);
+        if (!det) return;
+        const open = det.style.display === 'none';
+        det.style.display = open ? 'block' : 'none';
+        if (lbl) lbl.textContent = open ? '접기 ▴' : '펼치기 ▾';
       }));
     }
 

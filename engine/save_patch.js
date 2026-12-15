@@ -112,44 +112,96 @@
       if (nameInput) nameInput.value = this.playerName;
     };
 
+    let activeSaveData = null;
+    let overwriteHooked = false;
+
     function mountContinueButton(existing) {
       const startBtn = document.getElementById('start-game-btn');
-      if (!startBtn || !existing || document.getElementById('continue-game-btn')) return;
+      if (!startBtn || !existing) return;
+      activeSaveData = existing;
       const sc = window.GAME_SCENES[existing.sceneId];
       const when = new Date(existing.savedAt);
       const stamp = isNaN(when) ? '' : `${when.getMonth() + 1}/${when.getDate()} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`;
-
-      const cont = document.createElement('button');
-      cont.id = 'continue-game-btn';
-      cont.className = 'ts-btn ts-btn-sub';
-      cont.type = 'button';
       const place = (sc && sc.title ? sc.title : '').replace(/^(?:C\d{1,2}|X\d|D\d{2}|P\d)\s*·\s*/, '');
+
+      let cont = document.getElementById('continue-game-btn');
+      if (!cont) {
+        cont = document.createElement('button');
+        cont.id = 'continue-game-btn';
+        cont.className = 'ts-btn ts-btn-sub';
+        cont.type = 'button';
+        startBtn.parentNode.insertBefore(cont, startBtn.nextSibling);
+        cont.addEventListener('click', () => {
+          const data = readSave() || activeSaveData;
+          if (!data) return;
+          game.applySave(data);
+          titleEl.style.display = 'none';
+          game.loadScene(data.sceneId, data.pos, false);
+          game.showToast(`저장된 여정을 불러왔어요 · ${window.GAME_SCENES[data.sceneId].title}`);
+        });
+      }
       cont.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg> 이어하기<span class="ts-save-meta">${existing.playerName} · ${place}${stamp ? ` · ${stamp}` : ''}</span>`;
-      startBtn.parentNode.insertBefore(cont, startBtn.nextSibling);
 
-      cont.addEventListener('click', () => {
-        const data = readSave() || existing;
-        if (!data) return;
-        game.applySave(data);
-        titleEl.style.display = 'none';
-        game.loadScene(data.sceneId, data.pos, false);
-        game.showToast(`저장된 여정을 불러왔어요 · ${window.GAME_SCENES[data.sceneId].title}`);
-      });
-
-      // 새로 시작 시 덮어쓰기 확인 (game.js 의 시작 처리보다 먼저 가로챔)
-      startBtn.addEventListener('click', (e) => {
-        if ((readSave() || existing) && !window.confirm('새로 시작하면 이전 저장이 덮어써져요. 계속할까요?')) {
-          e.stopImmediatePropagation();
-          e.preventDefault();
-        }
-      }, true);
+      // 새로 시작 시 덮어쓰기 확인 (한 번만 바인딩)
+      if (!overwriteHooked) {
+        overwriteHooked = true;
+        startBtn.addEventListener('click', (e) => {
+          if ((readSave() || activeSaveData) && !window.confirm('새로 시작하면 이전 저장이 덮어써져요. 계속할까요?')) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        }, true);
+      }
     }
 
-    // ── Wix Velo 서버 저장 데이터 수신 (iframe 부모 창 연동) ────────
-    if (window.parent && window.parent !== window) {
+    // ── 타이틀 화면 홈페이지 로그인 연동 (Wix Velo postMessage) ──────
+    const inWixIframe = !!(window.parent && window.parent !== window);
+    const loginBtn = document.getElementById('ts-login-btn');
+    let authState = { loggedIn: false, memberName: '' };
+
+    function renderLoginButton() {
+      if (!loginBtn) return;
+      if (authState.loggedIn) {
+        const who = authState.memberName ? `${authState.memberName}님` : '회원';
+        loginBtn.classList.add('is-logged-in');
+        loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${who} · 로그인됨`;
+      } else {
+        loginBtn.classList.remove('is-logged-in');
+        loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> 홈페이지 로그인`;
+      }
+    }
+
+    if (loginBtn) {
+      renderLoginButton();
+      loginBtn.addEventListener('click', () => {
+        if (inWixIframe) {
+          if (authState.loggedIn) {
+            if (window.confirm('홈페이지 계정에서 로그아웃할까요?')) {
+              try { window.parent.postMessage({ type: 'WJDS_LOGOUT_REQUEST' }, '*'); } catch (e) {}
+            }
+          } else {
+            try { window.parent.postMessage({ type: 'WJDS_LOGIN_REQUEST' }, '*'); } catch (e) {}
+          }
+        } else {
+          window.open('https://www.onyourear.com', '_blank', 'noopener');
+        }
+      });
+    }
+
+    // ── Wix Velo 서버 저장 & 로그인 상태 수신 (iframe 부모 창 연동) ────
+    if (inWixIframe) {
       window.addEventListener('message', (ev) => {
         const msg = ev.data;
-        if (!msg || msg.type !== 'WJDS_LOAD_RESPONSE' || !msg.payload) return;
+        if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'WJDS_AUTH_STATUS') {
+          authState = {
+            loggedIn: !!msg.loggedIn,
+            memberName: typeof msg.memberName === 'string' ? msg.memberName : ''
+          };
+          renderLoginButton();
+          return;
+        }
+        if (msg.type !== 'WJDS_LOAD_RESPONSE' || !msg.payload) return;
         const remote = msg.payload;
         if (remote.v !== SAVE_VERSION || !window.GAME_SCENES[remote.sceneId]) return;
         const local = readSave();
@@ -162,6 +214,7 @@
         }
       });
       try {
+        window.parent.postMessage({ type: 'WJDS_AUTH_STATUS_REQUEST' }, '*');
         window.parent.postMessage({ type: 'WJDS_LOAD_REQUEST' }, '*');
       } catch (e) {}
     }
@@ -195,8 +248,9 @@
       const saveBtn = document.createElement('button');
       saveBtn.className = 'drawer-item';
       saveBtn.id = 'btn-save-now';
-      saveBtn.textContent = storage ? '💾 지금 저장' : '💾 저장 불가 (브라우저 저장소 꺼짐)';
-      saveBtn.disabled = !storage;
+      const canSave = !!(storage || inWixIframe);
+      saveBtn.textContent = canSave ? '💾 지금 저장' : '💾 저장 불가 (브라우저 저장소 꺼짐)';
+      saveBtn.disabled = !canSave;
       saveBtn.addEventListener('click', () => { drawer.classList.remove('open'); game.saveGame(false); });
 
       const resetBtn = document.createElement('button');
