@@ -70,6 +70,46 @@
       #story-ref-card .ref-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px;
         background: rgba(255,255,255,0.08); color: #ffe8b8; text-decoration: none; font-size: 11.5px; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
       #story-ref-card .ref-link:hover { background: rgba(255,255,255,0.18); }
+      /* 주인공 햇살 초상화 액자 보정 */
+      #portrait-frame img[src*="portrait_heroine"] {
+        border-radius: 18px; object-fit: cover;
+        border: 2.5px solid rgba(255, 224, 158, 0.85);
+        box-shadow: 0 8px 22px rgba(24, 16, 40, 0.38);
+      }
+      /* 시네마틱 CG 일러스트 오버레이 */
+      #story-cg-stage { position: fixed; left: 50%; bottom: 248px; transform: translateX(-50%) scale(0.97);
+        z-index: 48; pointer-events: none; opacity: 0; transition: opacity 0.45s ease, transform 0.55s ease;
+        max-width: min(84vw, 760px); max-height: min(48vh, 430px); display: flex; flex-direction: column; align-items: center; }
+      #story-cg-stage.show { opacity: 1; transform: translateX(-50%) scale(1); }
+      #story-cg-stage .cg-frame { position: relative; border-radius: 16px; overflow: hidden;
+        border: 2px solid rgba(255, 226, 164, 0.72); box-shadow: 0 22px 54px rgba(10, 12, 24, 0.62);
+        background: rgba(14, 18, 30, 0.85); }
+      #story-cg-stage img { display: block; max-width: min(82vw, 740px); max-height: min(44vh, 395px);
+        width: auto; height: auto; object-fit: contain; }
+      #story-cg-stage .cg-cap { margin-top: 8px; padding: 4px 14px; border-radius: 999px;
+        background: rgba(18, 22, 38, 0.82); border: 1px solid rgba(255, 224, 158, 0.45);
+        color: #ffe8b8; font: 600 12px/1.4 sans-serif; letter-spacing: 0.02em; }
+      /* 「산책」 작업 노트 프로필 & 일러스트 앨범 */
+      #story-bars .profile-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
+        padding: 10px 12px; border-radius: 12px; background: rgba(255, 226, 168, 0.08);
+        border: 1px solid rgba(255, 220, 150, 0.25); }
+      #story-bars .profile-avatar { width: 58px; height: 58px; border-radius: 14px; object-fit: cover; object-position: center 22%;
+        border: 2px solid rgba(255, 224, 158, 0.75); cursor: pointer; flex-shrink: 0; }
+      #story-bars .cg-gallery-ttl { margin: 18px 0 8px; font: 700 14px/1.4 sans-serif; color: #ffe2a8; }
+      #story-bars .cg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+      #story-bars .cg-card { border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.14); cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease; }
+      #story-bars .cg-card.unlocked:hover { transform: translateY(-2px); border-color: rgba(255, 220, 150, 0.65); }
+      #story-bars .cg-card.locked { cursor: default; opacity: 0.6; }
+      #story-bars .cg-thumb { width: 100%; height: 84px; object-fit: cover; display: block; background: rgba(0,0,0,0.28); }
+      #story-bars .cg-card.locked .cg-thumb { filter: blur(8px) brightness(0.35); }
+      #story-bars .cg-label { padding: 6px 8px; font-size: 11.5px; color: #f3ead6; text-align: center; }
+      #story-cg-lightbox { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center;
+        flex-direction: column; gap: 12px; background: rgba(8, 10, 18, 0.88); cursor: pointer; padding: 24px; }
+      #story-cg-lightbox.open { display: flex; animation: storyFade 0.22s ease; }
+      #story-cg-lightbox img { max-width: min(92vw, 1080px); max-height: 80vh; border-radius: 14px;
+        border: 2px solid rgba(255, 224, 158, 0.6); box-shadow: 0 24px 60px rgba(0,0,0,0.7); }
+      #story-cg-lightbox .lb-cap { color: #ffe8b8; font: 600 14px/1.4 sans-serif; }
       @keyframes storyFade { from { opacity: 0; } to { opacity: 1; } }
     `;
     document.head.appendChild(style);
@@ -130,6 +170,74 @@
       return true;
     }
 
+    // ── 시네마틱 CG 일러스트 & 앨범 갤러리 ──────────────────────────────
+    const STORY_CG_CATALOG = [
+      { id: 'piano_sunlight', src: 'assets/cg_piano_sunlight.webp', title: '햇살 속의 피아노' },
+      { id: 'studio_night',   src: 'assets/cg_studio_night.webp',   title: '유리 너머의 밤' },
+      { id: 'studio_warm',    src: 'assets/cg_studio_warm.webp',    title: '따뜻한 테이크' },
+      { id: 'debut_album',    src: 'assets/cg_debut_album.webp',    title: '황금빛 녹음실과 동행' }
+    ];
+    const CG_BY_ID = Object.fromEntries(STORY_CG_CATALOG.map((c) => [c.id, c]));
+    const STORY_CG_BEATS = {
+      p6_hum:           [{ from: 0, to: 6, id: 'piano_sunlight' }],
+      p7_record:        [{ from: 0, to: 1, id: 'studio_night' }],
+      c2_jam_done:      [{ from: 0, to: 5, id: 'piano_sunlight' }],
+      c5_jam_done:      [{ from: 0, to: 4, id: 'piano_sunlight' }],
+      c10_jam_done:     [{ from: 10, to: 19, id: 'studio_warm' }],
+      d13_cafe_kyuhyun: [
+        { from: 6,  to: 11, id: 'studio_night' },
+        { from: 12, to: 15, id: 'studio_warm' },
+        { from: 16, to: 18, id: 'debut_album' }
+      ]
+    };
+    const cgStageEl = document.createElement('div');
+    cgStageEl.id = 'story-cg-stage';
+    cgStageEl.innerHTML = '<div class="cg-frame"><img alt=""></div><div class="cg-cap"></div>';
+    document.body.appendChild(cgStageEl);
+    const cgStageImg = cgStageEl.querySelector('img');
+    const cgStageCap = cgStageEl.querySelector('.cg-cap');
+    let activeCgId = null;
+    function hideStoryCG() {
+      activeCgId = null;
+      cgStageEl.classList.remove('show');
+    }
+    function updateStoryCG(ds) {
+      if (!ds) { hideStoryCG(); return; }
+      const line = ds.lines && ds.lines[ds.index];
+      let cgId = line && line.cgId;
+      if (!cgId) {
+        const beats = STORY_CG_BEATS[ds.id];
+        if (beats) {
+          const hit = beats.find((b) => ds.index >= b.from && ds.index <= b.to);
+          if (hit) cgId = hit.id;
+        }
+      }
+      const cg = cgId && CG_BY_ID[cgId];
+      if (!cg) { hideStoryCG(); return; }
+      F()['cg_' + cg.id] = true;
+      if (activeCgId !== cg.id) {
+        activeCgId = cg.id;
+        cgStageImg.src = cg.src;
+        cgStageImg.alt = cg.title;
+        cgStageCap.textContent = `🖼️ ${cg.title}`;
+      }
+      cgStageEl.classList.add('show');
+    }
+
+    const lightboxEl = document.createElement('div');
+    lightboxEl.id = 'story-cg-lightbox';
+    lightboxEl.innerHTML = '<img alt=""><div class="lb-cap"></div>';
+    document.body.appendChild(lightboxEl);
+    const lbImg = lightboxEl.querySelector('img');
+    const lbCap = lightboxEl.querySelector('.lb-cap');
+    function openLightbox(src, title) {
+      lbImg.src = src;
+      lbImg.alt = title;
+      lbCap.textContent = `${title} · 눌러서 닫기`;
+      lightboxEl.classList.add('open');
+    }
+    lightboxEl.addEventListener('click', () => lightboxEl.classList.remove('open'));
+
     // ── 「산책」 소절 노트 ──────────────────────────────────────────────
     const barsEl = document.createElement('div');
     barsEl.id = 'story-bars';
@@ -141,9 +249,33 @@
         const v = f['bar_' + b.id];
         return `<div class="bar ${v ? 'got' : ''}"><div class="c">${b.chapter}</div><div class="n">${v ? b.name : '· · ·'}</div><div class="v">${v ? (typeof v === 'string' ? v : '얻음') : ''}</div></div>`;
       }).join('');
-      barsEl.innerHTML = `<div class="box"><h3>🎼 「산책」 작업 노트</h3><div class="sub">마을마다 한 소절씩. 열한 소절이 모이면 한 곡이 돼요. (${barsCount()}/${ST.bars.length})</div><div class="grid">${cells}</div><button class="hud-btn close">닫기</button></div>`;
+      const cgCards = STORY_CG_CATALOG.map((c) => {
+        const unlocked = !!f['cg_' + c.id];
+        return `<div class="cg-card ${unlocked ? 'unlocked' : 'locked'}" data-cg="${c.id}"><img class="cg-thumb" src="${c.src}" alt="${unlocked ? c.title : '잠긴 장면'}"><div class="cg-label">${unlocked ? c.title : '🔒 이야기에서 열림'}</div></div>`;
+      }).join('');
+      const unlockedCount = STORY_CG_CATALOG.filter((c) => f['cg_' + c.id]).length;
+      barsEl.innerHTML = `<div class="box">
+        <div class="profile-row">
+          <img class="profile-avatar" src="assets/cg_heroine_selfie.webp" alt="${game.playerName}" title="눌러서 크게 보기">
+          <div>
+            <h3>🎼 ${game.playerName}의 「산책」 작업 노트</h3>
+            <div class="sub" style="margin-bottom:0">마을마다 한 소절씩. 열한 소절이 모이면 한 곡이 돼요. (${barsCount()}/${ST.bars.length})</div>
+          </div>
+        </div>
+        <div class="grid">${cells}</div>
+        <div class="cg-gallery-ttl">🖼️ 기록 앨범 (${unlockedCount}/${STORY_CG_CATALOG.length})</div>
+        <div class="cg-grid">${cgCards}</div>
+        <button class="hud-btn close">닫기</button>
+      </div>`;
       barsEl.classList.add('open');
       barsEl.querySelector('.close').addEventListener('click', () => barsEl.classList.remove('open'));
+      barsEl.querySelector('.profile-avatar').addEventListener('click', () => openLightbox('assets/cg_heroine_selfie.webp', `${game.playerName}의 프로필`));
+      barsEl.querySelectorAll('.cg-card.unlocked').forEach((card) => {
+        card.addEventListener('click', () => {
+          const c = CG_BY_ID[card.dataset.cg];
+          if (c) openLightbox(c.src, c.title);
+        });
+      });
     };
     barsEl.addEventListener('click', (e) => { if (e.target === barsEl) barsEl.classList.remove('open'); });
     const medalRow = document.querySelector('#hud-top-right .medal-row');
@@ -443,8 +575,10 @@
       if (!line) {
         mediaBar.classList.remove('show');
         refCard.classList.remove('open');
+        hideStoryCG();
         return;
       }
+      updateStoryCG(ds);
       renderMediaAttachments(line);
       if (line.munan) setTimeout(() => game.showMunan(), 500);
       // ✎ 표시 처음 볼 때 한 번만 설명
@@ -476,6 +610,7 @@
     game.advanceDialogue = function () {
       const id = this.dialogueState && this.dialogueState.id;
       origAdvance();
+      if (!this.dialogueState) hideStoryCG();
       if (id && !this.dialogueState && ST.onEnd && ST.onEnd[id]) {
         const act = ST.onEnd[id];
         setTimeout(() => runAction(act), 120);

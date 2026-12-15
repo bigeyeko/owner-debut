@@ -130,7 +130,10 @@ class MusicWalkGame {
       };
       img.src = src;
     };
-    loadCharImg('assets/portrait_heroine.png', (c, u) => { this.portraitHeroine = c; this.portraitHeroineSrc = u; });
+    // 주인공 초상화는 햇살 배경을 보존하기 위해 흰 배경 제거(stripWhiteBg)를 건너뜀
+    const heroPort = new Image();
+    heroPort.onload = () => { this.portraitHeroine = heroPort; this.portraitHeroineSrc = 'assets/portrait_heroine.png'; };
+    heroPort.src = 'assets/portrait_heroine.png';
     loadCharImg('assets/portrait_seri.png', (c, u) => { this.portraitSeri = c; this.portraitSeriSrc = u; });
     loadCharImg('assets/sprite_heroine.png', (c) => { this.spriteHeroine = c; });
     loadCharImg('assets/sprite_seri.png', (c) => { this.spriteSeri = c; });

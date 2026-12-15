@@ -230,7 +230,6 @@ window.GAME_SCENES = {
     interactables: [
       { id: 'miles_evans_npc', type: 'npc', x: 560, y: 475, radius: 110, prompt: '[E] 마일스 데이비스 & 빌 에반스', action: 'dialogue', dialogueId: 'c3_miles_evans', highlightColor: '#ffe08a' },
       { id: 'coltrane_npc', type: 'npc', x: 760, y: 455, radius: 105, prompt: '[E] 존 콜트레인 (목표음 vs 동기 이동)', action: 'dialogue', dialogueId: 'c3_coltrane', highlightColor: '#a8dadc' },
-      { id: 'sonny_npc', type: 'npc', x: 930, y: 475, radius: 105, prompt: '[E] 소니 롤린스 (솔-도-레-도)', action: 'dialogue', dialogueId: 'd03_sonny', highlightColor: '#ffd27d' },
       { id: 'piano_d03', type: 'instrument', x: 410, y: 525, radius: 105, prompt: '[E] 합주실 피아노 치기', action: 'synth', synthMode: 'jam_d03', highlightColor: '#ffd27d' },
       { id: 'door_to_street', type: 'door', x: 1155, y: 525, radius: 95, prompt: '→ [E] 즉흥의 정원으로 나가기', action: 'transition', targetScene: 'ny_street_1959', targetSpawn: { x: 1180, y: 1320 }, highlightColor: '#ffe8a3' }
     ],

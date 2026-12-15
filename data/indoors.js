@@ -5,7 +5,7 @@
 // - C3 〈애프터 아워즈〉 = 기존 'c3_club_jim_hall'(1959 반지하 재즈 클럽)에 배경만 연결 (중복 씬 만들지 않음)
 // - 실내: 둘러보기(분위기 지문) · 번외 대화(그 도시 아티스트 명부) · 애프터 아워즈 잼(건반)
 // - 에필로그: C10 별빛 방송도시 '현실로 돌아가는 문' (flags.epilogueUnlocked 필요) → D13-1 작은 공연장 → 복도 → D13-2 서울시립대학교 학생회관 카페
-//   TODO(Gemini): 메인 스토리 끝에서 flags.epilogueUnlocked = true 설정, 에필로그 본 대사 확정
+//   에필로그 해금(flags.epilogueUnlocked) 및 본 대사는 story_chapters_3_10.js에서 확정 반영됨
 //   이큐현 규칙: 대기실(C10 방송국) 내부 미등장 — 여기 실내 씬에는 cameo 를 두지 않음
 
 (function registerIndoorScenes() {
@@ -122,7 +122,7 @@
   D.d13_hallway_look = [
     { speaker: '{player}', portrait: 'heroine', text: '(햇살이 길게 들어오는 대학원 복도. 게시판에 새 학기 세미나 공지가 붙어 있다.)' }
   ];
-  // TODO(Gemini): 첫인사 본 대사 확정. 규칙: 현실에서는 본명 '이규현'으로 첫인사.
+  // 본 대사는 story_chapters_3_10.js에서 덮어씀 (현실 본명 '이규현' 첫인사)
   D.d13_cafe_kyuhyun = [
     { speaker: '이규현', portrait: 'npc', text: '안녕하세요. 이규현입니다. 같은 수업 듣게 됐네요.', setFlag: 'metKyuhyunReal' },
     { speaker: '{player}', portrait: 'heroine', text: '(…어디서 본 손동작인데?)' },

@@ -335,7 +335,7 @@
       { speaker: '세리', portrait: 'seri', text: '(문을 나서자마자 쌩— 천막 녹음 무대 쪽으로 달려가 장비 사이로 코를 쑥 들이민다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '(쿵. 마이크 스탠드가 흔들리고, 노래가 뚝 멈췄다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '죄, 죄송합니다! 세리야, 이리 와!' },
-      { speaker: BESSIE, portrait: 'npc', text: '이봐! 지금 녹음 중이라고!' },
+      { speaker: BESSIE, portrait: 'npc', text: '이봐! 지금 녹음 중이라고! …하하, 강아지가 참 당차네.' },
       { speaker: BESSIE, portrait: 'npc', text: '(노래하던 가수가 허리에 손을 얹고 주인을 내려다본다. …그러다 세리를 보고 피식 웃는다.)', addNote: '1장 뿌리의 교차로 도착: 세리가 녹음 중인 무대에 뛰어들었다. 노래하던 사람은 베시 스미스였다.' },
       { speaker: '{player}', portrait: 'heroine', text: '(먼저 누구 이야기를 따라가 볼까. 베시의 녹음 무대, 로제타의 작은 교회, 빅 마마의 클럽.)' }
     ],
@@ -346,10 +346,10 @@
     // 1-3 고민 · 베시 ✎
     c1_bessie_1: [
       { speaker: '{player}', portrait: 'heroine', text: '아까는 정말 죄송했어요. 사과하는 뜻으로… 피아노라도 쳐 드릴까요?' },
-      { speaker: BESSIE, portrait: 'npc', text: '피아노? 좋아, 어디 한번 쳐 봐.' },
+      { speaker: BESSIE, portrait: 'npc', text: '피아노? 좋아, 어디 시원하게 한번 쳐 봐!' },
       { speaker: '{player}', portrait: 'heroine', text: '(신이 나서 노래가 끝날 때마다 음을 촤르르 채워 넣는다. 빈틈이 하나도 없게.)', onShow: 'sound:c1_fill' },
       { speaker: BESSIE, portrait: 'npc', text: '(노래하던 가수가 웃으며 손바닥을 들어 올린다.)' },
-      { speaker: BESSIE, portrait: 'npc', text: '잠깐, 잠깐. 나도 숨 좀 쉬자고.' },
+      { speaker: BESSIE, portrait: 'npc', text: '잠깐, 잠깐. 나도 숨 좀 돌리고 가자고!' },
       { speaker: '{player}', portrait: 'heroine', text: '(손을 떼자, 비어 있던 그 한 박 안에서 노래가 길게 살아난다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '(리뷰엔 \'무난하다\'고 쓰여 있었지. 혹시 난… 너무 꽉꽉 채우기만 했던 걸까.)' },
       { speaker: '{player}', portrait: 'heroine', text: '…아. 채우지 않아야 들리는 것도 있구나.', setFlag: 'c1_bessie1', addNote: '1장: 베시 스미스 앞에서 노래 끝을 비워 두는 법을 배웠다. (실제 기록: 1925년 "St. Louis Blues" 녹음에 루이 암스트롱의 코넷과 오르간이 함께했다. 장면은 ✎ 창작.)' }
@@ -357,7 +357,7 @@
     // 1-5 합주 ✎
     c1_bessie_jam: [
       { speaker: BESSIE, portrait: 'npc', text: '(가수가 첫 소절을 다시 부르고, 노래 끝에서 주인을 돌아본다.)' },
-      { speaker: BESSIE, portrait: 'npc', text: '이번엔 네 차례야.' },
+      { speaker: BESSIE, portrait: 'npc', text: '자, 이번엔 네 차례야. 마음껏 들어와 봐.' },
       { speaker: '{player}', portrait: 'heroine', text: '(대답을 넣을 자리. 얼마나 쉬었다가 들어갈까?)', munan: true, choices: [
         { label: '반 박 쉬고 대답하기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=반 박 쉬고 대답', sound: 'c1_rest_half' },
         { label: '한 박 쉬고 대답하기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=한 박 쉬고 대답', sound: 'c1_rest_one' },
@@ -366,7 +366,7 @@
     ],
     c1_bessie_jam_done: [
       { speaker: BESSIE, portrait: 'npc', text: '(노래와 대답 사이 쉼표에서, 가수가 눈을 감고 고개를 천천히 끄덕인다.)' },
-      { speaker: BESSIE, portrait: 'npc', text: '그래, 바로 그거야.' },
+      { speaker: BESSIE, portrait: 'npc', text: '그래, 바로 그 맛이지!' },
       { speaker: '세리', portrait: 'seri', text: '(쉼표마다 꼬리로 바닥을 한 번씩 탁. 박자를 아는 모양이다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '(「산책」 노트를 펴고, 쉼표가 있는 블루스 한 마디를 적는다.)', onShow: 'barGained:c1', addNote: '「산책」 소절 1: 쉼표 있는 블루스 한 마디 (1장 · 베시 스미스와 합주 ✎).' }
     ],
@@ -434,13 +434,13 @@
     // 1-6 여운 · 빅 마마 손턴 ✎ (대사는 지어내지 않고 주인 혼잣말로만)
     c1_bigmama_1: [
       { speaker: BIGMAMA, portrait: 'npc', text: '(클럽 무대 뒤. 빅 마마 손턴이 손때 묻은 악보 뭉치를 정리하고 있다.)' },
-      { speaker: BIGMAMA, portrait: 'npc', text: '뭘 그렇게 봐? 궁금하면 봐도 돼.' },
+      { speaker: BIGMAMA, portrait: 'npc', text: '…뭘 봐. 궁금하면 그냥 봐.' },
       { speaker: '{player}', portrait: 'heroine', text: '(맨 위엔 "Hound Dog". 다른 사람이 쓴 곡을 그녀가 먼저 불러 히트시켰다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '(그 아래엔 그녀가 직접 쓴 "Ball and Chain".)' },
       { speaker: '{player}', portrait: 'heroine', text: '(내가 쓴 곡이 아니어도… 내 소리가 될 수 있구나.)', setFlag: 'c1_bigmama1', addNote: '1장: 빅 마마 손턴의 악보 뭉치. "Hound Dog"(리버·스톨러 작곡, 1953년 그녀의 녹음이 히트)과 그녀가 쓴 "Ball and Chain". 장면은 ✎ 창작.' }
     ],
     c1_bigmama_after: [
-      { speaker: BIGMAMA, portrait: 'npc', text: '무대 시작한다. 앉을 자리 찾아. (악보 뭉치를 탁탁 맞춰 세우고 걸어 나간다.)' }
+      { speaker: BIGMAMA, portrait: 'npc', text: '무대 시작해. 자리 잡아. (악보 뭉치를 탁탁 맞춰 세우고 걸어 나간다.)' }
     ],
 
     // 1-8 떠나기 → 세리 일기
