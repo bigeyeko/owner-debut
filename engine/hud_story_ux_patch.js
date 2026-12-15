@@ -1,5 +1,54 @@
-// 《우리 주인 데뷔시키기》 프롤로그 홀 루프 수정 · HUD BGM 음량/음소거 · 마을 지도 버튼 · 알기 쉬운 수첩 & 현재 목표
+// 《우리 주인 데뷔시키기》 프롤로그 홀 루프 수정 · 전 챕터 도로/출구 안전 보정 · HUD BGM/지도 · 알기 쉬운 수첩 & 현재 목표
 (function attachPrologueFixAndHudUX() {
+  function pointInPoly(px, py, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1];
+      const xj = poly[j][0], yj = poly[j][1];
+      if (((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  function isOnRoad(sc, x, y) {
+    const polys = sc && sc._roadPolygons;
+    if (!polys || !polys.length) return true;
+    for (let i = 0; i < polys.length; i++) {
+      if (pointInPoly(x, y, polys[i])) return true;
+    }
+    return false;
+  }
+
+  function snapToNearestRoad(sc, x, y) {
+    if (!sc || !sc._roadPolygons || !sc._roadPolygons.length) return { x, y };
+    if (isOnRoad(sc, x, y)) return { x: Math.round(x), y: Math.round(y) };
+    let best = sc.spawn ? { x: sc.spawn.x, y: sc.spawn.y } : { x, y };
+    let bestD = Infinity;
+    sc._roadPolygons.forEach((poly) => {
+      // 폴리곤 무게중심과 변 위 샘플 중 도로 내부이면서 가장 가까운 지점 탐색
+      let cx = 0, cy = 0;
+      poly.forEach(([px, py]) => { cx += px; cy += py; });
+      cx /= poly.length; cy /= poly.length;
+      const cands = [[cx, cy]];
+      for (let i = 0; i < poly.length; i++) {
+        const [x1, y1] = poly[i];
+        const [x2, y2] = poly[(i + 1) % poly.length];
+        for (let t = 0.2; t <= 0.8; t += 0.3) {
+          const ex = x1 + (x2 - x1) * t;
+          const ey = y1 + (y2 - y1) * t;
+          // 안쪽으로 18% 당겨 확실히 도로 안쪽에 배치
+          cands.push([ex + (cx - ex) * 0.18, ey + (cy - ey) * 0.18]);
+        }
+      }
+      cands.forEach(([qx, qy]) => {
+        if (!isOnRoad(sc, qx, qy)) return;
+        const d = Math.hypot(qx - x, qy - y);
+        if (d < bestD) { bestD = d; best = { x: Math.round(qx), y: Math.round(qy) }; }
+      });
+    });
+    return best;
+  }
+
   function injectUxStyles() {
     if (document.getElementById('hud-ux-styles')) return;
     const st = document.createElement('style');
@@ -125,6 +174,61 @@
     }
   }
 
+  // 전 챕터 미매핑 상호작용(5~10장 출구, 애프터 아워즈 입구 등) + 실내 퇴장 좌표 도로 자동 보정
+  function patchAllScenesRoadSafety() {
+    const S = window.GAME_SCENES;
+    if (!S) return;
+
+    // 1. 야외 마을 내 도로 밖 상호작용(챕터 이동 문, 애프터 아워즈 문, 퀘스트 지점) 전부 도로 안쪽으로 스냅
+    Object.values(S).forEach((sc) => {
+      if (!sc || !sc._roadPolygons || !sc._roadPolygons.length) return;
+      const lists = [sc.interactables, sc._allInteractables].filter(Boolean);
+      const seen = new Set();
+      lists.forEach((list) => {
+        list.forEach((it) => {
+          if (!it || seen.has(it) || typeof it.x !== 'number') return;
+          seen.add(it);
+          if (!isOnRoad(sc, it.x, it.y)) {
+            const snapped = snapToNearestRoad(sc, it.x, it.y);
+            it.x = snapped.x;
+            it.y = snapped.y;
+          }
+        });
+      });
+      // 세리 대기 지점(leavePoint)도 실제 챕터 출구 위치에 맞춤
+      const exitDoor = (sc._allInteractables || sc.interactables || []).find((it) => /_to_|epilogue/.test(it.id || ''));
+      if (exitDoor && sc.leavePoint) {
+        sc.leavePoint = { x: exitDoor.x, y: exitDoor.y };
+      }
+    });
+
+    // 2. 실내 씬에서 야외 마을로 나가는 출구(targetSpawn)가 도로 밖이면 해당 입구 문 앞 도로로 보정
+    Object.values(S).forEach((indoor) => {
+      if (!indoor) return;
+      const lists = [indoor.interactables, indoor._allInteractables].filter(Boolean);
+      const seen = new Set();
+      lists.forEach((list) => {
+        list.forEach((it) => {
+          if (!it || seen.has(it) || it.action !== 'transition' || !it.targetScene) return;
+          seen.add(it);
+          const targetSc = S[it.targetScene];
+          if (!targetSc || !targetSc._roadPolygons || !targetSc._roadPolygons.length) return;
+          // 야외에서 이 실내로 들어오는 문을 찾아 그 위치로 맞춤
+          const matchingDoor = (targetSc._allInteractables || targetSc.interactables || []).find(
+            (d) => d.action === 'transition' && d.targetScene === indoor.id
+          );
+          if (matchingDoor) {
+            const safe = snapToNearestRoad(targetSc, matchingDoor.x, matchingDoor.y + 42);
+            it.targetSpawn = { x: safe.x, y: safe.y };
+          } else if (it.targetSpawn && !isOnRoad(targetSc, it.targetSpawn.x, it.targetSpawn.y)) {
+            const safe = snapToNearestRoad(targetSc, it.targetSpawn.x, it.targetSpawn.y);
+            it.targetSpawn = { x: safe.x, y: safe.y };
+          }
+        });
+      });
+    });
+  }
+
   function getCurrentObjective(sc, f) {
     if (!sc) return '세리와 함께 음악 여행을 시작해 보세요.';
     const id = sc.id;
@@ -133,9 +237,7 @@
       if (!f.p_played) return '세리를 움직여(WASD) 잠든 주인을 깨우고, 책상 위로 올라가 보세요.';
       return '열린 문 너머로 나가 보세요.';
     }
-    if (id === 'p_studio_1967') {
-      return '오른쪽 열린 현관문으로 나가 비 오는 1967년 런던 거리를 살펴보세요.';
-    }
+    if (id === 'p_studio_1967') return '오른쪽 열린 현관문으로 나가 비 오는 1967년 런던 거리를 살펴보세요.';
     if (id === 'p_london_1967') {
       if (!f.p_chase) return '비 오는 거리에서 악보 가방을 든 안경 쓴 청년에게 말을 걸어 보세요.';
       if (!f.p_gotEnvelope) return '봉투를 물고 달아난 세리를 따라가 봉투를 되찾아 보세요.';
@@ -151,13 +253,58 @@
     if (id === 'roots_d01' || id === 'c1_recording_tent' || id === 'c1_small_church' || id === 'c1_club_backstage') {
       if (!f.c1_bessie1) return '천막 녹음 무대로 들어가 베시 스미스와 이야기를 나눠 보세요.';
       if (!f.bar_c1) return '베시 스미스와 다시 합주해 「산책」 첫 번째 소절을 완성해 보세요.';
-      if (!f.c1_doorOpen) return '베시 스미스와의 합주를 마치고 코넷 소리가 들리는 곳을 찾아보세요.';
       return '동쪽 길 끝으로 향해 2장 「푸른 항구」로 떠나거나, 교회·클럽의 이야기도 둘러보세요.';
     }
     if (id === 'harbor_d02' || id === 'c2_pier_club' || id === 'c2_ellington_hall' || id === 'c2_listening_bar') {
       if (!f.c2_memo) return '선착장 재즈 클럽으로 들어가 피아노 앞 릴 하딘에게 말을 걸어 보세요.';
       if (!f.c2_named) return '릴 하딘의 메모를 엘링턴 악단 연습실에 전해 주고 함께 합주해 보세요.';
-      return '남쪽 출구로 향해 3장 「즉흥의 정원」으로 떠나 보세요.';
+      return '출구 안내를 따라 3장 「즉흥의 정원」으로 떠나 보세요.';
+    }
+    if (id === 'ny_street_1959' || id === 'ny_rehearsal_d03' || id === 'c3_club_jim_hall') {
+      if (!f.c3_metSonny) return '다리 위에서 색소폰을 불고 있는 소니 롤린스에게 말을 걸어 보세요.';
+      if (!f.c3_metJim) return '소니의 부탁대로 짐 홀의 클럽에 들러 이야기를 나눠 보세요.';
+      if (!f.bar_c3) return '합주실로 들어가 마일스 데이비스와 빌 에반스의 연주를 만나 보세요.';
+      return '4장 「솔의 광장」으로 가는 문으로 향해 보세요.';
+    }
+    if (id === 'market_c4') {
+      if (!f.c4_gotErrand) return '광장 위쪽 스튜디오에서 마빈 게이에게 말을 걸어 보세요.';
+      if (!f.c4_metOtis || !f.c4_metStevie) return '오티스 레딩과 스티비 원더를 만나 이야기를 들어 보세요.';
+      if (!f.bar_c4) return '마빈 게이에게 돌아가 함께 합주해 보세요.';
+      return '5장 「바람의 골목」으로 가는 문으로 향해 보세요.';
+    }
+    if (id === 'wind_c5') {
+      if (!f.c5_metCarole) return '캐롤 킹을 만나 이야기를 나눠 보세요.';
+      if (!f.c5_metWoody || !f.c5_metJoni) return '우디 거스리와 통나무집의 이야기를 둘러보세요.';
+      if (!f.bar_c5) return '캐롤 킹에게 돌아가 함께 소절을 완성해 보세요.';
+      return '6장 「전깃불거리」로 가는 문으로 향해 보세요.';
+    }
+    if (id === 'electric_c6') {
+      if (!f.c6_failed) return '지하 연습실 쪽에서 지미 헨드릭스를 만나 보세요.';
+      if (!f.c6_metBeatles || !f.c6_metLennon) return '거리에 있는 비틀스와 존 레논의 이야기도 들어 보세요.';
+      if (!f.bar_c6) return '다시 지미 헨드릭스에게 돌아가 합주를 이어가 보세요.';
+      return '7장 「리듬 교역항」으로 가는 문으로 향해 보세요.';
+    }
+    if (id === 'global_c7') {
+      if (!f.c7_metTubby) return '킹 터비의 스튜디오에 들러 말을 걸어 보세요.';
+      if (!f.c7_metFela || !f.c7_metMarley) return '펠라 쿠티와 부두 쪽 뮤지션들의 이야기를 들어 보세요.';
+      if (!f.bar_c7) return '킹 터비에게 돌아가 함께 소절을 완성해 보세요.';
+      return '8장 「빛의 공방」으로 가는 문으로 향해 보세요.';
+    }
+    if (id === 'light_c8') {
+      if (!f.c8_metDelia || !f.c8_metWendy) return '델리아 더비셔와 웬디 카를로스의 공방을 둘러보세요.';
+      if (!f.bar_c8) return '광장 아래쪽에서 도나 서머를 만나 함께 소절을 완성해 보세요.';
+      return '9장 「비트 야드」로 가는 문으로 향해 보세요.';
+    }
+    if (id === 'hiphop_c9') {
+      if (!f.c9_metHerc) return 'DJ 쿨 허크에게 말을 걸어 보세요.';
+      if (!f.c9_metDilla || !f.c9_metSylvia) return 'J 딜라와 그래피티 벽 쪽 이야기를 둘러보세요.';
+      if (!f.bar_c9) return 'DJ 쿨 허크에게 돌아가 함께 소절을 완성해 보세요.';
+      return '10장 「팝의 무대」로 가는 문으로 향해 보세요.';
+    }
+    if (id === 'pop_c10') {
+      if (!f.c10_metPrince) return '프린스의 작업실 쪽에서 이야기를 나눠 보세요.';
+      if (!f.bar_c10) return '마이클 잭슨과 퀸시 존스를 만나 마지막 소절을 완성해 보세요.';
+      return '현실로 돌아가는 문으로 들어가 마지막 무대를 향해 떠나 보세요!';
     }
     return `${sc.title}의 건물과 사람들을 둘러보며 새로운 음악 영감을 찾아보세요.`;
   }
@@ -193,6 +340,7 @@
     game._hudUxInstalled = true;
     injectUxStyles();
     patchPrologueHallLoop();
+    patchAllScenesRoadSafety();
 
     // 1. 밖으로 꺼낸 마을 지도 아이콘 + M 단축키
     const hudMapBtn = document.getElementById('btn-hud-worldmap');
@@ -256,7 +404,7 @@
       syncBgmUI();
     }
 
-    // 3. 알기 쉬운 음악 수첩 + 현재 목표(지금 할 일) + 프롤로그 홀 퇴장 자동 연결
+    // 3. 알기 쉬운 음악 수첩 + 현재 목표(지금 할 일) + 씬 전환 도로 스폰 안전장치
     function syncQuestBar() {
       const qTxt = document.getElementById('hud-quest-text');
       if (qTxt && game.currentScene) {
@@ -293,7 +441,15 @@
     };
     const origLoad2 = game.loadScene.bind(game);
     game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
-      origLoad2(sceneId, customSpawn, withFade);
+      const targetSc = window.GAME_SCENES && window.GAME_SCENES[sceneId];
+      let safeSpawn = customSpawn;
+      if (targetSc && targetSc._roadPolygons && targetSc._roadPolygons.length) {
+        const sp = customSpawn || targetSc.spawn;
+        if (sp && !isOnRoad(targetSc, sp.x, sp.y)) {
+          safeSpawn = snapToNearestRoad(targetSc, sp.x, sp.y);
+        }
+      }
+      origLoad2(sceneId, safeSpawn, withFade);
       setTimeout(() => {
         syncQuestBar();
         const f = game.flags || {};
@@ -311,6 +467,6 @@
     setTimeout(syncQuestBar, 150);
   }
 
-  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => setTimeout(wireHudAndNotebook, 90));
-  else setTimeout(wireHudAndNotebook, 90);
+  if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => setTimeout(wireHudAndNotebook, 95));
+  else setTimeout(wireHudAndNotebook, 95);
 })();
