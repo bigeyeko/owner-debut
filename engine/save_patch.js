@@ -156,6 +156,16 @@
 
     // ── 타이틀 화면 홈페이지 로그인 연동 (Wix Velo postMessage) ──────
     const inWixIframe = !!(window.parent && window.parent !== window);
+    function postToWix(msg) {
+      if (!inWixIframe) return;
+      try { window.parent.postMessage(msg, '*'); } catch (e) {}
+      try {
+        if (window.parent.parent && window.parent.parent !== window.parent) {
+          window.parent.parent.postMessage(msg, '*');
+        }
+      } catch (e) {}
+    }
+
     const loginBtn = document.getElementById('ts-login-btn');
     let authState = { loggedIn: false, memberName: '' };
     let loginReplyTimer = null;
@@ -178,16 +188,14 @@
         if (inWixIframe) {
           if (authState.loggedIn) {
             if (window.confirm('로그아웃할까요?')) {
-              try { window.parent.postMessage({ type: 'WJDS_LOGOUT_REQUEST' }, '*'); } catch (e) {}
+              postToWix({ type: 'WJDS_LOGOUT_REQUEST' });
             }
           } else {
             clearTimeout(loginReplyTimer);
-            try {
-              window.parent.postMessage({ type: 'WJDS_LOGIN_REQUEST' }, '*');
-            } catch (e) {}
+            postToWix({ type: 'WJDS_LOGIN_REQUEST' });
             loginReplyTimer = setTimeout(() => {
               if (typeof game.showToast === 'function') {
-                game.showToast('Wix 미리보기에서는 로그인 창이 안 열려요. 게시 후 실제 홈페이지에서 눌러 주세요!');
+                game.showToast('Wix #html1 연결이 아직 안 됐어요. Wix 코드 편집에 릴레이를 넣어 주세요!');
               }
             }, 1500);
           }
@@ -234,10 +242,8 @@
           mountContinueButton(remote);
         }
       });
-      try {
-        window.parent.postMessage({ type: 'WJDS_AUTH_STATUS_REQUEST' }, '*');
-        window.parent.postMessage({ type: 'WJDS_LOAD_REQUEST' }, '*');
-      } catch (e) {}
+      postToWix({ type: 'WJDS_AUTH_STATUS_REQUEST' });
+      postToWix({ type: 'WJDS_LOAD_REQUEST' });
     }
 
     // ── 자동 저장 훅 ────────────────────────────────────────────

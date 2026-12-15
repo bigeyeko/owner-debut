@@ -324,6 +324,7 @@ html, body { background: #2a2447; }
   background: var(--glass-strong) !important; color: var(--ink) !important;
   border: 1px solid var(--line) !important; border-radius: 999px !important;
   box-shadow: var(--shadow) !important; font-family: var(--title-font);
+  z-index: 220 !important;
 }
 
 /* ════════════════ 대화창 ════════════════ */
