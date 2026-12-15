@@ -158,16 +158,17 @@
     const inWixIframe = !!(window.parent && window.parent !== window);
     const loginBtn = document.getElementById('ts-login-btn');
     let authState = { loggedIn: false, memberName: '' };
+    let loginReplyTimer = null;
 
     function renderLoginButton() {
       if (!loginBtn) return;
       if (authState.loggedIn) {
-        const who = authState.memberName ? `${authState.memberName}님` : '회원';
+        const who = authState.memberName ? `${authState.memberName}` : 'Member';
         loginBtn.classList.add('is-logged-in');
-        loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ${who} · 로그인됨`;
+        loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> ✓ ${who}`;
       } else {
         loginBtn.classList.remove('is-logged-in');
-        loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> 홈페이지 로그인`;
+        loginBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Login`;
       }
     }
 
@@ -176,11 +177,19 @@
       loginBtn.addEventListener('click', () => {
         if (inWixIframe) {
           if (authState.loggedIn) {
-            if (window.confirm('홈페이지 계정에서 로그아웃할까요?')) {
+            if (window.confirm('로그아웃할까요?')) {
               try { window.parent.postMessage({ type: 'WJDS_LOGOUT_REQUEST' }, '*'); } catch (e) {}
             }
           } else {
-            try { window.parent.postMessage({ type: 'WJDS_LOGIN_REQUEST' }, '*'); } catch (e) {}
+            clearTimeout(loginReplyTimer);
+            try {
+              window.parent.postMessage({ type: 'WJDS_LOGIN_REQUEST' }, '*');
+            } catch (e) {}
+            loginReplyTimer = setTimeout(() => {
+              if (typeof game.showToast === 'function') {
+                game.showToast('Wix 미리보기에서는 로그인 창이 안 열려요. 게시 후 실제 홈페이지에서 눌러 주세요!');
+              }
+            }, 1500);
           }
         } else {
           window.open('https://www.onyourear.com', '_blank', 'noopener');
@@ -193,7 +202,19 @@
       window.addEventListener('message', (ev) => {
         const msg = ev.data;
         if (!msg || typeof msg !== 'object') return;
+        if (msg.type === 'WJDS_AUTH_ACK') {
+          clearTimeout(loginReplyTimer);
+          return;
+        }
+        if (msg.type === 'WJDS_AUTH_ERROR') {
+          clearTimeout(loginReplyTimer);
+          if (typeof game.showToast === 'function') {
+            game.showToast(msg.message || '게시된 홈페이지(www.onyourear.com)에서 로그인할 수 있어요.');
+          }
+          return;
+        }
         if (msg.type === 'WJDS_AUTH_STATUS') {
+          clearTimeout(loginReplyTimer);
           authState = {
             loggedIn: !!msg.loggedIn,
             memberName: typeof msg.memberName === 'string' ? msg.memberName : ''
