@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="styles_v2.css?v=5" />
+  <link rel="stylesheet" href="styles_v2.css?v=6" />
 </head>
 <body>
   <div id="game-container">
@@ -155,17 +155,26 @@
         <span id="hud-note-count">1</span>
       </div>
 
-      <div id="hud-bgm-pill" class="rpg-bgm-pill" title="배경음악 켜기/끄기 및 음량 조절">
-        <button id="hud-bgm-mute" type="button" class="hud-bgm-mute-btn" aria-label="배경음악 켜기/끄기">🔊</button>
-        <input id="hud-bgm-vol" type="range" min="0" max="100" value="42" aria-label="배경음악 음량" />
-      </div>
-
       <!-- MENU 클릭 시 열리는 깔끔한 JRPG 퀵 드로어 -->
       <div id="rpg-menu-drawer" class="rpg-menu-drawer">
         <button id="btn-worldmap" class="drawer-item">🗺️ 12개 음악 마을 지도</button>
         <button id="btn-records" class="drawer-item">💿 대중음악사 음반장 (LP)</button>
         <button id="btn-synth-toggle" class="drawer-item">🎹 합성음 피아노 건반</button>
         <div class="drawer-divider"></div>
+        <div class="drawer-sound-box">
+          <div class="drawer-sound-row">
+            <span>🎵 배경음악 (BGM)</span>
+            <button id="hud-bgm-mute" type="button" class="drawer-sound-toggle on">켜짐</button>
+          </div>
+          <div class="drawer-sound-slider-row">
+            <span class="drawer-sound-sub">음악 음량</span>
+            <input id="hud-bgm-vol" type="range" min="0" max="100" value="42" aria-label="배경음악 음량" />
+          </div>
+          <div class="drawer-sound-row">
+            <span>🔔 효과음 (타이핑)</span>
+            <button id="hud-sfx-toggle" type="button" class="drawer-sound-toggle on">켜짐</button>
+          </div>
+        </div>
         <div class="bgm-bar">
           <select id="bgm-select" aria-label="BGM 선택"></select>
           <button id="bgm-toggle-btn" class="bgm-small-btn" title="재생/일시정지">▶</button>
@@ -298,7 +307,7 @@
 
   <script src="data/wardrobe.js"></script>
   <script src="data/records.js"></script>
-  <script src="data/towns.js"></script>
+  <script src="data/towns.js?v=2"></script>
   <script src="data/dialogue.js?v=2"></script>
   <script src="data/indoors.js"></script>
   <script src="data/artists_408.js"></script>
@@ -321,8 +330,8 @@
   <script src="engine/polish.js"></script>
   <script src="engine/story_patch.js?v=3"></script>
   <script src="engine/title_v2.js"></script>
-  <script src="engine/visual_upgrade_patch.js?v=4"></script>
+  <script src="engine/visual_upgrade_patch.js?v=5"></script>
   <script src="engine/road_nav_patch.js?v=4"></script>
-  <script src="engine/hud_story_ux_patch.js?v=4"></script>
+  <script src="engine/hud_story_ux_patch.js?v=5"></script>
 </body>
 </html>

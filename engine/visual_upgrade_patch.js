@@ -177,6 +177,10 @@
     game.getBaseZoom = function (sc) {
       let z = origGetBaseZoom(sc);
       if (sc && sc.mode === 'wide-roam') z *= 1.42;
+      if (sc && sc.bgImage && sc.worldWidth && sc.worldHeight) {
+        const minCover = Math.max(this.viewWidth / sc.worldWidth, this.viewHeight / sc.worldHeight);
+        if (z < minCover) z = minCover;
+      }
       return Math.min(2.4, Math.max(0.55, z * (this.userZoom || 1.0)));
     };
 
@@ -185,8 +189,8 @@
       const sc = this.currentScene;
       if (sc && sc.mode === 'indoor-cinematic') {
         const boost = type === 'seri'
-          ? (sc.id === 'studio_d00' ? 1.22 : 1.12)
-          : (sc.id === 'studio_d00' ? 1.62 : 1.32);
+          ? (sc.id === 'studio_d00' ? 1.12 : 1.12)
+          : (sc.id === 'studio_d00' ? 1.45 : 1.32);
         ctx.save();
         ctx.translate(x, y); ctx.scale(boost, boost); ctx.translate(-x, -y);
         origDrawChar(ctx, x, y, facing, phase, type, color, label, cameoOutfit);

@@ -29,7 +29,7 @@ window.GAME_SCENES = {
     cameraZoom: 1.18,
     worldWidth: 1376,
     worldHeight: 768,
-    bgImage: 'assets/indoors/bg_studio_d00.webp',
+    bgImage: 'assets/indoors/bg_studio_d00.webp?v=2',
     lighting: 'cozy-night',
     architecture: {
       style: 'cozy-studio-indoor',

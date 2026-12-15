@@ -406,22 +406,30 @@
       game.openTownMapModal();
     });
 
-    // 2. HUD 배경음악 음소거/음량 슬라이더 연동
+    // 2. MENU 내부 사운드 설정 (배경음악 BGM 켜기/끄기+음량, 효과음 켜기/끄기 분리 연동)
     const muteBtn = document.getElementById('hud-bgm-mute');
     const volSlider = document.getElementById('hud-bgm-vol');
+    const sfxBtn = document.getElementById('hud-sfx-toggle');
     const bgm = window.gameBgm;
 
     function syncBgmUI() {
       if (!bgm) return;
-      const muted = bgm.isMuted || bgm.baseVolume <= 0 || (!bgm.isPlaying && bgm.currentTrack);
+      const muted = bgm.isMuted || bgm.baseVolume <= 0;
       if (muteBtn) {
-        if (muted) muteBtn.textContent = '🔇';
-        else if (bgm.baseVolume < 0.45) muteBtn.textContent = '🔉';
-        else muteBtn.textContent = '🔊';
+        muteBtn.textContent = muted ? '꺼짐' : '켜짐';
+        muteBtn.classList.toggle('on', !muted);
       }
       if (volSlider) {
         volSlider.value = String(Math.round((bgm.isMuted ? 0 : bgm.baseVolume) * 100));
       }
+    }
+
+    function syncSfxUI() {
+      if (!sfxBtn) return;
+      const tsType = document.getElementById('ts-opt-type');
+      const isOn = tsType ? tsType.classList.contains('on') : (localStorage.getItem('wjds_type_sound') !== '0');
+      sfxBtn.textContent = isOn ? '켜짐' : '꺼짐';
+      sfxBtn.classList.toggle('on', isOn);
     }
 
     if (muteBtn && bgm) {
@@ -437,6 +445,21 @@
         bgm.setVolume(Number(e.target.value) / 100);
         syncBgmUI();
       });
+    }
+    if (sfxBtn) {
+      sfxBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const tsType = document.getElementById('ts-opt-type');
+        if (tsType) {
+          tsType.click();
+          setTimeout(syncSfxUI, 80);
+        } else {
+          const next = !sfxBtn.classList.contains('on');
+          try { localStorage.setItem('wjds_type_sound', next ? '1' : '0'); } catch (err) {}
+          syncSfxUI();
+        }
+      });
+      setTimeout(syncSfxUI, 180);
     }
     if (bgm) {
       const prevOnChange = bgm.onChange;
