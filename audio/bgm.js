@@ -39,13 +39,20 @@ window.GAME_BGM_TRACKS = [
   }
 ];
 
+function safeStorageGet(key) {
+  try { return window.localStorage.getItem(key); } catch (e) { return null; }
+}
+function safeStorageSet(key, val) {
+  try { window.localStorage.setItem(key, val); } catch (e) {}
+}
+
 class BgmManager {
   constructor() {
     this.audio = new Audio();
     this.audio.loop = true;
-    const savedVol = parseFloat(localStorage.getItem('owner_debut_bgm_vol'));
+    const savedVol = parseFloat(safeStorageGet('owner_debut_bgm_vol'));
     this.baseVolume = Number.isFinite(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.42;
-    this.isMuted = localStorage.getItem('owner_debut_bgm_muted') === '1';
+    this.isMuted = safeStorageGet('owner_debut_bgm_muted') === '1';
     this.audio.volume = this.isMuted ? 0 : this.baseVolume;
     this.currentTrack = null;
     this.isPlaying = false;
@@ -94,13 +101,13 @@ class BgmManager {
   setVolume(val) {
     const v = Math.max(0, Math.min(1, Number(val)));
     this.baseVolume = v;
-    localStorage.setItem('owner_debut_bgm_vol', String(v));
+    safeStorageSet('owner_debut_bgm_vol', String(v));
     if (v > 0 && this.isMuted) {
       this.isMuted = false;
-      localStorage.setItem('owner_debut_bgm_muted', '0');
+      safeStorageSet('owner_debut_bgm_muted', '0');
     } else if (v === 0 && !this.isMuted) {
       this.isMuted = true;
-      localStorage.setItem('owner_debut_bgm_muted', '1');
+      safeStorageSet('owner_debut_bgm_muted', '1');
     }
     this.audio.volume = this.isMuted ? 0 : this.baseVolume;
     if (!this.isMuted && !this.isPlaying) {
@@ -123,7 +130,7 @@ class BgmManager {
     } else {
       if (this.isMuted) {
         this.isMuted = false;
-        localStorage.setItem('owner_debut_bgm_muted', '0');
+        safeStorageSet('owner_debut_bgm_muted', '0');
         this.audio.volume = this.baseVolume || 0.42;
       }
       this.audio.play().then(() => {
@@ -136,19 +143,19 @@ class BgmManager {
   toggleMute() {
     if (!this.currentTrack) {
       this.isMuted = false;
-      localStorage.setItem('owner_debut_bgm_muted', '0');
+      safeStorageSet('owner_debut_bgm_muted', '0');
       this.playTrack('main_blue');
       return;
     }
     this.isMuted = !this.isMuted;
-    localStorage.setItem('owner_debut_bgm_muted', this.isMuted ? '1' : '0');
+    safeStorageSet('owner_debut_bgm_muted', this.isMuted ? '1' : '0');
     if (this.isMuted) {
       this.audio.volume = 0;
       if (this.onChange) this.onChange(this.currentTrack, this.isPlaying, '배경음악 끔');
     } else {
       if (this.baseVolume <= 0) {
         this.baseVolume = 0.42;
-        localStorage.setItem('owner_debut_bgm_vol', '0.42');
+        safeStorageSet('owner_debut_bgm_vol', '0.42');
       }
       this.audio.volume = this.baseVolume;
       if (!this.isPlaying) {
