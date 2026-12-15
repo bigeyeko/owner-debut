@@ -166,8 +166,9 @@
       if (!this.dialogueState) p2El.classList.remove('show');
     };
 
-    if (window.GAME_SCENES && window.GAME_SCENES.studio_d00) {
-      delete window.GAME_SCENES.studio_d00.storyPose;
+    if (window.GAME_SCENES) {
+      if (window.GAME_SCENES.studio_d00) delete window.GAME_SCENES.studio_d00.storyPose;
+      if (window.GAME_SCENES.p_studio_1967) delete window.GAME_SCENES.p_studio_1967.storyPose;
     }
 
     // ── 3. 확대/축소(Zoom) 컨트롤 + 기본 카메라·실내 인물 비율 보정 ──

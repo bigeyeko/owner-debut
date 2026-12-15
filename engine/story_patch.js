@@ -406,8 +406,17 @@
       if (sc.id === 'p_studio_1967') {
         seriHold = f.p_outside ? null : { x: 1390, y: 640 };
         if (!f.p_woke) {
-          f.p_inWake = true;
-          wakeAnim = { t0: now() + 0.6 };
+          if (sc.storyPose) {
+            f.p_inWake = true;
+            wakeAnim = { t0: now() + 0.6 };
+          } else {
+            f.p_woke = true;
+            setTimeout(() => {
+              if (game.currentScene && game.currentScene.id === 'p_studio_1967' && !game.dialogueState) {
+                game.openDialogue('p3_wake');
+              }
+            }, 650);
+          }
         }
       }
       if (sc.arrive && !f[sc.arrive.flag]) {
