@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="styles_v2.css" />
+  <link rel="stylesheet" href="styles_v2.css?v=2" />
 </head>
 <body>
   <div id="game-container">
@@ -30,16 +30,14 @@
     </div>
 
     <!-- 타이틀 화면 (12-14 새 디자인: 라벤더 밤하늘 · 벚꽃 · 필 버튼) -->
-    <div id="title-screen">
+    <div id="title-screen" class="has-art">
       <div class="ts-sky" aria-hidden="true">
         <div class="ts-stars"></div>
         <div class="ts-moon"></div>
         <div class="ts-glow"></div>
       </div>
-      <div class="ts-art" aria-hidden="true"></div>
-      <div class="ts-cast" aria-hidden="true">
-        <img class="ts-heroine" src="assets/outfits/flowy_white_shirt_jeans@loose_long_wave.png" alt="" />
-        <img class="ts-seri" src="assets/seri_idle.png" alt="" />
+      <div class="ts-art" aria-hidden="true">
+        <img class="ts-art-img" src="assets/title_cover.jpg?v=2" alt="" />
       </div>
       <div class="ts-petals" aria-hidden="true"></div>
 
@@ -291,7 +289,7 @@
   <script src="audio/synth.js"></script>
   <script src="audio/bgm.js"></script>
   <script src="audio/turntable.js"></script>
-  <script src="engine/game.js"></script>
+  <script src="engine/game.js?v=3"></script>
   <script src="engine/cameo_car_patch.js"></script>
   <script src="engine/artists_patch.js"></script>
   <script src="engine/save_patch.js"></script>
@@ -300,11 +298,11 @@
   <script src="data/story_main.js"></script>
   <script src="data/story_chapters_3_10.js"></script>
   <script src="data/story_quests.js"></script>
-  <script src="engine/motion_patch.js"></script>
+  <script src="engine/motion_patch.js?v=3"></script>
   <script src="engine/codex_ui.js"></script>
   <script src="engine/polish.js"></script>
   <script src="engine/story_patch.js"></script>
   <script src="engine/title_v2.js"></script>
-  <script src="engine/visual_upgrade_patch.js"></script>
+  <script src="engine/visual_upgrade_patch.js?v=3"></script>
 </body>
 </html>

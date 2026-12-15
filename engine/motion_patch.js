@@ -425,10 +425,7 @@
       const pWrap = document.getElementById('portrait-frame');
       let src = null; let alt = '';
       if (line.portrait === 'heroine') {
-        if (!this.portraitHeroine) {
-          const im = outfitImgs(this).single;
-          if (im) { src = im.src; alt = this.playerName; }
-        }
+        // 주인공 대화창 초상화는 항상 햇살 프로필 사진(portrait_heroine.png) 유지
       } else if (line.portrait !== 'seri') {
         const im = (this._motionArtist && imgs['artist:' + this._motionArtist]) || talkerImage(this, this._motionTalker);
         if (im) { src = im.src; alt = line.speaker || ''; }

@@ -8,28 +8,37 @@
     // ── 1. CSS: 타이틀/로딩 화면 전면 일러스트 · 글씨 크기 확대 · 세계지도 · 줌 UI ──
     const style = document.createElement('style');
     style.textContent = `
-      /* 타이틀 화면: 0초부터 title_bg 전면 표시, 예전 누끼(.ts-cast) 완전 숨김 */
+      /* 타이틀 화면: 0초부터 title_cover 전면 표시, 예전 누끼(.ts-cast) 완전 숨김 */
       #title-screen .ts-cast,
       #title-screen .ts-moon,
       #title-screen .ts-stars { display: none !important; }
+      #title-screen .ts-sky { z-index: 0 !important; }
       #title-screen .ts-art {
-        background-image: url("assets/title_bg.webp"), url("assets/title_bg.png") !important;
+        z-index: 1 !important;
+        background-image: url("assets/title_cover.jpg?v=2") !important;
         background-size: cover !important; background-position: center !important;
         opacity: 1 !important;
       }
+      #title-screen .ts-art .ts-art-img {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: center; display: block;
+      }
       #title-screen .ts-art::after {
-        content: ''; position: absolute; inset: 0;
+        content: ''; position: absolute; inset: 0; z-index: 1;
         background: linear-gradient(90deg, rgba(28, 20, 56, 0) 44%, rgba(28, 20, 56, 0.36) 100%) !important;
       }
+      #title-screen .ts-petals { z-index: 2 !important; }
+      #title-screen .title-card.ts-panel { z-index: 3 !important; }
+      #title-screen .ts-corner { z-index: 4 !important; }
       /* 장면 전환 / 로딩 화면도 타이틀 노을빛 일러스트 톤으로 통일 */
       #fade-overlay {
         background: linear-gradient(180deg, rgba(28, 22, 54, 0.84), rgba(48, 34, 72, 0.90)),
-                    url("assets/title_bg.webp") center/cover no-repeat !important;
+                    url("assets/title_cover.jpg?v=2") center/cover no-repeat !important;
       }
 
       /* 글씨 크기 · 가독성 전반 상향 */
       .region-title { font-size: clamp(24px, 2.4vw, 32px) !important; }
-      .region-sub { font-size: 14.5px !important; }
+      #hud-loc-sub, #p2-cg-overlay .p2-cap, #story-cg-stage .cg-cap { display: none !important; }
       .quest-bar-text { font-size: 14px !important; }
       .dialogue-text { font-size: 19.5px !important; line-height: 1.72 !important; }
       .dialogue-speaker { font-size: 15.5px !important; padding: 6px 20px !important; }
@@ -173,8 +182,10 @@
     const origDrawChar = game.drawCharacterSprite.bind(game);
     game.drawCharacterSprite = function (ctx, x, y, facing, phase, type, color, label, cameoOutfit) {
       const sc = this.currentScene;
-      if (sc && sc.mode === 'indoor-cinematic' && type !== 'seri') {
-        const boost = sc.id === 'studio_d00' ? 1.24 : 1.14;
+      if (sc && sc.mode === 'indoor-cinematic') {
+        const boost = type === 'seri'
+          ? (sc.id === 'studio_d00' ? 1.22 : 1.12)
+          : (sc.id === 'studio_d00' ? 1.62 : 1.32);
         ctx.save();
         ctx.translate(x, y); ctx.scale(boost, boost); ctx.translate(-x, -y);
         origDrawChar(ctx, x, y, facing, phase, type, color, label, cameoOutfit);

@@ -449,8 +449,8 @@ class MusicWalkGame {
     document.getElementById('dialogue-text').textContent = text;
 
     const pWrap = document.getElementById('portrait-frame');
-    if (line.portrait === 'heroine' && this.portraitHeroine) {
-      pWrap.innerHTML = `<img src="${this.portraitHeroineSrc || 'assets/portrait_heroine.png'}" alt="${this.playerName}">`;
+    if (line.portrait === 'heroine') {
+      pWrap.innerHTML = `<img src="${this.portraitHeroineSrc || 'assets/portrait_heroine.png?v=2'}" alt="${this.playerName}">`;
     } else if (line.portrait === 'seri' && this.portraitSeri) {
       pWrap.innerHTML = `<img src="${this.portraitSeriSrc || 'assets/portrait_seri.png'}" alt="세리">`;
     } else if (line.portrait === 'seri') {
@@ -802,7 +802,8 @@ class MusicWalkGame {
     const viewW = this.viewWidth / this.camera.zoom;
     const viewH = this.viewHeight / this.camera.zoom;
     const desiredCamX = Math.max(0, Math.min(Math.max(0, sc.worldWidth - viewW), this.player.x - viewW / 2));
-    const desiredCamY = Math.max(0, Math.min(Math.max(0, sc.worldHeight - viewH), this.player.y - viewH / 2));
+    const focusY = this.player.y - 125;
+    const desiredCamY = Math.max(0, Math.min(Math.max(0, sc.worldHeight - viewH), focusY - viewH / 2));
     this.camera.x += (desiredCamX - this.camera.x) * Math.min(1, dt * 6.5);
     this.camera.y += (desiredCamY - this.camera.y) * Math.min(1, dt * 6.5);
 
