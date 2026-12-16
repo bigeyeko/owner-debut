@@ -10,7 +10,7 @@
 //  ⑤ 세리 조작 모드(P-2): WASD가 세리를 움직이고, 주인은 책상에 엎드린 그림
 //  ⑥ 추격전(P-5): 세리가 봉투를 물고 장면의 chase 지점을 차례로 달림
 //  ⑦ 장면별 인물 크기(spriteScale), 주인 특수 자세 그림(storyPose: 엎드려 잠·깨어나기 8칸)
-//  ⑧ 「산책」 소절 노트(🎼 버튼 · N 키), 세리 산책 일기 카드
+//  ⑧ 「안녕, 파랑」 소절 노트(🎼 버튼 · N 키), 세리 산책 일기 카드
 (function attachStoryPatch() {
   const ST = window.STORY;
   if (!ST) return;
@@ -101,7 +101,7 @@
       #story-cg-stage .cg-cap { margin-top: 8px; padding: 4px 14px; border-radius: 999px;
         background: rgba(18, 22, 38, 0.82); border: 1px solid rgba(255, 224, 158, 0.45);
         color: #ffe8b8; font: 600 12px/1.4 'Pretendard', sans-serif; letter-spacing: 0.02em; }
-      /* 「산책」 작업 노트 프로필 & 일러스트 앨범 */
+      /* 「안녕, 파랑」 작업 노트 프로필 & 일러스트 앨범 */
       #story-bars .profile-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
         padding: 12px 15px; border-radius: 18px; background: linear-gradient(135deg, #f5efff 0%, #fff2f7 100%);
         border: 1px solid #e3d7f6; }
@@ -249,7 +249,7 @@
     }
     lightboxEl.addEventListener('click', () => lightboxEl.classList.remove('open'));
 
-    // ── 「산책」 소절 노트 ──────────────────────────────────────────────
+    // ── 「안녕, 파랑」 소절 노트 ──────────────────────────────────────────────
     const barsEl = document.createElement('div');
     barsEl.id = 'story-bars';
     document.body.appendChild(barsEl);
@@ -269,7 +269,7 @@
         <div class="profile-row">
           <img class="profile-avatar" src="assets/cg_heroine_selfie.webp" alt="${game.playerName}" title="눌러서 크게 보기">
           <div>
-            <h3>🎼 ${game.playerName}의 「산책」 작업 노트</h3>
+            <h3>🎼 ${game.playerName}의 「안녕, 파랑」 작업 노트</h3>
             <div class="sub" style="margin-bottom:0">마을마다 한 소절씩. 열한 소절이 모이면 한 곡이 돼요. (${barsCount()}/${ST.bars.length})</div>
           </div>
         </div>
@@ -294,7 +294,7 @@
       const b = document.createElement('button');
       b.id = 'btn-bars';
       b.className = 'rpg-medal-btn';
-      b.title = '「산책」 작업 노트 (N)';
+      b.title = '「안녕, 파랑」 작업 노트 (N)';
       b.innerHTML = '<span style="font-size:20px;line-height:1">🎼</span>';
       b.addEventListener('click', () => game.openBarsNote());
       medalRow.insertBefore(b, document.getElementById('btn-menu-toggle'));
@@ -633,7 +633,7 @@
       if (typeof line.onShow === 'string' && line.onShow.startsWith('sound:')) setTimeout(() => game.playStorySound(line.onShow.slice(6)), 250);
       if (typeof line.onShow === 'string' && line.onShow.startsWith('barGained:')) {
         const b = ST.bars.find((x) => x.id === line.onShow.slice(10));
-        if (b) setTimeout(() => game.showToast(`🎼 「산책」에 소절이 생겼어요 — ${b.chapter} · ${b.name} (${barsCount()}/${ST.bars.length}) · N으로 보기`), 400);
+        if (b) setTimeout(() => game.showToast(`🎼 「안녕, 파랑」에 소절이 생겼어요 — ${b.chapter} · ${b.name} (${barsCount()}/${ST.bars.length}) · N으로 보기`), 400);
       }
       if (typeof line.onShow === 'string' && line.onShow.startsWith('toast:')) {
         setTimeout(() => game.showToast(line.onShow.slice(6)), 350);

@@ -8,14 +8,14 @@
 //  - ✎ = 게임 창작 장면·대사. 12-14 다현 결정: 실존 인물은 인사·감탄·짧은 부탁 같은 일상적인 한두 마디만
 //    ✎ 창작으로 말해요. 음악관·명언처럼 들리는 말은 지어내지 않아요(배움은 몸짓·연주·주인 혼잣말로).
 //  - 세리는 말하지 않아요. 행동 지문 · 기호 · 짧은 의성어만.
-//  - 「산책」 네 마디 선율과 허밍 세 가지는 임시 소리예요. 다현님 곡으로 바꾸면 STORY.sounds 만 고치면 돼요.
+//  - 「안녕, 파랑」 네 마디 선율과 허밍 세 가지는 임시 소리예요. 다현님 곡으로 바꾸면 STORY.sounds 만 고치면 돼요.
 
 (function registerStoryMain() {
   const S = window.GAME_SCENES;
   const D = window.GAME_DIALOGUES || (window.GAME_DIALOGUES = {});
   if (!S) return;
 
-  // ── 0. 「산책」 소절 노트: 11칸 (프롤로그 1 + 마을 10) ─────────────────────
+  // ── 0. 「안녕, 파랑」 소절 노트: 11칸 (프롤로그 1 + 마을 10) ─────────────────────
   //    소절을 얻으면 flags['bar_<칸 id>'] = 고른 색 이름 (저장 파일에 그대로 남음)
   const BARS = [
     { id: 'p0', chapter: '프롤로그', name: '남의 가사 위 첫 멜로디' },
@@ -139,12 +139,12 @@
     // P-1 작업실, 밤 11시 40분
     p1_intro: [
       { speaker: '{player}', portrait: 'heroine', text: '(밤 11시 40분. 노트북에 파일 하나가 열려 있다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '「산책_최종_진짜최종_v7」… 오늘은 끝낼 수 있을까.' },
+      { speaker: '{player}', portrait: 'heroine', text: '「안녕, 파랑_최종_진짜최종_v7」… 오늘은 끝낼 수 있을까.' },
       { speaker: '세리', portrait: 'seri', text: '(방석에서 고개를 든다. 현관을 한 번, 주인을 한 번. 산책 시간이 한참 지났다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '조금만 기다려, 세리야. 이것만 보고.' }
     ],
     p1_laptop: [
-      { speaker: '{player}', portrait: 'heroine', text: '(「산책_최종_진짜최종_v7」. 열까, 말까.)', choices: [{ label: '파일 열기', next: 'p1_open' }, { label: '그냥 닫아 두기', next: 'p1_close' }] }
+      { speaker: '{player}', portrait: 'heroine', text: '(「안녕, 파랑_최종_진짜최종_v7」. 열까, 말까.)', choices: [{ label: '파일 열기', next: 'p1_open' }, { label: '그냥 닫아 두기', next: 'p1_close' }] }
     ],
     p1_close: [
       { speaker: '{player}', portrait: 'heroine', text: '(닫았다. …그래도 자꾸 눈이 간다.)' }
@@ -157,7 +157,7 @@
     p1_sleep: [
       { speaker: '{player}', portrait: 'heroine', text: '(닫았다가, 다시 열었다가, 또 닫는다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '…딱 오 분만 눈 붙이자.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(노트북 옆에 엎드린 주인이 금세 새근새근 잠든다.)', setFlag: 'p_asleep', addNote: '프롤로그: 「산책」 네 마디만 남은 밤, 주인이 책상에 엎드려 잠들었다.' }
+      { speaker: '{player}', portrait: 'heroine', text: '(노트북 옆에 엎드린 주인이 금세 새근새근 잠든다.)', setFlag: 'p_asleep', addNote: '프롤로그: 「안녕, 파랑」 네 마디만 남은 밤, 주인이 책상에 엎드려 잠들었다.' }
     ],
 
     // P-2 세리 차례 (세리 조작)
@@ -186,9 +186,9 @@
     p2_keyboard: [
       { speaker: '세리', portrait: 'seri', text: '(마지막 방법. 책상 위로 폴짝—!)' },
       { speaker: '세리', portrait: 'seri', text: '(앞발이 건반을 밟고 미끄러지다… 노트북 재생 버튼을 꾹.)', onShow: 'playSanchaek4' },
-      { speaker: '{player}', portrait: 'heroine', text: '(「산책」 네 마디가 흘러나온다. 그리고… 뚝. 그 뒤는 아무 소리도 없다.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(「안녕, 파랑」 네 마디가 흘러나온다. 그리고… 뚝. 그 뒤는 아무 소리도 없다.)' },
       { speaker: '세리', portrait: 'seri', text: '(고개를 갸웃. 노래가 끝나지 않았다.)' },
-      { speaker: '세리', portrait: 'seri', text: '(그때 노트북 화면이 반짝— 방 안이 하얗게 번진다.)', onShow: 'playSeriPortalChime', setFlag: 'p_played', addNote: '프롤로그: 세리가 노트북 재생 버튼을 눌렀다. 「산책」 네 마디가 끊긴 자리에서 화면이 빛났다.' }
+      { speaker: '세리', portrait: 'seri', text: '(그때 노트북 화면이 반짝— 방 안이 하얗게 번진다.)', onShow: 'playSeriPortalChime', setFlag: 'p_played', addNote: '프롤로그: 세리가 노트북 재생 버튼을 눌렀다. 「안녕, 파랑」 네 마디가 끊긴 자리에서 화면이 빛났다.' }
     ],
 
     // P-3 깨어남
@@ -251,7 +251,7 @@
     p6_hum: [
       { speaker: R, portrait: 'npc', text: '(허밍이 피아노에 겹친다. 청년이 고개를 끄덕이며 그 음을 받아 다음 마디를 이어 친다.)' },
       { speaker: R, portrait: 'npc', text: '어, 그거 좋은데요? 한 번 더요!' },
-      { speaker: '{player}', portrait: 'heroine', text: '(가사는 남이 쓰고, 멜로디는 둘이 붙이고. 혼자 다 잘하지 않아도… 되는구나.)', onShow: 'barGained:p0', setFlag: 'p_jammed', addNote: '「산책」 소절 0: 남이 쓴 가사 위에 둘이 붙인 첫 멜로디 한 마디 (✎ 1967 런던 작은 홀).' },
+      { speaker: '{player}', portrait: 'heroine', text: '(가사는 남이 쓰고, 멜로디는 둘이 붙이고. 혼자 다 잘하지 않아도… 되는구나.)', onShow: 'barGained:p0', setFlag: 'p_jammed', addNote: '「안녕, 파랑」 소절 0: 남이 쓴 가사 위에 둘이 붙인 첫 멜로디 한 마디 (✎ 1967 런던 작은 홀).' },
       { speaker: R, portrait: 'npc', text: '(청년이 가방을 뒤적이더니 낡은 78회전 레코드 한 장을 꺼내 건넨다. 베시 스미스 & 루이 암스트롱, "St. Louis Blues".)' },
       { speaker: R, portrait: 'npc', text: '사실 저도 원래 블루스 밴드에서 피아노 치며 시작했거든요. 곡이 안 풀리거나 오디션 떨어질 때마다, 대중음악의 맨 처음 뿌리인 이 1920년대 블루스 판을 꺼내 들어요.' },
       { speaker: R, portrait: 'npc', text: '요즘 런던 밴드들도 결국 다 이 뿌리에서 갈라져 나왔으니까요. 오늘 덕분에 다시 해 볼 용기가 났어요. 이 레코드, 당신한테 드릴게요. 막힐 때 처음 뿌리부터 들어 봐요.' },
@@ -414,7 +414,7 @@
       { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '(노래와 대답 사이의 쉼표에서 베시가 눈을 감고 천천히 고개를 끄덕인다.)' },
       { speaker: BESSIE, portrait: 'npc', text: '그래, 바로 그 맛이지! 1925년에 루이 암스트롱 코넷이랑 녹음했을 때도 딱 이 호흡이었어.' },
       { speaker: '세리', portrait: 'seri', text: '(쉼표마다 꼬리로 바닥을 한 번씩 탁. 박자를 아는 모양이다. 🐾)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(「산책」 노트를 펴고, 쉼표가 살아 있는 블루스 한 마디를 적는다.)', onShow: 'barGained:c1', addNote: '「산책」 소절 1: 쉼표 있는 블루스 한 마디 (1장 · 베시 스미스와 합주).' },
+      { speaker: '{player}', portrait: 'heroine', text: '(「안녕, 파랑」 노트를 펴고, 쉼표가 살아 있는 블루스 한 마디를 적는다.)', onShow: 'barGained:c1', addNote: '「안녕, 파랑」 소절 1: 쉼표 있는 블루스 한 마디 (1장 · 베시 스미스와 합주).' },
       { speaker: BESSIE, portrait: 'npc', text: '참, 이 마을에 왔으면 작은 교회의 로제타랑 클럽 무대 뒤 빅 마마 얘기도 꼭 들어 보고 가! 블루스·가스펠·R&B 셋이 만나야 요즘 대중음악 뿌리가 완성되거든.', onShow: 'studyUnlocked:study_c1_blues_call_response' }
     ],
     c1_bessie_after: [
@@ -661,7 +661,7 @@
     // 2-5 엘링턴 악단 2단계: 두 악기군 나누기 합주 + 처음 적는 내 이름
     c2_ell_2: [
       { speaker: STRAY, portrait: 'npc', recordId: 'take_the_a_train', text: '한 사람이 흥얼거린 한 줄 멜로디도, 쨍한 금관(트럼펫)이랑 부드러운 색소폰 둘로 나눠 주고받으면 완전히 입체적으로 들려요.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(내 「산책」 멜로디 한 줄을 두 악기군으로 나눈다. 앞 구절은 누구에게 맡길까?)', munan: true, choices: [
+      { speaker: '{player}', portrait: 'heroine', text: '(내 「안녕, 파랑」 멜로디 한 줄을 두 악기군으로 나눈다. 앞 구절은 누구에게 맡길까?)', munan: true, choices: [
         { label: '앞 구절은 금관(트럼펫)이 또렷하게 열기', next: 'c2_jam_done', setFlag: 'bar_c2=앞은 금관, 뒤는 색소폰', sound: 'c2_brass_first' },
         { label: '앞 구절은 색소폰이 부드럽게 열기', next: 'c2_jam_done', setFlag: 'bar_c2=앞은 색소폰, 뒤는 금관', sound: 'c2_sax_first' }
       ] }
@@ -670,7 +670,7 @@
       { speaker: '{player}', portrait: 'heroine', recordId: 'take_the_a_train', text: '(한 줄이 두 악기군 사이를 오가니 작은 멜로디가 단숨에 거대한 극장처럼 넓어졌다!)' },
       { speaker: STRAY, portrait: 'npc', text: '(편곡자가 악보 맨 위 작곡자 칸을 비워 두고 펜을 건넨다.) 여기, 쓴 사람 이름이요. 릴이 그랬죠— 자기 이름은 꼭 적어야 한다고.' },
       { speaker: '{player}', portrait: 'heroine', text: '(펜을 쥔 채 한참 멈춘다. 이름을 적을 만한 곡일까…)', munan: true },
-      { speaker: '{player}', portrait: 'heroine', text: '(…작곡: {player}. 처음으로, 내 이름을 또박또박 적었다.)', onShow: 'barGained:c2', setFlag: 'c2_named', addNote: '「산책」 소절 2: 두 악기군이 나눠 부르는 멜로디 마디. 악보에 처음으로 내 이름을 적었다.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(…작곡: {player}. 처음으로, 내 이름을 또박또박 적었다.)', onShow: 'barGained:c2', setFlag: 'c2_named', addNote: '「안녕, 파랑」 소절 2: 두 악기군이 나눠 부르는 멜로디 마디. 악보에 처음으로 내 이름을 적었다.' },
       { speaker: DUKE, portrait: 'npc', text: '아주 멋진 서명이에요! 떠나기 전에 아래쪽 항구 리스닝 바에도 꼭 들러 봐요. 재즈 보컬의 두 전설— 빌리 홀리데이와 엘라 피츠제럴드 음반이 있거든요.', onShow: 'studyUnlocked:study_c2_swing_bigband' }
     ],
     c2_ell_after: [

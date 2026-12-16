@@ -370,7 +370,7 @@
     if (id === 'roots_d01' || id === 'c1_recording_tent' || id === 'c1_small_church' || id === 'c1_club_backstage') {
       if (!f.c1_bessie_step1) return '천막 녹음실로 들어가 베시 스미스에게 블루스가 왜 태어났는지 들어 보세요.';
       if (!f.c1_bessie1) return '베시 스미스와 한 번 더 대화해 블루스의 주고받기(콜 앤 리스폰스)를 배워 보세요.';
-      if (!f.bar_c1) return '베시 스미스와 함께 합주해 「산책」 첫 번째 소절을 완성해 보세요.';
+      if (!f.bar_c1) return '베시 스미스와 함께 합주해 「안녕, 파랑」 첫 번째 소절을 완성해 보세요.';
       if (!f.c1_ros_done) return '작은 교회의 시스터 로제타 사프를 만나 가스펠과 일렉트릭 기타 이야기를 들어 보세요.';
       if (!f.c1_bigmama1) return '클럽 뒤편의 빅 마마 손턴을 만나 R&B와 로큰롤의 뿌리 이야기를 들어 보세요.';
       return '1장 완결! 해방된 동쪽 기차역(🚂)에서 기차를 타고 2장 「푸른 항구」로 떠나 보세요.';
@@ -446,7 +446,7 @@
     let text = String(raw || '').trim();
     let tag = '여정';
     let cls = '';
-    if (text.includes('「산책」 소절')) { tag = '🎵 소절'; cls = 'bar'; }
+    if (text.includes('「안녕, 파랑」 소절')) { tag = '🎵 소절'; cls = 'bar'; }
     else if (text.startsWith('[세리 일기]')) { tag = '🐾 세리 일기'; cls = 'diary'; text = text.replace(/^\[세리 일기\]\s*/, ''); }
     else if (text.startsWith('[숨은 만남')) { tag = '🚗 숨은 만남'; cls = 'cameo'; text = text.replace(/^\[숨은 만남[^\]]*\]\s*/, ''); }
     else if (text.startsWith('[단서]')) { tag = '🔍 단서'; text = text.replace(/^\[단서\]\s*/, ''); }
@@ -1549,7 +1549,7 @@
       avatarBtn.type = 'button';
       avatarBtn.id = 'mobile-profile-pill';
       avatarBtn.className = 'mobile-profile-avatar-btn';
-      avatarBtn.title = '내 프로필 · 「산책」 작업 노트';
+      avatarBtn.title = '내 프로필 · 「안녕, 파랑」 작업 노트';
       avatarBtn.innerHTML = '<img src="assets/cg_heroine_selfie.webp" alt="프로필" />';
       avatarBtn.addEventListener('click', (e) => {
         e.stopPropagation();

@@ -2,7 +2,7 @@
 // (2026-12-15 Gemini 전면 보강 납품본 — GEMINI_요청서_3-10장.md + 다현 확정 결정 3가지 반영)
 //
 // 반영된 다현 확정 결정:
-//  1) 「산책」 멜로디 작곡 (F Major / 88 BPM · 4마디 끊김 버전 + 8마디 완성 버전 + 허밍 3종)
+//  1) 「안녕, 파랑」 멜로디 작곡 (F Major / 88 BPM · 4마디 끊김 버전 + 8마디 완성 버전 + 허밍 3종)
 //  2) 1장 베시·빅 마마 말투 차별화 (별도 가이드 파일 GEMINI_납품_산책_멜로디_및_가이드.md 참고)
 //  3) 3장 소니 롤린스 장면 통합 (결정 C: 다리 위 새 흐름 + 합주실 직접 연주 선택 통합, 중복 제거)
 //
@@ -40,7 +40,7 @@
     });
   }
 
-  // ── 「산책」 오리지널 멜로디 (F Major, 88 BPM) + 허밍 3종 + 3~10장 선택음 ──
+  // ── 「안녕, 파랑」 오리지널 멜로디 (F Major, 88 BPM) + 허밍 3종 + 3~10장 선택음 ──
   // [midi, beats], 0 = rest. F4=65, G4=67, A4=69, Bb4=70, C5=72, D5=74, E5=76, F5=77
   Object.assign(ST.sounds, {
     // 프롤로그용 4마디(마지막 마디에서 '뚝' 끊김 — cut: true)
@@ -128,7 +128,7 @@
     },
     c10: {
       title: '세리의 산책 일기 · 10장',
-      text: '「산책」이 이제 뚝 끊기지 않는다.\n마지막 쉼표에서 주인 손등을 한 번 할짝 핥았다.\n집 냄새가 난다. 주인아, 이제 진짜 무대로 가자.'
+      text: '「안녕, 파랑」이 이제 뚝 끊기지 않는다.\n마지막 쉼표에서 주인 손등을 한 번 할짝 핥았다.\n집 냄새가 난다. 주인아, 이제 진짜 무대로 가자.'
     },
     d13: {
       title: '세리의 산책 일기 · 현실',
@@ -229,7 +229,7 @@
         { speaker: MILES, portrait: 'npc', recordId: 'so_what', text: '그래서 오늘 녹음에선 복잡한 코드 진행을 다 걷어냈어. 곡 전체에 딱 두 가지 분위기(음계)만 길게 깔아 두고, 연주자들한테도 녹음 당일에야 스케치만 나눠 줬지.' },
         { speaker: EVANS, portrait: 'npc', recordId: 'so_what', text: '(따뜻하고 맑은 두 화음이 툭, 툭 떨어지고 긴 여백이 열린다.) 이렇게 한 가지 음계 위에 오래 머물며 자유롭게 그리는 방식을 ‘모달 재즈’라고 불러요. 복잡함을 덜어내니 오히려 누구나 편안하게 빠져들죠.' },
         { speaker: MILES, portrait: 'npc', text: '악보 보지 마. 방금 빌이 깔아 준 두 화음 뒤에, 네 음만 솔직하게 대답해 봐.' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'so_what', text: '(역사상 가장 많이 팔린 재즈 앨범 《Kind of Blue》의 비밀이 바로 ‘복잡함을 비워 낸 여백’이었구나! 내 「산책」의 첫 즉흥, 어느 방향으로 대답할까?)', munan: true, choices: [
+        { speaker: '{player}', portrait: 'heroine', recordId: 'so_what', text: '(역사상 가장 많이 팔린 재즈 앨범 《Kind of Blue》의 비밀이 바로 ‘복잡함을 비워 낸 여백’이었구나! 내 「안녕, 파랑」의 첫 즉흥, 어느 방향으로 대답할까?)', munan: true, choices: [
           { label: '위로 한 걸음 올라가는 대답', next: 'c3_jam_done', setFlag: 'bar_c3=위로 올라가는 첫 즉흥', sound: 'c3_motive_up' },
           { label: '아래로 차분히 내려오는 대답', next: 'c3_jam_done', setFlag: 'bar_c3=아래로 내려오는 첫 즉흥', sound: 'c3_motive_down' }
         ] }
@@ -238,7 +238,7 @@
         { speaker: EVANS, portrait: 'npc', text: '(피아노가 방금 친 마지막 음을 살짝 받아 두 화음으로 부드럽게 감싼다.) 좋네요. 지금 그 음.' },
         { speaker: MILES, portrait: 'npc', text: '(트럼펫을 다시 들며 짧게 고개를 까딱한다.) 됐어. 그대로 가져가.' },
         { speaker: '세리', portrait: 'seri', text: '(꼬리를 좌우로 두 번 흔들더니 주인 무릎에 코를 톡 댄다. ♪)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'so_what', text: '(미리 다 적어 두지 않아도 괜찮구나. 방금 들은 음에 귀 기울여 대답하는 순간, 그게 곧 내 마디가 된다.)', onShow: 'barGained:c3', setFlag: 'c3_doorOpen', addNote: '「산책」 소절 3: 1959년 《Kind of Blue》 〈So What〉 세션에서 모달 재즈의 여백 위에 얹어 본 첫 즉흥 마디.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'so_what', text: '(미리 다 적어 두지 않아도 괜찮구나. 방금 들은 음에 귀 기울여 대답하는 순간, 그게 곧 내 마디가 된다.)', onShow: 'barGained:c3', setFlag: 'c3_doorOpen', addNote: '「안녕, 파랑」 소절 3: 1959년 《Kind of Blue》 〈So What〉 세션에서 모달 재즈의 여백 위에 얹어 본 첫 즉흥 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 3장 모던 재즈 이야기가 정리됐어! 이제 재즈의 깊은 즉흥을 품고, 1960년대 미국 전역의 라디오와 음반 시장을 뒤흔든 디트로이트·멤피스 소울의 도시로 가 볼 차례야.)', onShow: 'studyUnlocked:study_c3_modal_miles' },
         { speaker: '{player}', portrait: 'heroine', text: '(아까 잠겨 있던 남쪽 뉴욕 장거리 버스 정류장의 빗장이 풀렸어! 거리로 나가 버스를 타고 4장 「레코드 시장」으로 출발하자.)', onShow: 'toast:🔓 뉴욕 장거리 버스 정류장이 해방되었어요! (🚌 4장 · 레코드 시장행)' }
       ],
@@ -376,7 +376,7 @@
       c4_marvin_jam: [
         { speaker: '{player}', portrait: 'heroine', text: '마빈 씨! 오티스 씨는 두 목소리가 서로 안아 주는 느낌이면 무조건 남기래요. 스티비 씨도 창작 자유랑 편곡 비결을 알려 주셨어요!' },
         { speaker: MARVIN, portrait: 'npc', recordId: 'whats_going_on', text: '(환하게 웃으며 마이크 스탠드 높이를 살짝 낮춰 준다.) 고마워요. 답례로 테이프 남은 칸, 당신 곡에 써 볼래요?' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'whats_going_on', text: '(〈What\'s Going On〉의 따뜻한 합창처럼, 「산책」에도 사람들이 다 같이 따라 부를 후렴 한 줄을 얹어 보자!)', munan: true, choices: [
+        { speaker: '{player}', portrait: 'heroine', recordId: 'whats_going_on', text: '(〈What\'s Going On〉의 따뜻한 합창처럼, 「안녕, 파랑」에도 사람들이 다 같이 따라 부를 후렴 한 줄을 얹어 보자!)', munan: true, choices: [
           { label: '부르고 바로 받아 주는 주고받는 후렴', next: 'c4_jam_done', setFlag: 'bar_c4=주고받는 후렴', sound: 'c4_hook_call' },
           { label: '한 옥타브 가까이 시원하게 열리는 후렴', next: 'c4_jam_done', setFlag: 'bar_c4=위로 열리는 후렴', sound: 'c4_hook_lift' }
         ] }
@@ -384,7 +384,7 @@
       c4_jam_done: [
         { speaker: MARVIN, portrait: 'npc', text: '(헤드폰 한쪽을 살짝 떼며 고개를 끄덕인다. 부스 밖 상인 몇 명도 방금 멜로디를 작게 흥얼거린다.) 좋아요. 그 줄, 귀에 딱 남네요.' },
         { speaker: '세리', portrait: 'seri', text: '(사람들이 따라 부르자 자기도 한 번 작게 컹! 해 보지만 아무도 안 따라 한다. 🐾)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'whats_going_on', text: '(혼자 방에서 끝나는 노래가 아니라, 옆 사람도 한 줄쯤 얹을 수 있는 자리가 생겼다.)', onShow: 'barGained:c4', setFlag: 'c4_doorOpen', addNote: '「산책」 소절 4: 마빈 게이의 1971년 〈What\'s Going On〉 더블 보컬 현장에서 만든 함께 부르는 후렴 마디.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'whats_going_on', text: '(혼자 방에서 끝나는 노래가 아니라, 옆 사람도 한 줄쯤 얹을 수 있는 자리가 생겼다.)', onShow: 'barGained:c4', setFlag: 'c4_doorOpen', addNote: '「안녕, 파랑」 소절 4: 마빈 게이의 1971년 〈What\'s Going On〉 더블 보컬 현장에서 만든 함께 부르는 후렴 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 4장 소울·모타운·스택스·스티비 원더 이야기가 다 모였어! 거대한 음반사 공장을 넘어 “내 이야기를 내 말로 쓰고 부른다”는 흐름— 이제 그 솔직한 가사가 태어난 포크와 싱어송라이터의 언덕으로 갈 차례야.)', onShow: 'studyUnlocked:study_c4_soul_marvin' },
         { speaker: '{player}', portrait: 'heroine', text: '(철커덕— 남쪽 교외 완행 기차역 개찰구가 열렸어! 완행 열차를 타고 5장 「바람언덕」으로 출발하자.)', onShow: 'toast:🔓 교외 완행 기차역이 해방되었어요! (🚂 5장 · 바람언덕행)' }
       ],
@@ -508,7 +508,7 @@
       c5_carole_jam: [
         { speaker: CAROLE, portrait: 'npc', recordId: 'its_too_late', text: '돌아왔네요! 우디랑 조니 얘기 들으니까 한 줄 떠올랐어요?' },
         { speaker: '{player}', portrait: 'heroine', text: '네! 멋지게 꾸미지 않고, 내가 매일 보는 풍경과 정말 전하고 싶은 말로 적어 보려고요.' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'its_too_late', text: '(「산책」에 처음 넣을 내 가사 한 줄. 어떤 문장으로 시작할까?)', munan: true, choices: [
+        { speaker: '{player}', portrait: 'heroine', recordId: 'its_too_late', text: '(「안녕, 파랑」에 처음 넣을 내 가사 한 줄. 어떤 문장으로 시작할까?)', munan: true, choices: [
           { label: '「찾아와줘서 고마워」 (세리와 내게 건네는 말)', next: 'c5_jam_done', setFlag: 'bar_c5=찾아와줘서 고마워', sound: 'c5_lyric_thanks' },
           { label: '「현관 앞 빨간 리드줄과 발소리」 (매일 보던 풍경)', next: 'c5_jam_done', setFlag: 'bar_c5=빨간 리드줄과 발소리', sound: 'c5_lyric_plain' },
           { label: '「밤 11시 40분, 식어 가는 스탠드 불빛」 (작업실의 밤)', next: 'c5_jam_done', setFlag: 'bar_c5=밤 11시 40분의 불빛', sound: 'c5_lyric_warm' }
@@ -517,7 +517,7 @@
       c5_jam_done: [
         { speaker: CAROLE, portrait: 'npc', text: '(노트 위 한 줄을 같이 보며 따뜻하게 웃더니, 피아노로 부드럽게 코드를 얹어 준다.) 그거면 충분해요. 진짜로 본 거잖아요.' },
         { speaker: '세리', portrait: 'seri', text: '(자기 이야기가 들어간 줄 알았는지 귀를 쫑긋 세우고 빙글 한 바퀴 돈다! 🐾)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'its_too_late', text: '(거창한 말보다 내가 매일 보는 작은 풍경 하나, 고맙다는 솔직한 말 한 줄이 노래를 움직인다.)', onShow: 'barGained:c5', setFlag: 'c5_doorOpen', addNote: '「산책」 소절 5: 캐럴 킹의 《Tapestry》 피아노 옆에서 처음으로 직접 적은 내 가사 한 줄.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'its_too_late', text: '(거창한 말보다 내가 매일 보는 작은 풍경 하나, 고맙다는 솔직한 말 한 줄이 노래를 움직인다.)', onShow: 'barGained:c5', setFlag: 'c5_doorOpen', addNote: '「안녕, 파랑」 소절 5: 캐럴 킹의 《Tapestry》 피아노 옆에서 처음으로 직접 적은 내 가사 한 줄.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 5장 포크·싱어송라이터 이야기가 정리됐어! 통기타와 피아노에 내 가사까지 얹었으니, 이제는 대서양을 건너 전깃불과 앰프가 터지는 1967년 런던 록 무대에 직접 올라가 볼 차례야!)', onShow: 'studyUnlocked:study_c5_singer_songwriter' },
         { speaker: '{player}', portrait: 'heroine', text: '(딩동— 남쪽 대서양 횡단 공항 탑승구의 불빛이 켜지며 문이 해방됐어! 비행기를 타고 6장 「전깃불거리 (1967 런던)」로 출발하자.)', onShow: 'toast:🔓 대서양 횡단 공항 탑승구가 해방되었어요! (✈️ 6장 · 1967 런던행)' }
       ],
@@ -587,7 +587,7 @@
       // ① 도착 (5줄)
       c6_arrive: [
         { speaker: '{player}', portrait: 'heroine', text: '(진공관 앰프가 뜨겁게 데워지는 냄새. 비 젖은 런던 골목 아래 지하 공연장에서 거친 일렉트릭 기타 소리가 올라온다.)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(5장까지 모은 소절들… 오늘은 처음으로 관객 앞에서 「산책」을 쳐 보고 싶다. 오픈 마이크 명단에 내 이름도 적혀 있어.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(5장까지 모은 소절들… 오늘은 처음으로 관객 앞에서 「안녕, 파랑」을 쳐 보고 싶다. 오픈 마이크 명단에 내 이름도 적혀 있어.)' },
         { speaker: '세리', portrait: 'seri', text: '(소리가 커서인지 귀를 살짝 뒤로 눕힌 채, 평소보다 차분하게 주인 발걸음에 맞춰 걷는다.)' },
         { speaker: '{player}', portrait: 'heroine', text: '괜찮아, 세리야. 나도 조금 떨리긴 한데… 해 볼 수 있을 거야.' },
         { speaker: '{player}', portrait: 'heroine', text: '(먼저 아래쪽 지하 공연장 무대로 가 보자. 지미 헨드릭스 순서 다음이 내 차례야.)' }
@@ -666,7 +666,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(중간에 살짝 흔들렸다. 그래도 손을 떼지 않았다. 마지막 화음이 울리고, 객석에서 따뜻한 박수가 터진다!)' },
         { speaker: HENDRIX, portrait: 'npc', text: '(피크를 손가락 사이로 돌리며 환하게 웃는다.) 거 봐, 끝까지 갔잖아. 멋졌어요.' },
         { speaker: '세리', portrait: 'seri', text: '(그제야 깡총 뛰어올라 주인 손등에 코를 톡— 톡— 대고 꼬리를 세차게 흔든다! ♪)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'purple_haze', text: '(안 틀리려고 움츠리는 것보다, 흔들려도 끝까지 밀고 가는 마디가 훨씬 크구나. 손이 다시 따뜻해졌어.)', onShow: 'barGained:c6', setFlag: 'c6_doorOpen', addNote: '「산책」 소절 6: 지미 헨드릭스(〈Purple Haze〉)의 앰프 옆 무대에서 실패를 딛고 끝까지 쳐 낸 마디.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'purple_haze', text: '(안 틀리려고 움츠리는 것보다, 흔들려도 끝까지 밀고 가는 마디가 훨씬 크구나. 손이 다시 따뜻해졌어.)', onShow: 'barGained:c6', setFlag: 'c6_doorOpen', addNote: '「안녕, 파랑」 소절 6: 지미 헨드릭스(〈Purple Haze〉)의 앰프 옆 무대에서 실패를 딛고 끝까지 쳐 낸 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 6장 록·비틀스·지미 헨드릭스 이야기가 정리됐어! 고마워, 세리야. 록의 뜨거운 폭풍을 끝까지 버텨 냈으니, 이제는 런던 항구에서 배를 타고 자메이카와 서아프리카의 리듬이 모이는 바다 건너 교역항으로 가 볼 차례야.)', onShow: 'studyUnlocked:study_c6_rock_hendrix' },
         { speaker: '{player}', portrait: 'heroine', text: '(뱃고동 소리와 함께 닫혀 있던 런던 항구 여객선 부두가 해방됐어! 여객선을 타고 7장 「리듬 교역항」으로 떠나자.)', onShow: 'toast:🔓 런던 항구 여객선 부두가 해방되었어요! (⛴️ 7장 · 리듬 교역항행)' }
       ],
@@ -733,7 +733,7 @@
       c7_arrive: [
         { speaker: '{player}', portrait: 'heroine', text: '(뜨거운 햇살과 묵직한 저음이 항구 바닥까지 둥둥 울린다. 1960~70년대 자메이카 킹스턴과 서아프리카 나이지리아! 미국·영국 밖에서 태어나 전 세계 팝과 힙합, 일렉트로닉의 뿌리가 된 리듬의 항구다.)' },
         { speaker: '세리', portrait: 'seri', text: '(대형 스피커 앞 나무 바닥이 진동하자 발바닥이 간지러운지 앞발을 번갈아 톡톡 든다! 🐾)' },
-        { speaker: '{player}', portrait: 'heroine', text: '하하, 바닥이 울려서 신기하지? 근데 「산책」 악보를 보니까 6장에서 끝까지 밀어붙인 뒤로 소리가 너무 빽빽해졌어. 숨통이 좀 막힌 느낌이야.' },
+        { speaker: '{player}', portrait: 'heroine', text: '하하, 바닥이 울려서 신기하지? 근데 「안녕, 파랑」 악보를 보니까 6장에서 끝까지 밀어붙인 뒤로 소리가 너무 빽빽해졌어. 숨통이 좀 막힌 느낌이야.' },
         { speaker: '{player}', portrait: 'heroine', text: '(어, 오른쪽 믹싱 데크 쪽에선 오히려 소리를 툭툭 비우고 있네? 세리가 그쪽으로 걷는다. 킹 터비 씨 스튜디오로 가 보자!)' }
       ],
 
@@ -785,7 +785,7 @@
       c7_tubby_jam: [
         { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '다녀왔네요! 펠라랑 밥 얘기 듣고 나니까 뭘 뺄지 감이 왔죠?' },
         { speaker: '{player}', portrait: 'heroine', text: '네! 다 채워 넣으려 하지 않고, 제일 소중한 줄이 숨 쉴 수 있게 과감히 비워 보려고요.' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(믹싱 데스크 페이더 위에 손을 얹는다. 「산책」의 어떤 박을 비워 공간을 열어 볼까?)', munan: true, choices: [
+        { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(믹싱 데스크 페이더 위에 손을 얹는다. 「안녕, 파랑」의 어떤 박을 비워 공간을 열어 볼까?)', munan: true, choices: [
           { label: '둘째 박을 툭 비워 베이스만 남기기', next: 'c7_jam_done', setFlag: 'bar_c7=둘째 박을 비운 그루브', sound: 'c7_dub_drop' },
           { label: '울림이 퍼질 빈 공간을 길게 두기', next: 'c7_jam_done', setFlag: 'bar_c7=잔향을 남긴 빈 박', sound: 'c7_dub_space' }
         ] }
@@ -793,7 +793,7 @@
       c7_jam_done: [
         { speaker: TUBBY, portrait: 'npc', text: '(페이더를 다시 살짝 올리며 엄지를 척 들어 보인다.) 오, 공간이 딱 열렸네요. 훨씬 살아나죠?' },
         { speaker: '세리', portrait: 'seri', text: '(쉼표 자리마다 꼬리를 바닥에 한 번씩 툭— ♪)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(1장의 쉼표가 호흡을 고르는 자리였다면, 7장의 쉼표와 드롭은 리듬의 강약으로 몸을 흔드는 자리구나.)', onShow: 'barGained:c7', setFlag: 'c7_doorOpen', addNote: '「산책」 소절 7: 킹 터비의 덥 믹싱에서 소리를 덜어내 공간을 연 쉼표와 드롭.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(1장의 쉼표가 호흡을 고르는 자리였다면, 7장의 쉼표와 드롭은 리듬의 강약으로 몸을 흔드는 자리구나.)', onShow: 'barGained:c7', setFlag: 'c7_doorOpen', addNote: '「안녕, 파랑」 소절 7: 킹 터비의 덥 믹싱에서 소리를 덜어내 공간을 연 쉼표와 드롭.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 7장 레게·덥·아프로비트 이야기가 정리됐어! 킹 터비의 믹싱 데스크가 소리를 자유자재로 다루기 시작하면서, 이제는 아예 전기로 세상에 없던 소리를 빚어내는 전자음악의 시대가 열려.)', onShow: 'studyUnlocked:study_c7_reggae_dub' },
         { speaker: '{player}', portrait: 'heroine', text: '(딩동— 닫혀 있던 남쪽 국제공항 탑승 게이트가 해방됐어! 비행기를 타고 8장 「빛의 공방」으로 떠나자.)', onShow: 'toast:🔓 국제공항 탑승 게이트가 해방되었어요! (✈️ 8장 · 빛의 공방행)' }
       ],
@@ -909,7 +909,7 @@
       c8_jam_done: [
         { speaker: DONNA, portrait: 'npc', text: '(마이크 너머로 환하게 웃으며 손을 흔든다.) 지금 그 숨, 아주 예뻤어요!' },
         { speaker: '세리', portrait: 'seri', text: '(신시사이저 불빛이 깜빡일 때마다 눈을 천천히 깜빡이며 숨을 맞춘다. ♪)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'i_feel_love', text: '(차가운 기계 소리라도, 내 호흡을 얹으면 금세 사람 온도가 스며드는구나. 이제 노트북 메트로놈도 덜 무서울 것 같아.)', onShow: 'barGained:c8', setFlag: 'c8_doorOpen', addNote: '「산책」 소절 8: 도나 서머·조르조 모로더의 〈I Feel Love〉 신스 시퀀서 위에서 숨으로 길이를 정한 마디.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'i_feel_love', text: '(차가운 기계 소리라도, 내 호흡을 얹으면 금세 사람 온도가 스며드는구나. 이제 노트북 메트로놈도 덜 무서울 것 같아.)', onShow: 'barGained:c8', setFlag: 'c8_doorOpen', addNote: '「안녕, 파랑」 소절 8: 도나 서머·조르조 모로더의 〈I Feel Love〉 신스 시퀀서 위에서 숨으로 길이를 정한 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 8장 전자음악·신시사이저·EDM 탄생 이야기가 정리됐어! 화려한 디스코 클럽이 불타오르던 바로 그 시절, 뉴욕 북쪽 브롱크스 거리에선 또 다른 혁명— 턴테이블과 힙합이 태어나고 있었어.)', onShow: 'studyUnlocked:study_c8_disco_edm' },
         { speaker: '{player}', portrait: 'heroine', text: '(철커덕— 닫혀 있던 남쪽 브롱크스행 지하철 개찰구가 해방됐어! 지하철을 타고 9장 「비트 야드」로 출발하자.)', onShow: 'toast:🔓 브롱크스행 지하철역 개찰구가 해방되었어요! (🚇 9장 · 비트 야드행)' }
       ],
@@ -1012,7 +1012,7 @@
         { speaker: SYLVIA, portrait: 'npc', text: '어서 와요. 밖은 1973년 거리 파티고, 여긴 1979년 녹음실이에요. 다들 “힙합은 공원에서 노는 유행일 뿐, 음반으로 팔릴 리 없다”고 했거든요.' },
         { speaker: '{player}', portrait: 'heroine', text: '거리에서 즉흥으로 끝없이 이어지던 파티 음악을… 음반 한 장 안에 시작과 끝으로 담아서 온 세상에 알리신 거군요!' },
         { speaker: SYLVIA, portrait: 'npc', text: '맞아요! 거리 파티의 노래도 음반에 담아 끝맺음을 정해 줘야 비로소 온 세상이 듣게 되거든요. 당신 노래도 끝을 맺어야 남한테 건넬 수 있어요.' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(그동안 「산책_최종_진짜최종_v7」이라고 이름만 바꾸며 끝맺음을 미뤄 왔는데… 이제는 정말 끝을 맺고 남에게 건넬 때가 왔어.)', setFlag: 'c9_metSylvia', addNote: '9장(실비아): 1979년 〈Rapper\'s Delight〉를 통해 거리의 파티 음악이던 힙합을 음반으로 세상에 알린 실비아 로빈슨을 만났다.' }
+        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(그동안 「안녕, 파랑_최종_진짜최종_v7」이라고 이름만 바꾸며 끝맺음을 미뤄 왔는데… 이제는 정말 끝을 맺고 남에게 건넬 때가 왔어.)', setFlag: 'c9_metSylvia', addNote: '9장(실비아): 1979년 〈Rapper\'s Delight〉를 통해 거리의 파티 음악이던 힙합을 음반으로 세상에 알린 실비아 로빈슨을 만났다.' }
       ],
       c9_1979_after: [
         { speaker: SYLVIA, portrait: 'npc', recordId: 'rappers_delight', text: '(녹음 레벨 미터를 보며 환하게 웃는다.) 좋은 마무리 기대할게요!' }
@@ -1021,7 +1021,7 @@
       // ⑤ DJ 쿨 허크 재방문 · 브레이크 선택 & 소절 획득
       c9_herc_jam: [
         { speaker: HERC, portrait: 'npc', recordId: 'rappers_delight', text: '마침 잘 왔어요! 이제 다음 턴테이블 넘길 타이밍 같이 봐 줘요!' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(이미 나온 레코드의 한 조각을 이어 새 노래의 심장을 만드는 브레이크. 「산책」의 리듬 루프는 어떤 느낌으로 이어 볼까?)', munan: true, choices: [
+        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(이미 나온 레코드의 한 조각을 이어 새 노래의 심장을 만드는 브레이크. 「안녕, 파랑」의 리듬 루프는 어떤 느낌으로 이어 볼까?)', munan: true, choices: [
           { label: '박자가 딱 떨어지게 이어 붙인 루프', next: 'c9_jam_done', setFlag: 'bar_c9=딱 떨어지는 브레이크 루프', sound: 'c9_break_loop' },
           { label: '박자를 살짝 뒤로 밀어 치는 레이백 스윙 루프', next: 'c9_jam_done', setFlag: 'bar_c9=레이백 스윙 브레이크', sound: 'c9_break_swing' }
         ] }
@@ -1029,7 +1029,7 @@
       c9_jam_done: [
         { speaker: HERC, portrait: 'npc', text: '(크로스페이더를 매끄럽게 밀고 헤드폰을 고쳐 쓰며 씩 웃는다.) 오, 타이밍 딱 맞았어! 사람들 좀 봐요!' },
         { speaker: '세리', portrait: 'seri', text: '(드럼 구간이 딱 이어지는 순간 앞발을 한 번 폴짝! 🐾)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(지금까지 걸어온 아홉 마을의 소리가 내 노래 안에서 하나로 이어지기 시작한다.)', onShow: 'barGained:c9', setFlag: 'c9_doorOpen', addNote: '「산책」 소절 9: 1973년 브롱크스 DJ 쿨 허크의 두 턴테이블 ‘브레이크’ 이어 붙이기에 맞춰 만든 루프 마디.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(지금까지 걸어온 아홉 마을의 소리가 내 노래 안에서 하나로 이어지기 시작한다.)', onShow: 'barGained:c9', setFlag: 'c9_doorOpen', addNote: '「안녕, 파랑」 소절 9: 1973년 브롱크스 DJ 쿨 허크의 두 턴테이블 ‘브레이크’ 이어 붙이기에 맞춰 만든 루프 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 9장 힙합·샘플링·제이 딜라 이야기가 정리됐어! 이제 블루스·재즈·소울·록·전자음악·힙합까지 모든 장르가 하나로 합쳐지는 1980년대 서부 LA의 팝 스튜디오로 갈 차례야.)', onShow: 'studyUnlocked:study_c9_hiphop_origin' },
         { speaker: '{player}', portrait: 'heroine', text: '(딩동— 닫혀 있던 LA행 대륙횡단 공항 게이트가 해방됐어! 비행기를 타고 마지막 마을, 10장 「별빛 방송도시」로 떠나자.)', onShow: 'toast:🔓 LA행 대륙횡단 공항 게이트가 해방되었어요! (✈️ 10장 · 별빛 방송도시행)' }
       ],
@@ -1072,7 +1072,7 @@
   // =========================================================================
   // 10장 · 별빛 방송도시 (1982 LA 팝 · 최종장) · 장면 pop_c10
   //   흐름: 도착 → 프린스(자기 기준: 베이스를 뺄지 남길지) → 마이클 잭슨·퀸시 존스(1~9장 소절 총합 + 최종 리듬 결정)
-  //         → 「산책」 8마디 완성 연주 → 마지막 쉼표에서 세리 할짝! → 작업실 냄새 → 현실로 돌아가는 문 해금(epilogueUnlocked)
+  //         → 「안녕, 파랑」 8마디 완성 연주 → 마지막 쉼표에서 세리 할짝! → 작업실 냄새 → 현실로 돌아가는 문 해금(epilogueUnlocked)
   //   규칙: 이큐현은 방송국 대기실 안 절대 미등장! 바깥 거리(cam001_c10)에서만.
   //   목표: 60~70줄 (현재 64줄)
   // =========================================================================
@@ -1090,7 +1090,7 @@
       c10_arrive: [
         { speaker: '{player}', portrait: 'heroine', text: '(별빛처럼 수많은 조명이 켜진 LA의 야외 방송 무대. 밤하늘 아래 거대한 스튜디오와 전광판이 반짝인다.)' },
         { speaker: '세리', portrait: 'seri', text: '(야외 무대 쪽에서 익숙한 냄새와 낯선 불빛이 동시에 느껴지는지, 꼬리를 크게 흔들며 주인을 올려다본다. 🐾)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(가방에서 「산책」 노트를 꺼내 본다. 1967년 비 오는 런던에서 젖었던 종이 귀퉁이가 이제 열 장 가까이 빼곡해졌다.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(가방에서 「안녕, 파랑」 노트를 꺼내 본다. 1967년 비 오는 런던에서 젖었던 종이 귀퉁이가 이제 열 장 가까이 빼곡해졌다.)' },
         { speaker: '{player}', portrait: 'heroine', text: '(1장의 쉼표, 2장에 처음 적은 내 이름, 3장의 즉흥, 4장의 후렴, 5장의 첫 가사…)' },
         { speaker: '{player}', portrait: 'heroine', text: '(6장에서 떨리던 손을 붙잡고 끝까지 쳐 낸 마디, 7장의 쉼표와 드롭, 8장의 신스 프레이즈, 9장의 이어 붙인 브레이크까지.)' },
         { speaker: '{player}', portrait: 'heroine', text: '(이제 딱 마지막 한 칸만 남았다. 이 마지막 리듬을 내가 정하면… 정말 현실로 돌아가게 되는 걸까?)' },
@@ -1119,10 +1119,10 @@
       ],
       c10_mj_1: [
         { speaker: MJ, portrait: 'npc', recordId: 'billie_jean', text: '(〈Billie Jean〉의 29초짜리 드럼·베이스 도입부에 맞춰, 입으로 비트와 베이스를 먼저 흥얼거리며 발끝으로 박자를 짚는다.)' },
-        { speaker: QUINCY, portrait: 'npc', text: '(악보대에 놓인 주인의 「산책」 노트를 천천히 넘겨 보더니 환하게 웃는다.) 와, 여기까지 진짜 많은 마을을 걸어왔네요! 1장 블루스·가스펠부터 2장 재즈, 4장 소울, 6장 록, 8장 신시사이저, 9장 힙합까지 다 들어 있어요.' },
+        { speaker: QUINCY, portrait: 'npc', text: '(악보대에 놓인 주인의 「안녕, 파랑」 노트를 천천히 넘겨 보더니 환하게 웃는다.) 와, 여기까지 진짜 많은 마을을 걸어왔네요! 1장 블루스·가스펠부터 2장 재즈, 4장 소울, 6장 록, 8장 신시사이저, 9장 힙합까지 다 들어 있어요.' },
         { speaker: '{player}', portrait: 'heroine', text: '그런데 마이클 씨랑 퀸시 씨의 《Thriller》 앨범은 왜 전 세계에서 역사상 가장 많이 팔린 ‘팝(Pop)’의 정점이 된 거예요?' },
         { speaker: QUINCY, portrait: 'npc', text: '그동안 라디오에선 흑인 음악 채널과 백인 록 채널이 벽처럼 나뉘어 있었어요. 우린 그 벽을 다 부수고 싶었죠! 소울 그루브에 록 기타, 신시사이저, 완벽한 스튜디오 편곡을 한 앨범에 다 녹여 냈어요.' },
-        { speaker: MJ, portrait: 'npc', recordId: 'billie_jean', text: '거기에 1980년대 ‘MTV’ 뮤직비디오 시대가 열리면서, 이제 음악은 귀로만 듣는 게 아니라 눈으로 보고 춤추는 종합 예술이 됐죠! 난 악보를 쓰지 않고 머릿속 드럼, 베이스, 코러스를 전부 입으로 녹음해서 프로듀서 퀸시랑 완성했어요. 자, 당신의 「산책」 마지막 리듬도 직접 정해 볼래요?' },
+        { speaker: MJ, portrait: 'npc', recordId: 'billie_jean', text: '거기에 1980년대 ‘MTV’ 뮤직비디오 시대가 열리면서, 이제 음악은 귀로만 듣는 게 아니라 눈으로 보고 춤추는 종합 예술이 됐죠! 난 악보를 쓰지 않고 머릿속 드럼, 베이스, 코러스를 전부 입으로 녹음해서 프로듀서 퀸시랑 완성했어요. 자, 당신의 「안녕, 파랑」 마지막 리듬도 직접 정해 볼래요?' },
         { speaker: '세리', portrait: 'seri', text: '(무대 가장자리에 앉아 반짝이는 눈으로 주인의 손끝만 가만히 바라본다. ♪)' },
         { speaker: '{player}', portrait: 'heroine', text: '(1장부터 9장까지 걸어온 모든 음악사의 뿌리가 지금 내 손끝에서 하나로 모인다. 이제 누구의 흉내도 아닌— 내 마지막 리듬을 정할 차례다!)', munan: true, choices: [
           { label: '드럼과 베이스가 단단히 맞물리는 그루브(포켓)', next: 'c10_jam_done', setFlag: 'bar_c10=단단한 포켓 그루브', sound: 'c10_groove_pocket' },
@@ -1132,12 +1132,12 @@
       c10_jam_done: [
         { speaker: MJ, portrait: 'npc', text: '(손가락을 딱 튕기며 발끝으로 리듬을 받아 환하게 웃는다.) 바로 그거예요! 지금 무대에 올려도 되겠는데요!' },
         { speaker: QUINCY, portrait: 'npc', text: '(지휘봉 대신 연필로 악보 맨 끝에 겹세로줄을 그어 준다.) 끝까지 한 번 쳐 봐요. 처음부터 끝까지.' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'billie_jean', text: '(심호흡을 크게 한 번. 건반 위에 손을 올린다. 밤 11시 40분마다 네 마디에서 뚝 끊기던 내 노래— 「산책」.)', onShow: 'barGained:c10', setFlag: 'epilogueUnlocked', addNote: '「산책」 소절 10(완성): 마이클 잭슨·퀸시 존스의 〈Billie Jean〉 세션 옆에서 열 개의 마을을 지나 내 손으로 리듬을 정했다. 현실로 돌아가는 문이 열렸다!' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'billie_jean', text: '(심호흡을 크게 한 번. 건반 위에 손을 올린다. 밤 11시 40분마다 네 마디에서 뚝 끊기던 내 노래— 「안녕, 파랑」.)', onShow: 'barGained:c10', setFlag: 'epilogueUnlocked', addNote: '「안녕, 파랑」 소절 10(완성): 마이클 잭슨·퀸시 존스의 〈Billie Jean〉 세션 옆에서 열 개의 마을을 지나 내 손으로 리듬을 정했다. 현실로 돌아가는 문이 열렸다!' },
         { speaker: '{player}', portrait: 'heroine', text: '(첫 마디가 흐른다. 2마디, 3마디, 그리고 늘 멈추던 4마디— 이번엔 멈추지 않고 숨을 쉬며 후렴으로 날아오른다!)', onShow: 'sound:sanchaek_full' },
         { speaker: '{player}', portrait: 'heroine', text: '(5마디, 6마디, 7마디… 그동안 지나온 열 개의 마을과 사람들의 웃음소리가 한 줄의 선율 위로 반짝이며 지나간다.)' },
         { speaker: '{player}', portrait: 'heroine', text: '(마지막 8마디, 끝음 직전의 짧은 쉼표. 온 무대가 숨을 죽인 바로 그 한 박의 고요 속에서—)' },
         { speaker: '세리', portrait: 'seri', text: '(피아노 옆으로 다가온 세리가, 주인의 왼손 등을 따뜻하고 촉촉하게— 할짝! 💛)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(피식 웃음이 터졌다. 그리고 마지막 화음이 부드럽게 내려앉으며 「산책」이 완전히 끝맺어졌다.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(피식 웃음이 터졌다. 그리고 마지막 화음이 부드럽게 내려앉으며 「안녕, 파랑」이 완전히 끝맺어졌다.)' },
         { speaker: '세리', portrait: 'seri', text: '(꼬리를 힘차게 흔들며 야외 무대 남쪽 끝을 바라본다. 킁킁— 익숙한 작업실의 나무 냄새와 커피 향이 불어온다! 🐾)' },
         { speaker: QUINCY, portrait: 'npc', text: '남쪽 문이 열렸어요. 이제 진짜 당신의 무대로 갈 시간이에요.' },
         { speaker: MJ, portrait: 'npc', text: '(모자 챙을 살짝 내리며 손을 흔든다.) 멋진 데뷔 무대 만들어요!' },
@@ -1152,11 +1152,11 @@
       ],
       c10_epilogue_locked: [
         { speaker: '{player}', portrait: 'heroine', text: '(남쪽 끝 빛의 문이 굳게 닫혀 있다. 문틈 너머로 어렴풋이 익숙한 작업실과 커피 향이 스쳐 지나가.)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(옥상 무대의 프린스, 야외 무대의 마이클·퀸시와 함께 「산책」의 마지막 마디를 완성하면 이 문이 해방될 거야.)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(옥상 무대의 프린스, 야외 무대의 마이클·퀸시와 함께 「안녕, 파랑」의 마지막 마디를 완성하면 이 문이 해방될 거야.)' }
       ],
       c10_epilogue_leave: [
         { speaker: '세리', portrait: 'seri', text: '(해방된 빛의 문 앞에서 익숙한 작업실 냄새를 맡고 꼬리를 힘차게 흔든다! 🐾)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(10개의 마을을 지나 완성한 「산책」. 이제 현실의 첫 데뷔 무대로 돌아갈까?)', choices: [
+        { speaker: '{player}', portrait: 'heroine', text: '(10개의 마을을 지나 완성한 「안녕, 파랑」. 이제 현실의 첫 데뷔 무대로 돌아갈까?)', choices: [
           { label: '🌀 현실로 돌아가기 (D13 · 첫 데뷔 무대)', next: 'c10_epilogue_go' },
           { label: '10장 별빛 방송도시를 조금 더 둘러보기', next: 'c10_epilogue_stay' }
         ] }
@@ -1280,14 +1280,14 @@
     // D13-1 · 동네 작은 라이브 공연장 데뷔 무대 (12줄)
     d13_venue_look: [
       { speaker: '{player}', portrait: 'heroine', text: '(며칠 뒤 저녁, 동네 작은 라이브 공연장. 나무 의자 몇 줄, 따뜻한 전구 조명, 그리고 입구 칠판에 분필로 적힌 내 이름.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(피아노 보면대 위 악보. 파일 이름은 더 이상 「산책_최종_진짜최종_v7」이 아니다. 그냥, 「산책」 — 작곡: {player}.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(피아노 보면대 위 악보. 파일 이름은 더 이상 「안녕, 파랑_최종_진짜최종_v7」이 아니다. 그냥, 「안녕, 파랑」 — 작곡: {player}.)' },
       { speaker: '{player}', portrait: 'heroine', text: '(6장 지하 공연장 때처럼 손이 살짝 떨린다. 하지만 이번엔 도망치지 않는다. 흔들려도 끝까지 치면 된다는 걸 아니까.)' },
       { speaker: '세리', portrait: 'seri', text: '(무대 옆 계단에 얌전히 앉아 주인과 눈을 맞춘다. 꼬리가 천천히, 단단하게 한 번 흔들린다. 💛)' },
       { speaker: '{player}', portrait: 'heroine', text: '(숨을 길게 들이쉬고 첫 음을 누른다. 1장의 쉼표, 3장의 즉흥, 4장의 후렴, 5장의 가사, 7장의 빈 박, 10장의 리듬까지—)', onShow: 'sound:sanchaek_full' },
       { speaker: '{player}', portrait: 'heroine', text: '(네 마디에서 끊기지 않고, 여덟 마디 끝까지 한 번에 이어진다. 객석에서 몇 사람이 마지막 후렴을 작게 따라 흥얼거린다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '(마지막 화음이 사라지고, 작은 공연장을 가득 채우는 따뜻한 박수 소리. "무난하다"가 아니라, "너무 좋았어요"라는 목소리.)' },
       { speaker: '세리', portrait: 'seri', text: '(무대 계단 아래에서 기쁜 듯 앞발을 톡톡 구른다. ♪)' },
-      { speaker: '{player}', portrait: 'heroine', text: '감사합니다…! 오늘 첫 곡 「산책」 들려드린 {player}였습니다.', setFlag: 'd13_debuted', addNote: '현실 에필로그 D13-1: 동네 작은 라이브 공연장에서 완성한 「산책」으로 첫 데뷔 무대를 끝까지 마쳤다.' },
+      { speaker: '{player}', portrait: 'heroine', text: '감사합니다…! 오늘 첫 곡 「안녕, 파랑」 들려드린 {player}였습니다.', setFlag: 'd13_debuted', addNote: '현실 에필로그 D13-1: 동네 작은 라이브 공연장에서 완성한 「안녕, 파랑」으로 첫 데뷔 무대를 끝까지 마쳤다.' },
       { speaker: '{player}', portrait: 'heroine', text: '(무대 인사를 마치고 내려오니 손이 기분 좋게 따뜻하다. 며칠 뒤면 새 학기 개강이다. 대학원으로 가 볼까.)' }
     ],
 
@@ -1295,7 +1295,7 @@
     d13_hallway_look: [
       { speaker: '{player}', portrait: 'heroine', text: '(며칠 뒤 오후, 햇살이 창문 너머로 길게 들어오는 서울시립대학교 대학원 복도.)' },
       { speaker: '{player}', portrait: 'heroine', text: '(복도 게시판에 새 학기 대중음악 세미나 공지가 붙어 있다. 첫 수업 전, 학생회관 카페에서 동기들과 인사를 나누기로 했다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(가방 안에는 데뷔 무대 때 썼던 「산책」 악보와 새 노트가 들어 있다. 왠지 이번 학기는 즐거운 일이 많을 것 같아.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(가방 안에는 데뷔 무대 때 썼던 「안녕, 파랑」 악보와 새 노트가 들어 있다. 왠지 이번 학기는 즐거운 일이 많을 것 같아.)' },
       { speaker: '세리', portrait: 'seri', text: '(건물 바깥 잔디밭 쪽 창문 너머로 세리가 반갑게 꼬리를 흔드는 게 보인다. 🐾)' },
       { speaker: '{player}', portrait: 'heroine', text: '(잠깐만 기다려 세리야, 동기들한테 인사만 하고 바로 산책 가자! 아래쪽 학생회관 카페로 내려가 보자.)' }
     ],
@@ -1310,7 +1310,7 @@
       { speaker: '{player}', portrait: 'heroine', text: '안, 안녕하세요! {player}입니다. 반갑습니다! …혹시 저기, 예전에 어디서 뵌 적 있나요?' },
       { speaker: '이규현', portrait: 'npc', text: '(잠깐 눈을 깜빡이더니 피식 웃는다.) 저요? 음… 글쎄요, 음악 들으러 다니다가 어딘가에서 스쳤을 수도 있겠네요.' },
       { speaker: '{player}', portrait: 'heroine', text: '(말투도, 표정도, 저 검은 수첩까지… 정말 이상하다. 꿈속 열 개의 마을마다 스쳐 지나갔던 그 사람 같아.)' },
-      { speaker: '이규현', portrait: 'npc', text: '아, 혹시 가방에 든 거 악보예요? 지난주 동네 작은 공연장에서 「산책」 치신 분 맞으시죠?' },
+      { speaker: '이규현', portrait: 'npc', text: '아, 혹시 가방에 든 거 악보예요? 지난주 동네 작은 공연장에서 「안녕, 파랑」 치신 분 맞으시죠?' },
       { speaker: '{player}', portrait: 'heroine', text: '헉, 그 무대를 보셨어요?!' },
       { speaker: '이규현', portrait: 'npc', text: '네, 지나가다 소리 좋아서 잠깐 들어갔거든요. 특히 마지막 쉼표가… 아주 오래 남더라고요.' },
       { speaker: '{player}', portrait: 'heroine', text: '(가슴이 몽글몽글 따뜻해진다. "무난하다"가 아니라, 마지막 쉼표가 오래 남았다는 말.)' },
