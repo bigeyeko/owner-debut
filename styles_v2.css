@@ -469,10 +469,115 @@ input.hud-btn, select.hud-btn { border-radius: 12px !important; }
 .codex-detail h3 { color: var(--ink) !important; font-family: var(--title-font); }
 .codex-detail .k { color: var(--lav-deep) !important; }
 
-/* 건반 서랍 */
-#synth-drawer { background: var(--glass-strong) !important; border-top: 1px solid var(--line) !important; box-shadow: var(--shadow-lg) !important; }
-.synth-title { color: var(--ink) !important; font-family: var(--title-font); }
-.midi-badge { background: #fff !important; color: var(--ink-soft) !important; border-color: var(--line) !important; }
+/* 건반 서랍 · 실제 피아노 비율 & 미니멀 디자인 */
+#synth-drawer {
+  background: linear-gradient(180deg, rgba(255, 252, 248, 0.97), rgba(248, 244, 254, 0.96)) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.96) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 0 0 1px var(--line), 0 22px 54px rgba(34, 24, 64, 0.30) !important;
+  padding: 14px 18px 18px !important;
+  width: min(760px, 94vw) !important;
+}
+#synth-drawer .synth-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+.synth-title { color: var(--ink) !important; font-family: var(--title-font) !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: 0.02em; }
+.midi-badge { background: #f5f0ff !important; color: var(--lav-deep) !important; border: 1px solid var(--line) !important; font-size: 11.5px !important; padding: 4px 10px !important; border-radius: 999px !important; }
+#piano-keys {
+  display: block !important;
+  width: 100% !important;
+  padding: 8px 6px 6px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(180deg, #4b3428 0%, #2d1e17 16px, #1d1410 100%) !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.45), 0 4px 14px rgba(45, 30, 22, 0.22) !important;
+}
+.piano-board {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 158px;
+  gap: 2px;
+  user-select: none;
+}
+.piano-key.white {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 0 11px !important;
+  border: 1px solid #d9d0c3 !important;
+  border-top: none !important;
+  border-radius: 0 0 9px 9px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fcfaf5 78%, #efe7db 100%) !important;
+  box-shadow: inset 0 -4px 0 rgba(180, 166, 148, 0.35), 0 2px 3px rgba(0, 0, 0, 0.16) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 2px !important;
+  cursor: pointer;
+  z-index: 1;
+  transition: transform 0.06s ease, background 0.08s ease, box-shadow 0.08s ease;
+}
+.piano-key.white:hover { background: linear-gradient(180deg, #ffffff 0%, #fff7fc 82%, #f2e8f8 100%) !important; }
+.piano-key.white.active {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, #f3ebff 0%, #e7dafc 100%) !important;
+  box-shadow: inset 0 2px 5px rgba(105, 82, 168, 0.28) !important;
+}
+.piano-key.white .pk-en {
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 700;
+  color: #3f3554;
+  line-height: 1.1;
+}
+.piano-key.white .pk-ko {
+  font-family: var(--ui-font);
+  font-size: 10px;
+  font-weight: 500;
+  color: #9287ab;
+  line-height: 1.1;
+}
+.piano-key.black {
+  position: absolute !important;
+  top: 0 !important;
+  transform: translateX(-50%) !important;
+  width: 5.4% !important;
+  min-width: 28px !important;
+  height: 61% !important;
+  margin: 0 !important;
+  padding: 0 0 8px !important;
+  border: 1px solid #15121d !important;
+  border-top: none !important;
+  border-radius: 0 0 7px 7px !important;
+  background: linear-gradient(180deg, #3c3648 0%, #231f2c 68%, #15121b 100%) !important;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.14), inset 0 -4px 4px rgba(0, 0, 0, 0.55), 0 4px 8px rgba(0, 0, 0, 0.36) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  cursor: pointer;
+  z-index: 3;
+  transition: transform 0.06s ease, background 0.08s ease;
+}
+.piano-key.black:hover { background: linear-gradient(180deg, #4b435c 0%, #2b2538 72%, #1c1826 100%) !important; }
+.piano-key.black.active {
+  transform: translateX(-50%) translateY(2px) !important;
+  background: linear-gradient(180deg, #7464b8 0%, #4b3d85 100%) !important;
+}
+.piano-key.black .pk-en {
+  font-family: var(--ui-font);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(255, 250, 245, 0.84);
+  line-height: 1;
+}
 /* 못 만난 아티스트 실루엣: 검정 대신 연보라 */
 .codex-card:not(.met) .pic img,
 .codex-detail img[style*="brightness(0)"] { filter: brightness(0) invert(70%) sepia(25%) saturate(420%) hue-rotate(210deg) opacity(0.6) !important; }
@@ -587,3 +692,4 @@ input.hud-btn, select.hud-btn { border-radius: 12px !important; }
 }
 .seri-care-close:hover { background: rgba(167, 150, 221, 0.24); color: var(--ink); }
 #btn-seri-care-hint { pointer-events: auto; }
+body:has(#dialogue-box.open) #hud-bottom-left { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.18s ease; }

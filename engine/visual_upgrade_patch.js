@@ -67,17 +67,22 @@
         color: #ffedc4; font: 600 13.5px/1.4 sans-serif;
       }
 
-      /* 화면 우측 하단 확대/축소 컨트롤 */
+      /* 화면 우측 하단 확대/축소 컨트롤 (은은한 반투명 유리) */
       #hud-zoom-ctrl {
         position: fixed; right: 20px; bottom: 20px; z-index: 38;
-        display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 999px;
-        background: rgba(255, 250, 247, 0.88); border: 1.5px solid rgba(181, 160, 222, 0.65);
-        box-shadow: 0 8px 24px rgba(48, 32, 86, 0.22); backdrop-filter: blur(10px);
-        color: #3b3352; font: 700 13px/1 sans-serif;
+        display: flex; align-items: center; gap: 4px; padding: 4px 7px; border-radius: 999px;
+        background: rgba(255, 250, 247, 0.44); border: 1px solid rgba(255, 255, 255, 0.55);
+        box-shadow: 0 6px 18px rgba(48, 32, 86, 0.14); backdrop-filter: blur(8px);
+        color: #3b3352; font: 700 12.5px/1 'Pretendard', sans-serif;
+        opacity: 0.58; transition: opacity 0.2s ease, background 0.2s ease;
+      }
+      #hud-zoom-ctrl:hover {
+        opacity: 0.96;
+        background: rgba(255, 250, 247, 0.88);
       }
       #hud-zoom-ctrl button {
-        width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(181, 160, 222, 0.55);
-        background: #fff; color: #3b3352; font: 700 16px/1 sans-serif; cursor: pointer;
+        width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(181, 160, 222, 0.45);
+        background: rgba(255, 255, 255, 0.72); color: #3b3352; font: 700 15px/1 sans-serif; cursor: pointer;
         display: grid; place-items: center; transition: background 0.15s ease, transform 0.12s ease;
       }
       #hud-zoom-ctrl button:hover { background: #f2ecff; transform: scale(1.06); }
@@ -176,7 +181,7 @@
     const origGetBaseZoom = game.getBaseZoom.bind(game);
     game.getBaseZoom = function (sc) {
       let z = origGetBaseZoom(sc);
-      if (sc && sc.mode === 'wide-roam') z *= 1.42;
+      if (sc && sc.mode === 'wide-roam') z *= 1.08;
       if (sc && sc.bgImage && sc.worldWidth && sc.worldHeight) {
         const minCover = Math.max(this.viewWidth / sc.worldWidth, this.viewHeight / sc.worldHeight);
         if (z < minCover) z = minCover;
@@ -188,9 +193,13 @@
     game.drawCharacterSprite = function (ctx, x, y, facing, phase, type, color, label, cameoOutfit) {
       const sc = this.currentScene;
       if (sc && sc.mode === 'indoor-cinematic') {
-        const boost = type === 'seri'
-          ? (sc.id === 'studio_d00' ? 1.12 : 1.12)
-          : (sc.id === 'studio_d00' ? 1.45 : 1.32);
+        let boost;
+        if (sc.id === 'studio_d00') {
+          const t = Math.max(0, Math.min(1, (y - 465) / 230));
+          boost = type === 'seri' ? (1.12 + t * 0.42) : (1.48 + t * 0.62);
+        } else {
+          boost = type === 'seri' ? 1.12 : 1.32;
+        }
         ctx.save();
         ctx.translate(x, y); ctx.scale(boost, boost); ctx.translate(-x, -y);
         origDrawChar(ctx, x, y, facing, phase, type, color, label, cameoOutfit);
@@ -202,19 +211,67 @@
 
     game.drawSpeechPill = function (ctx, x, y, text, bg, fg) {
       ctx.save();
-      ctx.font = '700 15px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
-      const w = ctx.measureText(text).width + 24;
-      ctx.fillStyle = bg || 'rgba(22, 28, 46, 0.92)';
-      ctx.strokeStyle = 'rgba(255, 228, 160, 0.78)';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(x - w / 2, y - 16, w, 30, 15);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = fg || '#fff8e6';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(text, x, y - 1);
+      const str = String(text || '');
+      const isSeri = (bg === '#fff7e0');
+      const isPrompt = str.includes('[E]');
+      if (isSeri) {
+        ctx.font = '500 18px "OmuDaye", "Pretendard", -apple-system, sans-serif';
+        const padX = 24;
+        const h = 32;
+        const r = h / 2;
+        const w = Math.max(48, ctx.measureText(str).width + padX);
+        const bx = x - w / 2;
+        const by = y - h / 2 - 5;
+        ctx.shadowColor = 'rgba(42, 28, 68, 0.16)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.strokeStyle = 'rgba(218, 210, 236, 0.85)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, w, h, r);
+        ctx.fill();
+        ctx.shadowColor = 'transparent';
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.beginPath();
+        ctx.moveTo(x - 5, by + h - 1);
+        ctx.lineTo(x + 5, by + h - 1);
+        ctx.lineTo(x, by + h + 5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#3b3048';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(str, x, by + h / 2 + 1);
+      } else if (!isPrompt) {
+        // NPC 머리 위 음표·말줄임표·짧은 기호는 말풍선 박스 없이 깔끔한 글씨만 표시
+        ctx.font = '600 19px "OmuDaye", "Pretendard", -apple-system, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.shadowColor = 'rgba(18, 12, 28, 0.65)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 1.5;
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = 'rgba(28, 20, 42, 0.78)';
+        ctx.strokeText(str, x, y - 2);
+        ctx.fillStyle = '#fff9ee';
+        ctx.fillText(str, x, y - 2);
+      } else {
+        ctx.font = '700 15px "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+        const w = ctx.measureText(str).width + 24;
+        ctx.fillStyle = bg || 'rgba(22, 28, 46, 0.92)';
+        ctx.strokeStyle = 'rgba(255, 228, 160, 0.78)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, y - 16, w, 30, 15);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = fg || '#fff8e6';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(str, x, y - 1);
+      }
       ctx.restore();
     };
 
@@ -224,9 +281,22 @@
     document.body.appendChild(zoomCtrl);
     function applyZoom(val) {
       game.userZoom = Math.min(1.8, Math.max(0.7, Math.round(val * 10) / 10));
-      document.getElementById('zoom-pct').textContent = `${Math.round(game.userZoom * 100)}%`;
+      const pctEl = document.getElementById('zoom-pct');
+      if (pctEl) pctEl.textContent = `${Math.round(game.userZoom * 100)}%`;
       if (game.currentScene) game.camera.targetZoom = game.getBaseZoom(game.currentScene);
     }
+    const origLoadSceneZoom = game.loadScene.bind(game);
+    game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
+      game.userZoom = 1.0;
+      const pctEl = document.getElementById('zoom-pct');
+      if (pctEl) pctEl.textContent = '100%';
+      const res = origLoadSceneZoom(sceneId, customSpawn, withFade);
+      if (this.currentScene) {
+        this.camera.targetZoom = this.getBaseZoom(this.currentScene);
+        this.camera.zoom = this.camera.targetZoom;
+      }
+      return res;
+    };
     document.getElementById('btn-zoom-in').addEventListener('click', () => applyZoom(game.userZoom + 0.15));
     document.getElementById('btn-zoom-out').addEventListener('click', () => applyZoom(game.userZoom - 0.15));
     document.getElementById('zoom-pct').addEventListener('click', () => applyZoom(1.0));

@@ -88,7 +88,7 @@
     obstacles: [{ x: 0, y: 560, w: 600, h: 200 }, { x: 790, y: 500, w: 490, h: 120 }],
     storyPose: { showIf: 'p_inWake', frame: 'anim', x: 455, y: 600, h: 240 },
     interactables: [
-      { id: 'p3_laptop', type: 'object', x: 470, y: 680, radius: 120, prompt: '[E] 노트북 보기', action: 'dialogue', dialogueId: 'p3_laptop', highlightColor: '#ffd27d' },
+      { id: 'p3_laptop', type: 'object', x: 490, y: 740, radius: 140, prompt: '[E] 노트북 보기', action: 'dialogue', dialogueId: 'p3_laptop', highlightColor: '#ffd27d' },
       { id: 'p3_piano', type: 'instrument', x: 990, y: 640, radius: 110, prompt: '[E] 피아노 치기', action: 'synth', synthMode: 'free', highlightColor: '#ffd27d' },
       { id: 'p3_door', type: 'door', x: 1430, y: 650, radius: 120, prompt: '→ [E] 문 밖으로 (1967 · 런던)', action: 'transition', targetScene: 'p_london_1967', targetSpawn: { x: 2250, y: 1560 }, highlightColor: '#ffe8a3' }
     ],
@@ -108,7 +108,7 @@
     cameraZoom: 1.0,
     worldWidth: 4180,
     worldHeight: 2352,
-    bgImage: 'assets/story/london1967_rain_A.webp',
+    bgImage: 'assets/story/london1967_rain_A.webp?v=2',
     lighting: 'cozy-night',
     spriteScale: 0.62,
     spawn: { x: 2250, y: 1560 },
@@ -128,7 +128,7 @@
     interactables: [
       { id: 'p6_hall', type: 'door', x: 3040, y: 900, radius: 140, prompt: '→ [E] 작은 홀 (피아노 소리)', action: 'dialogue', dialogueId: 'p6_hall', showIf: 'p_toHall', hideIf: 'p_jammed', highlightColor: '#ffe8a3' },
       { id: 'p7_record', type: 'object', x: 3040, y: 900, radius: 140, prompt: '[E] 낡은 레코드에 세리 코 대기', action: 'dialogue', dialogueId: 'p7_record', showIf: 'p_gotRecord', hideIf: 'p_doorOpen', highlightColor: '#ffd27d' },
-      { id: 'p7_door', type: 'door', x: 3040, y: 900, radius: 140, prompt: '→ [E] 코넷 소리가 나는 문 (1장 · 뿌리의 교차로)', action: 'transition', targetScene: 'roots_d01', targetSpawn: { x: 1880, y: 1520 }, showIf: 'p_doorOpen', highlightColor: '#ffe8a3' }
+      { id: 'p7_door', type: 'door', x: 3580, y: 900, radius: 145, transitKind: 'portal', unlockFlag: 'p_doorOpen', lockedPrompt: '🔒 [E] 굳게 닫힌 시간의 문', openPrompt: '🌀 [E] 해방된 시간의 포탈 (1장 · 뿌리의 교차로)', prompt: '🔒 [E] 굳게 닫힌 시간의 문', action: 'dialogue', dialogueId: 'p7_door_gate', highlightColor: '#ffe8a3' }
     ],
     clues: [],
     npcs: [
@@ -230,12 +230,13 @@
       { speaker: '{player}', portrait: 'heroine', text: '휴… 안은 멀쩡하네. 얼른 돌려드리자.', setFlag: 'p_gotEnvelope' }
     ],
     p5_return: [
-      { speaker: '{player}', portrait: 'heroine', text: '여기요, 봉투. 세리가… 정말 죄송해요.' },
-      { speaker: R, portrait: 'npc', text: '아, 살았다…! 고마워요.' },
-      { speaker: R, portrait: 'npc', text: '(청년이 봉투를 받아 첫 장을 편다. 맨 위에 가사를 쓴 사람의 이름, 버니 토핀.)' },
-      { speaker: R, portrait: 'npc', text: '(한 줄을 소리 없이 읽어 보더니, 길 건너 작은 홀 쪽을 턱짓한다.)' },
-      { speaker: R, portrait: 'npc', text: '저 홀에 피아노가 있어요. 같이 가 볼래요?' },
-      { speaker: '{player}', portrait: 'heroine', text: '(오른쪽 위, 불 켜진 홀. 같이 가 보자.)', setFlag: 'p_toHall' }
+      { speaker: '{player}', portrait: 'heroine', text: '여기요, 봉투. 세리가 물고 달리는 바람에 귀퉁이가 조금 젖어서… 정말 죄송해요.' },
+      { speaker: R, portrait: 'npc', text: '아, 살았다…! 다행히 안쪽 종이는 멀쩡하네요. 찾아 줘서 고마워요.' },
+      { speaker: R, portrait: 'npc', text: '(청년이 젖은 봉투를 닦아 내며 첫 장을 펼친다. 맨 위에 적힌 작사가의 이름, 버니 토핀.)' },
+      { speaker: R, portrait: 'npc', text: '(그때 빗줄기가 후두둑 굵어진다. 세리가 젖은 털을 부르르 턴다.)' },
+      { speaker: R, portrait: 'npc', text: '어, 비가 갑자기 더 쏟아지네요. 강아지도 다 젖었는데… 길 건너에 잠깐 비 피할 수 있는 작은 홀이 있어요.' },
+      { speaker: R, portrait: 'npc', text: '수건도 있고, 마침 안에 낡은 피아노도 하나 있거든요. 이 가사 첫 줄 보니까 갑자기 코드라도 짚어 보고 싶어져서요. 같이 들어가서 비 좀 말리고 갈래요?' },
+      { speaker: '{player}', portrait: 'heroine', text: '(빗줄기도 거세졌고 세리도 젖었으니 잠깐 비만 피하자. 오른쪽 위 불 켜진 작은 홀로 가 보자.)', setFlag: 'p_toHall' }
     ],
     p5_return_wait: [
       { speaker: R, portrait: 'npc', text: '홀은 저기예요. 먼저 가서 기다릴게요! (봉투를 가슴에 꼭 안고 있다.)' }
@@ -265,7 +266,25 @@
     // P-7 문 ✎
     p7_record: [
       { speaker: '세리', portrait: 'seri', text: '(레코드에 코를 대고 킁킁— 꼬리가 점점 빨라진다.)', onShow: 'playStLouis' },
-      { speaker: '{player}', portrait: 'heroine', text: '(레코드 홈에서 따뜻한 코넷 소리가 새어 나온다. 빗속에 낯선 문 하나가 스르르 열린다.)', setFlag: 'p_doorOpen', addNote: '프롤로그 끝: 베시 스미스 "St. Louis Blues" 레코드 냄새를 따라 세리가 1장 뿌리의 교차로로 가는 문을 찾았다.' }
+      { speaker: '{player}', portrait: 'heroine', text: '(레코드 홈에서 1920년대 블루스의 따뜻한 코넷 소리가 흘러나오자, 아까까지 빗속에 굳게 잠겨 있던 광장 끝 「시간의 문」이 빛을 내며 스르르 해방된다!)', setFlag: 'p_doorOpen', onShow: 'toast:🔓 시간의 포탈이 해방되었어요! 오른쪽 광장의 시간의 포탈로 가서 1장으로 출발하세요.', addNote: '프롤로그 끝: 베시 스미스 "St. Louis Blues" 레코드의 울림으로 1장 뿌리의 교차로로 향하는 시간의 포탈이 해방되었다.' }
+    ],
+    p7_door_locked: [
+      { speaker: '{player}', portrait: 'heroine', text: '(빗속에 덩그러니 서 있는 낡은 아치형 문… 아무리 밀어도 꿈쩍도 안 하네. 대체 어디로 통하는 문일까?)' },
+      { speaker: '세리', portrait: 'seri', text: '(문 틈새 냄새를 맡아 보더니 고개를 갸웃하고 거리 쪽을 돌아본다. 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(먼저 이 런던 거리에서 할 일을 끝내고 다시 와 보자.)' }
+    ],
+    p7_door_confirm: [
+      { speaker: '{player}', portrait: 'heroine', text: '(굳게 닫혀 있던 문이 해방되어 「시간의 포탈」로 열렸다! 너머로 1920년대 블루스 마을의 따뜻한 소리가 들려와. 지금 1장 「뿌리의 교차로」로 출발할까?)', choices: [
+        { label: '🌀 시간의 포탈로 1장 「뿌리의 교차로」 출발하기', next: 'p7_door_go' },
+        { label: '1967 런던을 조금 더 둘러보기', next: 'p7_door_stay' }
+      ] }
+    ],
+    p7_door_go: [
+      { speaker: '세리', portrait: 'seri', text: '(꼬리를 힘차게 흔들며 해방된 포탈 너머로 폴짝 뛰어든다! 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '가자, 세리야! 우리 음악 여행의 첫 번째 마을이야.' }
+    ],
+    p7_door_stay: [
+      { speaker: '{player}', portrait: 'heroine', text: '(조금만 더 비 오는 런던 거리를 둘러보고 출발하자.)' }
     ]
   });
 
@@ -273,6 +292,7 @@
   window.STORY.route = {
     d00_intro: () => 'p1_intro',
     d00_laptop: () => 'p1_laptop',
+    p7_door_gate: (f) => (f.p_doorOpen ? 'p7_door_confirm' : 'p7_door_locked'),
     p4_reggie: (f) => {
       if (f.p_jammed) return 'p5_return_wait';
       if (f.p_gotEnvelope && !f.p_toHall) return 'p5_return';
@@ -288,13 +308,14 @@
     p1_sleep: 'startSeriMode',
     p2_keyboard: 'gotoStudio1967',
     p4_reggie: 'startChase',
-    p7_record: 'diary:p0'
+    p7_record: 'diary:p0',
+    p7_door_go: 'goScene:roots_d01|1880,1520'
   };
 })();
 
 // =============================================================================
-// 1장 · 뿌리의 교차로 (1920~50년대) · 얻는 것: 쉼   — 스토리 문서 '1막 장면 단위' 1-1 ~ 1-8
-//   녹음 무대·작은 교회·클럽 무대 뒤는 파일 끝 registerStoryRooms 에서 실내로 옮겼어요.
+// 1장 · 뿌리의 교차로 (1920~50년대 · 블루스 · 가스펠 · R&B) · 얻는 것: 쉼과 자기 이름
+//   왕초보 눈높이 음악사 학습 + 아티스트 고민 공유형 세분화 퀘스트
 // =============================================================================
 (function registerStoryC1() {
   const S = window.GAME_SCENES;
@@ -307,12 +328,17 @@
   const ROSETTA = '시스터 로제타 사프 ✎';
   const BIGMAMA = '빅 마마 손턴 ✎';
 
-  // 기존 지점 이름만 새 이야기에 맞게
   sc.interactables.forEach((it) => {
     if (it.id === 'c1_wagon_stage') it.prompt = '[E] 천막 녹음 무대 · 베시 스미스';
     if (it.id === 'c1_chapel_inn') { it.prompt = '[E] 작은 교회 · 시스터 로제타 사프'; it.eraTag = '작은 교회 · 가스펠'; }
     if (it.id === 'c1_electric_club') { it.prompt = '[E] 클럽 무대 뒤 · 빅 마마 손턴'; it.eraTag = '블루스 클럽'; }
-    if (it.id === 'c1_to_c2') { it.action = 'dialogue'; it.dialogueId = 'c1_leave'; it.prompt = '→ [E] 코넷 소리를 따라 (2장 · 푸른 항구)'; it.showIf = 'c1_doorOpen'; }
+    if (it.id === 'c1_to_c2') {
+      it.action = 'dialogue'; it.dialogueId = 'c1_gate';
+      it.transitKind = 'train'; it.unlockFlag = 'c1_doorOpen';
+      it.lockedPrompt = '🔒 [E] 잠긴 미시시피 기차역 개찰구';
+      it.openPrompt = '🚂 [E] 해방된 미시시피 기차역 (2장 · 푸른 항구행)';
+      it.prompt = it.lockedPrompt; delete it.showIf;
+    }
   });
   sc.interactables.push(
     { id: 'c1_ros_club', type: 'object', x: 2700, y: 1040, radius: 130, prompt: '[E] 클럽 무대에 악보·피크 놓기', action: 'dialogue', dialogueId: 'c1_ros_club', showIf: 'c1_ros_carry', hideIf: 'c1_ros_club', highlightColor: '#a8d5ff' }
@@ -321,7 +347,6 @@
   sc.arrive = { flag: 'c1_arrived', seriTo: { x: 900, y: 1500 }, dialogueId: 'c1_arrive' };
   sc.leavePoint = { x: 3440, y: 1440 };
 
-  // 쉼 길이 소리 (베시 노래 한 줄 → 쉼 → 주인 대답)
   Object.assign(ST.sounds, {
     c1_rest_half: { bpm: 76, notes: [[67, 1], [70, 1], [72, 2], [0, 0.5], [74, 0.5], [72, 1]] },
     c1_rest_one: { bpm: 76, notes: [[67, 1], [70, 1], [72, 2], [0, 1], [74, 0.5], [72, 1]] },
@@ -332,124 +357,187 @@
   Object.assign(D, {
     // 1-1 도착 해프닝 ✎
     c1_arrive: [
-      { speaker: '세리', portrait: 'seri', text: '(문을 나서자마자 쌩— 천막 녹음 무대 쪽으로 달려가 장비 사이로 코를 쑥 들이민다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(쿵. 마이크 스탠드가 흔들리고, 노래가 뚝 멈췄다.)' },
+      { speaker: '세리', portrait: 'seri', text: '(문을 나서자마자 쌩— 천막 녹음 무대 쪽으로 달려가 커다란 금속 깔때기 앞을 킁킁거린다.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(쿵! 받침대가 흔들리고, 방금까지 천막을 쩌렁쩌렁 울리던 노래가 뚝 멈췄다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '죄, 죄송합니다! 세리야, 이리 와!' },
-      { speaker: BESSIE, portrait: 'npc', text: '이봐! 지금 녹음 중이라고! …하하, 강아지가 참 당차네.' },
-      { speaker: BESSIE, portrait: 'npc', text: '(노래하던 가수가 허리에 손을 얹고 주인을 내려다본다. …그러다 세리를 보고 피식 웃는다.)', addNote: '1장 뿌리의 교차로 도착: 세리가 녹음 중인 무대에 뛰어들었다. 노래하던 사람은 베시 스미스였다.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(먼저 누구 이야기를 따라가 볼까. 베시의 녹음 무대, 로제타의 작은 교회, 빅 마마의 클럽.)' }
+      { speaker: BESSIE, portrait: 'npc', text: '이봐! 지금 한 번에 쭉 녹음하는 중이라고! …하하, 강아지가 참 당차네.' },
+      { speaker: BESSIE, portrait: 'npc', text: '(노래하던 가수가 허리에 손을 얹고 웃는다. 런던에서 받은 레코드 표지 속 그 얼굴— 베시 스미스다.)', addNote: '1장 뿌리의 교차로 도착: 1920년대 천막 녹음 무대에서 베시 스미스를 만났다.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(블루스의 베시 스미스, 작은 교회의 시스터 로제타 사프, 클럽 무대 뒤의 빅 마마 손턴… 세 사람을 다 만나면 오늘날 대중음악이 어디서 시작됐는지 알 수 있을 것 같아.)' }
     ],
     c1_stroll: [
-      { speaker: '교차로 기타리스트 ✎', portrait: 'npc', text: '(기타 줄을 고르던 주민이 세리를 보고 씩 웃더니, 한 소절을 튕겨 준다.)' }
+      { speaker: '교차로 기타리스트 ✎', portrait: 'npc', text: '(기타 줄을 고르던 주민이 세리를 보고 씩 웃더니, 애절하게 음을 살짝 끌어내리며 한 소절을 튕겨 준다.)' }
     ],
 
-    // 1-3 고민 · 베시 ✎
+    // 1-2 베시 스미스 1단계: 블루스의 탄생·유행·마이크 없던 시절의 녹음
     c1_bessie_1: [
-      { speaker: '{player}', portrait: 'heroine', text: '아까는 정말 죄송했어요. 사과하는 뜻으로… 피아노라도 쳐 드릴까요?' },
-      { speaker: BESSIE, portrait: 'npc', text: '피아노? 좋아, 어디 시원하게 한번 쳐 봐!' },
-      { speaker: '{player}', portrait: 'heroine', text: '(신이 나서 노래가 끝날 때마다 음을 촤르르 채워 넣는다. 빈틈이 하나도 없게.)', onShow: 'sound:c1_fill' },
-      { speaker: BESSIE, portrait: 'npc', text: '(노래하던 가수가 웃으며 손바닥을 들어 올린다.)' },
-      { speaker: BESSIE, portrait: 'npc', text: '잠깐, 잠깐. 나도 숨 좀 돌리고 가자고!' },
-      { speaker: '{player}', portrait: 'heroine', text: '(손을 떼자, 비어 있던 그 한 박 안에서 노래가 길게 살아난다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(리뷰엔 \'무난하다\'고 쓰여 있었지. 혹시 난… 너무 꽉꽉 채우기만 했던 걸까.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '…아. 채우지 않아야 들리는 것도 있구나.', setFlag: 'c1_bessie1', addNote: '1장: 베시 스미스 앞에서 노래 끝을 비워 두는 법을 배웠다. (실제 기록: 1925년 "St. Louis Blues" 녹음에 루이 암스트롱의 코넷과 오르간이 함께했다. 장면은 ✎ 창작.)' }
+      { speaker: '{player}', portrait: 'heroine', text: '아까는 정말 죄송했어요! 그런데 무대 앞에 있는 저 커다란 금속 깔때기는 뭐예요? 마이크가 안 보여요.' },
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '마이크? 아가씨, 지금은 1920년대 초반이야. 아직 전기 마이크가 흔하지 않거든.' },
+      { speaker: BESSIE, portrait: 'npc', text: '저 커다란 나팔 모양 깔때기 앞에 얼굴을 바짝 대고 온 힘으로 노래하면, 내 목소리 울림이 그대로 바늘을 떨어서 레코드판에 새겨지는 거야. 볼륨을 키울 수가 없으니 목소리가 작으면 아예 녹음이 안 돼.' },
+      { speaker: '{player}', portrait: 'heroine', text: '와… 그래서 아까 천막 밖까지 그렇게 쩌렁쩌렁 울리셨구나! 그런데 사람들이 부르는 ‘블루스’는 원래 어떤 노래예요?' },
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '원래 미국 남부 농장에서 일하던 흑인 노동자들이 고단한 하루랑 서러운 마음을 달래며 흥얼거리던 노래지. 말 그대로 ‘우울하고 애절한 마음(Blue)’을 털어놓는 거야.' },
+      { speaker: BESSIE, portrait: 'npc', text: '요즘은 남부 사람들이 일자리를 찾아 북부 대도시로 엄청 몰려오잖아. 고향 그리워하는 사람들이 레코드판으로 내 노래를 사 듣기 시작하면서 블루스가 전국적으로 대유행이 된 거지.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(그래서 사람들이 베시 스미스를 ‘블루스의 여제’라고 부르는구나. 마이크도 없던 시절, 압도적인 목소리로 시골 노동요를 전국적인 인기 음악으로 끌어올린 가수!)' },
+      { speaker: BESSIE, portrait: 'npc', text: '근데 아가씨, 나한테 요즘 고민이 하나 있어. 목소리가 크다고 다 좋은 블루스가 아니거든. 감정이 듣는 사람 가슴에 콱 박히게 하려면 어떻게 해야 할까?', choices: [
+        { label: '빈틈없이 반주를 꽉 채워 화려하게 들려준다', next: 'c1_bessie_1_a' },
+        { label: '노래 뒤에 숨 돌릴 빈칸을 남겨 여운을 준다', next: 'c1_bessie_1_b' }
+      ] }
     ],
-    // 1-5 합주 ✎
+    c1_bessie_1_a: [
+      { speaker: BESSIE, portrait: 'npc', text: '하하, 처음엔 다 그렇게 생각하지! 근데 진짜 그런지 한번 네가 피아노 쳐 보면서 직접 느껴 볼래? 숨 고르고 다시 말 걸어 줘.', setFlag: 'c1_bessie_step1', onShow: 'studyUnlocked:study_c1_blues_origin', addNote: '1장(1/3): 베시 스미스에게 블루스가 남부 흑인 노동자들의 설움에서 시작해 1920년대 레코드로 대유행한 배경과, 마이크 없던 시절의 녹음 방식을 들었다.' }
+    ],
+    c1_bessie_1_b: [
+      { speaker: BESSIE, portrait: 'npc', text: '오호, 눈치가 빠른데? 맞아, 여운이 있어야 듣는 사람도 자기 얘기를 떠올리지. 자, 이번엔 피아노 앞에 앉아서 직접 맞춰 보자! 준비되면 다시 말 걸어 줘.', setFlag: 'c1_bessie_step1', onShow: 'studyUnlocked:study_c1_blues_origin', addNote: '1장(1/3): 베시 스미스에게 블루스가 남부 흑인 노동자들의 설움에서 시작해 1920년대 레코드로 대유행한 배경과, 마이크 없던 시절의 녹음 방식을 들었다.' }
+    ],
+
+    // 1-3 베시 스미스 2단계: 블루스 구조(같은 말 두 번+결론) · 주고받기 · 블루노트 고민
+    c1_bessie_2: [
+      { speaker: '{player}', portrait: 'heroine', text: '준비됐어요! 제가 사과하는 뜻으로 피아노 반주를 열심히 쳐 볼게요.' },
+      { speaker: BESSIE, portrait: 'npc', text: '좋아, 어디 시원하게 한번 쳐 봐!' },
+      { speaker: '{player}', portrait: 'heroine', text: '(신이 나서 노래가 끝날 때마다 음을 촤르르 채워 넣는다. 빈틈이 하나도 없게!)', onShow: 'sound:c1_fill' },
+      { speaker: BESSIE, portrait: 'npc', text: '(베시가 웃으며 손바닥을 들어 올린다.) 잠깐, 잠깐! 아가씨, 나도 숨 좀 돌리고 가자고!' },
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '블루스 가사 잘 들어 봐. “세인트 루이스가 싫어, 해가 지는 게 싫어” — 같은 말을 두 번 반복하고, 마지막 세 번째 줄에서 “내 사랑이 이 마을을 떠났거든” 하고 결론을 맺지.' },
+      { speaker: BESSIE, portrait: 'npc', text: '사람이 하소연할 때도 진짜 속상한 말은 두 번씩 되뇌잖아? 그래서 한 줄 부르고 나면 뒤에 자연스럽게 숨 고르는 빈칸이 생겨. 바로 그 빈칸에 피아노나 코넷이 “맞아, 그렇지” 하고 짧게 대답해 주는 거야.' },
+      { speaker: '{player}', portrait: 'heroine', text: '아! 노래가 먼저 말 걸고, 쉬는 틈에 악기가 대답하는 거군요! 그런데 아까 음을 살짝 아래로 미끄러뜨려 부르시던 건 왜 그렇게 슬프게 들려요?' },
+      { speaker: BESSIE, portrait: 'npc', text: '하하, 귀가 밝네! 반듯한 동요처럼 딱딱 맞춰 부르면 남 얘기 같잖아. 음을 살짝 반음쯤 아래로 끌어내려 한숨 쉬듯 불러야 진짜 사람 속마음처럼 들리거든. 사람들이 그걸 ‘블루노트’라고 부르더라고.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(와… 같은 말 두 번 뒤 결론(AAB 구조), 빈칸에 악기가 대답하는 주고받기(콜 앤 리스폰스), 애절하게 살짝 낮추는 음(블루노트)! 리뷰에서 ‘무난하다’고 했던 내 노래는 숨 쉴 빈칸 없이 꽉 채우기만 했구나.)', setFlag: 'c1_bessie1', addNote: '1장(2/3): 베시 스미스에게 블루스의 AAB 반복 구조, 빈칸에 대답하는 콜 앤 리스폰스, 애절한 블루노트를 배웠다.' },
+      { speaker: BESSIE, portrait: 'npc', text: '이해했으면 이제 진짜로 〈St. Louis Blues〉 한 소절 맞춰 보자. 준비되면 바로 말 걸어!' }
+    ],
+
+    // 1-4 베시 스미스 3단계: 합주 & 소절 획득
     c1_bessie_jam: [
-      { speaker: BESSIE, portrait: 'npc', text: '(가수가 첫 소절을 다시 부르고, 노래 끝에서 주인을 돌아본다.)' },
-      { speaker: BESSIE, portrait: 'npc', text: '자, 이번엔 네 차례야. 마음껏 들어와 봐.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(대답을 넣을 자리. 얼마나 쉬었다가 들어갈까?)', munan: true, choices: [
-        { label: '반 박 쉬고 대답하기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=반 박 쉬고 대답', sound: 'c1_rest_half' },
-        { label: '한 박 쉬고 대답하기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=한 박 쉬고 대답', sound: 'c1_rest_one' },
-        { label: '두 박 쉬고 대답하기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=두 박 쉬고 대답', sound: 'c1_rest_two' }
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '(베시가 〈St. Louis Blues〉 첫 줄을 깊게 부르고, 노래 끝 빈칸에서 주인을 돌아본다.)' },
+      { speaker: BESSIE, portrait: 'npc', text: '자, 이번엔 네 차례야. 내가 쉬는 틈에 대답해 봐. 얼마나 숨을 고르고 들어올래?' },
+      { speaker: '{player}', portrait: 'heroine', text: '(노래와 대답 사이의 숨구멍. 얼마나 쉬었다가 피아노로 대답할까?)', munan: true, choices: [
+        { label: '반 박 쉬고 재빠르게 맞장구치기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=반 박 쉬고 대답', sound: 'c1_rest_half' },
+        { label: '한 박 쉬고 따뜻하게 받아 주기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=한 박 쉬고 대답', sound: 'c1_rest_one' },
+        { label: '두 박 넉넉히 비우고 여운으로 대답하기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=두 박 쉬고 대답', sound: 'c1_rest_two' }
       ] }
     ],
     c1_bessie_jam_done: [
-      { speaker: BESSIE, portrait: 'npc', text: '(노래와 대답 사이 쉼표에서, 가수가 눈을 감고 고개를 천천히 끄덕인다.)' },
-      { speaker: BESSIE, portrait: 'npc', text: '그래, 바로 그 맛이지!' },
-      { speaker: '세리', portrait: 'seri', text: '(쉼표마다 꼬리로 바닥을 한 번씩 탁. 박자를 아는 모양이다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(「산책」 노트를 펴고, 쉼표가 있는 블루스 한 마디를 적는다.)', onShow: 'barGained:c1', addNote: '「산책」 소절 1: 쉼표 있는 블루스 한 마디 (1장 · 베시 스미스와 합주 ✎).' }
-    ],
-    // 1-7 다음 문
-    c1_cornet: [
-      { speaker: '{player}', portrait: 'heroine', text: '(그때 바람결에 코넷 소리가 실려 온다. 런던에서 받은 레코드 속 그 소리.)' },
-      { speaker: '세리', portrait: 'seri', text: '(귀를 쫑긋 세우더니, 동쪽 길 끝으로 후다닥 달려간다.)', setFlag: 'c1_doorOpen', addNote: '1장: 세리가 코넷 소리를 따라 동쪽 길 끝에서 2장 푸른 항구로 가는 문을 찾았다.' }
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '(노래와 대답 사이의 쉼표에서 베시가 눈을 감고 천천히 고개를 끄덕인다.)' },
+      { speaker: BESSIE, portrait: 'npc', text: '그래, 바로 그 맛이지! 1925년에 루이 암스트롱 코넷이랑 녹음했을 때도 딱 이 호흡이었어.' },
+      { speaker: '세리', portrait: 'seri', text: '(쉼표마다 꼬리로 바닥을 한 번씩 탁. 박자를 아는 모양이다. 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(「산책」 노트를 펴고, 쉼표가 살아 있는 블루스 한 마디를 적는다.)', onShow: 'barGained:c1', addNote: '「산책」 소절 1: 쉼표 있는 블루스 한 마디 (1장 · 베시 스미스와 합주).' },
+      { speaker: BESSIE, portrait: 'npc', text: '참, 이 마을에 왔으면 작은 교회의 로제타랑 클럽 무대 뒤 빅 마마 얘기도 꼭 들어 보고 가! 블루스·가스펠·R&B 셋이 만나야 요즘 대중음악 뿌리가 완성되거든.', onShow: 'studyUnlocked:study_c1_blues_call_response' }
     ],
     c1_bessie_after: [
-      { speaker: BESSIE, portrait: 'npc', text: '또 왔어? 앉아, 앉아. (흥얼거리다 쉼표 자리에서 손가락 하나를 살짝 들어 보인다.)' }
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '또 왔어? 앉아, 앉아. (흥얼거리다 쉼표 자리에서 손가락 하나를 살짝 들어 보인다.)' }
     ],
 
-    // 1-4 작은 부탁 · 로제타 ✎
+    // 1-5 시스터 로제타 사프 1단계: 가스펠이란? + 교회 vs 클럽 고민
     c1_ros_1: [
-      { speaker: ROSETTA, portrait: 'npc', text: '(작은 교회 안. 기타를 멘 가수가 찬송가를 부르다가, 악보와 기타 피크를 챙겨 문을 나서려 한다.)' },
-      { speaker: ROSETTA, portrait: 'npc', text: '(노래가 한 줄 물으면, 기타가 한 줄 대답한다. 로제타의 노래는 늘 그렇게 주고받는다.)' },
-      { speaker: ROSETTA, portrait: 'npc', text: '(저녁엔 길 건너 클럽 무대에도 선다. 같은 노래, 다른 무대.)' },
-      { speaker: ROSETTA, portrait: 'npc', text: '아이고, 늦겠네! 클럽까지 언제 다 챙겨 가지?' },
-      { speaker: '{player}', portrait: 'heroine', text: '제가 악보랑 피크, 먼저 클럽에 갖다 둘게요!' },
-      { speaker: ROSETTA, portrait: 'npc', text: '정말요? 고마워요! 무대 위에 올려 두면 돼요.', setFlag: 'c1_ros_carry', addNote: '1장: 시스터 로제타 사프의 악보와 피크를 교회에서 클럽으로 나르기로 했다. (실제 기록: 1944년 "Down by the Riverside" 녹음. 교회와 클럽 무대를 오간 가수. 장면은 ✎ 창작.)' }
+      { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '(작은 교회 안. 어깨에 묵직한 전기 기타를 멘 가수가 힘차게 손뼉을 치며 찬송가를 부르고 있다.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '우와… 교회에서 전기 기타를 저렇게 신나게 치시는 거예요?! 아까 들은 베시 씨 블루스랑은 또 완전히 다른 느낌이에요!' },
+      { speaker: ROSETTA, portrait: 'npc', text: '하하, 어서 와요! 블루스가 개인의 슬픔과 고단함을 털어놓는 노래라면, 우리 ‘가스펠(Gospel)’은 흑인 교회에서 다 같이 손뼉 치고 발 구르며 기쁨과 희망을 외치는 노래예요.' },
+      { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '내가 한 줄 힘차게 선창하면 교인들이 “아멘!” 하고 화답하는 뜨거운 에너지가 가스펠의 심장이죠.' },
+      { speaker: '{player}', portrait: 'heroine', text: '그런데 왜 조용한 통기타가 아니라, 앰프에 연결하는 전기 기타를 메고 계세요?' },
+      { speaker: ROSETTA, portrait: 'npc', text: '사실 그게 내 제일 큰 고민이에요. 나는 일요일엔 교회에서 노래하지만, 저녁엔 길 건너 시끌벅적한 세속 클럽 무대에도 서거든요.' },
+      { speaker: ROSETTA, portrait: 'npc', text: '교회 어른들은 “왜 거친 전기 기타를 들고 클럽에 나가냐”고 눈치를 주고, 클럽 손님들은 “교회 노래는 심심하지 않냐”고 낯설어해요. 아가씨 생각엔 어때요? 내가 교회 밖으로 나온 게 잘못일까요?', choices: [
+        { label: '신나는 리듬과 희망은 교회 밖 사람들에게도 필요해요!', next: 'c1_ros_1_b' },
+        { label: '장소에 맞춰 소리만 잘 조절하면 둘 다 빛날 거예요!', next: 'c1_ros_1_b' }
+      ] }
+    ],
+    c1_ros_1_b: [
+      { speaker: ROSETTA, portrait: 'npc', text: '고마워요! 딱 내가 하고 싶었던 말이에요. 시끌벅적한 클럽에서도 내 노래가 뚫고 나가려면 전기 기타의 시원하고 거친 소리가 꼭 필요하거든요.' },
+      { speaker: ROSETTA, portrait: 'npc', text: '아이고, 벌써 저녁 클럽 리허설 시간이네! 혹시 내 악보랑 피크, 길 건너 클럽 무대 뒤에 먼저 좀 갖다 줄래요? 거기서 소리 차이를 직접 들려줄게요.', setFlag: 'c1_ros_carry', addNote: '1장(로제타 1/2): 가스펠이 흑인 교회의 기쁨과 화답에서 태어났다는 점과, 전기 기타를 들고 교회와 클럽을 오간 로제타의 고민을 들었다.' }
     ],
     c1_ros_wait: [
-      { speaker: ROSETTA, portrait: 'npc', text: '클럽은 오른쪽 위 빨간 벽돌집이에요!' }
+      { speaker: ROSETTA, portrait: 'npc', text: '클럽은 오른쪽 위 빨간 벽돌집이에요! 무대 뒤 커튼 너머에 악보랑 피크를 놓아 두면 바로 갈게요.' }
     ],
+
+    // 1-6 시스터 로제타 사프 2단계: 클럽 사운드체크
     c1_ros_club: [
-      { speaker: '{player}', portrait: 'heroine', text: '(클럽 무대에 악보를 올려 두자, 로제타가 들어와 기타를 멘다. 천장은 낮고, 손님들 말소리가 시끌시끌하다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(여기선 기타 대답을 어떤 크기로 맞추면 좋을까?)', choices: [
-        { label: '짧고 또렷하게', next: 'c1_ros_club_short', setFlag: 'c1_ros_clubPick=짧고 또렷하게' },
-        { label: '길고 크게 울리게', next: 'c1_ros_club_long', setFlag: 'c1_ros_clubPick=길고 크게' }
+      { speaker: '{player}', portrait: 'heroine', text: '(클럽 무대에 악보와 피크를 올려 두자, 로제타가 들어와 앰프 스위치를 켠다. 천장은 낮고 손님들 말소리가 시끌시끌하다.)' },
+      { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '봐요, 여긴 사람들 떠드는 소리가 엄청 크죠? 통기타였으면 하나도 안 들렸을 거예요. 전기 기타 소리를 어떻게 맞춰 볼까요?', choices: [
+        { label: '짧고 또렷하게 톡톡 끊어 치기', next: 'c1_ros_club_short', setFlag: 'c1_ros_clubPick=짧고 또렷하게' },
+        { label: '볼륨을 높여 길고 거칠게 울리기', next: 'c1_ros_club_long', setFlag: 'c1_ros_clubPick=길고 거칠게' }
       ] }
     ],
     c1_ros_club_short: [
-      { speaker: ROSETTA, portrait: 'npc', text: '(짧게 끊어 친 기타 대답이 시끌시끌한 말소리 사이로 또렷하게 건너간다.)' },
-      { speaker: ROSETTA, portrait: 'npc', text: '오, 잘 들리네!' },
-      { speaker: '{player}', portrait: 'heroine', text: '(교회에서는 어땠더라. 돌아가서 같은 노래를 들어 보자.)', setFlag: 'c1_ros_club' }
+      { speaker: ROSETTA, portrait: 'npc', text: '(짧고 쨍하게 튕긴 전기 기타 리프가 시끌시끌한 말소리를 단숨에 뚫고 지나간다!)' },
+      { speaker: ROSETTA, portrait: 'npc', text: '오, 귀가 아주 좋네요! 이제 작은 교회로 돌아가서 같은 노래가 돌벽에선 어떻게 다르게 울리는지 비교해 봐요.', setFlag: 'c1_ros_club' }
     ],
     c1_ros_club_long: [
-      { speaker: ROSETTA, portrait: 'npc', text: '(길게 울린 대답이 말소리에 섞여 조금 뭉개진다. 로제타가 고개를 갸웃한다.)' },
-      { speaker: ROSETTA, portrait: 'npc', text: '음… 여긴 너무 시끌시끌하다. 좀 짧게 가 볼까?' },
-      { speaker: '{player}', portrait: 'heroine', text: '(교회에서는 어땠더라. 돌아가서 같은 노래를 들어 보자.)', setFlag: 'c1_ros_club' }
+      { speaker: ROSETTA, portrait: 'npc', text: '(길게 뻗은 앰프의 거친 울림이 벽을 때리며 강렬한 에너지를 만든다. 로제타가 씨익 웃는다.)' },
+      { speaker: ROSETTA, portrait: 'npc', text: '하하, 이 거친 소리 멋지죠? 훗날 사람들이 이런 소리를 록 기타라고 부르게 될지도 몰라요. 이제 작은 교회로 돌아가서 비교해 봐요!', setFlag: 'c1_ros_club' }
     ],
+
+    // 1-7 시스터 로제타 사프 3단계: 교회 울림 & 로큰롤의 대모
     c1_ros_church: [
-      { speaker: '{player}', portrait: 'heroine', text: '(돌벽으로 된 작은 교회. 여기선 작은 소리도 오래 남는다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(이 방에선 기타 대답을 어떻게 맞출까?)', choices: [
-        { label: '짧고 또렷하게', next: 'c1_ros_church_short', setFlag: 'c1_ros_churchPick=짧고 또렷하게' },
-        { label: '길게 울리게 두기', next: 'c1_ros_church_long', setFlag: 'c1_ros_churchPick=길게 울리게' }
+      { speaker: '{player}', portrait: 'heroine', text: '(다시 돌아온 돌벽의 작은 교회. 여기선 작은 소리도 천장까지 길게 퍼진다.)' },
+      { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '자, 돌벽으로 된 이 교회는 소리가 오래 남아요. 아까 클럽이랑 다르게 여기선 기타 대답을 어떻게 둘까요?', choices: [
+        { label: '짧게 끊어 보기', next: 'c1_ros_church_short', setFlag: 'c1_ros_churchPick=짧고 또렷하게' },
+        { label: '돌벽 울림을 타고 길게 퍼지게 두기', next: 'c1_ros_church_long', setFlag: 'c1_ros_churchPick=길게 울리게' }
       ] }
     ],
     c1_ros_church_short: [
-      { speaker: ROSETTA, portrait: 'npc', text: '(짧게 끊으니 돌벽의 울림이 기타 대답을 살짝 덮는다. )' },
-      { speaker: ROSETTA, portrait: 'npc', text: '여기선 조금 길게 둬도 괜찮아요.' }
+      { speaker: ROSETTA, portrait: 'npc', text: '(짧게 끊으니 돌벽의 잔향이 뒤따라오며 살짝 겹친다.) 여기선 조금 길게 둬도 공간이 다 받아 줘요.' }
     ],
     c1_ros_church_long: [
-      { speaker: ROSETTA, portrait: 'npc', text: '(길게 둔 대답이 돌벽을 타고 천천히 퍼진다. 로제타가 눈을 감고 그 울림이 끝날 때까지 기다린다.)' },
-      { speaker: ROSETTA, portrait: 'npc', text: '그렇지, 여기선 이렇게.' }
+      { speaker: ROSETTA, portrait: 'npc', text: '(길게 둔 기타 음이 돌벽을 타고 천천히 퍼진다. 로제타가 눈을 감고 그 울림이 끝날 때까지 기다린다.) 그렇지, 여기선 이렇게!' }
     ],
     c1_ros_done: [
-      { speaker: ROSETTA, portrait: 'npc', text: '(같은 노래인데, 방이 바뀌니 로제타의 기타 대답도 달라진다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '방 크기를 귀로 재는 거구나.', setFlag: 'c1_ros_done', addNote: '1장: 로제타와 교회·클럽에서 기타 대답의 크기를 다르게 맞춰 봤다.' }
+      { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '(엘비스 프레슬리나 척 베리가 나오기도 훨씬 전인 1930~40년대에, 이미 전기 기타를 거칠게 튕기며 찬송가에 스윙 리듬을 얹은 사람.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(그래서 역사에서 시스터 로제타 사프를 ‘로큰롤의 대모’라고 부르는구나! 교회의 뜨거운 가스펠과 전기 기타가 만나 훗날 록과 소울의 문을 연 거야.)', setFlag: 'c1_ros_done', onShow: 'studyUnlocked:study_c1_gospel_rock', addNote: '1장(로제타 2/2): 시스터 로제타 사프와 클럽·교회의 울림을 비교하며, 가스펠과 전기 기타가 만나 로큰롤의 뿌리가 된 과정을 배웠다.' }
     ],
     c1_ros_after: [
-      { speaker: ROSETTA, portrait: 'npc', text: '또 봐요, 강아지도! (세리 머리를 한 번 쓱 쓰다듬는다.)' }
+      { speaker: ROSETTA, portrait: 'npc', text: '또 봐요, 강아지도! (세리 머리를 쓱 쓰다듬고 신나게 기타를 한 번 튕긴다.)' }
     ],
 
-    // 1-6 여운 · 빅 마마 손턴 ✎ (대사는 지어내지 않고 주인 혼잣말로만)
+    // 1-8 빅 마마 손턴 1단계: 1950년대 R&B와 〈Hound Dog〉의 억울한 역사
     c1_bigmama_1: [
-      { speaker: BIGMAMA, portrait: 'npc', text: '(클럽 무대 뒤. 빅 마마 손턴이 손때 묻은 악보 뭉치를 정리하고 있다.)' },
-      { speaker: BIGMAMA, portrait: 'npc', text: '…뭘 봐. 궁금하면 그냥 봐.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(맨 위엔 "Hound Dog". 다른 사람이 쓴 곡을 그녀가 먼저 불러 히트시켰다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(그 아래엔 그녀가 직접 쓴 "Ball and Chain".)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(내가 쓴 곡이 아니어도… 내 소리가 될 수 있구나.)', setFlag: 'c1_bigmama1', addNote: '1장: 빅 마마 손턴의 악보 뭉치. "Hound Dog"(리버·스톨러 작곡, 1953년 그녀의 녹음이 히트)과 그녀가 쓴 "Ball and Chain". 장면은 ✎ 창작.' }
+      { speaker: BIGMAMA, portrait: 'npc', recordId: 'hound_dog', text: '(클럽 무대 뒤. 빅 마마 손턴이 손때 묻은 악보 뭉치를 정리하며 주인을 힐끗 본다.)' },
+      { speaker: BIGMAMA, portrait: 'npc', text: '…뭘 그렇게 뚫어져라 봐. 궁금하면 물어봐.' },
+      { speaker: '{player}', portrait: 'heroine', text: '저기, 맨 위에 있는 악보… 〈Hound Dog〉 맞죠? 혹시 엘비스 프레슬리 노래 아닌가요?' },
+      { speaker: BIGMAMA, portrait: 'npc', recordId: 'hound_dog', text: '(피식, 씁쓸하게 웃는다.) 다들 그렇게 알지. 근데 그 노래, 1953년에 내가 먼저 불러서 R&B 차트 1위를 7주나 했던 내 히트곡이야.' },
+      { speaker: BIGMAMA, portrait: 'npc', text: '1950년대엔 느린 블루스에 신나는 춤 리듬이랑 전기 악기가 붙으면서 ‘R&B(리듬 앤 블루스)’가 젊은이들 사이에서 엄청 유행했거든. 내가 그 한복판에서 목청껏 불렀지.' },
+      { speaker: '{player}', portrait: 'heroine', text: '헉… 그럼 3년 뒤에 엘비스 프레슬리가 같은 곡을 불러서 전 세계적으로 유명해졌을 때, 원곡자인 빅 마마 씨는요?' },
+      { speaker: BIGMAMA, portrait: 'npc', text: '난 겨우 500달러쯤 받았나. 그 시절엔 흑인 가수가 먼저 히트시켜도, 백인 가수가 다시 부르면 라디오도 돈도 다 그쪽으로 갔거든. 내 이름은 금세 지워지더라.', setFlag: 'c1_bigmama_step1', addNote: '1장(빅 마마 1/2): 1950년대 블루스에 춤 리듬이 붙은 R&B의 유행과, 〈Hound Dog〉 원곡자 빅 마마 손턴이 겪은 불공정한 역사를 들었다.' },
+      { speaker: BIGMAMA, portrait: 'npc', text: '…잠깐만. 그 아래에 있는 다른 악보도 하나 보여 줄게. 한 번 더 말 걸어 봐.' }
+    ],
+
+    // 1-9 빅 마마 손턴 2단계: 자작곡 〈Ball and Chain〉과 자기 이름 지키기
+    c1_bigmama_2: [
+      { speaker: BIGMAMA, portrait: 'npc', recordId: 'ball_and_chain', text: '(빅 마마가 밑에서 꺼낸 악보엔 투박한 손글씨로 〈Ball and Chain〉이라고 적혀 있다.)' },
+      { speaker: BIGMAMA, portrait: 'npc', text: '〈Hound Dog〉은 남이 써 준 곡을 내가 부른 거였어. 그래서 노래는 내 목소리로 살려 놨는데도, 권리도 이름도 제대로 못 지켰지.' },
+      { speaker: BIGMAMA, portrait: 'npc', recordId: 'ball_and_chain', text: '그래서 이건 내가 직접 썼어. 내 설움, 내 말로. 나중에 어떤 록 가수가 이 노래를 다시 불러서 유명해져도, 이번엔 작곡자 칸에 내 이름— 윌리 메이 손턴— 이 절대 안 지워지게.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(훗날 록의 전설 재니스 조플린이 이 곡을 불러 크게 히트시켰을 때도, 원작곡자 빅 마마 손턴의 이름은 당당히 남았다!)' },
+      { speaker: BIGMAMA, portrait: 'npc', text: '아가씨도 노래 만든다며? 남이 쓴 걸 부를 때도 네 목소리를 담아야 하지만, 결국 네 이름이 적힌 네 노래를 꼭 써. 알았지?' },
+      { speaker: '{player}', portrait: 'heroine', text: '네… 꼭 기억할게요. 정말 감사합니다!', setFlag: 'c1_bigmama1', onShow: 'studyUnlocked:study_c1_rnb_credit', addNote: '1장(빅 마마 2/2): 빅 마마 손턴이 자작곡 〈Ball and Chain〉을 통해 자기 이름과 권리를 지킨 이야기를 들었다.' }
     ],
     c1_bigmama_after: [
-      { speaker: BIGMAMA, portrait: 'npc', text: '무대 시작해. 자리 잡아. (악보 뭉치를 탁탁 맞춰 세우고 걸어 나간다.)' }
+      { speaker: BIGMAMA, portrait: 'npc', recordId: 'ball_and_chain', text: '무대 시작해. 자리 잡아. (악보 뭉치를 탁탁 맞춰 세우고 당당하게 걸어 나간다.)' }
     ],
 
-    // 1-8 떠나기 → 세리 일기
+    // 1-10 세 아티스트 모두 완료 → 2장 기차역 해방
+    c1_cornet: [
+      { speaker: '{player}', portrait: 'heroine', text: '(베시의 블루스, 로제타의 가스펠과 전기 기타, 빅 마마의 R&B까지… 1장의 뿌리가 머릿속에서 하나로 이어졌다!)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(그때 동쪽에서 묵직한 기적 소리와 함께 경쾌한 코넷 소리가 울려 퍼진다. 베시의 〈St. Louis Blues〉에서 호흡을 맞추던 남부 항구 도시 뉴올리언스의 소리!)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(아까까지 굳게 잠겨 있던 동쪽 「미시시피 기차역 개찰구」의 자물쇠가 딸깍 풀리며 열렸다! 이제 남부 블루스의 뿌리가 재즈로 피어난 2장 항구로 갈 수 있어.)' },
+      { speaker: '세리', portrait: 'seri', text: '(귀를 쫑긋 세우더니, 해방된 동쪽 기차역 쪽으로 꼬리를 흔들며 앞장선다! 🐾)', setFlag: 'c1_doorOpen', onShow: 'toast:🔓 미시시피 기차역 개찰구가 해방되었어요! 동쪽 기차역으로 가서 2장 열차에 탑승하세요.', addNote: '1장 완료: 블루스·가스펠·R&B의 뿌리를 모두 익혔다. 미시시피 기차역 개찰구가 해방되어 2장 푸른 항구행 열차를 탈 수 있다.' }
+    ],
+    c1_gate_locked: [
+      { speaker: '{player}', portrait: 'heroine', text: '(동쪽 끝 「미시시피 기차역 개찰구」… 묵직한 자물쇠가 채워져 있어서 안 열리네. 대체 어디로 가는 기차역이지?)' },
+      { speaker: '세리', portrait: 'seri', text: '(철문 틈새를 킁킁거리더니 마을 안쪽을 향해 고개를 돌린다. 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(이 마을의 베시 스미스, 시스터 로제타 사프, 빅 마마 손턴의 이야기를 모두 듣고 나면 개찰구가 열릴 것 같아.)' }
+    ],
+
+    // 1-11 떠나기 확인 선택지
     c1_leave: [
-      { speaker: '세리', portrait: 'seri', text: '(코넷 소리가 나는 문 앞에서 꼬리를 붕붕 흔든다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '가자, 세리야.' }
+      { speaker: '세리', portrait: 'seri', text: '(해방된 미시시피 기차역 승강장 앞에서 꼬리를 붕붕 흔든다. 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 1장 블루스·가스펠·R&B 내용이 다 정리됐어. 남부 항구로 내려가는 2장 「푸른 항구」행 기차에 지금 탑승할까?)', choices: [
+        { label: '🚂 기차 타고 2장 「푸른 항구 (재즈·스윙)」 출발하기', next: 'c1_leave_go' },
+        { label: '1장을 조금 더 둘러보기', next: 'c1_leave_stay' }
+      ] }
+    ],
+    c1_leave_go: [
+      { speaker: '{player}', portrait: 'heroine', text: '가자, 세리야! 코넷 소리가 기다리는 항구로 출발!' }
+    ],
+    c1_leave_stay: [
+      { speaker: '{player}', portrait: 'heroine', text: '(조금 더 1장 마을을 둘러보거나 음반을 듣고 기차를 타자.)' }
     ],
 
-    // 숨은 이큐현 · 1장 장면 흥얼거림 (원곡 한 줄 그대로, 처음 한 번)
+    // 숨은 이큐현 · 1장 장면 흥얼거림
     cam001_c1_hum: [
       { speaker: '이큐현', portrait: 'npc', text: '(먼 데를 보며 흥얼흥얼) 뚜뚜 뚜루루뚜~ Beautiful Sunday ♪ …오늘 일요일도 아닌데 왜 이 노래가 입에 붙었지.' },
       { speaker: '이큐현', portrait: 'npc', text: '(이쪽을 보고 화들짝) 어, 이사님! 저 놀고 있던 거 아닙니다, 리듬 체크 중이었어요! …아, 차 빼야 해서 먼저 가 보겠습니다!', onShow: 'triggerCameoExit', setFlag: 'cam_c1_hummed' },
@@ -458,24 +546,25 @@
   });
 
   Object.assign(ST.route, {
-    d01_singer: (f) => (!f.c1_bessie1 ? 'c1_bessie_1' : !f.bar_c1 ? 'c1_bessie_jam' : 'c1_bessie_after'),
+    d01_singer: (f) => (!f.c1_bessie_step1 ? 'c1_bessie_1' : !f.c1_bessie1 ? 'c1_bessie_2' : !f.bar_c1 ? 'c1_bessie_jam' : 'c1_bessie_after'),
     c1_rosetta: (f) => (!f.c1_ros_carry ? 'c1_ros_1' : !f.c1_ros_club ? 'c1_ros_wait' : !f.c1_ros_done ? 'c1_ros_church' : 'c1_ros_after'),
-    c1_bigmama: (f) => (!f.c1_bigmama1 ? 'c1_bigmama_1' : 'c1_bigmama_after'),
+    c1_bigmama: (f) => (!f.c1_bigmama_step1 ? 'c1_bigmama_1' : !f.c1_bigmama1 ? 'c1_bigmama_2' : 'c1_bigmama_after'),
+    c1_gate: (f) => (f.c1_doorOpen ? 'c1_leave' : 'c1_gate_locked'),
     cam001_c1: (f) => (!f.cam_c1_hummed ? 'cam001_c1_hum' : 'cam001_c1')
   });
   Object.assign(ST.onEnd, {
-    c1_bessie_jam_done: 'dlg:c1_cornet',
+    c1_bessie_jam_done: 'checkC1Complete',
+    c1_ros_done: 'checkC1Complete',
+    c1_bigmama_2: 'checkC1Complete',
     c1_cornet: 'seriToLeave',
-    c1_leave: 'diaryGo:c1|harbor_d02|1920,1580',
+    c1_leave_go: 'diaryGo:c1|harbor_d02|1920,1580',
     c1_ros_church_short: 'dlg:c1_ros_done',
     c1_ros_church_long: 'dlg:c1_ros_done'
   });
 })();
 
 // =============================================================================
-// 2장 · 푸른 항구 (재즈·스윙) · 얻는 것: 내 이름을 적는 일   — '1막 장면 단위' 2-1 ~ 2-8
-//   선착장 재즈 클럽·악단 연습실·리스닝 바는 파일 끝 registerStoryRooms 에서 실내로 옮겼어요.
-//   빌리 홀리데이·엘라 피츠제럴드는 문서대로 '근거 확인 뒤 장면 확대' 전이라 음반으로 듣는 장면만 두었어요.
+// 2장 · 푸른 항구 (1920~40년대 · 재즈 · 스윙 · 빅밴드) · 얻는 것: 내 이름을 적는 일
 // =============================================================================
 (function registerStoryC2() {
   const S = window.GAME_SCENES;
@@ -493,7 +582,13 @@
     if (it.id === 'c2_piano_pier') { it.prompt = '[E] 선착장 피아노 · 릴 하딘'; it.type = 'npc'; }
     if (it.id === 'c2_bandstand') it.prompt = '[E] 밴드스탠드 · 엘링턴 악단 연습';
     if (it.id === 'c2_small_stage') { it.prompt = '[E] 리스닝 바 · 빌리 홀리데이 & 엘라 피츠제럴드 음반'; it.eraTag = '리스닝 바'; }
-    if (it.id === 'c2_to_c3') { it.action = 'dialogue'; it.dialogueId = 'c2_leave'; it.prompt = '→ [E] 악보 냄새를 따라 (3장 · 즉흥의 정원)'; it.showIf = 'c2_doorOpen'; }
+    if (it.id === 'c2_to_c3') {
+      it.action = 'dialogue'; it.dialogueId = 'c2_gate';
+      it.transitKind = 'ferry'; it.unlockFlag = 'c2_doorOpen';
+      it.lockedPrompt = '🔒 [E] 닫힌 뉴올리언스 여객선 부두';
+      it.openPrompt = '⛴️ [E] 해방된 여객선 부두 (3장 · 1959 뉴욕행)';
+      it.prompt = it.lockedPrompt; delete it.showIf;
+    }
   });
   sc.npcs.forEach((n) => {
     if (n.id === 'npc_c2_lil') n.dialogueId = 'd02_band';
@@ -513,65 +608,114 @@
     c2_arrive: [
       { speaker: '세리', portrait: 'seri', text: '(문을 나서자마자 부두의 갈매기를 발견. 컹! 하고 쫓아간다.)' },
       { speaker: '{player}', portrait: 'heroine', text: '세리야, 안 돼! …아, 내 노트!' },
-      { speaker: '{player}', portrait: 'heroine', text: '(갈매기 날갯짓에 노트가 펄럭, 악보 한 장이 바람을 타고 날아간다. 선착장 피아노 앞, 어느 피아니스트의 발치에 사뿐.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(먼저 저 악보부터 찾으러 가자. 왼쪽 아래 선착장 피아노.)' }
+      { speaker: '{player}', portrait: 'heroine', text: '(갈매기 날갯짓에 노트가 펄럭, 악보 한 장이 바람을 타고 선착장 재즈 클럽 쪽으로 날아갔다.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(먼저 왼쪽 아래 선착장 재즈 클럽부터 가 보자. 거기서 피아노 소리가 들려!)' }
     ],
-    // 2-3 고민 · 릴 ✎
+
+    // 2-2 릴 하딘 1단계: 재즈가 항구 도시(뉴올리언스)에서 태어난 이유 + 릴의 고민
     c2_lil_1: [
-      { speaker: LIL, portrait: 'npc', text: '이거, 당신 거죠? 바람이 꽤 세네요.' },
-      { speaker: '{player}', portrait: 'heroine', text: '감사합니다…! 저희 강아지가 갈매기를 쫓다가 그만.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(지나가던 사람이 "루이 부인, 오늘 연주 몇 시예요?" 하고 묻는다. 피아니스트는 웃으며 손만 흔든다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(보면대 위 그녀의 악보. 맨 위 작곡자 칸에 또박또박 적힌 손글씨, Lil Hardin.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '이 곡… 직접 쓰신 거예요?' },
-      { speaker: LIL, portrait: 'npc', text: '(잠깐 놀란 얼굴. 그리고 환하게 웃는다.)' },
-      { speaker: LIL, portrait: 'npc', text: '거기부터 보는 사람은 처음이네요. 앉아요, 같이 쳐 봐요.', addNote: '2장 푸른 항구: 릴 하딘과 피아노 앞에서 친해졌다. (실제 기록: 루이 암스트롱 핫 파이브의 피아니스트, "Struttin\' with Some Barbecue"의 작곡자로 이름이 남았다. 장면은 ✎ 창작.)' },
-      { speaker: LOUIS, portrait: 'npc', text: '(옆에서 코넷을 닦던 남자가 씩 웃더니 한 소절을 불어 준다. 1장에서 들은 바로 그 소리.)', onShow: 'sound:c2_cornet' },
-      { speaker: LIL, portrait: 'npc', text: '그런데 부탁 하나만 해도 될까요? 이 편곡 메모, 밴드스탠드의 엘링턴 악단에 좀 전해 줘요.', setFlag: 'c2_memo' }
+      { speaker: LIL, portrait: 'npc', recordId: 'struttin_with_some_barbecue', text: '이거, 당신 악보죠? 바람이 꽤 세네요.' },
+      { speaker: '{player}', portrait: 'heroine', text: '감사합니다…! 그런데 여기 항구 마을은 1장 블루스 마을이랑 분위기가 확 다르네요. 트럼펫이랑 클라리넷 소리가 곳곳에서 들려요!' },
+      { speaker: LIL, portrait: 'npc', text: '맞아요, 여기가 바로 ‘재즈(Jazz)’가 자라난 항구 도시예요. 원래 미국 남부 항구 뉴올리언스에는 흑인 블루스, 거리 행진곡 브라스 밴드, 통통 튀는 피아노 춤곡이 한꺼번에 섞여 살았거든요.' },
+      { speaker: LIL, portrait: 'npc', text: '그 음악들이 부딪치면서 악보에 딱딱하게 묶이지 않고, 그 자리에서 리듬을 흔들며 즉흥으로 연주하는 새 음악— 재즈가 태어난 거죠.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(지나가던 손님이 “루이 부인, 오늘 연주 몇 시예요?” 하고 묻는다. 릴은 웃으며 손만 흔든다.)' },
+      { speaker: '{player}', portrait: 'heroine', recordId: 'struttin_with_some_barbecue', text: '어, 보면대 위 악보 〈Struttin\' with Some Barbecue〉… 작곡자 칸에 ‘Lil Hardin’이라고 직접 적혀 있네요?!' },
+      { speaker: LIL, portrait: 'npc', text: '(잠깐 놀란 얼굴. 그리고 환하게 웃는다.) 거기부터 봐 주는 사람은 처음이네요. 난 정식으로 클래식 음악 교육을 받은 피아니스트이자 작곡가인데, 다들 나를 ‘유명한 트럼펫 연주자 루이 암스트롱의 아내’로만 불러요.' },
+      { speaker: LIL, portrait: 'npc', text: '솔직히 가끔 고민이 돼요. 내 이름으로 곡을 쓰고 밴드를 꾸려도, 세상은 앞에 서서 나팔 부는 스타만 기억하니까요. 당신이라면 어떨 것 같아요?', choices: [
+        { label: '그래도 악보에 내 이름을 또박또박 남기는 게 중요해요', next: 'c2_lil_1_b' },
+        { label: '같이 빛나는 무대를 만들면서 내 곡도 계속 써야죠', next: 'c2_lil_1_b' }
+      ] }
+    ],
+    c2_lil_1_b: [
+      { speaker: LIL, portrait: 'npc', text: '맞아요. 그래서 난 내가 쓴 악보마다 내 이름을 절대 빼먹지 않아요. 자, 옆에 루이도 왔네요! 한 번 더 말 걸어 주면 루이가 왜 재즈 역사를 바꿨는지 들려줄게요.', setFlag: 'c2_lil_step1', addNote: '2장(릴 1/2): 재즈가 항구 도시 뉴올리언스에서 블루스·행진곡·춤곡이 섞여 태어난 배경과, 작곡가 릴 하딘의 고민을 들었다.' }
+    ],
+
+    // 2-3 릴 하딘 & 루이 암스트롱 2단계: 다 같이 즉흥 → 스타 솔로의 탄생
+    c2_lil_2: [
+      { speaker: LOUIS, portrait: 'npc', recordId: 'struttin_with_some_barbecue', text: '(옆에서 코넷을 닦던 남자가 씩 웃더니 한 소절을 힘차게 불어 준다. 1장 베시 스미스 옆에서 들었던 바로 그 소리!)', onShow: 'sound:c2_cornet' },
+      { speaker: '{player}', portrait: 'heroine', text: '우와! 1장 베시 스미스 씨 옆에서 들었던 그 코넷 소리예요! 루이 암스트롱 씨가 왜 재즈에서 제일 유명한 인물인지 궁금해요.' },
+      { speaker: LIL, portrait: 'npc', text: '옛날 뉴올리언스 재즈는 밴드 멤버들이 다 같이 동시에 즉흥 연주를 해서, 누구 한 명이 주인공이 아니었어요. 루이도 처음엔 선배 밴드 뒤에서 조용히 세컨드 파트만 불었죠.' },
+      { speaker: LOUIS, portrait: 'npc', text: '하하, 맞아요! 그때 릴이 “당신 실력이 아깝다, 당장 독립해서 네 이름을 건 밴드(핫 파이브)를 만들고 혼자 앞으로 나와 불어라!” 하고 등을 떠밀어 줬지.' },
+      { speaker: '{player}', portrait: 'heroine', recordId: 'struttin_with_some_barbecue', text: '(아!! 루이 암스트롱이 앞으로 나와 압도적인 개인 연주(솔로)를 들려주면서, 재즈가 ‘다 같이 치는 반주 음악’에서 ‘연주자 한 명 한 명이 자기 이야기를 들려주는 예술’로 바뀐 거구나!)' },
+      { speaker: LIL, portrait: 'npc', text: '이제 우리 편곡 메모 하나만 부탁해도 될까요? 오른쪽 위 엘링턴 악단 연습실에 전해 줘요. 거기선 또 1930년대 대유행한 ‘빅밴드 스윙’을 볼 수 있을 거예요.', setFlag: 'c2_memo', onShow: 'studyUnlocked:study_c2_jazz_origin', addNote: '2장(릴·루이 2/2): 루이 암스트롱이 ‘집단 즉흥’에서 ‘개인 솔로’ 시대를 연 혁명과, 그 뒤에서 릴 하딘이 핫 파이브를 이끈 이야기를 배웠다.' }
     ],
     c2_lil_wait: [
-      { speaker: LIL, portrait: 'npc', text: '밴드스탠드는 오른쪽 위예요. 북소리 나는 쪽!' }
+      { speaker: LIL, portrait: 'npc', text: '엘링턴 악단 연습실은 오른쪽 위예요. 북소리랑 관악기 소리가 크게 들리는 곳!' }
     ],
     c2_lil_after: [
-      { speaker: LIL, portrait: 'npc', text: '또 왔네요! 오늘은 이름 적었어요? (악보 작곡자 칸을 손끝으로 톡톡.)' }
+      { speaker: LIL, portrait: 'npc', text: '또 왔네요! 오늘은 악보에 이름 적었어요? (작곡자 칸을 손끝으로 톡톡.)' }
     ],
-    // 2-4 작은 부탁 · 엘링턴 악단 ✎
+
+    // 2-4 엘링턴 악단 1단계: 대공황과 스윙·빅밴드 대유행 + 빌리 스트레이혼의 고민
     c2_ell_wait: [
-      { speaker: '{player}', portrait: 'heroine', text: '(악단이 연습에 한창이다. 보면대 사이로 끼어들 틈이 없다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(…선착장 쪽 피아니스트라면 이 악단을 알지도 몰라.)' }
+      { speaker: '{player}', portrait: 'heroine', text: '(열댓 명이나 되는 큰 악단이 연습에 한창이다. 먼저 선착장 재즈 클럽의 릴 하딘 씨부터 만나고 오자.)' }
     ],
     c2_ell_1: [
-      { speaker: '{player}', portrait: 'heroine', text: '(보면대 사이를 조심조심 지나, 연습이 잠깐 멈춘 틈에 메모를 내민다.)' },
-      { speaker: DUKE, portrait: 'npc', text: '오, 릴이 보냈군요. 고마워요. 메모는 저 친구한테 주면 돼요.' },
-      { speaker: STRAY, portrait: 'npc', text: '(안경 낀 편곡자가 메모를 받아 훑어보더니, 주인의 노트 귀퉁이 멜로디에 눈길을 준다.)' },
-      { speaker: STRAY, portrait: 'npc', text: '이건 당신 멜로디예요? 한 줄만 빌려 봐도 될까요?' },
-      { speaker: '{player}', portrait: 'heroine', text: '(한 줄 멜로디를 금관과 색소폰 둘로 나눈다고 한다. 앞 구절은 누구에게 맡길까?)', munan: true, choices: [
-        { label: '앞 구절은 금관(뮤트 트럼펫)에게', next: 'c2_jam_done', setFlag: 'bar_c2=앞은 금관, 뒤는 색소폰', sound: 'c2_brass_first' },
-        { label: '앞 구절은 색소폰에게', next: 'c2_jam_done', setFlag: 'bar_c2=앞은 색소폰, 뒤는 금관', sound: 'c2_sax_first' }
+      { speaker: '{player}', portrait: 'heroine', text: '(보면대 사이를 조심조심 지나 메모를 내민다. 악단이 너무 커서 깜짝 놀랐다!)' },
+      { speaker: DUKE, portrait: 'npc', recordId: 'take_the_a_train', text: '오, 릴이 보냈군요. 고마워요. 악단이 커서 놀랐죠? 1930년대엔 경제 대공황 때문에 다들 너무 힘들었거든요.' },
+      { speaker: DUKE, portrait: 'npc', text: '사람들이 고단한 하루를 잊고 밤에 커다란 댄스홀에 모여 춤추길 원했어요. 넓은 홀을 가득 채우려면 작은 밴드로는 부족해서, 트럼펫·트롬본·색소폰을 열댓 명씩 모은 ‘빅밴드’가 생겼고, 몸이 절로 흔들리는 ‘스윙(Swing)’ 리듬이 전국적인 대유행이 됐죠.' },
+      { speaker: STRAY, portrait: 'npc', recordId: 'take_the_a_train', text: '(안경 낀 젊은 편곡자가 메모를 받아 들며 부드럽게 웃는다.) 안녕하세요, 빌리 스트레이혼이에요. 엘링턴 악단의 대표곡 〈Take the \'A\' Train〉을 쓰고 편곡했죠.' },
+      { speaker: '{player}', portrait: 'heroine', text: '우와, 듀크 엘링턴 씨 대표곡을 빌리 씨가 쓰신 거예요?! 그런데 포스터엔 ‘듀크 엘링턴 악단’이라고만 적혀 있잖아요… 서운하지 않으세요?' },
+      { speaker: STRAY, portrait: 'npc', text: '가끔은 내 이름도 크게 걸리면 좋겠다는 고민을 하죠. 하지만 듀크는 날 ‘내 오른팔이자 왼팔’이라고 부르며, 단원 한 명 한 명의 개성에 맞춰 색깔을 입힐 자유를 다 줬어요. 그게 우리 악단이 특별한 이유예요.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(듀크 엘링턴과 빌리 스트레이혼은 악기를 그냥 뭉뚱그려 쓰지 않고, 단원 각자의 음색을 물감처럼 섞어 오케스트라 같은 재즈를 만들었구나!)', setFlag: 'c2_ell_step1', addNote: '2장(엘링턴 1/2): 1930년대 대공황 속 댄스홀에서 빅밴드와 스윙 재즈가 대유행한 배경과, 엘링턴·스트레이혼의 편곡 철학을 들었다.' },
+      { speaker: STRAY, portrait: 'npc', text: '어, 그런데 당신 노트 귀퉁이에 적힌 멜로디 너무 좋은데요? 한 줄만 빌려 볼래요? 우리 악단으로 나눠 쳐 보자고요. 준비되면 다시 말 걸어 줘요!' }
+    ],
+
+    // 2-5 엘링턴 악단 2단계: 두 악기군 나누기 합주 + 처음 적는 내 이름
+    c2_ell_2: [
+      { speaker: STRAY, portrait: 'npc', recordId: 'take_the_a_train', text: '한 사람이 흥얼거린 한 줄 멜로디도, 쨍한 금관(트럼펫)이랑 부드러운 색소폰 둘로 나눠 주고받으면 완전히 입체적으로 들려요.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(내 「산책」 멜로디 한 줄을 두 악기군으로 나눈다. 앞 구절은 누구에게 맡길까?)', munan: true, choices: [
+        { label: '앞 구절은 금관(트럼펫)이 또렷하게 열기', next: 'c2_jam_done', setFlag: 'bar_c2=앞은 금관, 뒤는 색소폰', sound: 'c2_brass_first' },
+        { label: '앞 구절은 색소폰이 부드럽게 열기', next: 'c2_jam_done', setFlag: 'bar_c2=앞은 색소폰, 뒤는 금관', sound: 'c2_sax_first' }
       ] }
     ],
     c2_jam_done: [
-      { speaker: '{player}', portrait: 'heroine', text: '(한 사람이 흥얼거린 한 줄이 두 악기군 사이를 오가며 훨씬 넓어진다.)', addNote: '2장: 빌리 스트레이혼과 내 멜로디 한 줄을 금관·색소폰에 나눠 합주했다. (실제 기록: 스트레이혼은 "Take the \'A\' Train"을 쓰고 편곡했다. 장면은 ✎ 창작.)' },
-      // 2-6 여운 ✎
-      { speaker: STRAY, portrait: 'npc', text: '(편곡자가 악보 맨 위에 작곡자 칸을 따로 비워 두고, 펜을 건넨다.)' },
-      { speaker: STRAY, portrait: 'npc', text: '여기, 쓴 사람 이름이요.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(펜을 쥔 채 한참 멈춘다. 이름을 적을 만한 곡일까.)', munan: true },
-      { speaker: '{player}', portrait: 'heroine', text: '(…작곡: {player}. 처음으로, 내 이름을 적었다.)', onShow: 'barGained:c2', setFlag: 'c2_named', addNote: '「산책」 소절 2: 한 멜로디를 두 악기군이 나눠 부르는 마디. 악보에 처음으로 내 이름을 적었다 (2장 ✎).' },
-      { speaker: '세리', portrait: 'seri', text: '(악보 냄새를 킁킁. 그러더니 코를 바닥에 대고 남쪽 계단 쪽으로 쪼르르 간다.)', setFlag: 'c2_doorOpen' }
+      { speaker: '{player}', portrait: 'heroine', recordId: 'take_the_a_train', text: '(한 줄이 두 악기군 사이를 오가니 작은 멜로디가 단숨에 거대한 극장처럼 넓어졌다!)' },
+      { speaker: STRAY, portrait: 'npc', text: '(편곡자가 악보 맨 위 작곡자 칸을 비워 두고 펜을 건넨다.) 여기, 쓴 사람 이름이요. 릴이 그랬죠— 자기 이름은 꼭 적어야 한다고.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(펜을 쥔 채 한참 멈춘다. 이름을 적을 만한 곡일까…)', munan: true },
+      { speaker: '{player}', portrait: 'heroine', text: '(…작곡: {player}. 처음으로, 내 이름을 또박또박 적었다.)', onShow: 'barGained:c2', setFlag: 'c2_named', addNote: '「산책」 소절 2: 두 악기군이 나눠 부르는 멜로디 마디. 악보에 처음으로 내 이름을 적었다.' },
+      { speaker: DUKE, portrait: 'npc', text: '아주 멋진 서명이에요! 떠나기 전에 아래쪽 항구 리스닝 바에도 꼭 들러 봐요. 재즈 보컬의 두 전설— 빌리 홀리데이와 엘라 피츠제럴드 음반이 있거든요.', onShow: 'studyUnlocked:study_c2_swing_bigband' }
     ],
     c2_ell_after: [
-      { speaker: STRAY, portrait: 'npc', text: '(편곡자가 보면대 너머로 손을 흔든다. 악보 맨 위, 주인 이름이 그대로 있다.)' }
+      { speaker: STRAY, portrait: 'npc', recordId: 'take_the_a_train', text: '(편곡자가 보면대 너머로 손을 흔든다. 악보 맨 위, 주인의 이름이 그대로 남아 있다.)' }
     ],
-    // 2-2 · 리스닝 바 (음반으로만)
+
+    // 2-6 항구 리스닝 바: 빌리 홀리데이 vs 엘라 피츠제럴드
     c2_listen: [
-      { speaker: '{player}', portrait: 'heroine', text: '(작은 리스닝 바. 축음기에서 빌리 홀리데이의 노래가 흘러나온다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(다음 판은 엘라 피츠제럴드. 같은 스윙인데, 숨 쉬는 자리가 전혀 다르다.)' },
-      { speaker: '세리', portrait: 'seri', text: '(축음기 나팔 앞에 엎드려, 노래가 끝날 때까지 귀만 쫑긋거린다.)', addNote: '2장: 리스닝 바에서 빌리 홀리데이와 엘라 피츠제럴드의 음반을 들었다.' }
+      { speaker: '{player}', portrait: 'heroine', recordId: 'autumn_leaves', text: '(항구 리스닝 바. 축음기 바늘을 올리자 먼저 빌리 홀리데이의 노래가 흘러나온다.)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(어? 박자보다 아주 살짝 늦게, 말하듯 읊조리며 들어오는데… 목소리에 실린 슬픔과 진심이 가슴을 콕 찌른다. 화려한 기교보다 ‘감정의 이야기꾼’으로 사랑받은 이유를 알겠어!)' },
+      { speaker: '{player}', portrait: 'heroine', recordId: 'autumn_leaves', text: '(다음 판은 엘라 피츠제럴드. 우와, 완전히 반대야! 가사 없이 “두비두바~” 같은 소리만으로 마치 트럼펫이나 색소폰처럼 자유자재로 즉흥 연주를 하고 있어!)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(사람들이 이렇게 목소리를 악기처럼 써서 즉흥으로 부르는 걸 ‘스캣(Scat)’이라고 부른대. 같은 스윙 재즈 시대인데, 빌리는 이야기로 마음을 울리고 엘라는 목소리를 악기로 바꿨구나.)' },
+      { speaker: '세리', portrait: 'seri', text: '(축음기 나팔 앞에 엎드려 노래가 끝날 때까지 귀만 쫑긋거린다. 🐾)', setFlag: 'c2_listened', onShow: 'studyUnlocked:study_c2_jazz_vocals', addNote: '2장(리스닝 바): 박자를 살짝 늦춰 감정을 전하는 빌리 홀리데이와, 스캣으로 목소리를 악기처럼 연주한 엘라 피츠제럴드의 차이를 귀로 비교했다.' }
     ],
-    // 2-8 떠나기
+
+    // 2-7 2장 완료 → 3장 여객선 부두 해방
+    c2_unlock_c3: [
+      { speaker: '{player}', portrait: 'heroine', text: '(뉴올리언스 솔로 혁명, 대공황기 스윙 빅밴드, 그리고 재즈 보컬의 두 거장까지— 2장의 이야기가 모두 모였다!)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(그 순간 항구 동쪽에서 긴 뱃고동이 울린다! 아까까지 쇠사슬이 걸려 있던 「뉴올리언스 여객선 부두」가 해방되어, 북부 뉴욕으로 올라가는 여객선 문이 열렸어!)' },
+      { speaker: '세리', portrait: 'seri', text: '(내 이름이 적힌 악보 냄새를 킁킁 맡더니, 해방된 여객선 부두를 향해 신나게 꼬리를 흔든다! 🐾)', setFlag: 'c2_doorOpen', onShow: 'toast:🔓 뉴올리언스 여객선 부두가 해방되었어요! 동쪽 부두로 가서 3장 뉴욕행 배에 오르세요.', addNote: '2장 완료: 뉴올리언스 여객선 부두가 해방되어 재즈의 다음 수도인 3장 1959 뉴욕으로 떠날 수 있게 되었다.' }
+    ],
+    c2_gate_locked: [
+      { speaker: '{player}', portrait: 'heroine', text: '(동쪽 끝 「뉴올리언스 여객선 부두」… 출항 금지 쇠사슬이 굳게 걸려 있네. 어디로 떠나는 배일까?)' },
+      { speaker: '세리', portrait: 'seri', text: '(부두 앞을 두 번 킁킁거리더니 항구 클럽 쪽을 바라본다. 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(이 항구에서 릴 하딘, 엘링턴 악단, 리스닝 바의 재즈 이야기를 다 듣고 나면 부두가 열릴 것 같아.)' }
+    ],
+
+    // 2-8 떠나기 확인 선택지
     c2_leave: [
-      { speaker: '세리', portrait: 'seri', text: '(남쪽 계단 아래에서 악보 냄새가 나는 쪽을 보며 꼬리를 흔든다.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '이번엔 어디로 가는 거야, 세리야?' }
+      { speaker: '세리', portrait: 'seri', text: '(해방된 여객선 부두 앞에서 바닷바람을 맞으며 꼬리를 흔든다. 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 2장 재즈·스윙 이야기가 쌓였어. 이제 재즈가 춤 음악에서 ‘듣는 예술’로 진화한 3장 「즉흥의 정원 (1959 뉴욕)」행 여객선에 승선할까?)', choices: [
+        { label: '⛴️ 여객선 타고 3장 「즉흥의 정원 (1959 뉴욕)」 출발하기', next: 'c2_leave_go' },
+        { label: '2장을 조금 더 둘러보기', next: 'c2_leave_stay' }
+      ] }
     ],
+    c2_leave_go: [
+      { speaker: '{player}', portrait: 'heroine', text: '가자 세리야! 1959년 뉴욕의 모던 재즈가 기다리고 있어.' }
+    ],
+    c2_leave_stay: [
+      { speaker: '{player}', portrait: 'heroine', text: '(조금 더 항구를 둘러보고 배를 타자.)' }
+    ],
+
     // 숨은 이큐현 · 2장 장면 흥얼거림
     cam001_c2_hum: [
       { speaker: '이큐현', portrait: 'npc', text: '(부두 끝 벤치에서 흥얼흥얼) 친구보다 더~ 누구보다 더~ ♪ …크, 바닷바람 맞으니까 노래가 괜히 애틋해지네.' },
@@ -583,14 +727,17 @@
   ST.diary.c2 = { title: '세리의 산책 일기 · 2장', text: '주인 이름이 종이에 적혔다.\n내 이름은 없었다.\n다음엔 발자국을 찍어야겠다.' };
 
   Object.assign(ST.route, {
-    d02_band: (f) => (!f.c2_memo ? 'c2_lil_1' : !f.c2_named ? 'c2_lil_wait' : 'c2_lil_after'),
-    c2_ellington: (f) => (!f.c2_memo ? 'c2_ell_wait' : !f.c2_named ? 'c2_ell_1' : 'c2_ell_after'),
+    d02_band: (f) => (!f.c2_lil_step1 ? 'c2_lil_1' : !f.c2_memo ? 'c2_lil_2' : !f.c2_named ? 'c2_lil_wait' : 'c2_lil_after'),
+    c2_ellington: (f) => (!f.c2_memo ? 'c2_ell_wait' : !f.c2_ell_step1 ? 'c2_ell_1' : !f.c2_named ? 'c2_ell_2' : 'c2_ell_after'),
     c2_billie_ella: () => 'c2_listen',
+    c2_gate: (f) => (f.c2_doorOpen ? 'c2_leave' : 'c2_gate_locked'),
     cam001_c2: (f) => (!f.cam_c2_hummed ? 'cam001_c2_hum' : 'cam001_c2')
   });
   Object.assign(ST.onEnd, {
-    c2_jam_done: 'seriToLeave',
-    c2_leave: 'diaryGo:c2|ny_street_1959|1750,1260'
+    c2_jam_done: 'checkC2Complete',
+    c2_listen: 'checkC2Complete',
+    c2_unlock_c3: 'seriToLeave',
+    c2_leave_go: 'diaryGo:c2|ny_street_1959|1750,1260'
   });
 })();
 
@@ -681,10 +828,10 @@
   if (c1) {
     const bessie = moveNpc(c1, 'npc_c1_bessie', 560, 585);
     const rosetta = moveNpc(c1, 'npc_c1_rosetta', 760, 575);
-    const bigmama = moveNpc(c1, 'npc_c1_bigmama', 930, 600);
+    const bigmama = moveNpc(c1, 'npc_c1_bigmama', 820, 585);
     const tent = room('c1_recording_tent', {
       from: 'roots_d01', door: { x: 820, y: 1460 },
-      title: '천막 녹음 무대', subtitle: '1장 · 1920년대 · 황동 녹음 나팔',
+      title: '천막 녹음 무대', subtitle: '1장 · 1920년대 · 마이크 없던 시절의 녹음실',
       exitLabel: '뿌리의 교차로로 나가기', light: 'golden-afternoon',
       items: [{ id: 'c1r_bessie', type: 'npc', x: 560, y: 585, radius: 120, prompt: '[E] 베시 스미스', action: 'dialogue', dialogueId: 'd01_singer', highlightColor: '#ffd27d' }],
       npcs: bessie ? [bessie] : []
@@ -705,8 +852,8 @@
       depth: { refH: 290 }, title: '블루스 클럽 무대 뒤', subtitle: '1장 · 붉은 벽돌 · 전구 거울 · 벨벳 커튼',
       exitLabel: '뿌리의 교차로로 나가기',
       items: [
-        { id: 'c1r_bigmama', type: 'npc', x: 930, y: 600, radius: 120, prompt: '[E] 빅 마마 손턴', action: 'dialogue', dialogueId: 'c1_bigmama', highlightColor: '#f4a261' },
-        { id: 'c1_ros_club', type: 'object', x: 1080, y: 600, radius: 120, prompt: '[E] 커튼 너머 무대에 악보·피크 놓기', action: 'dialogue', dialogueId: 'c1_ros_club', showIf: 'c1_ros_carry', hideIf: 'c1_ros_club', highlightColor: '#a8d5ff' }
+        { id: 'c1r_bigmama', type: 'npc', x: 820, y: 585, radius: 120, prompt: '[E] 빅 마마 손턴', action: 'dialogue', dialogueId: 'c1_bigmama', highlightColor: '#f4a261' },
+        { id: 'c1_ros_club', type: 'object', x: 1080, y: 605, radius: 120, prompt: '[E] 커튼 너머 무대에 악보·피크 놓기', action: 'dialogue', dialogueId: 'c1_ros_club', showIf: 'c1_ros_carry', hideIf: 'c1_ros_club', highlightColor: '#a8d5ff' }
       ],
       npcs: bigmama ? [bigmama] : []
     });
@@ -734,9 +881,10 @@
       from: 'harbor_d02', door: { x: 3120, y: 620 },
       depth: { refH: 260 }, title: '엘링턴 악단 연습실', subtitle: '2장 · 반원형 보면대 · 블랙 그랜드 피아노',
       exitLabel: '푸른 항구로 나가기', light: 'golden-afternoon',
-      items: [{ id: 'c2r_duke', type: 'npc', x: 820, y: 590, radius: 125, prompt: '[E] 듀크 엘링턴 & 빌리 스트레이혼', action: 'dialogue', dialogueId: 'c2_ellington', highlightColor: '#90dbf4' }],
-      npcs: duke ? [duke] : []
+      items: [{ id: 'c2r_duke', type: 'npc', x: 1085, y: 615, radius: 155, prompt: '[E] 듀크 엘링턴 & 빌리 스트레이혼', action: 'dialogue', dialogueId: 'c2_ellington', highlightColor: '#90dbf4' }],
+      npcs: []
     });
+    if (S.c2_ellington_hall) S.c2_ellington_hall.bgImage = 'assets/story/c2_ellington_hall.webp?v=2';
     const bar = room('c2_listening_bar', {
       from: 'harbor_d02', door: { x: 3320, y: 1620 },
       depth: { refH: 235 }, title: '항구 리스닝 바', subtitle: '2장 · 나팔 축음기 · 78회전 음반장',

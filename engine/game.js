@@ -287,34 +287,62 @@ class MusicWalkGame {
   buildPianoUI() {
     const wrap = document.getElementById('piano-keys');
     wrap.innerHTML = '';
-    window.gameSynth.notes.forEach((n) => {
+    const notes = window.gameSynth.notes;
+    const whites = notes.filter((n) => !n.black);
+    const whiteCount = whites.length;
+
+    const board = document.createElement('div');
+    board.className = 'piano-board';
+
+    let whiteIdx = 0;
+    notes.forEach((n) => {
       const btn = document.createElement('button');
-      btn.className = `piano-key${n.black ? ' black' : ''}`;
+      btn.type = 'button';
       btn.dataset.noteId = n.id;
-      btn.innerHTML = `<span>${n.label}</span><small>${n.key.toUpperCase()}</small>`;
-      btn.addEventListener('mousedown', () => this.triggerNote(n));
-      wrap.appendChild(btn);
+      if (!n.black) {
+        btn.className = 'piano-key white';
+        btn.innerHTML = `<span class="pk-en">${n.en || n.id}</span><small class="pk-ko">${n.label}</small>`;
+        whiteIdx += 1;
+      } else {
+        btn.className = 'piano-key black';
+        btn.style.left = `${(whiteIdx / whiteCount) * 100}%`;
+        btn.innerHTML = `<span class="pk-en">${n.en || n.id}</span>`;
+      }
+      btn.addEventListener('mousedown', (ev) => {
+        ev.preventDefault();
+        this.triggerNote(n);
+      });
+      board.appendChild(btn);
     });
+    wrap.appendChild(board);
+
     window.gameSynth.onNoteCallback = () => {
       this.seri.wagBoost = 1.6;
-      window.gameBgm.duckTemporarily(1200);
+      window.gameBgm.duckTemporarily(1400);
     };
   }
 
   triggerNote(noteObj) {
-    window.gameSynth.playPiano(noteObj.freq, 0.65, 0.28, noteObj.id);
+    window.gameSynth.playPiano(noteObj.freq, 1.25, 0.30, noteObj.id);
     const el = document.querySelector(`.piano-key[data-note-id="${noteObj.id}"]`);
     if (el) {
       el.classList.add('active');
-      setTimeout(() => el.classList.remove('active'), 160);
+      setTimeout(() => el.classList.remove('active'), 180);
     }
     this.setSeriBubble('♪');
   }
 
   initMIDI() {
+    const badge = document.getElementById('midi-status-badge');
+    if (badge) badge.style.display = 'none';
     window.gameSynth.initMIDI((connected, label) => {
-      const badge = document.getElementById('midi-status-badge');
-      badge.textContent = connected ? `🎹 MIDI 연결됨: ${label}` : `🎹 ${label}`;
+      if (!badge) return;
+      if (connected && label) {
+        badge.style.display = 'inline-flex';
+        badge.textContent = `🎹 MIDI · ${label}`;
+      } else {
+        badge.style.display = 'none';
+      }
     });
   }
 
@@ -519,10 +547,16 @@ class MusicWalkGame {
     this.synthOpen = true;
     this.camera.targetZoom = this.getBaseZoom(this.currentScene) * 1.1;
     document.getElementById('synth-drawer').classList.add('open');
-    document.getElementById('synth-mode-label').textContent =
-      mode === 'jam_d03'
-        ? '🎹 뉴욕 합주실 피아노 (소니의 솔-도-레-도 맞춰보기)'
-        : '🎹 가벼운 Web Audio 합성음 건반 (클릭 · A~L 키 · MIDI 지원)';
+    const isSonny = mode === 'jam_d03';
+    document.getElementById('synth-mode-label').textContent = isSonny ? '🎹 뉴욕 합주실 피아노' : '🎹 피아노';
+    const t1 = document.getElementById('btn-sonny-t1');
+    const t2 = document.getElementById('btn-sonny-t2');
+    if (t1) t1.style.display = isSonny ? '' : 'none';
+    if (t2) t2.style.display = isSonny ? '' : 'none';
+    const recBtn = document.getElementById('btn-rec-take');
+    const playBtn = document.getElementById('btn-play-take');
+    if (recBtn && !window.gameSynth.isRecording) recBtn.textContent = '⏺ 녹음';
+    if (playBtn) playBtn.textContent = '▶ 듣기';
   }
 
   closeSynth() {
@@ -653,7 +687,7 @@ class MusicWalkGame {
       this.player.idleTime += dt;
       if (this.player.idleTime > 6.0 && !this.seri.comfortMode && !this.dialogueState) {
         this.seri.comfortMode = true;
-        this.setSeriBubble('💛 (발등에 턱)', 3.5);
+        this.setSeriBubble('💛 주인 옆이 제일 좋아!', 3.5);
       }
     }
 
@@ -1550,9 +1584,6 @@ class MusicWalkGame {
       ctx.ellipse(it.x, it.y + 8, 34, 13, 0, 0, Math.PI * 2);
       ctx.stroke();
       ctx.globalAlpha = 1;
-      if (it.eraTag) {
-        this.drawSpeechPill(ctx, it.x, it.y - 26, `💿 ${it.eraTag}`, 'rgba(24, 34, 52, 0.88)', '#ffe39e');
-      }
     });
 
     sc.clues.forEach((c) => {
@@ -1560,9 +1591,11 @@ class MusicWalkGame {
       const glow = 0.6 + Math.sin(performance.now() * 0.006) * 0.4;
       ctx.fillStyle = `rgba(255, 228, 140, ${glow})`;
       ctx.beginPath();
-      ctx.arc(c.x, c.y, 9, 0, Math.PI * 2);
+      ctx.arc(c.x, c.y, 8, 0, Math.PI * 2);
       ctx.fill();
-      this.drawSpeechPill(ctx, c.x, c.y - 24, '✨ 단서', 'rgba(28,24,18,0.84)', '#ffe49e');
+      if (Math.hypot(c.x - this.player.x, c.y - this.player.y) < 170) {
+        this.drawSpeechPill(ctx, c.x, c.y - 22, '✨ 단서', 'rgba(28,24,18,0.0)', '#fff7e0');
+      }
     });
 
     // 3. Y-정렬 캐릭터 렌더링 (주인공 · 세리 · NPC · 숨은 이큐현)

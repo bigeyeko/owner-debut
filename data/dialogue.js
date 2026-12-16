@@ -55,7 +55,9 @@ window.GAME_DIALOGUES = {
     { speaker: '짐 홀', portrait: 'npc', text: '선율의 마지막 화음을 내 기타의 조용한 잔향에 넘겨 볼까요? 안쪽 [1962 The Bridge] 별도 문은 오늘(1959)과 연도가 다르니 꼭 따로 적어 두세요.', addNote: 'C3 거리 건너 클럽(짐의 연습방): 짐 홀과 마지막 화음 잔향 합의.' }
   ],
   c3_1962_bridge_door: [
-    { speaker: '밥 크랜쇼 & 벤 라일리 (1962 문)', portrait: 'npc', text: '여기는 1962년 《The Bridge》 별도 시대문이에요. 두 마디를 쉬는 동안 다음 화음의 저음과 필인 길이를 맞춰 봅시다.', addNote: 'C3 [1962 The Bridge 별도 문]: 밥 크랜쇼·벤 라일리와 연결 연습.' }
+    { speaker: '밥 크랜쇼 & 벤 라일리', portrait: 'npc', recordId: 'without_a_song', text: '어서 와요! 여긴 3년 뒤인 1962년, 소니 롤린스가 다리 위 연습을 마치고 돌아와 《The Bridge》 앨범을 녹음하던 자리예요.' },
+    { speaker: '밥 크랜쇼 & 벤 라일리', portrait: 'npc', recordId: 'without_a_song', text: '보통 재즈 밴드엔 꼭 있는 피아노를 과감히 빼고, 색소폰·기타·베이스·드럼 넷만 남겼죠. 피아노가 비워 준 공간 덕분에 우리 베이스와 드럼도 훨씬 자유롭게 호흡을 주고받을 수 있어요.' },
+    { speaker: '{player}', portrait: 'heroine', recordId: 'without_a_song', text: '(아, 1959년 다리 위에서 혼자 연습하던 소니가 3년 뒤엔 피아노 없는 4중주로 새 사운드를 열었구나! 악기를 덜어내니 공간이 확 트인다.)', addNote: '3장: 1962년 《The Bridge》 녹음에서 밥 크랜쇼(베이스)·벤 라일리(드럼)와 피아노 없는 4중주의 여백을 들었다.' }
   ],
   c3_joao_jobim: [
     { speaker: '주앙 지우베르투 & 조빙', portrait: 'npc', text: '엄지의 저음, 화음, 그리고 가사 없는 허밍을 한 번에 다 넣지 말고 하나씩 얹어 봐요.', addNote: 'C3 브라질 광장: 주앙 지우베르투·조빙과 보사노바 여백 연습.' }

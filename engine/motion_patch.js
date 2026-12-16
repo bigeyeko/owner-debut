@@ -138,7 +138,7 @@
       im.src = `assets/seri_${k}.png?v=2`;
     });
     Object.entries(CFG.artists || {}).forEach(([id, file]) => tryLoad('artist:' + id, /[/.]/.test(file) ? file : `assets/npcs/gallery/${file}.png`));
-    tryLoad('npc:CAM001', 'assets/npcs/CAM001.png');
+    tryLoad('npc:CAM001', 'assets/npcs/CAM001.png?v=2');
     Object.values(window.GAME_SCENES || {}).forEach((sc) => {
       (sc.npcs || []).forEach((n) => {
         const c = CFG.npcs && CFG.npcs[n.id];
@@ -384,7 +384,7 @@
         return;
       }
 
-      const H = (cfg.height || 150) * cs;
+      const H = (cfg.height || (type === 'cameo' ? 172 : 152)) * cs;
       const W = H * (im.width / im.height);
       ctx.save();
       ctx.translate(x, y);
@@ -457,7 +457,22 @@
       if (line.portrait === 'heroine') {
         // 주인공 대화창 초상화는 항상 햇살 프로필 사진(portrait_heroine.png) 유지
       } else if (line.portrait !== 'seri') {
-        const im = (this._motionArtist && imgs['artist:' + this._motionArtist]) || talkerImage(this, this._motionTalker);
+        let im = (this._motionArtist && imgs['artist:' + this._motionArtist]) || talkerImage(this, this._motionTalker);
+        if (!im && line.speaker) {
+          const cleanSpk = String(line.speaker).replace(/[✎♪♫]/g, '').trim();
+          if (this.currentScene && this.currentScene.npcs) {
+            const byName = this.currentScene.npcs.find((n) => n.name && (cleanSpk === n.name || cleanSpk.includes(n.name) || n.name.includes(cleanSpk)));
+            if (byName && imgs['npc:' + byName.id]) im = imgs['npc:' + byName.id];
+          }
+          if (!im && Array.isArray(window.GAME_ARTISTS_408)) {
+            const art = window.GAME_ARTISTS_408.find((a) => a.name && (cleanSpk === a.name || cleanSpk.includes(a.name)));
+            if (art && imgs['artist:' + art.id]) im = imgs['artist:' + art.id];
+          }
+          if (!im && /엘링턴/.test(cleanSpk)) im = imgs['artist:NPC006'] || imgs['npc:npc_c2_ellington'];
+          if (!im && /스트레이혼/.test(cleanSpk)) im = imgs['artist:S001'];
+          if (!im && /소니 롤린스/.test(cleanSpk)) im = imgs['artist:NPC363'] || imgs['npc:npc_sonny_static'];
+          if (!im && /짐 홀/.test(cleanSpk)) im = imgs['artist:NPC367'] || imgs['npc:npc_jim_hall_static'];
+        }
         if (im) { src = im.src; alt = line.speaker || ''; }
       }
       if (src && pWrap) {

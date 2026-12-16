@@ -46,6 +46,19 @@ window.GAME_RECORDS = [
     point: '엘비스 프레슬리보다 4년 앞선 원곡입니다. 느긋하면서도 묵직한 셔플 그루브와 목소리 자체의 타악기적 힘을 들어 보세요.'
   },
   {
+    id: 'ball_and_chain',
+    townCode: 'C1',
+    townName: '뿌리의 교차로',
+    artist: '빅 마마 손턴',
+    title: 'Ball and Chain',
+    year: '1968 · 자작곡 대표 무대',
+    youtubeId: '-Otvhv4bmGw',
+    cues: [
+      { label: '도입 기타 & 첫 목소리 (0:00)', sec: 0 }
+    ],
+    point: '빅 마마 손턴이 직접 가사와 멜로디를 쓴 곡입니다. 나중에 록 가수 재니스 조플린이 불러 세계적으로 유명해졌지만, 원곡 특유의 묵직한 한과 호흡을 들어 보세요.'
+  },
+  {
     id: 'taurus',
     townCode: 'C1',
     townName: '뿌리의 교차로',
@@ -189,6 +202,20 @@ window.GAME_RECORDS = [
       { label: '보컬 멀티트랙 겹침 (0:45)', sec: 45 }
     ],
     point: '마빈 게이가 본인 목소리를 두 겹으로 겹쳐 부르는 텍스처 아래에서, 제임스 제머슨의 베이스가 노래하듯 흐르는 라인을 따라가 보세요.'
+  },
+  {
+    id: 'superstition',
+    townCode: 'C4',
+    townName: '레코드 시장',
+    artist: '스티비 원더',
+    title: 'Superstition',
+    year: '1972 · 《Talking Book》',
+    youtubeId: 'RNLDnSr7ThI',
+    cues: [
+      { label: '드럼 & 클라비넷 리프 (0:00)', sec: 0 },
+      { label: '보컬 진입 & 펑크 그루브 (0:25)', sec: 25 }
+    ],
+    point: '스티비 원더가 드럼·신스 베이스·클라비넷 건반까지 직접 연주해 쌓아 올린 곡입니다. 악기가 여러 개 겹치는데도 각자 자리를 비워 줘서 귀에 쏙 꽂히는 리듬을 들어 보세요.'
   },
   {
     id: 'dock_of_the_bay',

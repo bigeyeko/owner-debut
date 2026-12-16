@@ -181,6 +181,44 @@
         margin-top: 6px; padding: 8px 10px; border-radius: 8px;
         background: rgba(236, 214, 174, 0.24); color: #3e3054;
       }
+      .nb-study-group-ttl {
+        font-size: 12px; font-weight: 800; color: #6b54a8;
+        margin: 14px 2px 7px; letter-spacing: 0.02em;
+      }
+      .nb-study-card {
+        border: 1px solid rgba(124, 103, 184, 0.26);
+        background: #ffffff; border-radius: 13px; padding: 12px 14px; margin-bottom: 8px;
+        cursor: pointer; transition: border-color .15s, box-shadow .15s;
+      }
+      .nb-study-card:hover { border-color: rgba(114, 88, 176, 0.52); box-shadow: 0 3px 12px rgba(70, 52, 110, 0.08); }
+      .nb-study-card.locked { cursor: default; opacity: 0.6; background: rgba(242, 238, 230, 0.55); }
+      .nb-study-card.locked:hover { border-color: rgba(124, 103, 184, 0.26); box-shadow: none; }
+      .nb-study-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+      .nb-study-title { font-size: 14px; font-weight: 700; color: #2b233d; line-height: 1.4; }
+      .nb-study-sub { font-size: 12px; color: #6f628a; margin-top: 3px; line-height: 1.45; }
+      .nb-study-body {
+        display: none; margin-top: 11px; padding-top: 10px;
+        border-top: 1px dashed rgba(124, 103, 184, 0.28);
+      }
+      .nb-study-card.open .nb-study-body { display: block; }
+      .nb-study-sec { margin-bottom: 10px; }
+      .nb-study-sec-q { font-size: 12.5px; font-weight: 700; color: #4e3b82; margin-bottom: 3px; }
+      .nb-study-sec-a { font-size: 13px; color: #362e49; line-height: 1.62; }
+      .nb-study-terms { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px; }
+      .nb-study-term {
+        font-size: 11.5px; line-height: 1.45; padding: 5px 9px; border-radius: 9px;
+        background: rgba(124, 103, 184, 0.1); color: #3d2f66;
+      }
+      .nb-study-next {
+        margin-top: 8px; padding: 8px 10px; border-radius: 9px;
+        background: rgba(244, 196, 112, 0.2); color: #5c4010; font-size: 12px; line-height: 1.5;
+      }
+      .nb-study-play {
+        margin-top: 9px; display: inline-flex; align-items: center; gap: 6px;
+        padding: 6px 12px; border-radius: 999px; border: 1.5px solid #d97706;
+        background: #fef3c7; color: #78350f; font-size: 12px; font-weight: 700; cursor: pointer;
+      }
+      .nb-study-play:hover { background: #fde68a; }
     `;
     document.head.appendChild(st);
   }
@@ -287,67 +325,83 @@
       if (!f.p_toHall) return '되찾은 봉투를 거리의 청년에게 돌려주세요.';
       if (!f.p_jammed) return '오른쪽 위 불 켜진 작은 홀로 들어가 보세요. (화살표 안내를 따라가면 쉬워요!)';
       if (!f.p_doorOpen) return '작은 홀 앞에서 세리에게 레코드를 보여 주세요.';
-      return '작은 홀 앞에 열린 반짝이는 문으로 들어가 1장 「뿌리의 교차로」로 떠나 보세요!';
+      return '작은 홀 앞 해방된 빛의 문(🌀)으로 향해 1장 「뿌리의 교차로」로 떠나 보세요!';
     }
     if (id === 'p6_london_hall') {
       if (!f.p_jammed) return '안쪽 업라이트 피아노 곁에서 청년과 함께 멜로디를 붙여 보세요.';
       return '아래쪽 출구로 나가 세리에게 레코드를 보여 주세요.';
     }
     if (id === 'roots_d01' || id === 'c1_recording_tent' || id === 'c1_small_church' || id === 'c1_club_backstage') {
-      if (!f.c1_bessie1) return '천막 녹음 무대로 들어가 베시 스미스와 이야기를 나눠 보세요.';
-      if (!f.bar_c1) return '베시 스미스와 다시 합주해 「산책」 첫 번째 소절을 완성해 보세요.';
-      return '동쪽 길 끝으로 향해 2장 「푸른 항구」로 떠나거나, 교회·클럽의 이야기도 둘러보세요.';
+      if (!f.c1_bessie_step1) return '천막 녹음실로 들어가 베시 스미스에게 블루스가 왜 태어났는지 들어 보세요.';
+      if (!f.c1_bessie1) return '베시 스미스와 한 번 더 대화해 블루스의 주고받기(콜 앤 리스폰스)를 배워 보세요.';
+      if (!f.bar_c1) return '베시 스미스와 함께 합주해 「산책」 첫 번째 소절을 완성해 보세요.';
+      if (!f.c1_ros_done) return '작은 교회의 시스터 로제타 사프를 만나 가스펠과 일렉트릭 기타 이야기를 들어 보세요.';
+      if (!f.c1_bigmama1) return '클럽 뒤편의 빅 마마 손턴을 만나 R&B와 로큰롤의 뿌리 이야기를 들어 보세요.';
+      return '1장 완결! 해방된 동쪽 기차역(🚂)에서 기차를 타고 2장 「푸른 항구」로 떠나 보세요.';
     }
     if (id === 'harbor_d02' || id === 'c2_pier_club' || id === 'c2_ellington_hall' || id === 'c2_listening_bar') {
-      if (!f.c2_memo) return '선착장 재즈 클럽으로 들어가 피아노 앞 릴 하딘에게 말을 걸어 보세요.';
-      if (!f.c2_named) return '릴 하딘의 메모를 엘링턴 악단 연습실에 전해 주고 함께 합주해 보세요.';
-      return '출구 안내를 따라 3장 「즉흥의 정원」으로 떠나 보세요.';
+      if (!f.c2_lil_step1) return '선착장 재즈 클럽으로 들어가 피아노 앞 릴 하딘에게 재즈의 탄생 이야기를 들어 보세요.';
+      if (!f.c2_memo) return '릴 하딘과 한 번 더 대화해 루이 암스트롱의 솔로 혁명과 메모를 받아 보세요.';
+      if (!f.c2_ell_step1) return '엘링턴 악단 연습실에 릴의 메모를 전하고 스윙·빅밴드 이야기를 들어 보세요.';
+      if (!f.c2_named) return '듀크 엘링턴·빌리 스트레이혼과 합주해 악보에 내 이름을 적어 보세요.';
+      if (!f.c2_listened) return '리스닝 바에 들러 빌리 홀리데이와 엘라 피츠제럴드의 보컬 이야기를 들어 보세요.';
+      return '2장 완결! 해방된 여객선 부두(⛴️)에서 배를 타고 3장 「즉흥의 정원」으로 떠나 보세요.';
     }
     if (id === 'ny_street_1959' || id === 'ny_rehearsal_d03' || id === 'c3_club_jim_hall') {
-      if (!f.c3_metSonny) return '다리 위에서 색소폰을 불고 있는 소니 롤린스에게 말을 걸어 보세요.';
-      if (!f.c3_metJim) return '소니의 부탁대로 짐 홀의 클럽에 들러 이야기를 나눠 보세요.';
-      if (!f.bar_c3) return '합주실로 들어가 마일스 데이비스와 빌 에반스의 연주를 만나 보세요.';
-      return '4장 「솔의 광장」으로 가는 문으로 향해 보세요.';
+      if (!f.c3_metSonny) return '다리 위에서 색소폰을 불고 있는 소니 롤린스에게 비밥과 모던 재즈 이야기를 들어 보세요.';
+      if (!f.c3_metJim) return '거리 건너 반지하 클럽의 짐 홀에게 소니의 메모를 전해 주세요.';
+      if (!f.bar_c3) return '합주실로 들어가 마일스 데이비스와 빌 에반스의 모달 재즈 세션을 만나 보세요.';
+      return '3장 완결! 해방된 뉴욕 장거리 버스 정류장(🚌)에서 4장 「레코드 시장」으로 떠나 보세요.';
     }
     if (id === 'market_c4') {
-      if (!f.c4_gotErrand) return '광장 위쪽 스튜디오에서 마빈 게이에게 말을 걸어 보세요.';
-      if (!f.c4_metOtis || !f.c4_metStevie) return '오티스 레딩과 스티비 원더를 만나 이야기를 들어 보세요.';
-      if (!f.bar_c4) return '마빈 게이에게 돌아가 함께 합주해 보세요.';
-      return '5장 「바람의 골목」으로 가는 문으로 향해 보세요.';
+      if (!f.c4_gotErrand) return '광장 위쪽 스튜디오에서 마빈 게이에게 테이프를 전해 주고 소울·모타운 이야기를 들어 보세요.';
+      if (!f.c4_metOtis) return '멤피스 스택스 부스의 오티스 레딩을 만나 이야기를 들어 보세요.';
+      if (!f.c4_stevie_step1) return '분수대 광장의 스티비 원더에게 창작 자유를 따낸 이야기를 들어 보세요.';
+      if (!f.c4_metStevie) return '스티비 원더와 한 번 더 대화해 〈Superstition〉 건반 편곡을 체험해 보세요.';
+      if (!f.bar_c4) return '마빈 게이에게 돌아가 함께 후렴을 녹음해 보세요.';
+      return '4장 완결! 해방된 교외 완행 기차역(🚂)에서 5장 「바람언덕」으로 떠나 보세요.';
     }
     if (id === 'wind_c5') {
-      if (!f.c5_metCarole) return '캐롤 킹을 만나 이야기를 나눠 보세요.';
-      if (!f.c5_metWoody || !f.c5_metJoni) return '우디 거스리와 통나무집의 이야기를 둘러보세요.';
-      if (!f.bar_c5) return '캐롤 킹에게 돌아가 함께 소절을 완성해 보세요.';
-      return '6장 「전깃불거리」로 가는 문으로 향해 보세요.';
+      if (!f.c5_metCarole) return '캐럴 킹을 만나 싱어송라이터 시대의 고민을 들어 보세요.';
+      if (!f.c5_metWoody || !f.c5_metJoni) return '언덕 벤치의 우디 거스리와 창가의 조니 미첼 이야기를 들어 보세요.';
+      if (!f.bar_c5) return '캐럴 킹에게 돌아가 내 첫 가사 한 줄을 적어 보세요.';
+      return '5장 완결! 해방된 대서양 횡단 공항(✈️)에서 6장 「전깃불거리」로 떠나 보세요.';
     }
     if (id === 'electric_c6') {
-      if (!f.c6_failed) return '지하 연습실 쪽에서 지미 헨드릭스를 만나 보세요.';
-      if (!f.c6_metBeatles || !f.c6_metLennon) return '거리에 있는 비틀스와 존 레논의 이야기도 들어 보세요.';
-      if (!f.bar_c6) return '다시 지미 헨드릭스에게 돌아가 합주를 이어가 보세요.';
-      return '7장 「리듬 교역항」으로 가는 문으로 향해 보세요.';
+      if (!f.c6_failed) return '지하 공연장 무대에서 지미 헨드릭스 다음 차례로 올라가 보세요.';
+      if (!f.c6_metBeatles || !f.c6_metLennon) return '골목 안쪽 비틀스 스튜디오와 존 레논의 방에 들러 숨을 골라 보세요.';
+      if (!f.bar_c6) return '다시 지미 헨드릭스에게 돌아가 끝까지 합주를 마쳐 보세요.';
+      return '6장 완결! 해방된 런던 항구 부두(⛴️)에서 7장 「리듬 교역항」으로 떠나 보세요.';
     }
     if (id === 'global_c7') {
-      if (!f.c7_metTubby) return '킹 터비의 스튜디오에 들러 말을 걸어 보세요.';
-      if (!f.c7_metFela || !f.c7_metMarley) return '펠라 쿠티와 부두 쪽 뮤지션들의 이야기를 들어 보세요.';
-      if (!f.bar_c7) return '킹 터비에게 돌아가 함께 소절을 완성해 보세요.';
-      return '8장 「빛의 공방」으로 가는 문으로 향해 보세요.';
+      if (!f.c7_metTubby) return '킹 터비의 스튜디오에 들러 덥(Dub) 믹싱을 체험해 보세요.';
+      if (!f.c7_metFela || !f.c7_metMarley) return '펠라 쿠티의 아프로비트와 부두 끝 밥 말리의 레게 이야기를 들어 보세요.';
+      if (!f.bar_c7) return '킹 터비에게 돌아가 함께 빈 박 소절을 완성해 보세요.';
+      return '7장 완결! 해방된 국제공항 탑승구(✈️)에서 8장 「빛의 공방」으로 떠나 보세요.';
     }
     if (id === 'light_c8') {
       if (!f.c8_metDelia || !f.c8_metWendy) return '델리아 더비셔와 웬디 카를로스의 공방을 둘러보세요.';
-      if (!f.bar_c8) return '광장 아래쪽에서 도나 서머를 만나 함께 소절을 완성해 보세요.';
-      return '9장 「비트 야드」로 가는 문으로 향해 보세요.';
+      if (!f.bar_c8) return '야간 데크에서 도나 서머를 만나 함께 소절을 완성해 보세요.';
+      return '8장 완결! 해방된 브롱크스 지하철역(🚇)에서 9장 「비트 야드」로 떠나 보세요.';
     }
     if (id === 'hiphop_c9') {
-      if (!f.c9_metHerc) return 'DJ 쿨 허크에게 말을 걸어 보세요.';
-      if (!f.c9_metDilla || !f.c9_metSylvia) return 'J 딜라와 그래피티 벽 쪽 이야기를 둘러보세요.';
-      if (!f.bar_c9) return 'DJ 쿨 허크에게 돌아가 함께 소절을 완성해 보세요.';
-      return '10장 「팝의 무대」로 가는 문으로 향해 보세요.';
+      if (!f.c9_metHerc) return 'DJ 쿨 허크에게 LP를 전해 주고 힙합의 탄생 이야기를 들어 보세요.';
+      if (!f.c9_metDilla || !f.c9_metSylvia) return '제이 딜라와 1979년 녹음실의 실비아 로빈슨을 만나 보세요.';
+      if (!f.bar_c9) return 'DJ 쿨 허크에게 돌아가 함께 브레이크 루프를 완성해 보세요.';
+      return '9장 완결! 해방된 LA행 대륙횡단 공항(✈️)에서 10장 「별빛 방송도시」로 떠나 보세요.';
     }
     if (id === 'pop_c10') {
-      if (!f.c10_metPrince) return '프린스의 작업실 쪽에서 이야기를 나눠 보세요.';
+      if (!f.c10_metPrince) return '옥상 무대에서 프린스를 만나 이야기를 나눠 보세요.';
       if (!f.bar_c10) return '마이클 잭슨과 퀸시 존스를 만나 마지막 소절을 완성해 보세요.';
-      return '현실로 돌아가는 문으로 들어가 마지막 무대를 향해 떠나 보세요!';
+      return '10장 완결! 해방된 현실 귀환의 문(🌀)으로 들어가 첫 데뷔 무대를 향해 떠나 보세요!';
+    }
+    if (id === 'echo_x1') {
+      if (!f.x1_studied) return '라비 샹카르와 라타 망게슈카르를 만나 인도 라가와 발리우드 음악 이야기를 들어 보세요.';
+      return '수첩의 [🎓 음악사 공부] 탭에서 인도 음악 정리 카드를 복습해 보세요.';
+    }
+    if (id === 'eastasia_x2') {
+      if (!f.x2_studied) return '사카모토 류이치(YMO)와 한국 대중음악 레코드 가게를 둘러보세요.';
+      return '수첩의 [🎓 음악사 공부] 탭에서 동아시아·K-POP 정리 카드를 복습해 보세요.';
     }
     return `${sc.title}의 건물과 사람들을 둘러보며 새로운 음악 영감을 찾아보세요.`;
   }
@@ -484,19 +538,85 @@
     function renderNotebookContent(g) {
       const list = document.getElementById('notebook-list');
       if (!list) return;
+      const f = g.flags || {};
       const jokes = Array.isArray(window.EQHYUN_JOKES) ? window.EQHYUN_JOKES : [];
       const foundSet = g.foundCameos || new Set();
       const collectedCount = jokes.filter((j) => foundSet.has(j.id)).length;
+      const studyCards = Array.isArray(window.MUSIC_STUDY_CARDS) ? window.MUSIC_STUDY_CARDS : [];
+      const unlockedStudyCount = studyCards.filter((c) => c.unlockFlag && f[c.unlockFlag]).length;
 
       const tabsHtml = `
         <div class="nb-tabs">
           <button type="button" class="nb-tab-btn ${activeNbTab === 'story' ? 'on' : ''}" data-nb-tab="story">📖 이야기 기록</button>
+          <button type="button" class="nb-tab-btn ${activeNbTab === 'study' ? 'on' : ''}" data-nb-tab="study">🎓 음악사 공부 (${unlockedStudyCount}/${studyCards.length})</button>
           <button type="button" class="nb-tab-btn ${activeNbTab === 'jokes' ? 'on' : ''}" data-nb-tab="jokes">💬 이큐현 한마디 (${collectedCount}/${jokes.length || 12})</button>
         </div>
       `;
 
       let bodyHtml = '';
-      if (activeNbTab === 'jokes') {
+      if (activeNbTab === 'study') {
+        const grouped = [];
+        const map = new Map();
+        studyCards.forEach((c) => {
+          const key = `${c.chapter} · ${c.chapterTitle}`;
+          if (!map.has(key)) { map.set(key, []); grouped.push([key, map.get(key)]); }
+          map.get(key).push(c);
+        });
+        const groupsHtml = grouped.map(([grpTitle, cards]) => {
+          const items = cards.map((c) => {
+            const unlocked = !!(c.unlockFlag && f[c.unlockFlag]);
+            if (!unlocked) {
+              return `
+                <div class="nb-study-card locked">
+                  <div class="nb-study-head">
+                    <div>
+                      <div class="nb-study-title">🔒 ${escNb(c.title)}</div>
+                      <div class="nb-study-sub">${escNb(c.era)} · 해당 아티스트 퀘스트를 완료하면 공부 노트가 열려요.</div>
+                    </div>
+                    <span class="nb-joke-toggle">잠김</span>
+                  </div>
+                </div>
+              `;
+            }
+            const secsHtml = (c.sections || []).map((s) => `
+              <div class="nb-study-sec">
+                <div class="nb-study-sec-q">${escNb(s.q)}</div>
+                <div class="nb-study-sec-a">${escNb(s.a)}</div>
+              </div>
+            `).join('');
+            const termsHtml = (c.terms || []).length ? `<div class="nb-study-terms">${c.terms.map((t) => `<span class="nb-study-term"><b>${escNb(t.term)}</b> — ${escNb(t.plain)}</span>`).join('')}</div>` : '';
+            const nextHtml = c.nextLink ? `<div class="nb-study-next">🔗 <b>다음 시대로의 연결:</b> ${escNb(c.nextLink)}</div>` : '';
+            const rec = c.recordId && Array.isArray(window.GAME_RECORDS) ? window.GAME_RECORDS.find((r) => r.id === c.recordId) : null;
+            const playHtml = rec ? `<button type="button" class="nb-study-play" data-study-play="${escNb(rec.id)}">🎧 원곡 바로 듣기 · ${escNb(rec.title)}</button>` : '';
+            return `
+              <div class="nb-study-card" data-study-card="${escNb(c.id)}">
+                <div class="nb-study-head">
+                  <div>
+                    <div class="nb-study-title">📘 ${escNb(c.title)}</div>
+                    <div class="nb-study-sub">${escNb(c.era)} · ${escNb(c.summary)}</div>
+                  </div>
+                  <span class="nb-joke-toggle">펼치기 ▾</span>
+                </div>
+                <div class="nb-study-body">
+                  ${secsHtml}
+                  ${termsHtml}
+                  ${nextHtml}
+                  ${playHtml}
+                </div>
+              </div>
+            `;
+          }).join('');
+          return `<div class="nb-study-group-ttl">${escNb(grpTitle)}</div>${items}`;
+        }).join('');
+
+        bodyHtml = `
+          <div class="nb-joke-summary">
+            <span>퀘스트를 완료할 때마다 초보자 눈높이의 대중음악사 복습 카드가 차곡차곡 쌓입니다.</span>
+            <b>${unlockedStudyCount} / ${studyCards.length}</b>
+          </div>
+          ${groupsHtml || '<div class="nb-clean-item">아직 공부 카드가 없어요.</div>'}
+        `;
+      } else if (activeNbTab === 'jokes') {
         const cardsHtml = jokes.map((j, idx) => {
           const unlocked = foundSet.has(j.id);
           const num = String(idx + 1).padStart(2, '0');
@@ -567,10 +687,30 @@
           if (tg) tg.textContent = open ? '접기 ▴' : '펼치기 ▾';
         });
       });
+      list.querySelectorAll('[data-study-card]').forEach((card) => {
+        card.addEventListener('click', () => {
+          const open = card.classList.toggle('open');
+          const tg = card.querySelector('.nb-joke-toggle');
+          if (tg) tg.textContent = open ? '접기 ▴' : '펼치기 ▾';
+        });
+      });
+      list.querySelectorAll('[data-study-play]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const recId = btn.dataset.studyPlay;
+          const rec = Array.isArray(window.GAME_RECORDS) ? window.GAME_RECORDS.find((r) => r.id === recId) : null;
+          if (!rec) return;
+          const modal = document.getElementById('records-modal');
+          if (modal) modal.classList.add('open');
+          if (window.gameTurntable && typeof window.gameTurntable.playRecord === 'function') {
+            window.gameTurntable.playRecord(rec, 0);
+          }
+        });
+      });
     }
 
     game.openNotebookModal = function (tab) {
-      if (tab === 'story' || tab === 'jokes') activeNbTab = tab;
+      if (tab === 'story' || tab === 'study' || tab === 'jokes') activeNbTab = tab;
       renderNotebookContent(this);
       document.getElementById('notebook-modal').classList.add('open');
     };

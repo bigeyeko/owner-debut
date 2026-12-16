@@ -44,7 +44,7 @@
       hideIf: 'sq_c3_hasMemo', highlightColor: '#ffe08a'
     });
     addItem(S.c3_club_jim_hall, {
-      id: 'q_c3_compare', type: 'object', x: 710, y: 500, radius: 115,
+      id: 'q_c3_compare', type: 'object', x: 960, y: 545, radius: 110,
       prompt: '[E] [사이드] 1959 메모와 1962 《The Bridge》 비교하기',
       action: 'dialogue', dialogueId: 'sq_c3_deliver',
       showIf: 'sq_c3_hasMemo', hideIf: 'sq_c3_done', highlightColor: '#e9c46a'

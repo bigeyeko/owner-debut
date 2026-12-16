@@ -42,14 +42,14 @@ window.GAME_SCENES = {
         { type: 'door', x: 1085, y: 380, w: 72, h: 135, label: '뮤지션 월드의 문' }
       ]
     },
-    spawn: { x: 860, y: 530 },
-    seriSpawn: { x: 760, y: 555 },
-    walkBounds: { minX: 430, maxX: 1120, minY: 420, maxY: 675 },
-    obstacles: [{ x: 430, y: 420, w: 185, h: 105 }],
+    spawn: { x: 820, y: 550 },
+    seriSpawn: { x: 730, y: 575 },
+    walkBounds: { minX: 370, maxX: 1125, minY: 465, maxY: 695 },
+    obstacles: [],
     interactables: [
-      { id: 'laptop_d00', type: 'object', x: 560, y: 500, radius: 95, prompt: '[E] 노트북 & 세리 보기', action: 'dialogue', dialogueId: 'd00_laptop', highlightColor: '#ffd27d' },
-      { id: 'piano_d00', type: 'instrument', x: 740, y: 445, radius: 95, prompt: '[E] 작업실 피아노 치기', action: 'synth', synthMode: 'free', highlightColor: '#ffd27d' },
-      { id: 'door_to_c1', type: 'door', x: 1095, y: 475, radius: 95, prompt: '→ [E] 문 열기 (C1 · 뿌리의 교차로)', action: 'transition', targetScene: 'roots_d01', targetSpawn: { x: 1880, y: 1520 }, requiresFlag: 'portalOpened', lockedDialogueId: 'd00_door_locked', highlightColor: '#ffe8a3' }
+      { id: 'laptop_d00', type: 'object', x: 410, y: 585, radius: 105, prompt: '[E] 노트북 & 세리 보기', action: 'dialogue', dialogueId: 'd00_laptop', highlightColor: '#ffd27d' },
+      { id: 'piano_d00', type: 'instrument', x: 550, y: 505, radius: 95, prompt: '[E] 작업실 피아노 치기', action: 'synth', synthMode: 'free', highlightColor: '#ffd27d' },
+      { id: 'door_to_c1', type: 'door', x: 1095, y: 515, radius: 95, prompt: '→ [E] 문 열기 (C1 · 뿌리의 교차로)', action: 'transition', targetScene: 'roots_d01', targetSpawn: { x: 1880, y: 1520 }, requiresFlag: 'portalOpened', lockedDialogueId: 'd00_door_locked', highlightColor: '#ffe8a3' }
     ],
     clues: [
       { id: 'clue_jo_msg', x: 645, y: 590, title: '조의 토요일 문자 메모', note: '보컬 친구 조: "토요일 한 곡 비었어. 오랜만에 우리 둘이 뭐 할까?"', found: false }
@@ -140,7 +140,7 @@ window.GAME_SCENES = {
     interactables: [
       { id: 'c2_bandstand', type: 'npc', x: 3120, y: 620, radius: 150, prompt: '[E] 강변 밴드스탠드 · 듀크 엘링턴 & 빌리 스트레이혼', action: 'dialogue', dialogueId: 'c2_ellington', highlightColor: '#90dbf4' },
       { id: 'c2_piano_pier', type: 'instrument', x: 640, y: 1860, radius: 145, prompt: '[E] 목소리 선착장 피아노 · 릴 하딘 & 루이 암스트롱', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' },
-      { id: 'c2_small_stage', type: 'era_door', eraTag: '1935/1938 작은 공연장', x: 3320, y: 1620, radius: 145, prompt: '[E] 빌리 홀리데이 & 엘라 피츠제럴드 (호흡과 응답)', action: 'dialogue', dialogueId: 'c2_billie_ella', highlightColor: '#f4a261' },
+      { id: 'c2_small_stage', type: 'era_door', eraTag: '1935/1938 작은 공연장', x: 3320, y: 1620, radius: 145, prompt: '[E] 빌리 홀리데이 & 엘라 피츠제럴드', action: 'dialogue', dialogueId: 'c2_billie_ella', highlightColor: '#f4a261' },
       { id: 'c2_to_c3', type: 'door', x: 1920, y: 2260, radius: 130, prompt: '→ [E] C3 즉흥의 정원으로 이동', action: 'transition', targetScene: 'ny_street_1959', targetSpawn: { x: 1920, y: 1820 }, highlightColor: '#ffe8a3' }
     ],
     clues: [
@@ -229,7 +229,7 @@ window.GAME_SCENES = {
     obstacles: [{ x: 290, y: 430, w: 130, h: 95 }],
     interactables: [
       { id: 'miles_evans_npc', type: 'npc', x: 560, y: 475, radius: 110, prompt: '[E] 마일스 데이비스 & 빌 에반스', action: 'dialogue', dialogueId: 'c3_miles_evans', highlightColor: '#ffe08a' },
-      { id: 'coltrane_npc', type: 'npc', x: 760, y: 455, radius: 105, prompt: '[E] 존 콜트레인 (목표음 vs 동기 이동)', action: 'dialogue', dialogueId: 'c3_coltrane', highlightColor: '#a8dadc' },
+      { id: 'coltrane_npc', type: 'npc', x: 760, y: 455, radius: 105, prompt: '[E] 존 콜트레인', action: 'dialogue', dialogueId: 'c3_coltrane', highlightColor: '#a8dadc' },
       { id: 'piano_d03', type: 'instrument', x: 410, y: 525, radius: 105, prompt: '[E] 합주실 피아노 치기', action: 'synth', synthMode: 'jam_d03', highlightColor: '#ffd27d' },
       { id: 'door_to_street', type: 'door', x: 1155, y: 525, radius: 95, prompt: '→ [E] 즉흥의 정원으로 나가기', action: 'transition', targetScene: 'ny_street_1959', targetSpawn: { x: 1180, y: 1320 }, highlightColor: '#ffe8a3' }
     ],
@@ -264,18 +264,18 @@ window.GAME_SCENES = {
         { type: 'door', x: 1130, y: 410, w: 72, h: 140, label: '정원으로 나가기' }
       ]
     },
-    spawn: { x: 1040, y: 545 },
-    seriSpawn: { x: 955, y: 565 },
-    walkBounds: { minX: 290, maxX: 1160, minY: 430, maxY: 685 },
+    spawn: { x: 690, y: 605 },
+    seriSpawn: { x: 605, y: 622 },
+    walkBounds: { minX: 290, maxX: 1160, minY: 455, maxY: 700 },
     obstacles: [{ x: 300, y: 420, w: 165, h: 75 }],
     interactables: [
-      { id: 'jim_hall_npc', type: 'npc', x: 560, y: 485, radius: 110, prompt: '[E] 짐 홀 (기타의 남는 울림)', action: 'dialogue', dialogueId: 'c3_jim_hall', highlightColor: '#f4a261' },
-      { id: 'bridge_1962_door', type: 'era_door', eraTag: '1962 The Bridge', x: 710, y: 445, radius: 100, prompt: '[E] [1962 별도 문] 밥 크랜쇼 & 벤 라일리', action: 'dialogue', dialogueId: 'c3_1962_bridge_door', highlightColor: '#e9c46a' },
-      { id: 'club_exit_door', type: 'door', x: 1140, y: 520, radius: 95, prompt: '→ [E] 즉흥의 정원으로 나가기', action: 'transition', targetScene: 'ny_street_1959', targetSpawn: { x: 980, y: 1760 }, highlightColor: '#ffe8a3' }
+      { id: 'jim_hall_npc', type: 'npc', x: 460, y: 545, radius: 110, prompt: '[E] 짐 홀', action: 'dialogue', dialogueId: 'c3_jim_hall', highlightColor: '#f4a261' },
+      { id: 'bridge_1962_door', type: 'era_door', eraTag: '1962 The Bridge', x: 730, y: 500, radius: 100, prompt: '[E] 밥 크랜쇼 & 벤 라일리 (1962 녹음실)', action: 'dialogue', dialogueId: 'c3_1962_bridge_door', highlightColor: '#e9c46a' },
+      { id: 'club_exit_door', type: 'door', x: 690, y: 702, radius: 90, prompt: '↓ [E] 즉흥의 정원으로 나가기', action: 'transition', targetScene: 'ny_street_1959', targetSpawn: { x: 980, y: 1760 }, highlightColor: '#ffe8a3' }
     ],
     clues: [],
     npcs: [
-      { id: 'npc_jim_hall_static', name: '짐 홀', role: '기타 · 연습방', color: '#a4644b', x: 560, y: 485, speed: 0, waypoints: [{ x: 560, y: 485 }], bubble: '♪', dialogueId: 'c3_jim_hall' }
+      { id: 'npc_jim_hall_static', name: '짐 홀', role: '기타 · 연습방', color: '#a4644b', x: 460, y: 545, speed: 0, waypoints: [{ x: 460, y: 545 }], bubble: '♪', dialogueId: 'c3_jim_hall' }
     ]
   },
 
@@ -311,8 +311,8 @@ window.GAME_SCENES = {
       note: 'C4 중고 음반 가판대 뒤쪽에서 가격표 없는 판을 뒤집어 보던 이큐현을 만났다. 실버 벤츠로 퇴장했다.'
     },
     interactables: [
-      { id: 'c4_marvin', type: 'npc', x: 2480, y: 1280, radius: 150, prompt: '[E] 마빈 게이 (1971 디트로이트 · 남겨 둔 목소리)', action: 'dialogue', dialogueId: 'c4_marvin', highlightColor: '#ffe08a' },
-      { id: 'c4_otis_cropper', type: 'era_door', eraTag: '1967 멤피스 스택스 별도 문', x: 3220, y: 920, radius: 145, prompt: '[E] 오티스 레딩 & 스티브 크로퍼 (공동 후렴)', action: 'dialogue', dialogueId: 'c4_otis', highlightColor: '#f4a261' },
+      { id: 'c4_marvin', type: 'npc', x: 2480, y: 1280, radius: 150, prompt: '[E] 마빈 게이', action: 'dialogue', dialogueId: 'c4_marvin', highlightColor: '#ffe08a' },
+      { id: 'c4_otis_cropper', type: 'era_door', eraTag: '1967 멤피스 스택스', x: 3220, y: 920, radius: 145, prompt: '[E] 오티스 레딩 & 스티브 크로퍼', action: 'dialogue', dialogueId: 'c4_otis', highlightColor: '#f4a261' },
       { id: 'c4_stevie', type: 'npc', x: 2320, y: 680, radius: 145, prompt: '[E] 제작자의 녹음실 · 스티비 원더', action: 'dialogue', dialogueId: 'c4_stevie', highlightColor: '#a8dadc' }
     ],
     clues: [],
@@ -354,8 +354,8 @@ window.GAME_SCENES = {
       note: 'C5 작은 공연장 뒤 언덕 벤치 나무 그늘에서 코듀로이 재킷 차림의 이큐현을 만났다. 국방색 크루저로 퇴장했다.'
     },
     interactables: [
-      { id: 'c5_carole', type: 'npc', x: 960, y: 1380, radius: 160, prompt: '[E] 작은 공연장 · 캐럴 킹 (첫 자기 가사)', action: 'dialogue', dialogueId: 'c5_carole', highlightColor: '#ffe08a' },
-      { id: 'c5_woody', type: 'era_door', eraTag: '1940 뉴욕 관찰 문', x: 880, y: 540, radius: 150, prompt: '[E] 식탁 정자 · 우디 거스리 (세리 밥그릇과 사물 관찰)', action: 'dialogue', dialogueId: 'c5_woody', highlightColor: '#c3f0ca' },
+      { id: 'c5_carole', type: 'npc', x: 960, y: 1380, radius: 160, prompt: '[E] 작은 공연장 · 캐럴 킹', action: 'dialogue', dialogueId: 'c5_carole', highlightColor: '#ffe08a' },
+      { id: 'c5_woody', type: 'era_door', eraTag: '1940 뉴욕', x: 880, y: 540, radius: 150, prompt: '[E] 식탁 정자 · 우디 거스리', action: 'dialogue', dialogueId: 'c5_woody', highlightColor: '#c3f0ca' },
       { id: 'c5_cabin', type: 'era_door', eraTag: '1965/1971 창가의 집', x: 2880, y: 660, radius: 155, prompt: '[E] 창가의 작은 집 · 밥 딜런 & 조니 미첼', action: 'dialogue', dialogueId: 'c5_dylan_joni', highlightColor: '#a8d5ff' }
     ],
     clues: [],
@@ -565,7 +565,7 @@ window.GAME_SCENES = {
     },
     interactables: [
       { id: 'c10_mj_quincy', type: 'npc', x: 3120, y: 1380, radius: 160, prompt: '[E] 야외 무대 · 마이클 잭슨 & 퀸시 존스 (1982 LA)', action: 'dialogue', dialogueId: 'c10_mj', highlightColor: '#5688e8' },
-      { id: 'c10_prince', type: 'era_door', eraTag: '1984 미니애폴리스 문', x: 1280, y: 980, radius: 150, prompt: '[E] 옥상 무대 · 프린스 (저음 선택 실험)', action: 'dialogue', dialogueId: 'c10_prince', highlightColor: '#c084fc' }
+      { id: 'c10_prince', type: 'era_door', eraTag: '1984 미니애폴리스 문', x: 1280, y: 980, radius: 150, prompt: '[E] 옥상 무대 · 프린스', action: 'dialogue', dialogueId: 'c10_prince', highlightColor: '#c084fc' }
     ],
     clues: [],
     npcs: [

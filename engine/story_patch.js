@@ -39,42 +39,54 @@
       #story-diary .txt { font: 400 21px/32px 'Nanum Pen Script', 'Gaegu', cursive, sans-serif; white-space: pre-line; }
       #story-diary .paw { text-align: right; font-size: 26px; margin-top: 10px; }
       #story-diary .hint { text-align: center; font: 12px sans-serif; color: #8a7a66; margin-top: 12px; }
-      #story-bars { position: fixed; inset: 0; z-index: 75; display: none; align-items: center; justify-content: center; background: rgba(10, 14, 26, 0.6); }
-      #story-bars.open { display: flex; }
-      #story-bars .box { width: min(720px, 92vw); max-height: 86vh; overflow: auto; padding: 24px 26px; border-radius: 14px;
-        background: rgba(22, 30, 50, 0.96); color: #f3ead6; border: 1px solid rgba(255, 220, 160, 0.35); }
-      #story-bars h3 { margin: 0 0 4px; font: 700 20px serif; color: #ffe2a8; }
-      #story-bars .sub { font-size: 12px; opacity: 0.7; margin-bottom: 14px; }
+      #story-bars { position: fixed; inset: 0; z-index: 75; display: none; align-items: center; justify-content: center;
+        background: rgba(38, 30, 58, 0.42); backdrop-filter: blur(6px); }
+      #story-bars.open { display: flex; animation: storyFade 0.22s ease; }
+      #story-bars .box { width: min(740px, 92vw); max-height: 86vh; overflow: auto; padding: 26px 28px 24px; border-radius: 24px;
+        background: linear-gradient(180deg, #fffdf9 0%, #f8f3ff 100%); color: #352c4a;
+        border: 1.5px solid #dcd1f2; box-shadow: 0 24px 60px rgba(45, 32, 82, 0.24);
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; }
+      #story-bars h3 { margin: 0 0 4px; font: 700 20px/1.3 'Gowun Batang', 'Pretendard', serif; color: #352c4a; letter-spacing: -0.02em; }
+      #story-bars .sub { font-size: 13px; color: #746a8c; margin-bottom: 14px; }
       #story-bars .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-      #story-bars .bar { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.05); border: 1px dashed rgba(255,255,255,0.18); min-height: 64px; }
-      #story-bars .bar.got { background: rgba(255, 214, 140, 0.14); border: 1px solid rgba(255, 214, 140, 0.55); }
-      #story-bars .bar .c { font-size: 11px; opacity: 0.7; }
-      #story-bars .bar .n { font-size: 13px; font-weight: 700; margin: 2px 0; }
-      #story-bars .bar .v { font-size: 12px; color: #ffd690; }
-      #story-bars .close { margin-top: 16px; float: right; }
+      #story-bars .bar { padding: 12px 13px; border-radius: 14px; background: rgba(255, 255, 255, 0.78);
+        border: 1.5px dashed #d8cee8; min-height: 68px; transition: transform 0.15s ease; }
+      #story-bars .bar.got { background: linear-gradient(135deg, #fff9ee 0%, #fff0f6 100%);
+        border: 1.5px solid #c2a8ec; box-shadow: 0 4px 14px rgba(138, 108, 206, 0.12); }
+      #story-bars .bar .c { font-size: 11px; font-weight: 600; color: #8c81a6; }
+      #story-bars .bar.got .c { color: #8d68cf; }
+      #story-bars .bar .n { font-size: 13.5px; font-weight: 700; color: #352c4a; margin: 3px 0 2px; }
+      #story-bars .bar .v { font-size: 12px; font-weight: 600; color: #b56584; }
+      #story-bars .close { margin-top: 18px; float: right; padding: 9px 24px; border-radius: 999px; border: none;
+        background: linear-gradient(135deg, #9880e4, #7d64cc); color: #ffffff; font: 700 13.5px/1 'Pretendard', sans-serif;
+        cursor: pointer; box-shadow: 0 6px 16px rgba(125, 100, 204, 0.28); transition: transform 0.14s ease, filter 0.14s ease; }
+      #story-bars .close:hover { transform: translateY(-1px); filter: brightness(1.06); }
       #story-media-bar { display: none; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
       #story-media-bar.show { display: flex; }
-      .story-media-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
-        border: 1px solid rgba(255, 220, 150, 0.5); background: rgba(255, 214, 130, 0.14); color: #ffe6b3;
-        font-size: 12px; font-weight: 600; cursor: pointer; transition: background 0.18s ease, transform 0.12s ease; }
-      .story-media-btn:hover { background: rgba(255, 214, 130, 0.28); transform: translateY(-1px); }
-      .story-media-btn.secondary { border-color: rgba(168, 213, 255, 0.45); background: rgba(168, 213, 255, 0.12); color: #d7ecff; }
-      .story-media-btn.secondary:hover { background: rgba(168, 213, 255, 0.24); }
-      #story-ref-card { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 10px;
-        background: rgba(14, 20, 36, 0.92); border: 1px solid rgba(255, 220, 150, 0.35); color: #efe7d6; font-size: 12.5px; line-height: 1.55; }
+      .story-media-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
+        border: 1.5px solid #d97706; background: #fef3c7; color: #78350f;
+        font-size: 12.5px; font-weight: 700; cursor: pointer; transition: background 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease;
+        box-shadow: 0 2px 6px rgba(120, 53, 15, 0.10); }
+      .story-media-btn:hover { background: #fde68a; border-color: #b45309; transform: translateY(-1px); }
+      .story-media-btn.secondary { border-color: #3b82f6; background: #e0f2fe; color: #1e3a8a;
+        box-shadow: 0 2px 6px rgba(30, 58, 138, 0.10); }
+      .story-media-btn.secondary:hover { background: #bae6fd; border-color: #2563eb; }
+      #story-ref-card { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 12px;
+        background: #faf6ee; border: 1.5px solid #d6c3a5; color: #2b2338; font-size: 12.5px; line-height: 1.55;
+        box-shadow: 0 4px 12px rgba(43, 35, 56, 0.08); }
       #story-ref-card.open { display: block; animation: storyFade 0.2s ease; }
-      #story-ref-card .ref-meta { font-size: 11px; color: #f6d594; margin-bottom: 4px; }
-      #story-ref-card .ref-title { font-size: 14px; font-weight: 700; color: #fff4d6; margin-bottom: 6px; }
-      #story-ref-card .ref-point { color: #e2dac9; margin-bottom: 8px; }
+      #story-ref-card .ref-meta { font-size: 11px; font-weight: 700; color: #9a5b13; margin-bottom: 4px; }
+      #story-ref-card .ref-title { font-size: 14px; font-weight: 800; color: #1f172a; margin-bottom: 6px; }
+      #story-ref-card .ref-point { color: #3f364a; margin-bottom: 8px; }
       #story-ref-card .ref-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-      #story-ref-card .ref-link { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px;
-        background: rgba(255,255,255,0.08); color: #ffe8b8; text-decoration: none; font-size: 11.5px; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
-      #story-ref-card .ref-link:hover { background: rgba(255,255,255,0.18); }
-      /* 주인공 햇살 초상화 액자 보정 */
+      #story-ref-card .ref-link { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 8px;
+        background: #ffffff; color: #3b2d54; text-decoration: none; font-size: 12px; font-weight: 600;
+        border: 1px solid #cfc2e0; cursor: pointer; transition: background 0.15s ease; }
+      #story-ref-card .ref-link:hover { background: #f3ecff; border-color: #9b7fd1; }
+      /* 주인공 초상화는 styles_v2.css .portrait-frame 액자에 맞춤 */
       #portrait-frame img[src*="portrait_heroine"] {
-        border-radius: 18px; object-fit: cover;
-        border: 2.5px solid rgba(255, 224, 158, 0.85);
-        box-shadow: 0 8px 22px rgba(24, 16, 40, 0.38);
+        border-radius: 0; object-fit: cover; object-position: center 18%;
+        border: 0; box-shadow: none;
       }
       /* 시네마틱 CG 일러스트 오버레이 */
       #story-cg-stage { position: fixed; left: 50%; bottom: 248px; transform: translateX(-50%) scale(0.97);
@@ -88,22 +100,23 @@
         width: auto; height: auto; object-fit: contain; }
       #story-cg-stage .cg-cap { margin-top: 8px; padding: 4px 14px; border-radius: 999px;
         background: rgba(18, 22, 38, 0.82); border: 1px solid rgba(255, 224, 158, 0.45);
-        color: #ffe8b8; font: 600 12px/1.4 sans-serif; letter-spacing: 0.02em; }
+        color: #ffe8b8; font: 600 12px/1.4 'Pretendard', sans-serif; letter-spacing: 0.02em; }
       /* 「산책」 작업 노트 프로필 & 일러스트 앨범 */
-      #story-bars .profile-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px;
-        padding: 10px 12px; border-radius: 12px; background: rgba(255, 226, 168, 0.08);
-        border: 1px solid rgba(255, 220, 150, 0.25); }
-      #story-bars .profile-avatar { width: 58px; height: 58px; border-radius: 14px; object-fit: cover; object-position: center 22%;
-        border: 2px solid rgba(255, 224, 158, 0.75); cursor: pointer; flex-shrink: 0; }
-      #story-bars .cg-gallery-ttl { margin: 18px 0 8px; font: 700 14px/1.4 sans-serif; color: #ffe2a8; }
-      #story-bars .cg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-      #story-bars .cg-card { border-radius: 10px; overflow: hidden; background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(255,255,255,0.14); cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease; }
-      #story-bars .cg-card.unlocked:hover { transform: translateY(-2px); border-color: rgba(255, 220, 150, 0.65); }
-      #story-bars .cg-card.locked { cursor: default; opacity: 0.6; }
-      #story-bars .cg-thumb { width: 100%; height: 84px; object-fit: cover; display: block; background: rgba(0,0,0,0.28); }
-      #story-bars .cg-card.locked .cg-thumb { filter: blur(8px) brightness(0.35); }
-      #story-bars .cg-label { padding: 6px 8px; font-size: 11.5px; color: #f3ead6; text-align: center; }
+      #story-bars .profile-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px;
+        padding: 12px 15px; border-radius: 18px; background: linear-gradient(135deg, #f5efff 0%, #fff2f7 100%);
+        border: 1px solid #e3d7f6; }
+      #story-bars .profile-avatar { width: 58px; height: 58px; border-radius: 16px; object-fit: cover; object-position: center 22%;
+        border: 2.5px solid #ffffff; box-shadow: 0 4px 12px rgba(125, 100, 204, 0.22); cursor: pointer; flex-shrink: 0; }
+      #story-bars .cg-gallery-ttl { margin: 20px 0 10px; font: 700 14.5px/1.4 'Pretendard', sans-serif; color: #352c4a; }
+      #story-bars .cg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+      #story-bars .cg-card { border-radius: 14px; overflow: hidden; background: #ffffff;
+        border: 1.5px solid #e4dcf2; cursor: pointer; transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease; }
+      #story-bars .cg-card.unlocked:hover { transform: translateY(-2px); border-color: #a98ee6; box-shadow: 0 8px 18px rgba(125, 100, 204, 0.16); }
+      #story-bars .cg-card.locked { cursor: default; opacity: 0.78; }
+      #story-bars .cg-thumb { width: 100%; height: 88px; object-fit: cover; display: block; background: #ece6f7; }
+      #story-bars .cg-card.locked .cg-thumb { filter: blur(6px) brightness(0.72); }
+      #story-bars .cg-label { padding: 7px 8px; font-size: 12px; font-weight: 600; color: #4a3f66; text-align: center; }
+      #story-bars .cg-card.locked .cg-label { color: #8c81a6; }
       #story-cg-lightbox { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center;
         flex-direction: column; gap: 12px; background: rgba(8, 10, 18, 0.88); cursor: pointer; padding: 24px; }
       #story-cg-lightbox.open { display: flex; animation: storyFade 0.22s ease; }
@@ -179,8 +192,6 @@
     ];
     const CG_BY_ID = Object.fromEntries(STORY_CG_CATALOG.map((c) => [c.id, c]));
     const STORY_CG_BEATS = {
-      p6_hum:           [{ from: 0, to: 6, id: 'piano_sunlight' }],
-      p7_record:        [{ from: 0, to: 1, id: 'studio_night' }],
       c2_jam_done:      [{ from: 0, to: 5, id: 'piano_sunlight' }],
       c5_jam_done:      [{ from: 0, to: 4, id: 'piano_sunlight' }],
       c10_jam_done:     [{ from: 10, to: 19, id: 'studio_warm' }],
@@ -336,13 +347,31 @@
         game.loadScene('p_studio_1967', null, true);
       },
       startChase() { startChase(); },
-      chaseDone() { game.openDialogue('p5_got'); }
+      chaseDone() { game.openDialogue('p5_got'); },
+      checkC1Complete() {
+        const f = F();
+        if (f.bar_c1 && f.c1_ros_done && f.c1_bigmama1 && !f.c1_doorOpen) {
+          game.openDialogue('c1_cornet');
+        }
+      },
+      checkC2Complete() {
+        const f = F();
+        if (f.c2_named && f.c2_listened && !f.c2_doorOpen) {
+          game.openDialogue('c2_unlock_c3');
+        }
+      }
     };
     function runAction(name) {
       if (!name) return;
       if (name.startsWith('diary:')) { game.showDiary(name.slice(6)); return; }
       if (name.startsWith('dlg:')) { game.openDialogue(name.slice(4)); return; }
       if (name.startsWith('toast:')) { game.showToast(name.slice(6)); return; }
+      if (name.startsWith('goScene:')) {
+        const [scene, xy] = name.slice(8).split('|');
+        const [x, y] = (xy || '').split(',').map(Number);
+        game.loadScene(scene, isFinite(x) ? { x, y } : null, true);
+        return;
+      }
       if (name.startsWith('diaryGo:')) {
         // diaryGo:일기키|장면|x,y  — 일기를 처음 볼 때만 보여 주고 다음 장면으로
         const [key, scene, xy] = name.slice(8).split('|');
@@ -472,6 +501,7 @@
       ['st_louis_blues', /St\.?\s*Louis\s*Blues|세인트\s*루이스\s*블루스/i],
       ['down_by_the_riverside', /Down\s*by\s*the\s*Riverside|강가로\s*내려가|로제타\s*사프/i],
       ['hound_dog', /Hound\s*Dog|하운드\s*독|빅\s*마마\s*손턴/i],
+      ['ball_and_chain', /Ball\s*(and|&)\s*Chain|볼\s*앤\s*체인/i],
       ['struttin_with_some_barbecue', /Struttin|바비큐|릴\s*하딘/i],
       ['take_the_a_train', /Take\s*the\s*['"“”]?A['"“”]?\s*Train|A\s*트레인|스트레이혼|엘링턴/i],
       ['st_thomas', /St\.?\s*Thomas/i],
@@ -479,6 +509,7 @@
       ['without_a_song', /Without\s*a\s*Song|The\s*Bridge/i],
       ['whats_going_on', /What'?s\s*Going\s*On/i],
       ['dock_of_the_bay', /Dock\s*of\s*the\s*Bay/i],
+      ['superstition', /Superstition|슈퍼스티션|스티비\s*원더/i],
       ['its_too_late', /It'?s\s*Too\s*Late|Tapestry/i],
       ['a_case_of_you', /A\s*Case\s*of\s*You/i],
       ['purple_haze', /Purple\s*Haze/i],
@@ -602,6 +633,18 @@
         const b = ST.bars.find((x) => x.id === line.onShow.slice(10));
         if (b) setTimeout(() => game.showToast(`🎼 「산책」에 소절이 생겼어요 — ${b.chapter} · ${b.name} (${barsCount()}/${ST.bars.length}) · N으로 보기`), 400);
       }
+      if (typeof line.onShow === 'string' && line.onShow.startsWith('toast:')) {
+        setTimeout(() => game.showToast(line.onShow.slice(6)), 350);
+      }
+      if (typeof line.onShow === 'string' && line.onShow.startsWith('studyUnlocked:')) {
+        const sid = line.onShow.slice(14);
+        if (sid && !F()['toast_study_' + sid]) {
+          F()['toast_study_' + sid] = true;
+          const card = Array.isArray(window.MUSIC_STUDY_CARDS) ? window.MUSIC_STUDY_CARDS.find((c) => c.id === sid) : null;
+          const title = card ? `「${card.title}」` : '새 정리 카드';
+          setTimeout(() => game.showToast(`🎓 음악사 공부 수첩에 ${title}가 쌓였어요! (수첩 → 🎓 음악사 공부)`), 450);
+        }
+      }
       if (line.choices) {
         const btns = document.querySelectorAll('#dialogue-choices .choice-btn');
         line.choices.forEach((ch, i) => {
@@ -640,6 +683,14 @@
       if (!sc) return origUpdate(dt);
       if (!sc._allInteractables) sc._allInteractables = sc.interactables.slice();
       sc.interactables = sc._allInteractables.filter(visible);
+      const fl = F();
+      sc.interactables.forEach((it) => {
+        if (it && it.unlockFlag) {
+          const opened = !!fl[it.unlockFlag];
+          if (opened && it.openPrompt) it.prompt = it.openPrompt;
+          else if (!opened && it.lockedPrompt) it.prompt = it.lockedPrompt;
+        }
+      });
 
       // 깨어나는 중엔 움직이지 않음
       const freeze = !!wakeAnim || this._diaryOpen;

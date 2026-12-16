@@ -88,9 +88,9 @@
         npc_c1_stroll:  [0.48, 0.30]
       },
       cameo: [0.82, 0.42],
-      car: [0.87, 0.42],
-      carPath: [[0.94, 0.39]],
-      carExit: [1.03, 0.37]
+      car: [0.84, 0.48],
+      carPath: [[0.66, 0.56]],
+      carExit: [0.46, 0.65]
     },
 
     harbor_d02: {
@@ -142,9 +142,9 @@
         npc_joao_static:  [0.50, 0.78]
       },
       cameo: [0.27, 0.56],
-      car: [0.24, 0.65],
-      carPath: [[0.20, 0.80]],
-      carExit: [0.15, 1.04]
+      car: [0.30, 0.60],
+      carPath: [[0.25, 0.80]],
+      carExit: [0.20, 1.04]
     },
 
     market_c4: {
@@ -159,13 +159,14 @@
       interactables: {
         c4_marvin:       [0.32, 0.36],
         c4_otis_cropper: [0.76, 0.46],
-        c4_stevie:       [0.58, 0.68],
+        c4_stevie:       [0.42, 0.74],
+        c4_to_c5:        [0.56, 0.88],
         q_c4_45rpm:      [0.44, 0.50],
         q_c4_compare:    [0.72, 0.48]
       },
       npcs: {
         npc_c4_marvin: [0.32, 0.36],
-        npc_c4_stevie: [0.58, 0.68]
+        npc_c4_stevie: [0.42, 0.74]
       },
       cameo: [0.23, 0.68],
       car: [0.18, 0.76],
@@ -187,6 +188,7 @@
         c5_carole:    [0.75, 0.38],
         c5_woody:     [0.76, 0.76],
         c5_cabin:     [0.29, 0.40],
+        c5_to_c6:     [0.52, 0.82],
         q_c5_bowl:    [0.46, 0.66],
         q_c5_observe: [0.70, 0.72]
       },
@@ -214,6 +216,7 @@
         c6_beatles:   [0.31, 0.48],
         c6_lennon:    [0.74, 0.38],
         c6_basement:  [0.27, 0.76],
+        c6_to_c7:     [0.50, 0.82],
         q_c6_reel:    [0.64, 0.66],
         q_c6_deliver: [0.36, 0.50]
       },
@@ -239,6 +242,7 @@
         c7_tubby:       [0.30, 0.43],
         c7_fela:        [0.73, 0.40],
         c7_brazil_dock: [0.56, 0.74],
+        c7_to_c8:       [0.48, 0.80],
         q_c7_spring:    [0.42, 0.72],
         q_c7_deliver:   [0.35, 0.46]
       },
@@ -264,6 +268,7 @@
         c8_delia:     [0.32, 0.42],
         c8_wendy:     [0.66, 0.44],
         c8_donna:     [0.50, 0.78],
+        c8_to_c9:     [0.50, 0.82],
         q_c8_tape:    [0.36, 0.46],
         q_c8_deliver: [0.62, 0.47]
       },
@@ -289,6 +294,7 @@
         c9_herc:      [0.33, 0.46],
         c9_dilla:     [0.64, 0.45],
         c9_wall:      [0.66, 0.74],
+        c9_to_c10:    [0.50, 0.86],
         q_c9_crayon:  [0.40, 0.52],
         q_c9_deliver: [0.60, 0.76]
       },
@@ -310,10 +316,11 @@
         [[0.64, 0.38], [0.88, 0.38], [0.88, 0.58], [0.64, 0.58]]
       ],
       interactables: {
-        c10_mj_quincy:  [0.76, 0.49],
-        c10_prince:     [0.36, 0.50],
-        q_c10_cuesheet: [0.64, 0.62],
-        q_c10_deliver:  [0.41, 0.53]
+        c10_mj_quincy:   [0.76, 0.49],
+        c10_prince:      [0.36, 0.50],
+        c10_to_epilogue: [0.50, 0.80],
+        q_c10_cuesheet:  [0.64, 0.62],
+        q_c10_deliver:   [0.41, 0.53]
       },
       npcs: {
         npc_c10_mj: [0.76, 0.50]
@@ -424,11 +431,14 @@
   };
 
   // ── 3. 건물 명패 · 길찾기 라벨 정리 유틸 ──────────────────────────────
+  function stripLeadingEmoji(str) {
+    return String(str || '').replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\s→]+/u, '').trim();
+  }
+
   function cleanLabel(it) {
     if (!it) return '';
     if (it.eraTag && it.type === 'era_door') {
-      const raw = (it.prompt || '')
-        .replace(/^→\s*/, '')
+      const raw = stripLeadingEmoji(it.prompt || '')
         .replace(/\[E\]\s*/g, '')
         .replace(/\[사이드\]\s*/g, '')
         .replace(/\s*\([^)]*\)\s*/g, ' ')
@@ -436,8 +446,7 @@
       const short = raw.length > 18 ? raw.slice(0, 17) + '…' : raw;
       return short || it.eraTag;
     }
-    let s = (it.prompt || it.eraTag || it.id || '')
-      .replace(/^→\s*/, '')
+    let s = stripLeadingEmoji(it.prompt || it.eraTag || it.id || '')
       .replace(/\[E\]\s*/g, '')
       .replace(/\[사이드\]\s*/g, '')
       .replace(/\s*들어가기/g, '')
@@ -449,16 +458,55 @@
     return s;
   }
 
-  function iconFor(it) {
+  const TRANSIT_ICONS = {
+    train: '🚂',
+    ferry: '⛴️',
+    bus: '🚌',
+    airport: '✈️',
+    subway: '🚇',
+    portal: '🌀'
+  };
+
+  function getBuildingIcon(it, flags) {
     if (!it) return '📍';
-    if (it.action === 'transition' && it.targetScene && /_d0|_c\d|_x\d|ny_street|market_c4|wind_c5|electric_c6|global_c7|light_c8|hiphop_c9|pop_c10|echo_x1|eastasia_x2/.test(it.targetScene) && !/room|hall|club|rehearsal|studio/.test(it.targetScene)) {
-      return '🧭';
+    const f = flags || (window.gameInstance && window.gameInstance.flags) || {};
+    if (it.unlockFlag) {
+      if (!f[it.unlockFlag]) return '🔒';
+      return TRANSIT_ICONS[it.transitKind] || '🌀';
     }
-    if (it.type === 'door' || it.action === 'transition') return '🏛️';
+    if (it.transitKind && TRANSIT_ICONS[it.transitKind]) return TRANSIT_ICONS[it.transitKind];
+    const hay = `${it.id || ''} ${it.prompt || ''} ${it.eraTag || ''} ${it.targetScene || ''}`;
+    if (/기차역|승강장|완행|역\s*개찰/.test(hay)) return '🚂';
+    if (/공항|탑승구|탑승\s*게이트|비행/.test(hay)) return '✈️';
+    if (/여객선|부두|선착장|페리|항구\s*부두/.test(hay)) return '⛴️';
+    if (/버스|정류장/.test(hay)) return '🚌';
+    if (/지하철|전철|브롱크스.*역/.test(hay)) return '🚇';
+    if (/포탈|빛의\s*문|귀환의\s*문|현실로/.test(hay)) return '🌀';
+    if (/식당|레스토랑|국밥|분식|다이닝|음식점/.test(hay)) return '🍽️';
+    if (/카페|찻집|다방|커피/.test(hay)) return '☕';
+    if (/리스닝\s*바|\b바\b|펍|살롱|주크|라운지/.test(hay)) return '🍸';
+    if (/수리점|장비점|장비\s*가게|수리/.test(hay)) return '🔧';
+    if (/공방|믹싱|데크|턴테이블|시퀀서|사운드\s*시스템/.test(hay)) return '🎛️';
+    if (/악기점|피아노|건반|업라이트/.test(hay)) return '🎹';
+    if (/기타|시타르|앰프/.test(hay)) return '🎸';
+    if (/축음기|라디오|스피커/.test(hay)) return '📻';
+    if (/교회|예배당|채플|성당/.test(hay)) return '⛪';
+    if (/재즈\s*클럽|반지하\s*클럽|클럽|백스테이지/.test(hay)) return '🎷';
+    if (/녹음실|천막\s*녹음|스튜디오|합주실|연습실|부스/.test(hay)) return '🎙️';
+    if (/방송국|방송\s*무대|그린룸|TV|전광판/.test(hay)) return '📡';
+    if (/연주홀|공연장|소극장|작은\s*홀|홀\b|극장/.test(hay)) return '🎭';
+    if (/무대|밴드스탠드|오픈\s*마이크|파티/.test(hay)) return '🎤';
+    if (/레코드|음반|아티스트\s*명부|바이닐|LP|가게|시장/.test(hay)) return '💿';
+    if (/여관|오두막|창가|작업실|집|복도|\b방\b/.test(hay)) return '🏠';
+    if (/다리|브리지/.test(hay)) return '🌉';
+    if (/언덕|정자|벤치|공원|정원/.test(hay)) return '🌳';
+    if (/출구|나가기|거리로|현관|문\s*밖/.test(hay)) return '🚪';
     if (it.type === 'era_door') return '💿';
     if (it.type === 'object') return '✨';
     return '📍';
   }
+  window.getBuildingIcon = getBuildingIcon;
+  function iconFor(it) { return getBuildingIcon(it); }
 
   function isStoryPriority(it) {
     if (!it) return false;
@@ -504,47 +552,46 @@
       }
 
       sc.npcs = sc.npcs || [];
-      if (EXTRA_ROAM_NPCS[id]) {
-        EXTRA_ROAM_NPCS[id].forEach((en) => {
-          if (!sc.npcs.some((o) => o.id === en.id)) {
-            sc.npcs.push(Object.assign({ x: sc.spawn.x, y: sc.spawn.y, speed: 34, waypoints: [] }, en));
-          }
-        });
-      }
+      // 그림 없는 막대기 더미 주민(EXTRA_ROAM_NPCS) 자동 추가 비활성화
 
-      const roadPool = sampleRoadPoints(sc, 36, townIdx + 5);
+      const roadPool = sampleRoadPoints(sc, 48, townIdx + 5);
+
+      // artist_gate_* 명부 입구가 다른 건물/NPC 상호작용과 겹치지 않도록 260px 이상 자동 이격
+      const allItLists = [sc.interactables, sc._allInteractables].filter(Boolean);
+      const uniqueIts = [];
+      const seenIt = new Set();
+      allItLists.forEach((list) => list.forEach((it) => { if (it && !seenIt.has(it)) { seenIt.add(it); uniqueIts.push(it); } }));
+      uniqueIts.forEach((it) => {
+        if (!it || !/^artist_gate_/.test(it.id || '')) return;
+        const others = uniqueIts.filter((o) => o && o !== it && typeof o.x === 'number');
+        const minDist = (px, py) => others.reduce((m, o) => Math.min(m, Math.hypot(o.x - px, o.y - py)), Infinity);
+        if (minDist(it.x, it.y) < 260 && roadPool.length) {
+          let bestPt = null;
+          let bestScore = -1;
+          roadPool.forEach((pt) => {
+            const md = minDist(pt.x, pt.y);
+            if (md > bestScore) { bestScore = md; bestPt = pt; }
+          });
+          if (bestPt && bestScore > minDist(it.x, it.y)) {
+            it.x = bestPt.x;
+            it.y = bestPt.y;
+          }
+        }
+      });
 
       sc.npcs.forEach((n, idx) => {
         const pinnedPt = cfg.npcs && cfg.npcs[n.id];
         if (pinnedPt) {
           n.x = Math.round(pinnedPt[0] * W);
           n.y = Math.round(pinnedPt[1] * H);
-          if (n.speed && n.speed > 0 && roadPool.length >= 2) {
-            const wp2 = nearestRoadPoint(sc, n.x + 180, n.y + 80, roadPool, idx + 3);
-            n.waypoints = [{ x: n.x, y: n.y }, wp2];
-          } else {
-            n.waypoints = [{ x: n.x, y: n.y }];
-          }
         } else {
           const startPt = nearestRoadPoint(sc, n.x, n.y, roadPool, idx * 3 + 1);
           n.x = startPt.x;
           n.y = startPt.y;
-          const wps = [{ x: startPt.x, y: startPt.y }];
-          for (let k = 1; k <= 2; k++) {
-            const cand = roadPool[(idx * 5 + k * 7) % roadPool.length];
-            if (cand && Math.hypot(cand.x - startPt.x, cand.y - startPt.y) > 90) {
-              const midX = Math.round((startPt.x + cand.x) * 0.5);
-              const midY = Math.round((startPt.y + cand.y) * 0.5);
-              wps.push(isOnRoad(sc, midX, midY) ? { x: midX, y: midY } : { x: cand.x, y: cand.y });
-            }
-          }
-          if (wps.length >= 2) {
-            n.waypoints = wps;
-            n.speed = 26 + ((idx * 7) % 18);
-            n.pauseAt = 1.8 + ((idx * 11) % 24) * 0.1;
-            n._isStroller = true;
-          }
         }
+        n.waypoints = [{ x: n.x, y: n.y }];
+        n.speed = 0;
+        n._isStroller = false;
       });
 
       if (cfg.cameo && sc.cameo) {
@@ -585,26 +632,32 @@
     style.textContent = `
       #nav-landmark-box {
         margin-top: 6px;
-        width: 248px;
-        background: rgba(18, 22, 36, 0.78);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 224, 158, 0.32);
-        border-radius: 10px;
-        padding: 7px 8px;
-        color: #f5ebd6;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+        width: 236px;
+        background: rgba(255, 250, 246, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(155, 138, 196, 0.36);
+        border-radius: 12px;
+        padding: 6px 9px;
+        color: #3a314c;
+        box-shadow: 0 6px 18px rgba(38, 28, 62, 0.16);
         pointer-events: auto;
       }
       #nav-landmark-box .nav-hdr {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        font: 700 11.5px/1.3 -apple-system, BlinkMacSystemFont, sans-serif;
-        color: #ffe2a4;
+        gap: 6px;
+        font: 700 11.5px/1.3 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #463a64;
         margin-bottom: 5px;
         cursor: pointer;
         user-select: none;
+      }
+      #nav-landmark-box .nav-hdr-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
       #nav-landmark-box.collapsed .nav-list { display: none; }
       #nav-landmark-box.collapsed .nav-hdr { margin-bottom: 0; }
@@ -621,24 +674,24 @@
         justify-content: space-between;
         gap: 6px;
         width: 100%;
-        padding: 5px 7px;
-        border-radius: 7px;
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        background: rgba(255, 255, 255, 0.06);
-        color: #f3ead6;
-        font: 600 11.5px/1.25 -apple-system, BlinkMacSystemFont, sans-serif;
+        padding: 5px 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(145, 128, 188, 0.22);
+        background: rgba(255, 255, 255, 0.62);
+        color: #3f3554;
+        font: 600 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
         text-align: left;
         cursor: pointer;
         transition: background 0.15s ease, border-color 0.15s ease;
       }
       #nav-landmark-box .nav-item:hover {
-        background: rgba(255, 224, 158, 0.16);
-        border-color: rgba(255, 224, 158, 0.48);
+        background: rgba(240, 232, 255, 0.9);
+        border-color: rgba(132, 110, 190, 0.5);
       }
       #nav-landmark-box .nav-item.active {
-        background: rgba(255, 214, 130, 0.22);
-        border-color: rgba(255, 218, 135, 0.85);
-        color: #fff6dc;
+        background: rgba(236, 226, 255, 0.95);
+        border-color: rgba(126, 102, 188, 0.72);
+        color: #302450;
       }
       #nav-landmark-box .nav-item .nav-name {
         overflow: hidden;
@@ -647,7 +700,8 @@
       }
       #nav-landmark-box .nav-item .nav-dist {
         font-size: 10.5px;
-        color: #ffd98e;
+        color: #7c67b0;
+        font-weight: 700;
         flex-shrink: 0;
       }
     `;
@@ -673,15 +727,30 @@
     game._pinnedNavId = null;
     let lastNavSignature = '';
 
+    const mouseWorld = { x: -99999, y: -99999, active: false };
+    if (game.canvas && !game._navMouseBound) {
+      game._navMouseBound = true;
+      game.canvas.addEventListener('mousemove', (e) => {
+        const r = game.canvas.getBoundingClientRect();
+        const sx = e.clientX - r.left;
+        const sy = e.clientY - r.top;
+        mouseWorld.x = game.camera.x + sx / (game.camera.zoom || 1);
+        mouseWorld.y = game.camera.y + sy / (game.camera.zoom || 1);
+        mouseWorld.active = true;
+      });
+      game.canvas.addEventListener('mouseleave', () => { mouseWorld.active = false; });
+    }
+
     const minimapWrap = document.getElementById('minimap-wrap');
     let navBox = document.getElementById('nav-landmark-box');
     if (minimapWrap && !navBox) {
       navBox = document.createElement('div');
       navBox.id = 'nav-landmark-box';
+      navBox.className = 'collapsed';
       navBox.innerHTML = `
         <div class="nav-hdr" id="nav-landmark-toggle">
-          <span>🧭 이 마을 건물 · 길찾기</span>
-          <span id="nav-toggle-caret">▾</span>
+          <span class="nav-hdr-title" id="nav-hdr-summary">🧭 길찾기</span>
+          <span id="nav-toggle-caret">▸</span>
         </div>
         <div class="nav-list" id="nav-landmark-list"></div>
       `;
@@ -706,6 +775,28 @@
         if (pinned) return pinned;
         game._pinnedNavId = null;
       }
+      const f = game.flags || {};
+      if (sc.id === 'roots_d01') {
+        const wantId = !f.bar_c1 ? 'c1_wagon_stage' : (f.c1_doorOpen ? 'c1_to_c2' : null);
+        if (wantId) { const hit = list.find((it) => it.id === wantId); if (hit) return hit; }
+      }
+      if (sc.id === 'harbor_d02') {
+        const wantId = !f.c2_memo ? 'c2_piano_pier' : (!f.c2_named ? 'c2_bandstand' : (f.c2_doorOpen ? 'c2_to_c3' : null));
+        if (wantId) { const hit = list.find((it) => it.id === wantId); if (hit) return hit; }
+      }
+      const qEl = document.getElementById('hud-quest-text');
+      const qText = qEl ? qEl.textContent : '';
+      if (qText) {
+        const words = qText.replace(/[^가-힣A-Za-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !/들어가|가서|찾기|대화|이동|하기|눌러|보세요|으로|에서/.test(w));
+        let best = null; let bestScore = 0;
+        list.forEach((it) => {
+          const hay = (it.prompt || '') + ' ' + (it.eraTag || '') + ' ' + cleanLabel(it);
+          let score = 0;
+          words.forEach((w) => { if (hay.includes(w)) score += w.length; });
+          if (score > bestScore) { bestScore = score; best = it; }
+        });
+        if (best && bestScore >= 2) return best;
+      }
       const storyHit = list.find((it) => isStoryPriority(it));
       if (storyHit) return storyHit;
       const doorHit = list.find((it) => it.type === 'door' || it.type === 'era_door');
@@ -725,6 +816,11 @@
         return;
       }
       navBox.style.display = 'block';
+      const sumEl = navBox.querySelector('#nav-hdr-summary');
+      if (sumEl && target) {
+        const dm = Math.max(1, Math.round(Math.hypot(target.x - game.player.x, target.y - game.player.y) / 38));
+        sumEl.textContent = `${getBuildingIcon(target, game.flags)} ${cleanLabel(target)} · ${dm}m`;
+      }
       const sig = sc.id + '|' + (target ? target.id : '') + '|' + list.map((it) => it.id + ':' + cleanLabel(it)).join(',');
       const listEl = navBox.querySelector('#nav-landmark-list');
       if (!listEl) return;
@@ -834,49 +930,38 @@
       list.forEach((it) => {
         const isTarget = target && target.id === it.id;
         if (isTarget) {
-          const r1 = 38 + (Math.sin(t * 1.4) * 0.5 + 0.5) * 18;
+          const r1 = 36 + (Math.sin(t * 1.4) * 0.5 + 0.5) * 14;
           ctx.save();
-          ctx.strokeStyle = 'rgba(255, 220, 120, 0.92)';
-          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(255, 224, 130, 0.88)';
+          ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.ellipse(it.x, it.y + 8, r1, r1 * 0.38, 0, 0, Math.PI * 2);
+          ctx.ellipse(it.x, it.y + 8, r1, r1 * 0.36, 0, 0, Math.PI * 2);
           ctx.stroke();
           ctx.restore();
         }
 
         if (!game.dialogueState && game.activeInteractable && game.activeInteractable.id === it.id) return;
 
-        const label = `${isTarget ? '★ ' : ''}${iconFor(it)} ${cleanLabel(it)}`;
-        const floatY = it.y - (it.eraTag ? 58 : 42) + (isTarget ? Math.sin(t * 1.2) * 4 : 0);
+        const playerD = Math.hypot(it.x - game.player.x, it.y - game.player.y);
+        const hoverD = mouseWorld.active ? Math.hypot(it.x - mouseWorld.x, (it.y - 24) - mouseWorld.y) : Infinity;
+        if (playerD > 235 && hoverD > 85) return;
+
+        const ico = getBuildingIcon(it, game.flags);
+        const label = `${isTarget ? '★ ' : ''}${ico} ${cleanLabel(it)}`;
+        const floatY = it.y - 42 + (isTarget ? Math.sin(t * 1.2) * 3 : 0);
 
         ctx.save();
         ctx.font = isTarget
-          ? '700 14px -apple-system, BlinkMacSystemFont, sans-serif'
-          : '600 13px -apple-system, BlinkMacSystemFont, sans-serif';
-        const tw = ctx.measureText(label).width;
-        const pw = tw + 22;
-        const ph = 28;
-
-        ctx.fillStyle = isTarget ? 'rgba(34, 24, 12, 0.88)' : 'rgba(18, 22, 36, 0.78)';
-        ctx.strokeStyle = isTarget ? 'rgba(255, 218, 122, 0.95)' : 'rgba(255, 232, 180, 0.45)';
-        ctx.lineWidth = isTarget ? 2.0 : 1.3;
-        ctx.beginPath();
-        ctx.roundRect(it.x - pw / 2, floatY - ph / 2, pw, ph, 14);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = isTarget ? 'rgba(255, 218, 122, 0.92)' : 'rgba(255, 232, 180, 0.45)';
-        ctx.beginPath();
-        ctx.moveTo(it.x - 5, floatY + ph / 2);
-        ctx.lineTo(it.x + 5, floatY + ph / 2);
-        ctx.lineTo(it.x, floatY + ph / 2 + 6);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = isTarget ? '#fff5cf' : '#f4ead4';
+          ? '700 13.5px Pretendard, -apple-system, BlinkMacSystemFont, sans-serif'
+          : '600 12.5px Pretendard, -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(label, it.x, floatY + 0.5);
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(26, 20, 38, 0.78)';
+        ctx.strokeText(label, it.x, floatY);
+        ctx.fillStyle = isTarget ? '#fff4c2' : '#ffffff';
+        ctx.fillText(label, it.x, floatY);
         ctx.restore();
       });
 
@@ -884,25 +969,20 @@
         sc.npcs.forEach((npc) => {
           if (!npc.name) return;
           const d = Math.hypot(npc.x - game.player.x, npc.y - game.player.y);
-          if (d > 340) return;
+          const hoverD = mouseWorld.active ? Math.hypot(npc.x - mouseWorld.x, (npc.y - 60) - mouseWorld.y) : Infinity;
+          if (d > 200 && hoverD > 75) return;
           if (game.activeInteractable && game.activeInteractable.id === npc.id) return;
           ctx.save();
-          ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, sans-serif';
-          const tw = ctx.measureText(npc.name).width;
-          const pw = tw + 16;
-          const ph = 20;
+          ctx.font = '600 12px Pretendard, -apple-system, BlinkMacSystemFont, sans-serif';
           const ny = npc.y + 18;
-          ctx.fillStyle = 'rgba(16, 20, 32, 0.72)';
-          ctx.strokeStyle = 'rgba(165, 224, 190, 0.48)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.roundRect(npc.x - pw / 2, ny - ph / 2, pw, ph, 10);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = '#d8f5e3';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          ctx.fillText(npc.name, npc.x, ny + 0.5);
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = 3.5;
+          ctx.strokeStyle = 'rgba(22, 18, 34, 0.78)';
+          ctx.strokeText(npc.name, npc.x, ny);
+          ctx.fillStyle = '#f5f1ff';
+          ctx.fillText(npc.name, npc.x, ny);
           ctx.restore();
         });
       }
@@ -936,7 +1016,7 @@
       const ax = cx + cos * scale;
       const ay = cy + sin * scale;
       const distM = Math.max(1, Math.round(Math.hypot(target.x - game.player.x, target.y - game.player.y) / 38));
-      const label = `${cleanLabel(target)} · ${distM}m`;
+      const label = `${getBuildingIcon(target, game.flags)} ${cleanLabel(target)} · ${distM}m`;
 
       ctx.save();
       ctx.setTransform(game.dpr, 0, 0, game.dpr, 0, 0);
