@@ -62,8 +62,26 @@
     return sc.spawn ? { x: sc.spawn.x, y: sc.spawn.y } : { x, y };
   }
 
-  // ── 2. 12개 야외 마을 고화질 맵 · 도로 폴리곤 · 이큐현 차량 · 좌표 매핑 ─
+  // ── 2. 12개 야외 마을 + 1967 런던 고화질 맵 · 도로 폴리곤 · 이큐현 차량 · 좌표 매핑 ─
   const HD_TOWNS = {
+    p_london_1967: {
+      spawn: [0.47, 0.70],
+      polygons: [
+        [[0.01, 0.24], [0.09, 0.21], [0.44, 0.58], [0.58, 0.70], [0.46, 0.88], [0.24, 0.76], [0.01, 0.48]],
+        [[0.24, 0.62], [0.58, 0.54], [0.68, 0.68], [0.85, 0.98], [0.40, 0.98], [0.22, 0.76]],
+        [[0.44, 0.60], [0.64, 0.46], [0.82, 0.36], [0.99, 0.27], [0.99, 0.48], [0.76, 0.60], [0.54, 0.74]],
+        [[0.33, 0.58], [0.56, 0.53], [0.58, 0.68], [0.36, 0.70]],
+        [[0.51, 0.47], [0.59, 0.43], [0.63, 0.56], [0.52, 0.60]]
+      ],
+      interactables: {
+        p6_hall:   [0.835, 0.405],
+        p7_record: [0.790, 0.445],
+        p7_door:   [0.930, 0.400]
+      },
+      npcs: {
+        npc_p0_reggie: [0.490, 0.640]
+      }
+    },
     roots_d01: {
       bgBust: 'assets/cities/roots.webp?v=hd1',
       spawn: [0.50, 0.54],
@@ -769,27 +787,42 @@
 
     function resolveNavTarget(sc) {
       const list = getNavCandidates(sc);
-      if (!list.length) return null;
+      const f = game.flags || {};
+      const isLockedGate = (it) => !!(it && it.unlockFlag && !f[it.unlockFlag]);
       if (game._pinnedNavId) {
         const pinned = list.find((it) => it.id === game._pinnedNavId);
         if (pinned) return pinned;
         game._pinnedNavId = null;
       }
-      const f = game.flags || {};
+      if (sc.id === 'p_london_1967') {
+        if (f.p_chase && !f.p_gotEnvelope) {
+          return { id: 'seri_chase', x: game.seri.x, y: game.seri.y, prompt: '🐾 세리 쫓아가기', type: 'npc' };
+        }
+        if (!f.p_toHall) {
+          const reg = (sc.npcs || []).find((n) => n.id === 'npc_p0_reggie');
+          if (reg) return { id: 'npc_p0_reggie', x: reg.x, y: reg.y, prompt: f.p_gotEnvelope ? '레지널드 드와이트에게 봉투 돌려주기' : '레지널드 드와이트', type: 'npc' };
+        }
+        const wantId = !f.p_jammed ? 'p6_hall' : (!f.p_doorOpen ? 'p7_record' : 'p7_door');
+        const hit = list.find((it) => it.id === wantId);
+        if (hit) return hit;
+      }
+      if (!list.length) return null;
       if (sc.id === 'roots_d01') {
-        const wantId = !f.bar_c1 ? 'c1_wagon_stage' : (f.c1_doorOpen ? 'c1_to_c2' : null);
+        const wantId = !f.bar_c1 ? 'c1_wagon_stage' : (!f.c1_ros_done ? 'c1_chapel_inn' : (!f.c1_bigmama1 ? 'c1_electric_club' : (f.c1_doorOpen ? 'c1_to_c2' : null)));
         if (wantId) { const hit = list.find((it) => it.id === wantId); if (hit) return hit; }
       }
       if (sc.id === 'harbor_d02') {
-        const wantId = !f.c2_memo ? 'c2_piano_pier' : (!f.c2_named ? 'c2_bandstand' : (f.c2_doorOpen ? 'c2_to_c3' : null));
+        const wantId = !f.c2_memo ? 'c2_piano_pier' : (!f.c2_named ? 'c2_bandstand' : (!f.c2_listened ? 'c2_small_stage' : (f.c2_doorOpen ? 'c2_to_c3' : null)));
         if (wantId) { const hit = list.find((it) => it.id === wantId); if (hit) return hit; }
       }
+      const unlocked = list.filter((it) => !isLockedGate(it));
+      const pool = unlocked.length ? unlocked : list;
       const qEl = document.getElementById('hud-quest-text');
       const qText = qEl ? qEl.textContent : '';
       if (qText) {
         const words = qText.replace(/[^가-힣A-Za-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 2 && !/들어가|가서|찾기|대화|이동|하기|눌러|보세요|으로|에서/.test(w));
         let best = null; let bestScore = 0;
-        list.forEach((it) => {
+        pool.forEach((it) => {
           const hay = (it.prompt || '') + ' ' + (it.eraTag || '') + ' ' + cleanLabel(it);
           let score = 0;
           words.forEach((w) => { if (hay.includes(w)) score += w.length; });
@@ -797,11 +830,11 @@
         });
         if (best && bestScore >= 2) return best;
       }
-      const storyHit = list.find((it) => isStoryPriority(it));
+      const storyHit = pool.find((it) => isStoryPriority(it));
       if (storyHit) return storyHit;
-      const doorHit = list.find((it) => it.type === 'door' || it.type === 'era_door');
+      const doorHit = pool.find((it) => it.type === 'door' || it.type === 'era_door');
       if (doorHit) return doorHit;
-      return list[0];
+      return pool[0];
     }
 
     function refreshNavListUI(sc, target) {

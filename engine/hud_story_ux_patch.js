@@ -545,11 +545,13 @@
       const studyCards = Array.isArray(window.MUSIC_STUDY_CARDS) ? window.MUSIC_STUDY_CARDS : [];
       const unlockedStudyCount = studyCards.filter((c) => c.unlockFlag && f[c.unlockFlag]).length;
 
+      if (activeNbTab === 'jokes' && collectedCount === 0) activeNbTab = 'story';
+
       const tabsHtml = `
         <div class="nb-tabs">
           <button type="button" class="nb-tab-btn ${activeNbTab === 'story' ? 'on' : ''}" data-nb-tab="story">📖 이야기 기록</button>
           <button type="button" class="nb-tab-btn ${activeNbTab === 'study' ? 'on' : ''}" data-nb-tab="study">🎓 음악사 공부 (${unlockedStudyCount}/${studyCards.length})</button>
-          <button type="button" class="nb-tab-btn ${activeNbTab === 'jokes' ? 'on' : ''}" data-nb-tab="jokes">💬 이큐현 한마디 (${collectedCount}/${jokes.length || 12})</button>
+          ${collectedCount > 0 ? `<button type="button" class="nb-tab-btn ${activeNbTab === 'jokes' ? 'on' : ''}" data-nb-tab="jokes">✨ 숨은 한마디 (${collectedCount}/${jokes.length || 12})</button>` : ''}
         </div>
       `;
 

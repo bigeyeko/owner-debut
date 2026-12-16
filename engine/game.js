@@ -674,9 +674,13 @@ class MusicWalkGame {
       dy /= len;
       const nextX = Math.max(sc.walkBounds.minX, Math.min(sc.walkBounds.maxX, this.player.x + dx * this.player.speed * dt));
       const nextY = Math.max(sc.walkBounds.minY, Math.min(sc.walkBounds.maxY, this.player.y + dy * this.player.speed * dt));
-      const blocked = sc.obstacles.some((o) => nextX > o.x && nextX < o.x + o.w && nextY > o.y && nextY < o.y + o.h);
-      if (!blocked) {
+      const isBlocked = (tx, ty) => sc.obstacles.some((o) => tx > o.x && tx < o.x + o.w && ty > o.y && ty < o.y + o.h);
+      if (!isBlocked(nextX, nextY)) {
         this.player.x = nextX;
+        this.player.y = nextY;
+      } else if (!isBlocked(nextX, this.player.y)) {
+        this.player.x = nextX;
+      } else if (!isBlocked(this.player.x, nextY)) {
         this.player.y = nextY;
       }
       if (dx !== 0) this.player.facing = dx > 0 ? 1 : -1;

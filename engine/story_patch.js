@@ -342,6 +342,10 @@
     // ── 이어지는 일 ─────────────────────────────────────────────────────
     const ACTIONS = {
       startSeriMode() { startSeriMode(); },
+      clearLeash() {
+        F().p2_hasLeash = false;
+        F().p2_leashDone = true;
+      },
       gotoStudio1967() {
         stopSeriMode();
         game.loadScene('p_studio_1967', null, true);
@@ -689,6 +693,9 @@
           const opened = !!fl[it.unlockFlag];
           if (opened && it.openPrompt) it.prompt = it.openPrompt;
           else if (!opened && it.lockedPrompt) it.prompt = it.lockedPrompt;
+        }
+        if (it && it.id === 'p2_owner') {
+          it.prompt = fl.p2_hasLeash ? '🐾 [E] 빨간 리드줄 주인에게 가져다 주기' : '🐾 [E] 주인 깨우기';
         }
       });
 

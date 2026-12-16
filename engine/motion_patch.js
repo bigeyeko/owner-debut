@@ -348,10 +348,38 @@
       ctx.rotate(tilt);
       ctx.scale(turnScale(m) * hop.sx, (1 + breath) * hop.sy);
       ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 6, W, H);
+      const scId = this.currentScene && this.currentScene.id;
+      const holdingLeash = !emoteImg && (
+        (scId === 'studio_d00' && this.flags && this.flags.p2_hasLeash) ||
+        (scId === 'p_studio_1967')
+      );
+      if (holdingLeash) {
+        const mx = W * 0.27;
+        const my = -H * 0.56;
+        const sway = Math.sin(t * 7) * 2.5 * cs;
+        ctx.save();
+        ctx.strokeStyle = '#c8342d';
+        ctx.lineWidth = Math.max(2.4, 3.2 * cs);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(mx, my);
+        ctx.quadraticCurveTo(mx + 10 * cs + sway, my + 12 * cs, mx + 6 * cs + sway, my + 24 * cs);
+        ctx.quadraticCurveTo(mx - 1 * cs + sway, my + 30 * cs, mx - 5 * cs + sway, my + 22 * cs);
+        ctx.quadraticCurveTo(mx - 6 * cs + sway, my + 12 * cs, mx, my);
+        ctx.stroke();
+        ctx.strokeStyle = '#f28b82';
+        ctx.lineWidth = Math.max(0.9, 1.1 * cs);
+        ctx.beginPath();
+        ctx.moveTo(mx + 1 * cs, my + 2 * cs);
+        ctx.quadraticCurveTo(mx + 8 * cs + sway, my + 12 * cs, mx + 5 * cs + sway, my + 21 * cs);
+        ctx.stroke();
+        ctx.restore();
+      }
       ctx.restore();
       drawNotes(ctx, m, -H - 4 - bounce);
       if (this.seri.bubbleTimer > 0 && this.seri.bubble) {
-        this.drawSpeechPill(ctx, 0, -H - 12 - bounce, this.seri.bubble, '#fff7e0', '#38291d');
+        this.drawSpeechPill(ctx, 0, -H - 8 - bounce, this.seri.bubble, '#fff7e0', '#38291d');
       }
       ctx.restore();
     }

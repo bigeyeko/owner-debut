@@ -61,8 +61,8 @@
     });
     studio.interactables.push(
       // P-2 세리 조작: 주인 깨우기
-      { id: 'p2_owner', type: 'npc', x: 600, y: 600, radius: 110, prompt: '🐾 [E] 주인 깨우기', action: 'dialogue', dialogueId: 'p2_owner', showIf: 'p_asleep', hideIf: 'p_played', seriOnly: true, highlightColor: '#ffd27d' },
-      { id: 'p2_leash', type: 'object', x: 1085, y: 520, radius: 100, prompt: '🐾 [E] 현관 리드줄 물어 오기', action: 'dialogue', dialogueId: 'p2_leash', showIf: 'p_asleep', hideIf: 'p_played', seriOnly: true, highlightColor: '#ff9e8a' },
+      { id: 'p2_owner', type: 'npc', x: 600, y: 600, radius: 115, prompt: '🐾 [E] 주인 깨우기', action: 'dialogue', dialogueId: 'p2_owner', showIf: 'p_asleep', hideIf: 'p_played', seriOnly: true, highlightColor: '#ffd27d' },
+      { id: 'p2_leash', type: 'object', x: 1085, y: 520, radius: 105, prompt: '🐾 [E] 현관 빨간 리드줄 물기', action: 'dialogue', dialogueId: 'p2_leash_pick', showIf: 'p_asleep', hideIf: 'p2_hasLeash', seriOnly: true, highlightColor: '#ff9e8a' },
       { id: 'p2_keyboard', type: 'object', x: 600, y: 470, radius: 100, prompt: '🐾 [E] 책상 위로 폴짝!', action: 'dialogue', dialogueId: 'p2_keyboard', showIf: 'p_tried', hideIf: 'p_played', seriOnly: true, highlightColor: '#ffe8a3' }
     );
     studio.storyPose = { showIf: 'p_asleep', hideIf: 'p_played', frame: 0, x: 545, y: 610, h: 215 };
@@ -90,14 +90,14 @@
     interactables: [
       { id: 'p3_laptop', type: 'object', x: 490, y: 740, radius: 140, prompt: '[E] 노트북 보기', action: 'dialogue', dialogueId: 'p3_laptop', highlightColor: '#ffd27d' },
       { id: 'p3_piano', type: 'instrument', x: 990, y: 640, radius: 110, prompt: '[E] 피아노 치기', action: 'synth', synthMode: 'free', highlightColor: '#ffd27d' },
-      { id: 'p3_door', type: 'door', x: 1430, y: 650, radius: 120, prompt: '→ [E] 문 밖으로 (1967 · 런던)', action: 'transition', targetScene: 'p_london_1967', targetSpawn: { x: 2250, y: 1560 }, highlightColor: '#ffe8a3' }
+      { id: 'p3_door', type: 'door', x: 1430, y: 650, radius: 120, prompt: '→ [E] 문 밖으로 (1967 · 런던)', action: 'transition', targetScene: 'p_london_1967', targetSpawn: { x: 1960, y: 1650 }, highlightColor: '#ffe8a3' }
     ],
     clues: [],
     npcs: []
   };
 
   // ── 5. P-4 ~ P-7 · 1967 런던 비 오는 거리 ──────────────────────────────
-  //    그림 1672×941 을 2.5배(4180×2352)로 깔고, 인물은 이 장면에서만 0.5배로 그려요.
+  //    그림 1672×941 을 2.5배(4180×2352)로 깔고, 인물은 이 장면에서만 0.62배로 그려요.
   //    P-6 작은 홀은 파일 끝 registerStoryRooms 에서 실내(p6_london_hall)로 옮겼어요.
   S.p_london_1967 = {
     id: 'p_london_1967',
@@ -111,37 +111,27 @@
     bgImage: 'assets/story/london1967_rain_A.webp?v=2',
     lighting: 'cozy-night',
     spriteScale: 0.62,
-    spawn: { x: 2250, y: 1560 },
-    seriSpawn: { x: 2170, y: 1580 },
-    walkBounds: { minX: 260, maxX: 4000, minY: 520, maxY: 2240 },
-    obstacles: [
-      { x: 1175, y: 375, w: 1100, h: 760 },   // 레코드 가게 블록
-      { x: 2325, y: 150, w: 750, h: 675 },    // 위쪽 가운데 블록
-      { x: 3125, y: 0, w: 1055, h: 550 },     // 오른쪽 위 블록
-      { x: 0, y: 0, w: 1075, h: 520 },        // 왼쪽 위 블록
-      { x: 0, y: 1000, w: 720, h: 1352 },     // 왼쪽 아래 건물
-      { x: 720, y: 1925, w: 900, h: 427 },    // 아래 지붕
-      { x: 1625, y: 1975, w: 1625, h: 377 },  // 아래 가운데 지붕
-      { x: 2600, y: 1330, w: 1580, h: 560 },  // 공원 울타리
-      { x: 3325, y: 1050, w: 855, h: 300 }    // 동상 광장
-    ],
+    spawn: { x: 1960, y: 1650 },
+    seriSpawn: { x: 1880, y: 1670 },
+    walkBounds: { minX: 120, maxX: 4080, minY: 480, maxY: 2260 },
+    obstacles: [],
     interactables: [
-      { id: 'p6_hall', type: 'door', x: 3040, y: 900, radius: 140, prompt: '→ [E] 작은 홀 (피아노 소리)', action: 'dialogue', dialogueId: 'p6_hall', showIf: 'p_toHall', hideIf: 'p_jammed', highlightColor: '#ffe8a3' },
-      { id: 'p7_record', type: 'object', x: 3040, y: 900, radius: 140, prompt: '[E] 낡은 레코드에 세리 코 대기', action: 'dialogue', dialogueId: 'p7_record', showIf: 'p_gotRecord', hideIf: 'p_doorOpen', highlightColor: '#ffd27d' },
-      { id: 'p7_door', type: 'door', x: 3580, y: 900, radius: 145, transitKind: 'portal', unlockFlag: 'p_doorOpen', lockedPrompt: '🔒 [E] 굳게 닫힌 시간의 문', openPrompt: '🌀 [E] 해방된 시간의 포탈 (1장 · 뿌리의 교차로)', prompt: '🔒 [E] 굳게 닫힌 시간의 문', action: 'dialogue', dialogueId: 'p7_door_gate', highlightColor: '#ffe8a3' }
+      { id: 'p6_hall', type: 'door', x: 3490, y: 955, radius: 145, prompt: '→ [E] 작은 홀 (피아노 소리)', action: 'dialogue', dialogueId: 'p6_hall', showIf: 'p_toHall', hideIf: 'p_jammed', highlightColor: '#ffe8a3' },
+      { id: 'p7_record', type: 'object', x: 3305, y: 1045, radius: 145, prompt: '[E] 낡은 레코드에 세리 코 대기', action: 'dialogue', dialogueId: 'p7_record', showIf: 'p_gotRecord', hideIf: 'p_doorOpen', highlightColor: '#ffd27d' },
+      { id: 'p7_door', type: 'door', x: 3885, y: 940, radius: 145, transitKind: 'portal', unlockFlag: 'p_doorOpen', lockedPrompt: '🔒 [E] 굳게 닫힌 시간의 문', openPrompt: '🌀 [E] 해방된 시간의 포탈 (1장 · 뿌리의 교차로)', prompt: '🔒 [E] 굳게 닫힌 시간의 문', action: 'dialogue', dialogueId: 'p7_door_gate', highlightColor: '#ffe8a3' }
     ],
     clues: [],
     npcs: [
-      { id: 'npc_p0_reggie', name: '레지널드 드와이트', role: '피아노 · 1967 런던 ✎', color: '#6b5a8e', x: 1830, y: 1210, speed: 0, waypoints: [{ x: 1830, y: 1210 }], bubble: '…', dialogueId: 'p4_reggie' }
+      { id: 'npc_p0_reggie', name: '레지널드 드와이트', role: '피아노 · 1967 런던 ✎', color: '#6b5a8e', x: 2050, y: 1505, speed: 0, waypoints: [{ x: 2050, y: 1505 }], bubble: '…', dialogueId: 'p4_reggie' }
     ],
-    // P-5 추격전: 세리가 봉투를 물고 달리는 길 (골목 세 구역)
-    chase: [{ x: 1120, y: 760 }, { x: 1370, y: 1640 }, { x: 3470, y: 2130 }]
+    // P-5 추격전: 세리가 봉투를 물고 달리는 길 (실제 도로 위 세 지점)
+    chase: [{ x: 1120, y: 1220 }, { x: 2050, y: 1860 }, { x: 2760, y: 1320 }]
   };
 
   // NPC 그림: 408 명부의 엘튼 존(S008) 그림을 청년 시절 자리에도 씀
   window.MOTION_SPRITES = window.MOTION_SPRITES || {};
   window.MOTION_SPRITES.npcs = window.MOTION_SPRITES.npcs || {};
-  window.MOTION_SPRITES.npcs.npc_p0_reggie = { src: 'assets/npcs/gallery/S008.png' };
+  window.MOTION_SPRITES.npcs.npc_p0_reggie = { src: 'assets/npcs/gallery/S008.png', height: 186 };
 
   // ── 6. 대화 ─────────────────────────────────────────────────────────────
   const R = '레지널드 드와이트 ✎';
@@ -184,10 +174,14 @@
       { speaker: '{player}', portrait: 'heroine', text: '세리야… 간지러… zzz' },
       { speaker: '세리', portrait: 'seri', text: '🐾 …실패. (오히려 더 깊이 잠든 것 같다.)', setFlag: 'p_tried' }
     ],
+    p2_leash_pick: [
+      { speaker: '세리', portrait: 'seri', text: '(현관 고리에 걸려 있던 빨간 리드줄을 앙— 하고 야무지게 입에 물었다!)', setFlag: 'p2_hasLeash', onShow: 'toast:🐾 빨간 리드줄을 물었어요! 잠든 주인에게 가져가 [E]를 눌러 보세요.' }
+    ],
     p2_leash: [
-      { speaker: '세리', portrait: 'seri', text: '(현관 고리의 빨간 리드줄을 물고 와서, 주인 무릎 위에 툭.)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(쿨… 쿨…)' },
-      { speaker: '세리', portrait: 'seri', text: '🐾 …실패. (리드줄이 스르르 바닥으로 미끄러졌다. 낑.)', setFlag: 'p_tried' }
+      { speaker: '세리', portrait: 'seri', text: '(빨간 리드줄을 입에 문 채 총총 달려와, 잠든 주인 팔 옆 책상 위에 툭 내려놓는다.)' },
+      { speaker: '세리', portrait: 'seri', text: '(산책 가자는 눈빛으로 빤히 바라보며 꼬리를 살짝 흔들어 보지만…)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(새근… 새근… 미동도 없다.)' },
+      { speaker: '세리', portrait: 'seri', text: '🐾 …실패. (빨간 리드줄만 책상 위에 덩그러니 남았다. 낑…)', setFlag: 'p_tried' }
     ],
     p2_keyboard: [
       { speaker: '세리', portrait: 'seri', text: '(마지막 방법. 책상 위로 폴짝—!)' },
@@ -258,10 +252,11 @@
       { speaker: R, portrait: 'npc', text: '(허밍이 피아노에 겹친다. 청년이 고개를 끄덕이며 그 음을 받아 다음 마디를 이어 친다.)' },
       { speaker: R, portrait: 'npc', text: '어, 그거 좋은데요? 한 번 더요!' },
       { speaker: '{player}', portrait: 'heroine', text: '(가사는 남이 쓰고, 멜로디는 둘이 붙이고. 혼자 다 잘하지 않아도… 되는구나.)', onShow: 'barGained:p0', setFlag: 'p_jammed', addNote: '「산책」 소절 0: 남이 쓴 가사 위에 둘이 붙인 첫 멜로디 한 마디 (✎ 1967 런던 작은 홀).' },
-      { speaker: R, portrait: 'npc', text: '(청년이 가방을 뒤적이더니 낡은 78회전 레코드 한 장을 꺼내 건넨다. 베시 스미스, "St. Louis Blues".)' },
-      { speaker: R, portrait: 'npc', text: '이거 받아요. 오늘, 덕분에 덜 우울했어요.' },
-      { speaker: '{player}', portrait: 'heroine', text: '이걸 저한테요? …고마워요, 정말로.', setFlag: 'p_gotRecord' },
-      { speaker: '{player}', portrait: 'heroine', text: '(레지널드 드와이트. 몇 년 뒤, 세상은 이 청년을 엘튼 존이라고 부르게 된다.)' }
+      { speaker: R, portrait: 'npc', text: '(청년이 가방을 뒤적이더니 낡은 78회전 레코드 한 장을 꺼내 건넨다. 베시 스미스 & 루이 암스트롱, "St. Louis Blues".)' },
+      { speaker: R, portrait: 'npc', text: '사실 저도 원래 블루스 밴드에서 피아노 치며 시작했거든요. 곡이 안 풀리거나 오디션 떨어질 때마다, 대중음악의 맨 처음 뿌리인 이 1920년대 블루스 판을 꺼내 들어요.' },
+      { speaker: R, portrait: 'npc', text: '요즘 런던 밴드들도 결국 다 이 뿌리에서 갈라져 나왔으니까요. 오늘 덕분에 다시 해 볼 용기가 났어요. 이 레코드, 당신한테 드릴게요. 막힐 때 처음 뿌리부터 들어 봐요.' },
+      { speaker: '{player}', portrait: 'heroine', text: '소중한 판을 저한테요? …고마워요, 정말로.', setFlag: 'p_gotRecord' },
+      { speaker: '{player}', portrait: 'heroine', text: '(레지널드 드와이트. 블루스 밴드 피아니스트였던 이 청년을, 몇 년 뒤 세상은 엘튼 존이라고 부르게 된다.)' }
     ],
     // P-7 문 ✎
     p7_record: [
@@ -292,6 +287,7 @@
   window.STORY.route = {
     d00_intro: () => 'p1_intro',
     d00_laptop: () => 'p1_laptop',
+    p2_owner: (f) => (f.p2_hasLeash ? 'p2_leash' : 'p2_owner'),
     p7_door_gate: (f) => (f.p_doorOpen ? 'p7_door_confirm' : 'p7_door_locked'),
     p4_reggie: (f) => {
       if (f.p_jammed) return 'p5_return_wait';
@@ -306,6 +302,7 @@
   window.STORY.onEnd = {
     p1_intro: 'toast:노트북 앞으로 가서 [E]를 눌러 보세요.',
     p1_sleep: 'startSeriMode',
+    p2_leash: 'clearLeash',
     p2_keyboard: 'gotoStudio1967',
     p4_reggie: 'startChase',
     p7_record: 'diary:p0',
@@ -802,7 +799,7 @@
   const lon = S.p_london_1967;
   if (lon) {
     const hall = room('p6_london_hall', {
-      from: 'p_london_1967', door: { x: 3040, y: 900 },
+      from: 'p_london_1967', door: { x: 3490, y: 955 },
       depth: { refH: 240 }, title: '1967 · 런던 작은 홀', subtitle: '프롤로그 · 비 오는 밤, 업라이트 피아노',
       exitLabel: '비 오는 거리로 나가기',
       items: [

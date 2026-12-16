@@ -103,7 +103,7 @@
         </div>
         <div class="codex-tabs">
           <button class="codex-tab on" data-tab="artists">🎙 아티스트 도감</button>
-          <button class="codex-tab" data-tab="cameo">🕶 숨은 이큐현 12곳</button>
+          <button class="codex-tab" data-tab="cameo" id="codex-tab-cameo" style="display:none">✨ 숨은 인연</button>
         </div>
         <div id="codex-artists"></div>
         <div id="codex-cameo" style="display:none"></div>
@@ -269,9 +269,13 @@
       const code = Object.keys(towns).find((c) => towns[c].sceneId === (this.currentScene && this.currentScene.id));
       state.chapter = code && byChapter[code] ? code : '';
       state.sel = null;
+      const foundCount = (this.foundCameos && this.foundCameos.size) || 0;
+      const cameoTabBtn = modal.querySelector('#codex-tab-cameo');
+      if (cameoTabBtn) cameoTabBtn.style.display = foundCount > 0 ? '' : 'none';
       // 이동 키가 눌린 채로 남지 않게
       Object.keys(this.keys || {}).forEach((k) => { this.keys[k] = false; });
-      setTab(tab || state.tab);
+      const nextTab = (tab === 'cameo' && foundCount === 0) ? 'artists' : (tab || (state.tab === 'cameo' && foundCount === 0 ? 'artists' : state.tab));
+      setTab(nextTab);
       modal.classList.add('open');
     };
 
@@ -281,7 +285,7 @@
       const btn = document.createElement('button');
       btn.id = 'btn-codex';
       btn.className = 'drawer-item';
-      btn.textContent = '📖 도감 · 숨은 이큐현 (C)';
+      btn.textContent = '📖 아티스트 도감 (C)';
       btn.addEventListener('click', () => { drawer.classList.remove('open'); game.openCodex(); });
       drawer.insertBefore(btn, drawer.firstChild);
     }

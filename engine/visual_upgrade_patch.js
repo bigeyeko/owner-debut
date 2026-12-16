@@ -141,7 +141,7 @@
       p2_nose:     { src: 'assets/cg_p2_nose.webp',   cap: '세리가 촉촉한 코로 주인을 툭툭 건드렸다' },
       p2_paw:      { src: 'assets/cg_p2_paw.webp',    cap: '세리가 앞발로 소매를 톡톡 두드렸다' },
       p2_keyboard: { src: 'assets/cg_p2_laptop.webp', cap: '세리의 앞발이 노트북 건반을 꾹 누르는 순간…' },
-      p2_leash:    { src: 'assets/cg_p2_sleep.webp',  cap: '목줄을 물고 주인 옆에서 기다리는 세리' }
+      p2_leash:    { src: 'assets/cg_p2_leash.png',   cap: '빨간 리드줄을 물고 와 주인 곁에 내려놓는 세리' }
     };
     const p2El = document.createElement('div');
     p2El.id = 'p2-cg-overlay';
@@ -215,35 +215,35 @@
       const isSeri = (bg === '#fff7e0');
       const isPrompt = str.includes('[E]');
       if (isSeri) {
-        ctx.font = '500 18px "OmuDaye", "Pretendard", -apple-system, sans-serif';
-        const padX = 24;
-        const h = 32;
+        ctx.font = '500 11.5px "OmuDaye", "Pretendard", -apple-system, sans-serif';
+        const padX = 12;
+        const h = 20;
         const r = h / 2;
-        const w = Math.max(48, ctx.measureText(str).width + padX);
+        const w = Math.max(30, ctx.measureText(str).width + padX);
         const bx = x - w / 2;
-        const by = y - h / 2 - 5;
-        ctx.shadowColor = 'rgba(42, 28, 68, 0.16)';
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = 3;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        const by = y - h / 2 - 2;
+        ctx.shadowColor = 'rgba(42, 28, 68, 0.14)';
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 2;
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
         ctx.strokeStyle = 'rgba(218, 210, 236, 0.85)';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 0.9;
         ctx.beginPath();
         ctx.roundRect(bx, by, w, h, r);
         ctx.fill();
         ctx.shadowColor = 'transparent';
         ctx.stroke();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
         ctx.beginPath();
-        ctx.moveTo(x - 5, by + h - 1);
-        ctx.lineTo(x + 5, by + h - 1);
-        ctx.lineTo(x, by + h + 5);
+        ctx.moveTo(x - 3.5, by + h - 0.8);
+        ctx.lineTo(x + 3.5, by + h - 0.8);
+        ctx.lineTo(x, by + h + 3.5);
         ctx.closePath();
         ctx.fill();
         ctx.fillStyle = '#3b3048';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(str, x, by + h / 2 + 1);
+        ctx.fillText(str, x, by + h / 2 + 0.5);
       } else if (!isPrompt) {
         // NPC 머리 위 음표·말줄임표·짧은 기호는 말풍선 박스 없이 깔끔한 글씨만 표시
         ctx.font = '600 19px "OmuDaye", "Pretendard", -apple-system, sans-serif';
