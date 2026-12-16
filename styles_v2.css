@@ -290,8 +290,8 @@ html, body { background: #2a2447; width: 100%; height: 100%; height: 100dvh; ove
     padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
     box-sizing: border-box;
   }
-  #title-screen .ts-art { background-position: 26% 14%; }
-  .ts-art-img { object-position: 26% 14%; }
+  #title-screen .ts-art { background-position: 30% 14%; }
+  .ts-art-img { object-position: 30% 14%; }
   #title-screen .ts-art::after {
     content: ''; position: absolute; inset: 0; z-index: 1;
     background: linear-gradient(180deg, rgba(24, 18, 48, 0.14) 0%, rgba(24, 18, 48, 0.08) 38%, rgba(24, 18, 48, 0.68) 74%, rgba(20, 14, 42, 0.90) 100%);
