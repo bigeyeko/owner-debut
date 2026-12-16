@@ -14,15 +14,22 @@
 (function attachPolish() {
   const now = () => performance.now() / 1000;
 
-  // ── iOS 무음 모드에서도 웹 오디오(효과음·건반)를 미디어 채널로 재생 ──
-  function setPlaybackSession() {
+  // ── iOS 오디오 세션 동적 전환: BGM이 켜져 있을 때만 'playback', 꺼짐/음소거 시 'ambient'로 두어 유튜브 뮤직 등 외부 음악을 끊지 않음 ──
+  function syncAudioSession() {
     try {
-      if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
-        navigator.audioSession.type = 'playback';
+      if (!navigator.audioSession) return;
+      const bgm = window.gameBgm;
+      const bgmActive = !!(bgm && !bgm.isMuted && !bgm._userPaused && bgm.baseVolume > 0.001 && (bgm.isPlaying || bgm._pendingTrack));
+      const want = bgmActive ? 'playback' : 'ambient';
+      if (navigator.audioSession.type !== want) {
+        navigator.audioSession.type = want;
       }
     } catch (e) {}
   }
-  setPlaybackSession();
+  syncAudioSession();
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) syncAudioSession();
+  });
 
   // ── 효과음 (Web Audio 합성, Safari/iOS 제스처 잠금 해제 포함) ──────
   let ac = null;
@@ -38,19 +45,21 @@
     return ac;
   }
   function unlockAudio() {
-    setPlaybackSession();
-    const a = audio();
-    if (a) {
-      if (a.state === 'suspended') {
-        try { a.resume(); } catch (e) {}
+    syncAudioSession();
+    if (typingSound) {
+      const a = audio();
+      if (a) {
+        if (a.state === 'suspended') {
+          try { a.resume(); } catch (e) {}
+        }
+        try {
+          const b = a.createBuffer(1, 1, 22050);
+          const s = a.createBufferSource();
+          s.buffer = b;
+          s.connect(a.destination);
+          s.start(0);
+        } catch (e) {}
       }
-      try {
-        const b = a.createBuffer(1, 1, 22050);
-        const s = a.createBufferSource();
-        s.buffer = b;
-        s.connect(a.destination);
-        s.start(0);
-      } catch (e) {}
     }
     if (window.gameSynth && window.gameSynth.ctx && window.gameSynth.ctx.state === 'suspended') {
       try { window.gameSynth.ctx.resume(); } catch (e) {}
@@ -577,6 +586,7 @@
         this.isPlaying = true;
         this._pendingTrack = null;
         this._userPaused = false;
+        syncAudioSession();
         if (this.onChange) this.onChange(track, true, '');
       }, () => {
         if (loading === nextIdx) loading = -1;
@@ -602,15 +612,18 @@
         p.pause();
         this.isPlaying = false;
         this._userPaused = true;
+        syncAudioSession();
         if (this.onChange) this.onChange(this.currentTrack, false, '일시정지');
       } else {
         this.isMuted = false;
         this._userPaused = false;
         p.muted = false;
         if (this.baseVolume <= 0.001) this.baseVolume = 0.42;
+        syncAudioSession();
         if (p.src) {
           p.play().then(() => {
             this.isPlaying = true;
+            syncAudioSession();
             if (this.onChange) this.onChange(this.currentTrack, true, '');
           }).catch(() => {});
         } else {
@@ -622,41 +635,49 @@
     bgm.setVolume = function (v) {
       const clamped = Math.max(0, Math.min(1, Number(v) || 0));
       this.baseVolume = clamped;
+      try { localStorage.setItem('owner_debut_bgm_vol', String(clamped)); } catch (e) {}
       if (clamped <= 0.001) {
         this.isMuted = true;
         this._userPaused = true;
+        try { localStorage.setItem('owner_debut_bgm_muted', '1'); } catch (e) {}
         players.forEach((p) => { p.muted = true; if (!p.paused) p.pause(); });
         this.isPlaying = false;
       } else {
         this.isMuted = false;
         this._userPaused = false;
+        try { localStorage.setItem('owner_debut_bgm_muted', '0'); } catch (e) {}
         players.forEach((p) => { p.muted = false; p.volume = clamped; });
         const p = players[cur];
         if (p && p.paused && p.src) {
-          p.play().then(() => { this.isPlaying = true; if (this.onChange) this.onChange(this.currentTrack, true, ''); }).catch(() => {});
+          p.play().then(() => { this.isPlaying = true; syncAudioSession(); if (this.onChange) this.onChange(this.currentTrack, true, ''); }).catch(() => {});
         } else if (!this.isPlaying && (this._pendingTrack || wantTrack)) {
           this.playTrack(this._pendingTrack || wantTrack);
         }
       }
+      syncAudioSession();
       if (this.onChange) this.onChange(this.currentTrack, this.isPlaying, '');
     };
 
     bgm.toggleMute = function () {
       this.isMuted = !this.isMuted;
+      try { localStorage.setItem('owner_debut_bgm_muted', this.isMuted ? '1' : '0'); } catch (e) {}
       if (this.isMuted) {
         // iOS Safari는 audio.volume 변경을 무시하므로 반드시 muted=true + pause() 호출
         this._userPaused = true;
         players.forEach((p) => { p.muted = true; if (!p.paused) p.pause(); });
         this.isPlaying = false;
+        syncAudioSession();
         if (this.onChange) this.onChange(this.currentTrack, false, '음소거');
       } else {
         this._userPaused = false;
         if (this.baseVolume <= 0.001) this.baseVolume = 0.42;
         players.forEach((p) => { p.muted = false; });
+        syncAudioSession();
         const p = players[cur];
         if (p && p.src) {
           p.play().then(() => {
             this.isPlaying = true;
+            syncAudioSession();
             if (this.onChange) this.onChange(this.currentTrack, true, '');
           }).catch(() => {});
         } else {

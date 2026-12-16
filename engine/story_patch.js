@@ -497,9 +497,7 @@
       dlgPanel.insertBefore(mediaBar, dlgChoices);
       dlgPanel.insertBefore(refCard, dlgChoices);
     }
-    [mediaBar, refCard].forEach((el) => {
-      el.addEventListener('click', (e) => e.stopPropagation());
-    });
+    refCard.addEventListener('click', (e) => e.stopPropagation());
 
     const AUTO_RECORD_KEYWORDS = [
       ['st_louis_blues', /St\.?\s*Louis\s*Blues|세인트\s*루이스\s*블루스/i],

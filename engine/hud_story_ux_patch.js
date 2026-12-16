@@ -946,6 +946,41 @@
         closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeDialogueSafely(); });
       }
 
+      // iOS Safari 대화창 터치 넘기기 보완 (미세한 손가락 흔들림/스크롤 영역에서도 안정적으로 다음 대사 진행)
+      let dlgTapId = null;
+      let dlgTapX = 0;
+      let dlgTapY = 0;
+      let lastTouchAdvanceAt = 0;
+      const isDlgInteractive = (target) => !!(target && target.closest && target.closest('button, a, input, select, textarea, #story-ref-card, .dlg-nav-controls, .choice-btn, .story-media-btn'));
+
+      dlgPanel.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' || isDlgInteractive(e.target)) return;
+        dlgTapId = e.pointerId;
+        dlgTapX = e.clientX;
+        dlgTapY = e.clientY;
+      }, { passive: true });
+
+      dlgPanel.addEventListener('pointerup', (e) => {
+        if (dlgTapId === null || e.pointerId !== dlgTapId) return;
+        dlgTapId = null;
+        if (e.pointerType === 'mouse' || isDlgInteractive(e.target)) return;
+        if (Math.hypot(e.clientX - dlgTapX, e.clientY - dlgTapY) <= 14 && game.dialogueState) {
+          lastTouchAdvanceAt = performance.now();
+          game.advanceDialogue();
+        }
+      }, { passive: true });
+
+      dlgPanel.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === dlgTapId) dlgTapId = null;
+      }, { passive: true });
+
+      dlgPanel.addEventListener('click', (e) => {
+        if (!isDlgInteractive(e.target) && (performance.now() - lastTouchAdvanceAt) < 350) {
+          e.stopPropagation();
+          e.preventDefault();
+        }
+      }, true);
+
       const origRenderNav = game.renderDialogueLine.bind(game);
       game.renderDialogueLine = function () {
         origRenderNav();

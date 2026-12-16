@@ -969,6 +969,9 @@ body:has(#rpg-menu-drawer.open) #hud-zoom-ctrl {
   }
   .dlg-nav-controls { top: -13px !important; right: 10px !important; gap: 4px !important; z-index: 6 !important; }
   .dlg-nav-btn { height: 23px !important; padding: 0 8px !important; font-size: 10.5px !important; background: rgba(255, 251, 249, 0.96) !important; box-shadow: 0 3px 10px rgba(48, 32, 86, 0.16) !important; }
+  #dialogue-panel { touch-action: manipulation; }
+  #story-media-bar { pointer-events: none !important; margin-top: 6px !important; gap: 6px !important; }
+  .story-media-btn { pointer-events: auto !important; padding: 4px 10px !important; font-size: 11px !important; }
 
   /* 모바일 오른쪽 액션: 배경 없는 깔끔한 글씨+밑줄, 오른쪽 상단~중간 쪽 배치 */
   #mobile-touch-pad .mtp-actions {
