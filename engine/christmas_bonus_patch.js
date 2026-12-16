@@ -669,70 +669,193 @@
     }
   }
 
-  function openChristmasBonus() {
+  // ── 4. 이큐현 대표님 친밀도(카메오 만남 횟수) 기반 해금 시스템 ──
+  const XMAS_UNLOCK_AFFINITY = 5;
+
+  function getEqhyunAffinity() {
+    const g = window.gameInstance;
+    let count = 0;
+    if (g && g.foundCameos && typeof g.foundCameos.size === 'number') {
+      count = g.foundCameos.size;
+    }
+    if (g && g.flags) {
+      const flagCount = Object.keys(g.flags).filter((k) => k.startsWith('eqjoke_') && g.flags[k]).length;
+      if (flagCount > count) count = flagCount;
+    }
+    const total = Array.isArray(window.EQHYUN_JOKES) ? window.EQHYUN_JOKES.length : 12;
+    let levelTitle = '낯선 행인';
+    if (count >= 12) levelTitle = '12개 마을 영혼의 콤비 ✨';
+    else if (count >= 9) levelTitle = '단골 세션 파트너';
+    else if (count >= XMAS_UNLOCK_AFFINITY) levelTitle = '크리스마스 합주 메이트 🎄';
+    else if (count >= 3) levelTitle = '음악 얘기 트는 사이';
+    else if (count >= 1) levelTitle = '스쳐 지나가는 안면';
+
+    return {
+      count,
+      required: XMAS_UNLOCK_AFFINITY,
+      total,
+      unlocked: count >= XMAS_UNLOCK_AFFINITY,
+      remaining: Math.max(0, XMAS_UNLOCK_AFFINITY - count),
+      levelTitle
+    };
+  }
+  window.getEqhyunAffinity = getEqhyunAffinity;
+
+  let lockModal = null;
+
+  function ensureBaseStyles() {
+    if (document.getElementById('xmas-bonus-style')) return;
+    const st = document.createElement('style');
+    st.id = 'xmas-bonus-style';
+    st.textContent = `
+      #christmas-bonus-modal, #xmas-lock-modal {
+        position: fixed; inset: 0; z-index: 9600;
+        background: rgba(8, 10, 18, 0.82); backdrop-filter: blur(8px);
+        display: none; align-items: center; justify-content: center; padding: 14px;
+        font-family: 'Noto Sans KR', 'Pretendard', system-ui, sans-serif;
+      }
+      #christmas-bonus-modal.open, #xmas-lock-modal.open { display: flex; }
+      .xmas-card {
+        width: min(920px, 100%); max-height: 94vh; overflow-y: auto;
+        background: linear-gradient(180deg, #1b1622 0%, #14121c 100%);
+        border: 1.5px solid rgba(255, 210, 130, 0.42);
+        border-radius: 18px; padding: 16px 18px; color: #f8f2e8;
+        box-shadow: 0 22px 60px rgba(0,0,0,0.65);
+      }
+      .xmas-lock-card {
+        width: min(440px, 100%);
+        background: linear-gradient(180deg, #211a2b 0%, #16131f 100%);
+        border: 1.5px solid rgba(255, 214, 130, 0.48);
+        border-radius: 18px; padding: 20px 22px; color: #f8f2e8;
+        box-shadow: 0 20px 55px rgba(0,0,0,0.65);
+      }
+      .xmas-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+      .xmas-head h2 { margin: 0; font-size: 17px; color: #ffe19c; display: flex; align-items: center; gap: 8px; }
+      .xmas-close { background: rgba(255,255,255,0.08); border: none; color: #ddd; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 14px; }
+      .xmas-close:hover { background: rgba(255,255,255,0.18); color: #fff; }
+      #xmas-canvas { width: 100%; height: auto; border-radius: 12px; display: block; border: 1px solid rgba(255,215,150,0.22); }
+      .xmas-dialogue {
+        margin-top: 12px; background: rgba(255, 248, 235, 0.06);
+        border: 1px solid rgba(255, 215, 140, 0.25); border-radius: 12px; padding: 12px 14px;
+      }
+      .xmas-speaker { font-size: 13px; font-weight: 700; color: #ffd67a; margin-bottom: 5px; }
+      .xmas-text { font-size: 14px; line-height: 1.62; color: #f6efe4; min-height: 44px; }
+      .xmas-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+      .xmas-btn {
+        background: rgba(255, 214, 122, 0.16); color: #fff3d6;
+        border: 1px solid rgba(255, 214, 122, 0.38); border-radius: 9px;
+        padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+      }
+      .xmas-btn:hover { background: rgba(255, 214, 122, 0.28); }
+      .xmas-btn.primary { background: #c93434; border-color: #ff7b7b; color: #fff; }
+      .xmas-btn.primary:hover { background: #df4141; }
+      .xmas-btn.ko { background: rgba(235, 178, 76, 0.22); border-color: rgba(255, 210, 120, 0.55); }
+      .xmas-btn.lee { background: rgba(214, 58, 58, 0.24); border-color: rgba(255, 120, 120, 0.55); }
+      .xmas-player-bar {
+        margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
+        display: flex; flex-direction: column; gap: 8px;
+      }
+      .xmas-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .xmas-badge { font-size: 12px; color: #ffd990; font-weight: 600; }
+      .xmas-range { flex: 1; accent-color: #e04848; cursor: pointer; }
+      .xmas-time { font-size: 11.5px; color: #c7bca8; font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
+      .xmas-aff-box {
+        margin: 12px 0; padding: 13px 14px; border-radius: 12px;
+        background: rgba(255, 245, 224, 0.06);
+        border: 1px solid rgba(255, 214, 130, 0.28);
+      }
+      .xmas-aff-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 8px; }
+      .xmas-aff-bar {
+        width: 100%; height: 10px; border-radius: 999px;
+        background: rgba(255,255,255,0.12); overflow: hidden;
+      }
+      .xmas-aff-fill {
+        height: 100%; border-radius: 999px;
+        background: linear-gradient(90deg, #f5b942, #e04848);
+        transition: width 0.3s ease;
+      }
+      .xmas-aff-desc { font-size: 13.5px; line-height: 1.62; color: #e8dfd2; margin: 10px 0 0; }
+      .xmas-preview-link {
+        background: transparent; border: none; color: rgba(255, 224, 160, 0.62);
+        font-size: 11.5px; cursor: pointer; text-decoration: underline; padding: 4px 0;
+      }
+      .xmas-preview-link:hover { color: #ffe3a3; }
+      #hud-xmas-btn {
+        margin-top: 6px;
+        background: linear-gradient(135deg, rgba(58, 46, 68, 0.92), rgba(40, 34, 52, 0.92));
+        color: #eadfc8; border: 1.5px solid rgba(255, 216, 135, 0.42);
+        border-radius: 999px; padding: 5px 11px; font-size: 11.5px; font-weight: 700;
+        cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+        pointer-events: auto; white-space: nowrap;
+        transition: transform 0.15s ease, filter 0.15s ease;
+      }
+      #hud-xmas-btn.unlocked {
+        background: linear-gradient(135deg, #b82929, #246b3e);
+        color: #fff8e7; border-color: rgba(255, 224, 130, 0.78);
+      }
+      #hud-xmas-btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function openLockInfoModal() {
+    ensureBaseStyles();
+    const aff = getEqhyunAffinity();
+    const pct = Math.min(100, Math.round((aff.count / aff.required) * 100));
+
+    if (!lockModal) {
+      lockModal = document.createElement('div');
+      lockModal.id = 'xmas-lock-modal';
+      document.body.appendChild(lockModal);
+    }
+
+    lockModal.innerHTML = `
+      <div class="xmas-lock-card">
+        <div class="xmas-head">
+          <h2>🔒 크리스마스 번외편 · 친밀도 해금</h2>
+          <button class="xmas-close" id="xmas-lock-close">✕</button>
+        </div>
+        <div class="xmas-aff-box">
+          <div class="xmas-aff-row">
+            <span>💛 이큐현 대표님 친밀도</span>
+            <b style="color:#ffd87a;">${aff.count} / ${aff.required} (총 ${aff.count}/${aff.total}곳)</b>
+          </div>
+          <div class="xmas-aff-bar"><div class="xmas-aff-fill" style="width:${pct}%"></div></div>
+          <div style="font-size:12px;color:#cbbda4;margin-top:7px;">현재 관계: <b style="color:#fff2d6;">${aff.levelTitle}</b></div>
+        </div>
+        <p class="xmas-aff-desc">
+          각 마을 골목에 숨어 있는 <b>이큐현 대표님(카메오)</b>에게 말을 걸어 친해져 보세요!<br/>
+          앞으로 <b>${aff.remaining}번</b> 더 만나 친밀도 ${aff.required}를 채우면, 눈 오는 밤 작업실에서
+          <b>《The Christmas Song》 업라이트 × 빨간 노드 합주 번외편</b> 초대장이 열립니다.
+        </p>
+        <div class="xmas-actions" style="margin-top:14px;">
+          <button type="button" class="xmas-preview-link" id="xmas-lock-preview">🎹 미리보기 (바로 체험하기)</button>
+          <button type="button" class="xmas-btn primary" id="xmas-lock-ok">알겠어요</button>
+        </div>
+      </div>
+    `;
+
+    lockModal.querySelector('#xmas-lock-close').addEventListener('click', () => lockModal.classList.remove('open'));
+    lockModal.querySelector('#xmas-lock-ok').addEventListener('click', () => lockModal.classList.remove('open'));
+    lockModal.querySelector('#xmas-lock-preview').addEventListener('click', () => {
+      lockModal.classList.remove('open');
+      openChristmasBonus(true);
+    });
+    lockModal.classList.add('open');
+  }
+
+  function openChristmasBonus(forceOpen) {
+    const aff = getEqhyunAffinity();
+    if (!aff.unlocked && !forceOpen) {
+      openLockInfoModal();
+      return;
+    }
+
+    ensureBaseStyles();
     steps = buildSteps();
     stepIdx = 0;
 
     if (!modal) {
-      if (!document.getElementById('xmas-bonus-style')) {
-        const st = document.createElement('style');
-        st.id = 'xmas-bonus-style';
-        st.textContent = `
-          #christmas-bonus-modal {
-            position: fixed; inset: 0; z-index: 9600;
-            background: rgba(8, 10, 18, 0.82); backdrop-filter: blur(8px);
-            display: none; align-items: center; justify-content: center; padding: 14px;
-            font-family: 'Noto Sans KR', system-ui, sans-serif;
-          }
-          #christmas-bonus-modal.open { display: flex; }
-          .xmas-card {
-            width: min(920px, 100%); max-height: 94vh; overflow-y: auto;
-            background: linear-gradient(180deg, #1b1622 0%, #14121c 100%);
-            border: 1.5px solid rgba(255, 210, 130, 0.42);
-            border-radius: 18px; padding: 16px 18px; color: #f8f2e8;
-            box-shadow: 0 22px 60px rgba(0,0,0,0.65);
-          }
-          .xmas-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-          .xmas-head h2 { margin: 0; font-size: 17px; color: #ffe19c; display: flex; align-items: center; gap: 8px; }
-          .xmas-close { background: rgba(255,255,255,0.08); border: none; color: #ddd; border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 14px; }
-          .xmas-close:hover { background: rgba(255,255,255,0.18); color: #fff; }
-          #xmas-canvas { width: 100%; height: auto; border-radius: 12px; display: block; border: 1px solid rgba(255,215,150,0.22); }
-          .xmas-dialogue {
-            margin-top: 12px; background: rgba(255, 248, 235, 0.06);
-            border: 1px solid rgba(255, 215, 140, 0.25); border-radius: 12px; padding: 12px 14px;
-          }
-          .xmas-speaker { font-size: 13px; font-weight: 700; color: #ffd67a; margin-bottom: 5px; }
-          .xmas-text { font-size: 14px; line-height: 1.62; color: #f6efe4; min-height: 44px; }
-          .xmas-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-          .xmas-btn {
-            background: rgba(255, 214, 122, 0.16); color: #fff3d6;
-            border: 1px solid rgba(255, 214, 122, 0.38); border-radius: 9px;
-            padding: 7px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
-          }
-          .xmas-btn:hover { background: rgba(255, 214, 122, 0.28); }
-          .xmas-btn.primary { background: #c93434; border-color: #ff7b7b; color: #fff; }
-          .xmas-btn.primary:hover { background: #df4141; }
-          .xmas-btn.ko { background: rgba(235, 178, 76, 0.22); border-color: rgba(255, 210, 120, 0.55); }
-          .xmas-btn.lee { background: rgba(214, 58, 58, 0.24); border-color: rgba(255, 120, 120, 0.55); }
-          .xmas-player-bar {
-            margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1);
-            display: flex; flex-direction: column; gap: 8px;
-          }
-          .xmas-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-          .xmas-badge { font-size: 12px; color: #ffd990; font-weight: 600; }
-          .xmas-range { flex: 1; accent-color: #e04848; cursor: pointer; }
-          .xmas-time { font-size: 11.5px; color: #c7bca8; font-variant-numeric: tabular-nums; min-width: 78px; text-align: right; }
-          #hud-xmas-btn {
-            background: linear-gradient(135deg, #b82929, #246b3e);
-            color: #fff8e7; border: 1.5px solid rgba(255, 224, 130, 0.65);
-            border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700;
-            cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-          }
-          #hud-xmas-btn:hover { filter: brightness(1.12); }
-        `;
-        document.head.appendChild(st);
-      }
-
       modal = document.createElement('div');
       modal.id = 'christmas-bonus-modal';
       modal.innerHTML = `
@@ -809,27 +932,112 @@
 
   window.openChristmasBonus = openChristmasBonus;
 
-  // ── 4. 상단 HUD에 🎄 크리스마스 번외 버튼 자동 추가 (언제든 바로 입장!) ──
-  function mountHudButton() {
-    if (document.getElementById('hud-xmas-btn')) return true;
-    const hudRight = document.querySelector('#hud-right, .hud-right, .hud-actions, #top-hud');
-    const btn = document.createElement('button');
-    btn.id = 'hud-xmas-btn';
-    btn.textContent = '🎄 크리스마스 번외';
-    btn.title = '크리스마스 이벤트 번외편: The Christmas Song 합주 레슨';
-    btn.addEventListener('click', openChristmasBonus);
-
-    if (hudRight) {
-      hudRight.appendChild(btn);
-    } else {
-      btn.style.cssText = 'position:fixed;top:14px;right:14px;z-index:8800;';
-      document.body.appendChild(btn);
+  // ── 5. HUD 버튼 & MENU 드로어 동기화 + 카메오 대화 시 친밀도 상승/해금 알림 ──
+  function syncChristmasHud() {
+    const aff = getEqhyunAffinity();
+    const btn = document.getElementById('hud-xmas-btn');
+    if (btn) {
+      btn.classList.toggle('unlocked', aff.unlocked);
+      btn.textContent = aff.unlocked
+        ? '🎄 크리스마스 번외 ✨'
+        : `🔒 🎄 번외 (${aff.count}/${aff.required})`;
+      btn.title = aff.unlocked
+        ? `이큐현 대표님 친밀도 ${aff.count}/${aff.total} · 크리스마스 합주 번외편 입장`
+        : `이큐현 대표님과 ${aff.remaining}번 더 만나면 크리스마스 번외편이 해금돼요!`;
     }
-    return true;
+    const drawerBtn = document.getElementById('btn-drawer-xmas');
+    if (drawerBtn) {
+      drawerBtn.textContent = aff.unlocked
+        ? '🎄 크리스마스 번외편 ✨'
+        : `🔒 크리스마스 번외 (친밀도 ${aff.count}/${aff.required})`;
+    }
+  }
+  window.syncChristmasHud = syncChristmasHud;
+
+  function mountHudButton() {
+    ensureBaseStyles();
+    if (!document.getElementById('hud-xmas-btn')) {
+      const hudTopRight = document.getElementById('hud-top-right');
+      const drawer = document.getElementById('rpg-menu-drawer');
+      const btn = document.createElement('button');
+      btn.id = 'hud-xmas-btn';
+      btn.type = 'button';
+      btn.addEventListener('click', () => openChristmasBonus(false));
+
+      if (hudTopRight) {
+        if (drawer && drawer.parentNode === hudTopRight) {
+          hudTopRight.insertBefore(btn, drawer);
+        } else {
+          hudTopRight.appendChild(btn);
+        }
+      } else {
+        btn.style.cssText = 'position:fixed;top:64px;right:14px;z-index:8800;';
+        document.body.appendChild(btn);
+      }
+    }
+
+    const menuDrawer = document.getElementById('rpg-menu-drawer');
+    if (menuDrawer && !document.getElementById('btn-drawer-xmas')) {
+      const dBtn = document.createElement('button');
+      dBtn.type = 'button';
+      dBtn.id = 'btn-drawer-xmas';
+      dBtn.className = 'drawer-item';
+      dBtn.addEventListener('click', () => {
+        menuDrawer.classList.remove('open');
+        openChristmasBonus(false);
+      });
+      const divider = menuDrawer.querySelector('.drawer-divider');
+      if (divider) menuDrawer.insertBefore(dBtn, divider);
+      else menuDrawer.appendChild(dBtn);
+    }
+
+    syncChristmasHud();
+  }
+
+  function hookAffinityEvents() {
+    const g = window.gameInstance;
+    if (!g || g._xmasAffinityHooked) return;
+    g._xmasAffinityHooked = true;
+
+    const origRender = g.renderDialogueLine.bind(g);
+    g.renderDialogueLine = function () {
+      const prevCount = getEqhyunAffinity().count;
+      origRender();
+      const next = getEqhyunAffinity();
+      if (next.count > prevCount) {
+        syncChristmasHud();
+        if (next.count === XMAS_UNLOCK_AFFINITY) {
+          if (typeof g.addNote === 'function') {
+            g.addNote('[특별 초대] 이큐현 대표님과 친밀도 5 달성! 크리스마스 번외편 《The Christmas Song》 합주 레슨이 해금됐다.');
+          }
+          setTimeout(() => {
+            if (typeof g.showToast === 'function') {
+              g.showToast('🎄 이큐현 대표님 친밀도 5 달성! [크리스마스 번외편] 초대장이 열렸어요!');
+            }
+          }, 2600);
+        } else if (next.count < XMAS_UNLOCK_AFFINITY) {
+          setTimeout(() => {
+            if (typeof g.showToast === 'function') {
+              g.showToast(`💛 이큐현 대표님 친밀도 UP! (${next.count}/${XMAS_UNLOCK_AFFINITY} · ${XMAS_UNLOCK_AFFINITY} 달성 시 크리스마스 번외 해금)`);
+            }
+          }, 2600);
+        }
+      }
+    };
+
+    if (typeof g.applySave === 'function') {
+      const origApply = g.applySave.bind(g);
+      g.applySave = function (data) {
+        origApply(data);
+        setTimeout(syncChristmasHud, 50);
+      };
+    }
+
+    syncChristmasHud();
   }
 
   window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(mountHudButton, 400);
+    setTimeout(() => { mountHudButton(); hookAffinityEvents(); }, 350);
   });
-  setTimeout(mountHudButton, 1200);
+  setTimeout(() => { mountHudButton(); hookAffinityEvents(); }, 1000);
 })();
