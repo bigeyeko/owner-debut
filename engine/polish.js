@@ -14,7 +14,17 @@
 (function attachPolish() {
   const now = () => performance.now() / 1000;
 
-  // ── 효과음 (Web Audio 합성, Safari 제스처 잠금 해제 포함) ──────────
+  // ── iOS 무음 모드에서도 웹 오디오(효과음·건반)를 미디어 채널로 재생 ──
+  function setPlaybackSession() {
+    try {
+      if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+        navigator.audioSession.type = 'playback';
+      }
+    } catch (e) {}
+  }
+  setPlaybackSession();
+
+  // ── 효과음 (Web Audio 합성, Safari/iOS 제스처 잠금 해제 포함) ──────
   let ac = null;
   function audio() {
     if (!ac) {
@@ -28,20 +38,29 @@
     return ac;
   }
   function unlockAudio() {
+    setPlaybackSession();
     const a = audio();
-    if (!a) return;
-    if (a.state === 'suspended') {
-      try { a.resume(); } catch (e) {}
+    if (a) {
+      if (a.state === 'suspended') {
+        try { a.resume(); } catch (e) {}
+      }
+      try {
+        const b = a.createBuffer(1, 1, 22050);
+        const s = a.createBufferSource();
+        s.buffer = b;
+        s.connect(a.destination);
+        s.start(0);
+      } catch (e) {}
     }
-    try {
-      const b = a.createBuffer(1, 1, 22050);
-      const s = a.createBufferSource();
-      s.buffer = b;
-      s.connect(a.destination);
-      s.start(0);
-    } catch (e) {}
     if (window.gameSynth && window.gameSynth.ctx && window.gameSynth.ctx.state === 'suspended') {
       try { window.gameSynth.ctx.resume(); } catch (e) {}
+    }
+    // iOS 모바일에서 자동재생이 막혀 멈춰 있던 BGM이 있으면 첫 터치 시 즉시 재생 재개
+    const bgm = window.gameBgm;
+    if (bgm && !bgm.isMuted && !bgm.isPlaying && bgm._pendingTrack && !bgm._userPaused) {
+      const id = bgm._pendingTrack;
+      bgm._pendingTrack = null;
+      try { bgm.playTrack(id); } catch (e) {}
     }
   }
   ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => {
@@ -391,10 +410,13 @@
         this.audio = p;
         this.currentTrack = track;
         this.isPlaying = true;
+        this._pendingTrack = null;
+        this._userPaused = false;
         if (this.onChange) this.onChange(track, true, '');
       }, () => {
         if (loading === nextIdx) loading = -1;
-        // 파일이 없으면 지금 곡은 그대로 둠
+        // 모바일 자동재생 차단 시 첫 터치에서 다시 시작할 수 있도록 보류 기록
+        this._pendingTrack = trackId;
         if (this.onChange) this.onChange(this.currentTrack || track, this.isPlaying, `'${track.title}' 음원이 아직 없어요 (assets/audio/)`);
       });
     };
@@ -414,8 +436,10 @@
       if (this.isPlaying) {
         p.pause();
         this.isPlaying = false;
+        this._userPaused = true;
         if (this.onChange) this.onChange(this.currentTrack, false, '일시정지');
       } else {
+        this._userPaused = false;
         p.play().then(() => {
           this.isPlaying = true;
           if (this.onChange) this.onChange(this.currentTrack, true, '');
