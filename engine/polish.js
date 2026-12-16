@@ -248,7 +248,91 @@
     };
     // 선택지 버튼은 타이핑 중엔 숨겨져 있어서 눌리지 않음(visibility:hidden)
 
-    // ── ② 말 걸 때 카메라 · 대화창 튀어오름 ────────────────────────
+    // ── ② 말 걸 때 카메라 · 대화창 튀어오름 · 화자별 동적 포커싱 ────
+    const isMobileViewport = () => (game.viewWidth || window.innerWidth) <= 760 || (window.innerHeight > window.innerWidth * 1.15);
+
+    function normName(s) {
+      return String(s || '').replace(/[✎🐾🎵🎼()·\s]/g, '').toLowerCase();
+    }
+
+    function resolveSpeakerTarget(g, sc, line) {
+      const mobile = isMobileViewport();
+      const base = g.getBaseZoom(sc);
+      const actor = g.seriMode ? g.seri : g.player;
+      const talker = g._motionTalker;
+      const talkerValid = talker && typeof talker.x === 'number' && Math.hypot(talker.x - actor.x, talker.y - actor.y) < 900;
+
+      if (!line) {
+        return { x: actor.x, y: actor.y - 60, zoom: base * (mobile ? 1.16 : 1.12) };
+      }
+
+      const sp = String(line.speaker || '');
+      const spNorm = normName(sp);
+
+      // 1) 세리가 말할 때 → 세리에게 클로즈업
+      if (line.portrait === 'seri' || sp.includes('세리')) {
+        return { x: g.seri.x, y: g.seri.y - 34, zoom: base * (mobile ? 1.30 : 1.24) };
+      }
+
+      // 2) 주인공이 말할 때 → 주인공에게 포커싱 (P-2 잠든 상태면 책상 위 주인)
+      if (line.portrait === 'heroine' || (g.playerName && sp.includes(g.playerName))) {
+        if (g.seriMode && sc.storyPose) {
+          return { x: sc.storyPose.x, y: sc.storyPose.y - sc.storyPose.h * 0.55, zoom: base * (mobile ? 1.24 : 1.18) };
+        }
+        return { x: g.player.x, y: g.player.y - 72, zoom: base * (mobile ? 1.24 : 1.18) };
+      }
+
+      // 3) 지문/내레이션/시스템 안내 → 주인과 상대의 투샷 미드포인트
+      if (!sp || sp.startsWith('(') || sp.startsWith('🎼') || sp.startsWith('🐾') || sp.startsWith('📖')) {
+        if (talkerValid) {
+          return {
+            x: (actor.x + talker.x) * 0.5,
+            y: (actor.y + talker.y) * 0.5 - 56,
+            zoom: base * (mobile ? 1.16 : 1.12)
+          };
+        }
+        return { x: actor.x, y: actor.y - 60, zoom: base * (mobile ? 1.14 : 1.08) };
+      }
+
+      // 4) 특정 NPC/카메오가 말할 때 → 이름이 일치하는 NPC 우선, 없으면 _motionTalker
+      if (spNorm.length >= 2) {
+        const candidates = [];
+        if (Array.isArray(sc.npcs)) candidates.push(...sc.npcs);
+        if (g.cameoState && typeof g.cameoState.x === 'number') candidates.push(g.cameoState);
+        let bestNpc = null;
+        let bestDist = Infinity;
+        for (let i = 0; i < candidates.length; i++) {
+          const c = candidates[i];
+          if (!c || typeof c.x !== 'number') continue;
+          const cn = normName(c.name || c.label || '');
+          if (!cn) continue;
+          if (cn.includes(spNorm) || spNorm.includes(cn)) {
+            const d = Math.hypot(c.x - actor.x, c.y - actor.y);
+            if (d < 950 && d < bestDist) { bestDist = d; bestNpc = c; }
+          }
+        }
+        if (bestNpc) {
+          return { x: bestNpc.x, y: bestNpc.y - 72, zoom: base * (mobile ? 1.28 : 1.22) };
+        }
+      }
+
+      if (talkerValid) {
+        return { x: talker.x, y: talker.y - 70, zoom: base * (mobile ? 1.26 : 1.20) };
+      }
+
+      return { x: actor.x, y: actor.y - 64, zoom: base * (mobile ? 1.18 : 1.14) };
+    }
+
+    function applyLineCameraZoom(g) {
+      const sc = g.currentScene;
+      const ds = g.dialogueState;
+      if (!sc || !ds) return;
+      const line = ds.lines && ds.lines[ds.index];
+      const tgt = resolveSpeakerTarget(g, sc, line);
+      g._polishSpeakerTarget = tgt;
+      g.camera.targetZoom = Math.min(1.68, Math.max(g.getBaseZoom(sc), tgt.zoom));
+    }
+
     const origOpen = game.openDialogue.bind(game);
     game.openDialogue = function (id) {
       const wasOpen = !!this.dialogueState;
@@ -257,35 +341,97 @@
         box.classList.remove('polish-pop');
         void box.offsetWidth;
         box.classList.add('polish-pop');
-        // 말 상대가 있으면 조금 더 다가감
-        const talker = this._motionTalker;
-        if (talker && this.currentScene) this.camera.targetZoom = this.getBaseZoom(this.currentScene) * 1.16;
+      }
+      if (this.dialogueState) applyLineCameraZoom(this);
+    };
+
+    const origRenderCam = game.renderDialogueLine.bind(game);
+    game.renderDialogueLine = function () {
+      origRenderCam();
+      if (this.dialogueState) applyLineCameraZoom(this);
+    };
+
+    const origAdvCam = game.advanceDialogue.bind(game);
+    game.advanceDialogue = function () {
+      origAdvCam();
+      if (!this.dialogueState && this.currentScene) {
+        this._polishSpeakerTarget = null;
+        this.camera.targetZoom = this.getBaseZoom(this.currentScene);
       }
     };
 
-    // 카메라 중심: 대화 중엔 주인과 말 상대의 가운데(조금 주인 쪽)로, 끝나면 다시 주인에게
+    // 카메라 무빙: 대화 중엔 말하는 인물에게 부드럽게 패닝+포커싱(모바일 세로 화면은 대화창 위로 프레이밍), 이동 중엔 진행 방향 살짝 선행
     let focusW = 0;
+    let smoothFx = null;
+    let smoothFy = null;
+    let lookX = 0;
+    let lookY = 0;
+    let lastActorX = null;
+    let lastActorY = null;
     const origUpdate = game.update.bind(game);
     game.update = function (dt) {
       const sc = this.currentScene;
-      const prevX = this.camera.x; const prevY = this.camera.y;
+      const prevX = this.camera.x;
+      const prevY = this.camera.y;
       origUpdate(dt);
-      if (!sc || this.currentScene !== sc) return;
-      const talker = this.dialogueState ? this._motionTalker : null;
-      const valid = talker && typeof talker.x === 'number' && Math.hypot(talker.x - this.player.x, talker.y - this.player.y) < 700;
-      focusW += ((valid ? 1 : 0) - focusW) * Math.min(1, dt * 3.2);
-      if (focusW < 0.002) { focusW = 0; return; }
-      const fx = valid ? this.player.x + (talker.x - this.player.x) * 0.45 : this.player.x;
-      const fy = valid ? this.player.y + (talker.y - this.player.y) * 0.45 - 30 : this.player.y;
-      this._polishFocus = valid ? { x: fx, y: fy } : (this._polishFocus || { x: fx, y: fy });
-      const f = this._polishFocus;
-      const cx = this.player.x + (f.x - this.player.x) * focusW;
-      const cy = this.player.y + (f.y - this.player.y) * focusW;
+      if (!sc || this.currentScene !== sc) {
+        focusW = 0; smoothFx = null; smoothFy = null; lookX = 0; lookY = 0; lastActorX = null; lastActorY = null;
+        return;
+      }
+
+      const mobile = isMobileViewport();
+      const actor = this.seriMode ? this.seri : this.player;
+      const inDialogue = !!this.dialogueState;
       const viewW = this.viewWidth / this.camera.zoom;
       const viewH = this.viewHeight / this.camera.zoom;
+
+      // 이동 방향 선행(모바일 좁은 화면에서 앞길 시야 확보)
+      if (lastActorX !== null && dt > 0.001) {
+        const vx = (actor.x - lastActorX) / dt;
+        const vy = (actor.y - lastActorY) / dt;
+        const speed = Math.hypot(vx, vy);
+        const wantLX = (!inDialogue && mobile && speed > 20) ? (vx / speed) * 48 : 0;
+        const wantLY = (!inDialogue && mobile && speed > 20) ? (vy / speed) * 24 : 0;
+        lookX += (wantLX - lookX) * Math.min(1, dt * 3.5);
+        lookY += (wantLY - lookY) * Math.min(1, dt * 3.5);
+      }
+      lastActorX = actor.x;
+      lastActorY = actor.y;
+
+      focusW += ((inDialogue ? 1 : 0) - focusW) * Math.min(1, dt * 4.4);
+
+      if (inDialogue) {
+        const line = this.dialogueState.lines && this.dialogueState.lines[this.dialogueState.index];
+        const tgt = this._polishSpeakerTarget || resolveSpeakerTarget(this, sc, line);
+        if (smoothFx === null) { smoothFx = tgt.x; smoothFy = tgt.y; }
+        const sk = Math.min(1, dt * 5.2);
+        smoothFx += (tgt.x - smoothFx) * sk;
+        smoothFy += (tgt.y - smoothFy) * sk;
+      } else if (focusW < 0.004) {
+        focusW = 0;
+        smoothFx = null;
+        smoothFy = null;
+        if (mobile && (Math.abs(lookX) > 0.5 || Math.abs(lookY) > 0.5)) {
+          const cx = actor.x + lookX;
+          const cy = actor.y - 36 + lookY;
+          const dX = Math.max(0, Math.min(Math.max(0, sc.worldWidth - viewW), cx - viewW / 2));
+          const dY = Math.max(0, Math.min(Math.max(0, sc.worldHeight - viewH), cy - viewH / 2));
+          const k = Math.min(1, dt * 5.0);
+          this.camera.x = prevX + (dX - prevX) * k;
+          this.camera.y = prevY + (dY - prevY) * k;
+        }
+        return;
+      }
+
+      const fx = smoothFx !== null ? smoothFx : actor.x;
+      const fy = smoothFy !== null ? smoothFy : actor.y - 60;
+      const cx = actor.x + (fx - actor.x) * focusW + lookX * (1 - focusW);
+      // 모바일 세로 화면은 하단 대화창에 가리지 않게 카메라를 아래로 내려 인물을 상단 중앙에 배치
+      const dialogueYOffset = viewH * (mobile ? 0.17 : 0.05) * focusW;
+      const cy = actor.y + (fy - actor.y) * focusW + dialogueYOffset + lookY * (1 - focusW);
       const dX = Math.max(0, Math.min(Math.max(0, sc.worldWidth - viewW), cx - viewW / 2));
       const dY = Math.max(0, Math.min(Math.max(0, sc.worldHeight - viewH), cy - viewH / 2));
-      const k = Math.min(1, dt * 4.2);
+      const k = Math.min(1, dt * 5.4);
       this.camera.x = prevX + (dX - prevX) * k;
       this.camera.y = prevY + (dY - prevY) * k;
     };

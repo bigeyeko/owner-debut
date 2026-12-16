@@ -693,3 +693,217 @@ input.hud-btn, select.hud-btn { border-radius: 12px !important; }
 .seri-care-close:hover { background: rgba(167, 150, 221, 0.24); color: var(--ink); }
 #btn-seri-care-hint { pointer-events: auto; }
 body:has(#dialogue-box.open) #hud-bottom-left { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.18s ease; }
+
+/* ════════════════ 모바일 전용 터치 UI (#mobile-touch-pad) ════════════════ */
+#game-canvas {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#mobile-touch-pad {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 36;
+}
+#mobile-touch-pad .mtp-hint {
+  position: fixed;
+  left: 14px;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(34, 26, 56, 0.72);
+  border: 1px solid rgba(255, 250, 245, 0.32);
+  color: #fff7ee;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 6px 18px rgba(24, 16, 48, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+#mobile-touch-pad .mtp-hint.hidden {
+  opacity: 0;
+  transform: translateY(8px);
+}
+#mobile-touch-pad .mtp-actions {
+  position: fixed;
+  right: 14px;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 9px;
+  pointer-events: auto;
+}
+#mobile-touch-pad .mtp-act-btn {
+  min-width: 66px;
+  height: 44px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  background: rgba(255, 250, 247, 0.86);
+  color: var(--ink);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(48, 32, 86, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  touch-action: manipulation;
+  transition: transform 0.14s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+#mobile-touch-pad .mtp-act-btn.primary {
+  background: linear-gradient(180deg, #b9a9ec, #8a79cc);
+  color: #fff;
+}
+#mobile-touch-pad .mtp-act-btn.primary.ready {
+  background: linear-gradient(180deg, #f3a9c3, #d1799a);
+  box-shadow: 0 0 0 4px rgba(243, 169, 195, 0.34), 0 8px 22px rgba(90, 32, 70, 0.32);
+}
+#mobile-touch-pad .mtp-act-btn:active { transform: scale(0.94); }
+
+/* 대화창·모달·세리 교감 바 열릴 땐 터치 패드 숨김 */
+body:has(#dialogue-box.open) #mobile-touch-pad,
+body:has(.modal-backdrop.open) #mobile-touch-pad,
+body:has(#seri-care-bar.open) #mobile-touch-pad,
+body:has(#synth-drawer.open) #mobile-touch-pad {
+  display: none !important;
+}
+
+/* ════════════════ 인게임 모바일 반응형 레이아웃 (<= 760px) ════════════════ */
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  #mobile-touch-pad { display: block; }
+  #hud-bottom-left { display: none !important; }
+}
+
+@media (max-width: 760px) {
+  /* 상단 좌/우 HUD 겹침 완전 해소 */
+  #hud-top-left {
+    top: max(10px, env(safe-area-inset-top));
+    left: 12px;
+    gap: 6px;
+    max-width: 44vw;
+  }
+  #game-container .region-title {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .region-underline { width: 96px !important; margin-top: 3px !important; }
+  .rpg-minimap-block { width: 146px !important; gap: 4px !important; }
+  #minimap-canvas { width: 112px !important; height: 62px !important; }
+  .quest-ribbon-btn { width: 30px !important; padding: 5px 2px !important; }
+  .quest-ribbon-label { font-size: 7px !important; }
+  .quest-status-bar { width: 146px !important; padding: 4px 8px !important; }
+  #game-container .quest-bar-text { font-size: 11px !important; }
+
+  #hud-top-right {
+    top: max(10px, env(safe-area-inset-top));
+    right: 10px;
+    gap: 5px;
+  }
+  .medal-row { gap: 5px !important; }
+  .rpg-medal-btn {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .rpg-medal-btn svg { width: 16px !important; height: 16px !important; }
+  .medal-sub { display: none !important; }
+  .rpg-counter-pill {
+    min-width: 66px !important;
+    padding: 3px 10px 3px 5px !important;
+    font-size: 12px !important;
+  }
+  .gold-coin-icon { width: 18px !important; height: 18px !important; font-size: 11px !important; }
+  .rpg-menu-drawer { width: min(224px, 78vw) !important; max-height: 70vh; overflow-y: auto; }
+
+  /* 줌 컨트롤은 상단 우측 카운터 아래 컴팩트 배치 */
+  #hud-zoom-ctrl {
+    right: 10px !important;
+    bottom: auto !important;
+    top: calc(max(10px, env(safe-area-inset-top)) + 72px) !important;
+    padding: 3px 5px !important;
+    transform: scale(0.88);
+    transform-origin: top right;
+  }
+
+  /* 대화창: 세로 1글자 찌그러짐 완전 해결 */
+  #dialogue-box {
+    width: 94vw !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .portrait-frame {
+    width: 66px !important;
+    height: 66px !important;
+    margin-right: 0 !important;
+    margin-left: 12px !important;
+    margin-bottom: -18px !important;
+    border-radius: 16px !important;
+    border-width: 2px !important;
+  }
+  .dialogue-panel {
+    width: 100% !important;
+    min-height: 112px !important;
+    max-height: 44vh;
+    overflow-y: auto;
+    padding: 28px 16px 18px 16px !important;
+    border-radius: 18px !important;
+  }
+  .nameplate-wrap {
+    left: 84px !important;
+    top: -14px !important;
+  }
+  #game-container .dialogue-speaker {
+    min-width: 84px !important;
+    padding: 4px 14px !important;
+    font-size: 13px !important;
+  }
+  #game-container .dialogue-text {
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    min-height: 42px !important;
+    word-break: keep-all;
+  }
+  #game-container .dialogue-panel.tone-seri .dialogue-text {
+    font-size: 17px !important;
+  }
+  #game-container .choice-btn {
+    font-size: 13.5px !important;
+    padding: 9px 13px !important;
+  }
+  .dlg-nav-controls { top: 8px !important; right: 10px !important; gap: 4px !important; }
+  .dlg-nav-btn { height: 24px !important; padding: 0 8px !important; font-size: 11px !important; }
+
+  /* 프롤로그 컷신 CG가 대화창과 겹치지 않게 위로 배치 */
+  #p2-cg-overlay {
+    top: 34% !important;
+    width: 92vw !important;
+  }
+
+  /* 세리 교감 바 모바일 맞춤 */
+  #seri-care-bar {
+    width: 92vw;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .seri-care-btn { padding: 7px 11px; font-size: 12.5px; }
+
+  /* 모달 모바일 여백 */
+  .modal-card {
+    width: 94vw !important;
+    max-height: 86vh !important;
+    padding: 16px 14px !important;
+    border-radius: 18px !important;
+  }
+}
