@@ -33,7 +33,6 @@
   //    (지정되지 않은 나머지 사료는 은은한 4각 별빛 반짝임으로만 표시)
   // =========================================================================
   const STORY_PROP_SPRITES = {
-    arc_p_abbey:       { src: 'assets/props/prop_framed_photo.png?v=2',  size: 76 },
     arc_rehearsal_reel:{ src: 'assets/props/prop_tape_reel.png?v=2',     size: 74 },
     arc_c1_horn:       { src: 'assets/props/prop_acoustic_horn.png?v=2', size: 112 },
     arc_c2_armstrong_ad:{ src: 'assets/props/prop_vinyl_sleeve.png?v=2', size: 98 },
