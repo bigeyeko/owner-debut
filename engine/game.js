@@ -479,8 +479,7 @@ class MusicWalkGame {
     const lines = window.GAME_DIALOGUES[dialogueId];
     if (!lines) return;
     this.dialogueState = { id: dialogueId, lines, index: 0 };
-    const isWide = this.currentScene && this.currentScene.mode === 'wide-roam';
-    this.camera.targetZoom = this.getBaseZoom(this.currentScene) * (isWide ? 1.04 : 1.0);
+    this.camera.targetZoom = this.getBaseZoom(this.currentScene);
     this.renderDialogueLine();
     document.getElementById('dialogue-box').classList.add('open');
   }
@@ -562,8 +561,7 @@ class MusicWalkGame {
 
   openSynth(mode) {
     this.synthOpen = true;
-    const isWide = this.currentScene && this.currentScene.mode === 'wide-roam';
-    this.camera.targetZoom = this.getBaseZoom(this.currentScene) * (isWide ? 1.04 : 1.0);
+    this.camera.targetZoom = this.getBaseZoom(this.currentScene);
     document.getElementById('synth-drawer').classList.add('open');
     const isSonny = mode === 'jam_d03';
     document.getElementById('synth-mode-label').textContent = isSonny ? '🎹 뉴욕 합주실 피아노' : '🎹 피아노';
@@ -861,12 +859,9 @@ class MusicWalkGame {
     const viewW = this.viewWidth / this.camera.zoom;
     const viewH = this.viewHeight / this.camera.zoom;
     const targetX = (this.dialogueState && this.activeInteractable && Number.isFinite(this.activeInteractable.x))
-      ? (this.player.x * 0.55 + this.activeInteractable.x * 0.45)
+      ? (this.player.x * 0.68 + this.activeInteractable.x * 0.32)
       : this.player.x;
-    const baseY = (this.dialogueState && this.activeInteractable && Number.isFinite(this.activeInteractable.y))
-      ? Math.min(this.player.y, this.activeInteractable.y)
-      : this.player.y;
-    const focusY = this.dialogueState ? (baseY - 145) : (this.player.y - 125);
+    const focusY = this.player.y - 120;
     const desiredCamX = Math.max(0, Math.min(Math.max(0, sc.worldWidth - viewW), targetX - viewW / 2));
     const desiredCamY = Math.max(0, Math.min(Math.max(0, sc.worldHeight - viewH), focusY - viewH / 2));
     this.camera.x += (desiredCamX - this.camera.x) * Math.min(1, dt * 6.5);

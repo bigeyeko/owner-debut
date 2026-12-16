@@ -319,316 +319,217 @@
     ];
   }
 
-  // ── 3. 크리스마스 방 실시간 캔버스 일러스트 (업라이트 피아노 + 빨간 노드 + 가운데 세리 + 눈 내리는 창) ──
+  // ── 3. 크리스마스 방 실시간 캔버스 일러스트 (bg_christmas_studio.jpg + 실제 캐릭터 스프라이트 + 눈·반짝임·음표 연출) ──
   let modal = null;
   let canvas = null;
   let ctx2d = null;
   let rafId = null;
   let stepIdx = 0;
   let steps = [];
-  const snowflakes = Array.from({ length: 36 }, () => ({
-    x: Math.random() * 240,
-    y: Math.random() * 140,
-    r: 1 + Math.random() * 2.2,
-    vy: 0.35 + Math.random() * 0.55,
-    vx: -0.2 + Math.random() * 0.4
+  const xmasAssets = { bg: null, heroine: null, seri: null, eqhyun: null, loaded: false };
+
+  function loadXmasAssets() {
+    if (xmasAssets.loaded) return;
+    xmasAssets.loaded = true;
+    const loadImg = (src, key, stripBg) => {
+      const img = new Image();
+      img.onload = () => {
+        if (stripBg && window.gameInstance && typeof window.gameInstance.stripWhiteBg === 'function') {
+          xmasAssets[key] = window.gameInstance.stripWhiteBg(img).canvas || img;
+        } else {
+          xmasAssets[key] = img;
+        }
+      };
+      img.src = src;
+    };
+    loadImg('assets/bg_christmas_studio.jpg?v=1', 'bg', false);
+    loadImg('assets/sprite_heroine.png', 'heroine', true);
+    loadImg('assets/sprite_seri.png', 'seri', true);
+    loadImg('assets/npcs/CAM001.png', 'eqhyun', false);
+  }
+
+  const snowflakes = Array.from({ length: 48 }, () => ({
+    x: Math.random() * 310,
+    y: Math.random() * 195,
+    r: 1.1 + Math.random() * 2.2,
+    vy: 0.35 + Math.random() * 0.65,
+    vx: -0.22 + Math.random() * 0.44
   }));
+  const twinklePoints = [
+    [665, 165], [692, 185], [648, 215], [712, 222], [675, 250],
+    [635, 285], [718, 290], [662, 325], [705, 342], [690, 118],
+    [135, 62], [265, 68], [395, 58], [545, 54], [790, 62], [895, 42]
+  ];
   const floatingNotes = [];
 
   function spawnNote(side) {
     floatingNotes.push({
-      x: side === 'ko' ? 195 + (Math.random() - 0.5) * 70 : 685 + (Math.random() - 0.5) * 70,
-      y: 235 + (Math.random() - 0.5) * 20,
-      vy: -0.75 - Math.random() * 0.45,
-      vx: (Math.random() - 0.5) * 0.35,
+      x: side === 'ko' ? 195 + (Math.random() - 0.5) * 90 : 795 + (Math.random() - 0.5) * 90,
+      y: side === 'ko' ? 295 + (Math.random() - 0.5) * 28 : 305 + (Math.random() - 0.5) * 28,
+      vy: -0.8 - Math.random() * 0.5,
+      vx: (Math.random() - 0.5) * 0.4,
       alpha: 1,
       char: Math.random() < 0.5 ? '♪' : '♫',
-      color: side === 'ko' ? '#ffd98a' : '#ff8c8c'
+      color: side === 'ko' ? '#ffe08a' : '#ff9494'
     });
+  }
+
+  function drawLabelPill(c, x, y, text, active, accentColor) {
+    c.save();
+    c.font = 'bold 12px "Noto Sans KR", "Pretendard", sans-serif';
+    const w = c.measureText(text).width + 20;
+    const h = 24;
+    c.fillStyle = active ? 'rgba(28, 18, 22, 0.84)' : 'rgba(18, 15, 22, 0.68)';
+    c.strokeStyle = active ? accentColor : 'rgba(255, 224, 165, 0.32)';
+    c.lineWidth = active ? 1.6 : 1;
+    c.beginPath();
+    c.roundRect(x - w / 2, y - h / 2, w, h, 12);
+    c.fill();
+    c.stroke();
+    c.fillStyle = active ? accentColor : '#e8dcc8';
+    c.textAlign = 'center';
+    c.textBaseline = 'middle';
+    c.fillText(text, x, y + 0.5);
+    c.restore();
+  }
+
+  function drawSpriteFit(c, img, cx, footY, targetH, flipX) {
+    if (!img) return;
+    const iw = img.naturalWidth || img.width;
+    const ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return;
+    const drawW = (iw / ih) * targetH;
+    c.save();
+    c.translate(cx, footY);
+    if (flipX) c.scale(-1, 1);
+    c.drawImage(img, -drawW / 2, -targetH, drawW, targetH);
+    c.restore();
   }
 
   function drawRoom(now) {
     if (!ctx2d || !canvas) return;
-    const W = 880, H = 370;
+    const W = 960, H = 540;
     const c = ctx2d;
     c.clearRect(0, 0, W, H);
 
-    // 1) 따뜻한 벽 & 나무 바닥
-    const wallGrad = c.createLinearGradient(0, 0, 0, 265);
-    wallGrad.addColorStop(0, '#201926');
-    wallGrad.addColorStop(1, '#37262d');
-    c.fillStyle = wallGrad;
-    c.fillRect(0, 0, W, 265);
-
-    const floorGrad = c.createLinearGradient(0, 265, 0, H);
-    floorGrad.addColorStop(0, '#5a3a29');
-    floorGrad.addColorStop(1, '#3d2519');
-    c.fillStyle = floorGrad;
-    c.fillRect(0, 265, W, H - 265);
-    // 바닥 나무결
-    c.strokeStyle = 'rgba(0,0,0,0.18)';
-    c.lineWidth = 1;
-    for (let y = 285; y < H; y += 22) {
-      c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke();
+    // 1) 풀 일러스트 크리스마스 작업실 배경
+    if (xmasAssets.bg) {
+      c.drawImage(xmasAssets.bg, 0, 0, W, H);
+    } else {
+      const bgGrad = c.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#221926');
+      bgGrad.addColorStop(1, '#3d2519');
+      c.fillStyle = bgGrad;
+      c.fillRect(0, 0, W, H);
     }
 
-    // 2) 중앙 겨울 창문 (눈 내리는 밤)
-    const wx = 320, wy = 34, ww = 240, wh = 138;
-    const sky = c.createLinearGradient(wx, wy, wx, wy + wh);
-    sky.addColorStop(0, '#0e1b38');
-    sky.addColorStop(1, '#233b66');
-    c.fillStyle = sky;
-    c.fillRect(wx, wy, ww, wh);
-
-    // 눈송이 애니메이션
+    // 2) 창밖 함박눈 애니메이션 (베이어 윈도우 영역에 자연스럽게 클리핑)
+    const wx = 322, wy = 115, ww = 312, wh = 198;
     c.save();
-    c.beginPath(); c.rect(wx, wy, ww, wh); c.clip();
-    c.fillStyle = 'rgba(255,255,255,0.85)';
+    c.beginPath();
+    c.rect(wx, wy, ww, wh);
+    c.clip();
+    c.fillStyle = 'rgba(255, 252, 245, 0.88)';
     snowflakes.forEach((s) => {
-      s.y += s.vy; s.x += s.vx;
+      s.y += s.vy;
+      s.x += s.vx + Math.sin(now * 0.0012 + s.r) * 0.12;
       if (s.y > wh) { s.y = -4; s.x = Math.random() * ww; }
-      if (s.x < 0) s.x = ww; if (s.x > ww) s.x = 0;
-      c.beginPath(); c.arc(wx + s.x, wy + s.y, s.r, 0, Math.PI * 2); c.fill();
+      if (s.x < 0) s.x = ww;
+      if (s.x > ww) s.x = 0;
+      c.beginPath();
+      c.arc(wx + s.x, wy + s.y, s.r, 0, Math.PI * 2);
+      c.fill();
     });
     c.restore();
 
-    // 창틀
-    c.strokeStyle = '#6f4830';
-    c.lineWidth = 7;
-    c.strokeRect(wx, wy, ww, wh);
-    c.lineWidth = 4;
-    c.beginPath();
-    c.moveTo(wx + ww / 2, wy); c.lineTo(wx + ww / 2, wy + wh);
-    c.moveTo(wx, wy + wh / 2); c.lineTo(wx + ww, wy + wh / 2);
-    c.stroke();
-
-    // 천장 가랜드 전구
-    c.strokeStyle = 'rgba(255,230,170,0.35)';
-    c.lineWidth = 1.5;
-    c.beginPath();
-    c.moveTo(20, 26); c.quadraticCurveTo(440, 62, 860, 26);
-    c.stroke();
-    for (let i = 0; i < 15; i++) {
-      const t = i / 14;
-      const bx = 40 + t * 800;
-      const by = 28 + Math.sin(t * Math.PI) * 20;
-      const pulse = 0.65 + 0.35 * Math.sin(now * 0.004 + i * 1.1);
-      const colors = ['#ffd97d', '#ff7b7b', '#8ce99a', '#99e9f2'];
-      c.fillStyle = colors[i % colors.length];
-      c.globalAlpha = pulse;
-      c.beginPath(); c.arc(bx, by, 4.5, 0, Math.PI * 2); c.fill();
-      c.globalAlpha = 1;
-    }
-
-    // 3) 크리스마스 트리 (창문 오른쪽)
-    const tx = 602, ty = 248;
-    c.fillStyle = '#5c3822'; c.fillRect(tx - 8, ty - 18, 16, 22);
-    const layers = [[44, 52], [36, 46], [26, 40]];
-    layers.forEach(([w, h], idx) => {
-      const baseY = ty - 16 - idx * 32;
-      c.fillStyle = idx % 2 === 0 ? '#1f5e3b' : '#266f46';
+    // 3) 트리 & 전구 반짝임 글로우
+    c.save();
+    c.globalCompositeOperation = 'screen';
+    twinklePoints.forEach(([tx, ty], i) => {
+      const pulse = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(now * 0.0036 + i * 1.35));
+      const r = i === 9 ? 20 : 11;
+      const g = c.createRadialGradient(tx, ty, 1, tx, ty, r);
+      g.addColorStop(0, `rgba(255, 240, 175, ${0.72 * pulse})`);
+      g.addColorStop(1, 'rgba(255, 210, 110, 0)');
+      c.fillStyle = g;
       c.beginPath();
-      c.moveTo(tx, baseY - h);
-      c.lineTo(tx - w, baseY);
-      c.lineTo(tx + w, baseY);
-      c.closePath();
+      c.arc(tx, ty, r, 0, Math.PI * 2);
       c.fill();
     });
-    // 트리 별
-    c.fillStyle = '#ffe066';
-    c.beginPath(); c.arc(tx, ty - 122, 7, 0, Math.PI * 2); c.fill();
-    // 트리 장식
-    [[tx - 16, ty - 34, '#ff6b6b'], [tx + 14, ty - 42, '#ffd43b'], [tx - 10, ty - 70, '#74c0fc'], [tx + 12, ty - 82, '#ff8787'], [tx, ty - 54, '#fff3bf']].forEach(([ox, oy, col], i) => {
-      c.fillStyle = col;
-      c.globalAlpha = 0.75 + 0.25 * Math.sin(now * 0.005 + i);
-      c.beginPath(); c.arc(ox, oy, 3.8, 0, Math.PI * 2); c.fill();
-      c.globalAlpha = 1;
-    });
+    c.restore();
 
     // 현재 연주 중인 쪽 하이라이트
     const side = audio.playing ? audio.activeSide : (steps[stepIdx] ? steps[stepIdx].side : 'none');
     const koGlow = side === 'ko' || side === 'both';
     const leeGlow = side === 'lee' || side === 'both';
 
-    // 스포트라이트
+    // 따뜻한 스포트라이트
+    c.save();
+    c.globalCompositeOperation = 'screen';
     if (koGlow) {
-      const g = c.createRadialGradient(185, 220, 15, 185, 220, 145);
-      g.addColorStop(0, 'rgba(255, 214, 128, 0.28)');
+      const g = c.createRadialGradient(235, 345, 18, 235, 345, 185);
+      g.addColorStop(0, 'rgba(255, 214, 128, 0.30)');
       g.addColorStop(1, 'rgba(255, 214, 128, 0)');
-      c.fillStyle = g; c.fillRect(20, 70, 330, 290);
+      c.fillStyle = g;
+      c.fillRect(20, 120, 420, 400);
+      if (audio.playing && Math.random() < 0.11) spawnNote('ko');
     }
     if (leeGlow) {
-      const g = c.createRadialGradient(705, 220, 15, 705, 220, 145);
-      g.addColorStop(0, 'rgba(255, 105, 105, 0.28)');
-      g.addColorStop(1, 'rgba(255, 105, 105, 0)');
-      c.fillStyle = g; c.fillRect(540, 70, 330, 290);
+      const g = c.createRadialGradient(765, 355, 18, 765, 355, 195);
+      g.addColorStop(0, 'rgba(255, 118, 118, 0.28)');
+      g.addColorStop(1, 'rgba(255, 118, 118, 0)');
+      c.fillStyle = g;
+      c.fillRect(540, 120, 420, 400);
+      if (audio.playing && Math.random() < 0.11) spawnNote('lee');
     }
-
-    // 4) 왼쪽: 업라이트 피아노 + 주인공 (byKo)
-    const px = 76, py = 148;
-    // 본체 (따뜻한 호두나무 업라이트 피아노)
-    c.fillStyle = '#4a2515';
-    c.fillRect(px, py, 165, 134);
-    c.fillStyle = '#5e311d';
-    c.fillRect(px + 8, py + 10, 149, 62);
-    // 악보대 & 악보
-    c.fillStyle = '#fff9eb';
-    c.fillRect(px + 50, py + 24, 64, 38);
-    c.strokeStyle = '#998877'; c.lineWidth = 1;
-    for (let ly = 32; ly <= 54; ly += 6) {
-      c.beginPath(); c.moveTo(px + 56, py + ly); c.lineTo(px + 108, py + ly); c.stroke();
-    }
-    // 건반
-    c.fillStyle = '#fdfbf7';
-    c.fillRect(px + 10, py + 78, 145, 18);
-    c.fillStyle = '#222';
-    for (let k = 0; k < 14; k++) {
-      if (k % 7 === 2 || k % 7 === 6) continue;
-      c.fillRect(px + 17 + k * 10, py + 78, 6, 11);
-    }
-    // 연주 중 건반 반짝임
-    if (koGlow && audio.playing) {
-      c.fillStyle = 'rgba(255, 212, 102, 0.55)';
-      const kx = px + 20 + ((Math.floor(now / 140) * 19) % 120);
-      c.fillRect(kx, py + 80, 12, 14);
-      if (Math.random() < 0.09) spawnNote('ko');
-    }
-    // 페달
-    c.fillStyle = '#d4af37';
-    c.fillRect(px + 68, py + 124, 6, 8);
-    c.fillRect(px + 80, py + 124, 6, 8);
-    c.fillRect(px + 92, py + 124, 6, 8);
-
-    // 주인공 캐릭터 (의자에 앉아 업라이트 연주)
-    const bobKo = koGlow ? Math.sin(now * 0.008) * 2.5 : 0;
-    c.fillStyle = '#3b2416'; c.fillRect(px + 174, py + 104, 42, 10); c.fillRect(px + 180, py + 114, 6, 22); c.fillRect(px + 204, py + 114, 6, 22);
-    // 몸통(크림 니트)
-    c.fillStyle = '#f3e5d0';
-    c.beginPath(); c.roundRect(px + 175, py + 62 + bobKo, 38, 44, 12); c.fill();
-    // 머리
-    c.fillStyle = '#3a2720';
-    c.beginPath(); c.arc(px + 194, py + 44 + bobKo, 18, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#ffe3cc';
-    c.beginPath(); c.arc(px + 188, py + 46 + bobKo, 13, 0, Math.PI * 2); c.fill();
-    // 라벨
-    c.fillStyle = koGlow ? '#ffe082' : '#c8b8a8';
-    c.font = 'bold 12px "Noto Sans KR", sans-serif';
-    c.textAlign = 'center';
-    c.fillText(`🎹 ${getPlayerName()} (업라이트 피아노)`, px + 102, py + 156);
-
-    // 5) 오른쪽: 빨간색 노드 키보드 (Red Nord Stage) + 대표님 (byLee)
-    const nx = 640, ny = 212;
-    // X-스탠드
-    c.strokeStyle = '#22252b'; c.lineWidth = 6;
-    c.beginPath();
-    c.moveTo(nx + 24, ny + 26); c.lineTo(nx + 148, ny + 76);
-    c.moveTo(nx + 148, ny + 26); c.lineTo(nx + 24, ny + 76);
-    c.stroke();
-    // 빨간 노드 바디 (시그니처 크림슨 레드!)
-    c.fillStyle = '#c81e28';
-    c.beginPath(); c.roundRect(nx, ny, 174, 28, 5); c.fill();
-    c.fillStyle = '#9b111a';
-    c.fillRect(nx, ny + 18, 174, 10);
-    // 사이드 우드 패널
-    c.fillStyle = '#4a1b12';
-    c.fillRect(nx, ny, 7, 28); c.fillRect(nx + 167, ny, 7, 28);
-    // 노드 패널 노브 & LED
-    c.fillStyle = '#181a1f';
-    c.fillRect(nx + 14, ny + 4, 146, 8);
-    for (let d = 0; d < 8; d++) {
-      c.fillStyle = d % 3 === 0 ? '#ff4d4d' : '#ffcf56';
-      c.fillRect(nx + 22 + d * 16, ny + 6, 4, 4);
-    }
-    // 건반
-    c.fillStyle = '#fafafa';
-    c.fillRect(nx + 14, ny + 14, 146, 11);
-    c.fillStyle = '#1e1e1e';
-    for (let k = 0; k < 14; k++) {
-      if (k % 7 === 2 || k % 7 === 6) continue;
-      c.fillRect(nx + 20 + k * 10, ny + 14, 5, 7);
-    }
-    if (leeGlow && audio.playing) {
-      c.fillStyle = 'rgba(255, 92, 92, 0.65)';
-      const kx = nx + 20 + ((Math.floor(now / 155) * 23) % 120);
-      c.fillRect(kx, ny + 14, 12, 10);
-      if (Math.random() < 0.09) spawnNote('lee');
-    }
-
-    // 대표님 캐릭터 (빨간 노드 뒤/옆 의자)
-    const bobLee = leeGlow ? Math.sin(now * 0.0075 + 1) * 2.5 : 0;
-    c.fillStyle = '#25324a'; // 네이비 니트/재킷
-    c.beginPath(); c.roundRect(nx + 64, ny - 54 + bobLee, 44, 52, 12); c.fill();
-    c.fillStyle = '#241f22'; // 짧은 머리
-    c.beginPath(); c.arc(nx + 86, ny - 72 + bobLee, 17, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#f8d5b8';
-    c.beginPath(); c.arc(nx + 83, ny - 69 + bobLee, 13, 0, Math.PI * 2); c.fill();
-    // 라벨
-    c.fillStyle = leeGlow ? '#ff9b9b' : '#c8b8a8';
-    c.font = 'bold 12px "Noto Sans KR", sans-serif';
-    c.fillText('🎹 대표님 · 이규현 (빨간 노드 키보드)', nx + 86, ny + 92);
-
-    // 6) 가운데: 세리 (방석 위에서 양쪽 번갈아 듣는 중!)
-    const sx = 440, sy = 286;
-    // 체크 방석
-    c.fillStyle = '#b53838';
-    c.beginPath(); c.ellipse(sx, sy + 14, 48, 16, 0, 0, Math.PI * 2); c.fill();
-    c.strokeStyle = '#f2c14e'; c.lineWidth = 2;
-    c.stroke();
-
-    // 세리 몸통 (귀여운 흰/크림 말티푸/포메 스타일)
-    const seriTilt = side === 'ko' ? -0.14 : (side === 'lee' ? 0.14 : Math.sin(now * 0.005) * 0.06);
-    const seriBob = (koGlow || leeGlow) ? Math.abs(Math.sin(now * 0.007)) * 3 : 0;
-    c.save();
-    c.translate(sx, sy - seriBob);
-    // 꼬리 살랑살랑
-    const tailWag = Math.sin(now * (koGlow || leeGlow ? 0.016 : 0.006)) * 8;
-    c.strokeStyle = '#f8efe2'; c.lineWidth = 7; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(16, 4); c.quadraticCurveTo(28, -6 + tailWag, 24, -14 + tailWag); c.stroke();
-    // 몸
-    c.fillStyle = '#fff8ee';
-    c.beginPath(); c.ellipse(0, 2, 18, 15, 0, 0, Math.PI * 2); c.fill();
-    // 빨간 크리스마스 리본 목걸이
-    c.fillStyle = '#d93838';
-    c.fillRect(-10, -10, 20, 5);
-    // 머리 (연주하는 쪽으로 갸웃!)
-    c.save();
-    c.translate(0, -16);
-    c.rotate(seriTilt);
-    c.fillStyle = '#fff8ee';
-    c.beginPath(); c.arc(0, 0, 15, 0, Math.PI * 2); c.fill();
-    // 귀
-    c.fillStyle = '#f1dec4';
-    c.beginPath(); c.ellipse(-13, -3, 5, 9, 0.25, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.ellipse(13, -3, 5, 9, -0.25, 0, Math.PI * 2); c.fill();
-    // 눈 & 코
-    const lookX = side === 'ko' ? -2.2 : (side === 'lee' ? 2.2 : 0);
-    c.fillStyle = '#222';
-    c.beginPath(); c.arc(-5 + lookX, -1, 2.2, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.arc(5 + lookX, -1, 2.2, 0, Math.PI * 2); c.fill();
-    c.beginPath(); c.arc(lookX * 0.6, 3, 2.5, 0, Math.PI * 2); c.fill();
-    c.restore();
     c.restore();
 
-    // 세리 위 음표/하트
+    const gInst = window.gameInstance;
+    const heroImg = (gInst && gInst.spriteHeroine) || xmasAssets.heroine;
+    const seriImg = (gInst && gInst.spriteSeri) || xmasAssets.seri;
+    const eqImg = xmasAssets.eqhyun;
+
+    // 4) 왼쪽: 주인공 다현 (업라이트 피아노 옆)
+    const bobKo = koGlow ? Math.sin(now * 0.0075) * 2.5 : Math.sin(now * 0.0024) * 1;
+    c.fillStyle = 'rgba(22, 12, 8, 0.34)';
+    c.beginPath(); c.ellipse(274, 472, 34, 10, 0, 0, Math.PI * 2); c.fill();
+    drawSpriteFit(c, heroImg, 274, 472 + bobKo, 224, true);
+    drawLabelPill(c, 224, 514, `🎹 ${getPlayerName()} (업라이트 피아노)`, koGlow, '#ffe082');
+
+    // 5) 가운데: 세리 (체크 방석 위 특등석)
+    const seriBob = (koGlow || leeGlow) ? Math.abs(Math.sin(now * 0.007)) * 3 : Math.sin(now * 0.003) * 1;
+    const seriFlip = side === 'ko';
+    c.fillStyle = 'rgba(28, 14, 10, 0.26)';
+    c.beginPath(); c.ellipse(480, 422, 32, 9, 0, 0, Math.PI * 2); c.fill();
+    drawSpriteFit(c, seriImg, 480, 424 - seriBob, 112, seriFlip);
     if (koGlow || leeGlow) {
-      c.font = '15px sans-serif';
+      c.font = '18px sans-serif';
       c.fillStyle = '#ffe066';
-      c.fillText('♪', sx - 24, sy - 42 - Math.sin(now * 0.006) * 4);
-      c.fillText('💛', sx + 18, sy - 46 - Math.cos(now * 0.005) * 4);
+      c.textAlign = 'center';
+      c.fillText('♪', 450, 314 - Math.sin(now * 0.006) * 5);
+      c.fillText('💛', 512, 310 - Math.cos(now * 0.005) * 5);
     }
-    c.fillStyle = '#f8e6c8';
-    c.font = 'bold 12px "Noto Sans KR", sans-serif';
-    c.fillText('🐾 세리 (가운데 특등석)', sx, sy + 45);
+    drawLabelPill(c, 480, 514, '🐾 세리 (가운데 특등석)', koGlow || leeGlow, '#ffe6a8');
+
+    // 6) 오른쪽: 이큐현 대표님 (실제 CAM001.png 스프라이트 그대로 · 빨간 노드 키보드 옆)
+    const bobLee = leeGlow ? Math.sin(now * 0.0072 + 1) * 2.5 : Math.sin(now * 0.0022 + 1) * 1;
+    c.fillStyle = 'rgba(22, 12, 8, 0.36)';
+    c.beginPath(); c.ellipse(694, 474, 36, 10, 0, 0, Math.PI * 2); c.fill();
+    drawSpriteFit(c, eqImg, 694, 474 + bobLee, 236, false);
+    drawLabelPill(c, 742, 514, '🎹 이큐현 대표님 (빨간 노드)', leeGlow, '#ff9b9b');
 
     // 7) 떠다니는 음표
     for (let i = floatingNotes.length - 1; i >= 0; i--) {
       const n = floatingNotes[i];
-      n.y += n.vy; n.x += n.vx; n.alpha -= 0.012;
+      n.y += n.vy;
+      n.x += n.vx;
+      n.alpha -= 0.011;
       if (n.alpha <= 0) { floatingNotes.splice(i, 1); continue; }
       c.save();
       c.globalAlpha = n.alpha;
       c.fillStyle = n.color;
-      c.font = 'bold 18px sans-serif';
+      c.font = 'bold 22px sans-serif';
+      c.textAlign = 'center';
       c.fillText(n.char, n.x, n.y);
       c.restore();
     }
@@ -847,11 +748,11 @@
   function openChristmasBonus(forceOpen) {
     const aff = getEqhyunAffinity();
     if (!aff.unlocked && !forceOpen) {
-      openLockInfoModal();
       return;
     }
 
     ensureBaseStyles();
+    loadXmasAssets();
     steps = buildSteps();
     stepIdx = 0;
 
@@ -864,7 +765,7 @@
             <h2>🎄 크리스마스 이벤트 번외편 · 《The Christmas Song》 합주 레슨</h2>
             <button class="xmas-close" id="xmas-close-btn">✕ 닫기</button>
           </div>
-          <canvas id="xmas-canvas" width="880" height="370"></canvas>
+          <canvas id="xmas-canvas" width="960" height="540"></canvas>
           <div class="xmas-dialogue">
             <div class="xmas-speaker" id="xmas-speaker"></div>
             <div class="xmas-text" id="xmas-text"></div>
@@ -937,19 +838,15 @@
     const aff = getEqhyunAffinity();
     const btn = document.getElementById('hud-xmas-btn');
     if (btn) {
+      btn.style.display = aff.unlocked ? '' : 'none';
       btn.classList.toggle('unlocked', aff.unlocked);
-      btn.textContent = aff.unlocked
-        ? '🎄 크리스마스 번외 ✨'
-        : `🔒 🎄 번외 (${aff.count}/${aff.required})`;
-      btn.title = aff.unlocked
-        ? `이큐현 대표님 친밀도 ${aff.count}/${aff.total} · 크리스마스 합주 번외편 입장`
-        : `이큐현 대표님과 ${aff.remaining}번 더 만나면 크리스마스 번외편이 해금돼요!`;
+      btn.textContent = '🎄 크리스마스 번외 ✨';
+      btn.title = `이큐현 대표님 친밀도 ${aff.count}/${aff.total} · 크리스마스 합주 번외편 입장`;
     }
     const drawerBtn = document.getElementById('btn-drawer-xmas');
     if (drawerBtn) {
-      drawerBtn.textContent = aff.unlocked
-        ? '🎄 크리스마스 번외편 ✨'
-        : `🔒 크리스마스 번외 (친밀도 ${aff.count}/${aff.required})`;
+      drawerBtn.style.display = aff.unlocked ? '' : 'none';
+      drawerBtn.textContent = '🎄 크리스마스 번외편 ✨';
     }
   }
   window.syncChristmasHud = syncChristmasHud;
@@ -1008,17 +905,11 @@
         syncChristmasHud();
         if (next.count === XMAS_UNLOCK_AFFINITY) {
           if (typeof g.addNote === 'function') {
-            g.addNote('[특별 초대] 이큐현 대표님과 친밀도 5 달성! 크리스마스 번외편 《The Christmas Song》 합주 레슨이 해금됐다.');
+            g.addNote('[특별 초대] 이큐현 대표님과 많이 친해졌다! 크리스마스 번외편 《The Christmas Song》 합주 초대장이 열렸다.');
           }
           setTimeout(() => {
             if (typeof g.showToast === 'function') {
-              g.showToast('🎄 이큐현 대표님 친밀도 5 달성! [크리스마스 번외편] 초대장이 열렸어요!');
-            }
-          }, 2600);
-        } else if (next.count < XMAS_UNLOCK_AFFINITY) {
-          setTimeout(() => {
-            if (typeof g.showToast === 'function') {
-              g.showToast(`💛 이큐현 대표님 친밀도 UP! (${next.count}/${XMAS_UNLOCK_AFFINITY} · ${XMAS_UNLOCK_AFFINITY} 달성 시 크리스마스 번외 해금)`);
+              g.showToast('🎄 깜짝 초대! 이큐현 대표님과의 [크리스마스 번외편]이 열렸어요!');
             }
           }, 2600);
         }
