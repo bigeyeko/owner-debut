@@ -43,16 +43,16 @@ window.GAME_DIALOGUES = {
     { speaker: '소니 롤린스 (1959)', portrait: 'sonny', text: '1959년 가을, 이스트강 다리 위에서 짧은 구절 하나를 끝까지 불어 보고 있어요. 1962년 《The Bridge》 녹음은 아직 미래 이야기니까, 오늘은 이 다리 위 소리만 챙겨 둡시다.', addNote: 'C3 열린 화성의 다리(1959): 소니 롤린스와 첫 만남 (1962년 시대문과 구분).' }
   ],
   c3_miles_evans: [
-    { speaker: '마일스 데이비스 & 빌 에반스', portrait: 'npc', text: '소리를 덜 낸다는 건 화음을 어디에 놓을지 고르는 거야. {player}의 허밍 아래 화음 두 번을 첫 박에 둘지, 숨 쉬는 빈칸에 둘지 골라 봐.', choices: [{ label: 'A. 첫 박 받침 화음', action: 'playSonnyTake2', next: 'c3_miles_done' }, { label: 'B. 숨 쉬는 빈칸 화음', action: 'playSonnyTake1', next: 'c3_miles_done' }] }
+    { speaker: '마일스 데이비스 & 빌 에반스', portrait: 'npc', text: '소리를 덜 낸다는 건 화성 진행을 어느 박에 짚을지 고르는 거야. {player}의 허밍 아래 반주 화음을 정박에 짚을지, 엇박(쉼표 뒤)에 넣을지 골라 봐.', choices: [{ label: 'A. 정박(온비트) 컴핑', action: 'playSonnyTake2', next: 'c3_miles_done' }, { label: 'B. 엇박(오프비트) 컴핑', action: 'playSonnyTake1', next: 'c3_miles_done' }] }
   ],
   c3_miles_done: [
     { speaker: '빌 에반스', portrait: 'npc', text: '좋아요, 그 빈칸 덕분에 선율이 훨씬 또렷하게 들리네요.', addNote: 'C3 뉴욕 합주실(1959): 마일스·빌 에반스와 화음 위치 선택.' }
   ],
   c3_coltrane: [
-    { speaker: '존 콜트레인', portrait: 'npc', text: '화음이 빠르게 바뀌어도 도착할 목표음 하나만 정하면 길을 잃지 않아요.', addNote: 'C3 뉴욕 합주실 조정실: 존 콜트레인과 목표음 방향성 연습.' }
+    { speaker: '존 콜트레인', portrait: 'npc', text: '화성 진행이 빠르게 바뀌어도 도달할 타겟음(마지막 목표음) 하나만 정하면 길을 잃지 않아요.', addNote: 'C3 뉴욕 합주실 조정실: 존 콜트레인과 타겟음(목표음) 연습.' }
   ],
   c3_jim_hall: [
-    { speaker: '짐 홀', portrait: 'npc', text: '선율의 마지막 화음을 내 기타의 조용한 잔향에 넘겨 볼까요? 안쪽 [1962 The Bridge] 별도 문은 오늘(1959)과 연도가 다르니 꼭 따로 적어 두세요.', addNote: 'C3 거리 건너 클럽(짐의 연습방): 짐 홀과 마지막 화음 잔향 합의.' }
+    { speaker: '짐 홀', portrait: 'npc', text: '마지막 종지 화음을 내 기타의 잔향에 맡겨 볼까요? 안쪽 [1962 The Bridge] 별도 문은 오늘(1959)과 연도가 다르니 꼭 따로 적어 두세요.', addNote: 'C3 거리 건너 클럽(짐의 연습방): 짐 홀과 종지 화음·잔향 호흡 맞추기.' }
   ],
   c3_1962_bridge_door: [
     { speaker: '밥 크랜쇼 & 벤 라일리', portrait: 'npc', recordId: 'without_a_song', text: '어서 와요! 여긴 3년 뒤인 1962년, 소니 롤린스가 다리 위 연습을 마치고 돌아와 《The Bridge》 앨범을 녹음하던 자리예요.' },
@@ -63,7 +63,7 @@ window.GAME_DIALOGUES = {
     { speaker: '주앙 지우베르투 & 조빙', portrait: 'npc', text: '엄지의 저음, 화음, 그리고 가사 없는 허밍을 한 번에 다 넣지 말고 하나씩 얹어 봐요.', addNote: 'C3 브라질 광장: 주앙 지우베르투·조빙과 보사노바 여백 연습.' }
   ],
   d03_sonny: [
-    { speaker: '소니 롤린스', portrait: 'sonny', text: '솔-도-레-도 테이크 1(짧은 도 · 여백)과 테이크 2(긴 도 · 겹침) 중 어느 쪽이 좋았나요?', choices: [{ label: '테이크 1 (짧은 도 · 여백)', action: 'playSonnyTake1', next: 'd03_sonny_done' }, { label: '테이크 2 (긴 도 · 따뜻함)', action: 'playSonnyTake2', next: 'd03_sonny_done' }] }
+    { speaker: '소니 롤린스', portrait: 'sonny', text: '솔-도-레-도 테이크 1(스타카토 · 쉼표 여백)과 테이크 2(서스테인 · 길게 울림) 중 어느 쪽이 좋았나요?', choices: [{ label: '테이크 1 (스타카토 · 쉼표 여백)', action: 'playSonnyTake1', next: 'd03_sonny_done' }, { label: '테이크 2 (서스테인 · 길게 울림)', action: 'playSonnyTake2', next: 'd03_sonny_done' }] }
   ],
   d03_sonny_done: [
     { speaker: '소니 롤린스', portrait: 'sonny', text: '귀가 아주 밝네요! 왼쪽 피아노에서 한번 같이 맞춰 봅시다.', setFlag: 'metSonny', addNote: 'C3 뉴욕 합주실: 소니 롤린스와 솔-도-레-도 테이크 선택.' }
@@ -71,13 +71,13 @@ window.GAME_DIALOGUES = {
 
   // ── C4 ~ C10 · X1 · X2 핵심 만남 ──
   c4_marvin: [
-    { speaker: '마빈 게이 (1971 디트로이트)', portrait: 'npc', text: '이쪽 허밍은 먼저 말을 거네. 저쪽은 대답을 기다리고 있고. 완벽한 점수가 아니라, 네가 정말 남기고 싶은 말을 골라 봐.', addNote: 'C4 레코드 시장: 마빈 게이와 남겨 둘 목소리 방향을 결정했다.' }
+    { speaker: '마빈 게이 (1971 디트로이트)', portrait: 'npc', text: '이쪽 허밍은 먼저 말을 거네. 저쪽은 대답을 기다리고 있고. 완벽한 점수가 아니라, 네가 정말 남기고 싶은 말을 골라 봐.', addNote: 'C4 레코드 시장: 마빈 게이와 보컬 테이크·강약 방향을 결정했다.' }
   ],
   c4_otis: [
     { speaker: '오티스 레딩 & 스티브 크로퍼 (1967 멤피스)', portrait: 'npc', text: '두 소재 사이에 한 음을 남기거나 한 박을 비워서 우리 공동 후렴을 이어 보자!', addNote: 'C4 멤피스 스택스 별도 문: 오티스·크로퍼와 공동 후렴 완성.' }
   ],
   c4_stevie: [
-    { speaker: '스티비 원더', portrait: 'npc', text: '네가 고른 중심이 반주에 묻히지 않게 들어 보자. 들어오기 직전 반주를 비워 줄게.', addNote: 'C4 제작자의 녹음실: 스티비 원더와 들리는 편곡 선택.' }
+    { speaker: '스티비 원더', portrait: 'npc', text: '네가 고른 중심이 반주에 묻히지 않게 들어 보자. 들어오기 직전 반주를 비워 줄게.', addNote: 'C4 제작자의 녹음실: 스티비 원더와 악기 밸런스·편곡 선택.' }
   ],
   c5_carole: [
     { speaker: '캐럴 킹 (1971)', portrait: 'npc', text: '남을 위해 만들던 말 말고, 오늘은 {player}가 직접 겪은 한 줄을 네 목소리로 불러 보자.', addNote: 'C5 바람언덕: 캐럴 킹 앞에서 첫 자기 가사와 가창 완성(S5).' }
@@ -95,13 +95,13 @@ window.GAME_DIALOGUES = {
     { speaker: '존 레논 (1971 별도 문)', portrait: 'npc', text: '큰 편성을 다 걷어내고 피아노 하나와 네 문장 한 줄만 남겨서 다시 들어 봐.', addNote: 'C6 [1971 레논 솔로 문]: 작은 편성으로 자기 테이크 듣기.' }
   ],
   c6_hendrix: [
-    { speaker: '지미 헨드릭스 (1967 회고 문)', portrait: 'npc', text: '무대 전에 어긋났던 한 음의 질감을 직접 골라 봐. 결과와 상관없이 끝까지 친 한 마디는 네 거야.', addNote: 'C6 지하 공연장: 헨드릭스와 음색 선택 및 끝까지 친 한 마디(S6) 보관.' }
+    { speaker: '지미 헨드릭스 (1967 회고 문)', portrait: 'npc', text: '무대 전에 어긋났던 기타 톤과 강약을 직접 골라 봐. 결과와 상관없이 끝까지 친 한 마디는 네 거야.', addNote: 'C6 지하 공연장: 헨드릭스와 음색 선택 및 끝까지 친 한 마디(S6) 보관.' }
   ],
   c7_tubby: [
-    { speaker: '킹 터비 & 어거스터스 파블로', portrait: 'npc', text: '페이더를 내려 소리를 빼면 오히려 빈칸이 울리지. Black Ark의 페리 스튜디오와는 별도 공간이니 둘 다 들러 봐.', addNote: 'C7 킹스턴 터비 믹스실: 소리를 덜어내는 빈 박의 울림(S7) 체득.' }
+    { speaker: '킹 터비 & 어거스터스 파블로', portrait: 'npc', text: '페이더를 내려 소리를 빼면 오히려 쉼표와 공간감이 살아나지. Black Ark의 페리 스튜디오와는 별도 공간이니 둘 다 들러 봐.', addNote: 'C7 킹스턴 터비 믹스실: 소리를 덜어내는 쉼표와 드롭의 공간감(S7) 체득.' }
   ],
   c7_fela: [
-    { speaker: '펠라 쿠티 & 토니 앨런 (1975 라고스)', portrait: 'npc', text: 'C3에서 들었던 블레이키의 응답을 기억하지? 여기선 한 파트만 되살려도 충분해.', addNote: 'C7 라고스 합주 문: 펠라 쿠티·토니 앨런과 리듬 응답 회수.' }
+    { speaker: '펠라 쿠티 & 토니 앨런 (1975 라고스)', portrait: 'npc', text: '아트 블레이키의 드럼 응답을 기억하지? 여기선 한 파트만 되살려도 충분해.', addNote: 'C7 라고스 합주 문: 펠라 쿠티·토니 앨런과 리듬 응답 회수.' }
   ],
   c7_marley: [
     { speaker: '밥 말리 (1973 자메이카 문)', portrait: 'npc', text: '당장 다 해결되지 않아도 괜찮아. 가장 버리기 싫은 한 줄 옆에 조용히 머물러 보자.', addNote: 'C7 자메이카 가창 문: 밥 말리와 버리기 싫은 한 줄 지키기.' }
@@ -131,7 +131,7 @@ window.GAME_DIALOGUES = {
     { speaker: '프린스 (1984 미니애폴리스 문)', portrait: 'npc', text: '저음을 남길지 뺄지 정답은 없어. 네가 이유를 설명할 수 있다면 어느 쪽이든 네 선택이야.', addNote: 'C10 [1984 미니애폴리스 문]: 프린스와 저음 제거/유지 실험.' }
   ],
   x1_ravi: [
-    { speaker: '라비 샹카르', portrait: 'npc', text: '지속음 위에서 음이 다가오고 머무는 시간을 서양 장·단조로 서둘러 번역하지 말고 그대로 들어 보렴.', addNote: 'X1 메아리역: 라비 샹카르와 지속음 위 음의 접근 듣기.' }
+    { speaker: '라비 샹카르', portrait: 'npc', text: '드론(지속음) 위에서 선율이 오르내리며 음을 끌어당기는 느낌을 서양 장·단조로 서둘러 옮기지 말고 그대로 들어 보렴.', addNote: 'X1 메아리역: 라비 샹카르와 드론 위 라가 선율 감상.' }
   ],
   x1_lata: [
     { speaker: '라타 망게슈카르 & 마단 모한 (1964)', portrait: 'npc', text: '화면 속 걸음과 녹음된 목소리의 호흡이 만나는 자리를 함께 맞춰 볼까요?', addNote: 'X1 역 구내 소극장(1964): 라타·마단 모한과 영화음악 호흡 맞추기.' }
@@ -145,7 +145,7 @@ window.GAME_DIALOGUES = {
 
   // ── 숨은 이큐현(CAM001) 12개 도시 대사 (존댓말 · 이사님 호칭) ──
   cam001_c1: [
-    { speaker: '이큐현', portrait: 'npc', text: '이사님, 빈 박이 있네요. 저 자리가 참 좋습니다.', onShow: 'triggerCameoExit' },
+    { speaker: '이큐현', portrait: 'npc', text: '이사님, 저기 쉼표 자리가 참 좋네요.', onShow: 'triggerCameoExit' },
     { speaker: '{player}', portrait: 'heroine', text: '(모자를 고쳐 쓰고 담장 뒤 브리티시그린 미니로 걸어가 조용히 사라졌다.)' }
   ],
   cam001_c2: [

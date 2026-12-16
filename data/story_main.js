@@ -25,10 +25,10 @@
     { id: 'c4', chapter: '4장', name: '후렴' },
     { id: 'c5', chapter: '5장', name: '가사 한 줄' },
     { id: 'c6', chapter: '6장', name: '끝까지 친 마디' },
-    { id: 'c7', chapter: '7장', name: '빈 박' },
-    { id: 'c8', chapter: '8장', name: '숨으로 길이를 정한 마디' },
+    { id: 'c7', chapter: '7장', name: '쉼표와 드롭' },
+    { id: 'c8', chapter: '8장', name: '신스 리듬과 프레이즈' },
     { id: 'c9', chapter: '9장', name: '이어 붙인 브레이크' },
-    { id: 'c10', chapter: '10장', name: '받아서 정한 리듬' }
+    { id: 'c10', chapter: '10장', name: '나만의 그루브' }
   ];
 
   // ── 1. 세리 산책 일기 (장 끝) ───────────────────────────────────────────
@@ -245,7 +245,7 @@
       { speaker: '{player}', portrait: 'heroine', text: '(…나도 거들어 볼까? 허밍으로.)', munan: true, choices: [
         { label: '낮게 받쳐 주는 허밍', next: 'p6_hum', setFlag: 'bar_p0=낮게 받쳐 주는 허밍', sound: 'hum_low' },
         { label: '한 음 위로 날아오르는 허밍', next: 'p6_hum', setFlag: 'bar_p0=위로 날아오르는 허밍', sound: 'hum_high' },
-        { label: '한 박 쉬고 따라가는 허밍', next: 'p6_hum', setFlag: 'bar_p0=한 박 쉬고 따라가는 허밍', sound: 'hum_rest' }
+        { label: '한 박 쉬고 엇박으로 들어가는 허밍', next: 'p6_hum', setFlag: 'bar_p0=한 박 쉬고 엇박 허밍', sound: 'hum_rest' }
       ] }
     ],
     p6_hum: [
@@ -368,13 +368,13 @@
     // 1-2 베시 스미스 1단계: 블루스의 탄생·유행·마이크 없던 시절의 녹음
     c1_bessie_1: [
       { speaker: '{player}', portrait: 'heroine', text: '아까는 정말 죄송했어요! 그런데 무대 앞에 있는 저 커다란 금속 깔때기는 뭐예요? 마이크가 안 보여요.' },
-      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '마이크? 아가씨, 지금은 1920년대 초반이야. 아직 전기 마이크가 흔하지 않거든.' },
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '마이크? 얘야, 지금은 1920년대 초반이야. 아직 전기 마이크가 흔하지 않거든.' },
       { speaker: BESSIE, portrait: 'npc', text: '저 커다란 나팔 모양 깔때기 앞에 얼굴을 바짝 대고 온 힘으로 노래하면, 내 목소리 울림이 그대로 바늘을 떨어서 레코드판에 새겨지는 거야. 볼륨을 키울 수가 없으니 목소리가 작으면 아예 녹음이 안 돼.' },
       { speaker: '{player}', portrait: 'heroine', text: '와… 그래서 아까 천막 밖까지 그렇게 쩌렁쩌렁 울리셨구나! 그런데 사람들이 부르는 ‘블루스’는 원래 어떤 노래예요?' },
       { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '원래 미국 남부 농장에서 일하던 흑인 노동자들이 고단한 하루랑 서러운 마음을 달래며 흥얼거리던 노래지. 말 그대로 ‘우울하고 애절한 마음(Blue)’을 털어놓는 거야.' },
       { speaker: BESSIE, portrait: 'npc', text: '요즘은 남부 사람들이 일자리를 찾아 북부 대도시로 엄청 몰려오잖아. 고향 그리워하는 사람들이 레코드판으로 내 노래를 사 듣기 시작하면서 블루스가 전국적으로 대유행이 된 거지.' },
       { speaker: '{player}', portrait: 'heroine', text: '(그래서 사람들이 베시 스미스를 ‘블루스의 여제’라고 부르는구나. 마이크도 없던 시절, 압도적인 목소리로 시골 노동요를 전국적인 인기 음악으로 끌어올린 가수!)' },
-      { speaker: BESSIE, portrait: 'npc', text: '근데 아가씨, 나한테 요즘 고민이 하나 있어. 목소리가 크다고 다 좋은 블루스가 아니거든. 감정이 듣는 사람 가슴에 콱 박히게 하려면 어떻게 해야 할까?', choices: [
+      { speaker: BESSIE, portrait: 'npc', text: '근데 얘야, 나한테 요즘 고민이 하나 있어. 목소리가 크다고 다 좋은 블루스가 아니거든. 감정이 듣는 사람 가슴에 콱 박히게 하려면 어떻게 해야 할까?', choices: [
         { label: '빈틈없이 반주를 꽉 채워 화려하게 들려준다', next: 'c1_bessie_1_a' },
         { label: '노래 뒤에 숨 돌릴 빈칸을 남겨 여운을 준다', next: 'c1_bessie_1_b' }
       ] }
@@ -391,9 +391,9 @@
       { speaker: '{player}', portrait: 'heroine', text: '준비됐어요! 제가 사과하는 뜻으로 피아노 반주를 열심히 쳐 볼게요.' },
       { speaker: BESSIE, portrait: 'npc', text: '좋아, 어디 시원하게 한번 쳐 봐!' },
       { speaker: '{player}', portrait: 'heroine', text: '(신이 나서 노래가 끝날 때마다 음을 촤르르 채워 넣는다. 빈틈이 하나도 없게!)', onShow: 'sound:c1_fill' },
-      { speaker: BESSIE, portrait: 'npc', text: '(베시가 웃으며 손바닥을 들어 올린다.) 잠깐, 잠깐! 아가씨, 나도 숨 좀 돌리고 가자고!' },
+      { speaker: BESSIE, portrait: 'npc', text: '(베시가 웃으며 손바닥을 들어 올린다.) 잠깐, 잠깐! 나도 숨 좀 돌리고 가자고!' },
       { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '블루스 가사 잘 들어 봐. “세인트 루이스가 싫어, 해가 지는 게 싫어” — 같은 말을 두 번 반복하고, 마지막 세 번째 줄에서 “내 사랑이 이 마을을 떠났거든” 하고 결론을 맺지.' },
-      { speaker: BESSIE, portrait: 'npc', text: '사람이 하소연할 때도 진짜 속상한 말은 두 번씩 되뇌잖아? 그래서 한 줄 부르고 나면 뒤에 자연스럽게 숨 고르는 빈칸이 생겨. 바로 그 빈칸에 피아노나 코넷이 “맞아, 그렇지” 하고 짧게 대답해 주는 거야.' },
+      { speaker: BESSIE, portrait: 'npc', text: '사람이 하소연할 때도 진짜 속상한 말은 두 번씩 되뇌잖아? 그래서 한 줄 부르고 나면 뒤에 자연스럽게 쉼표가 생겨. 바로 그 쉼표 자리에 피아노나 코넷이 “맞아, 그렇지” 하고 짧게 대답해 주는 거야. 이게 12마디 블루스의 AAB 형식이야.' },
       { speaker: '{player}', portrait: 'heroine', text: '아! 노래가 먼저 말 걸고, 쉬는 틈에 악기가 대답하는 거군요! 그런데 아까 음을 살짝 아래로 미끄러뜨려 부르시던 건 왜 그렇게 슬프게 들려요?' },
       { speaker: BESSIE, portrait: 'npc', text: '하하, 귀가 밝네! 반듯한 동요처럼 딱딱 맞춰 부르면 남 얘기 같잖아. 음을 살짝 반음쯤 아래로 끌어내려 한숨 쉬듯 불러야 진짜 사람 속마음처럼 들리거든. 사람들이 그걸 ‘블루노트’라고 부르더라고.' },
       { speaker: '{player}', portrait: 'heroine', text: '(와… 같은 말 두 번 뒤 결론(AAB 구조), 빈칸에 악기가 대답하는 주고받기(콜 앤 리스폰스), 애절하게 살짝 낮추는 음(블루노트)! 리뷰에서 ‘무난하다’고 했던 내 노래는 숨 쉴 빈칸 없이 꽉 채우기만 했구나.)', setFlag: 'c1_bessie1', addNote: '1장(2/3): 베시 스미스에게 블루스의 AAB 반복 구조, 빈칸에 대답하는 콜 앤 리스폰스, 애절한 블루노트를 배웠다.' },
@@ -404,7 +404,7 @@
     c1_bessie_jam: [
       { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '(베시가 〈St. Louis Blues〉 첫 줄을 깊게 부르고, 노래 끝 빈칸에서 주인을 돌아본다.)' },
       { speaker: BESSIE, portrait: 'npc', text: '자, 이번엔 네 차례야. 내가 쉬는 틈에 대답해 봐. 얼마나 숨을 고르고 들어올래?' },
-      { speaker: '{player}', portrait: 'heroine', text: '(노래와 대답 사이의 숨구멍. 얼마나 쉬었다가 피아노로 대답할까?)', munan: true, choices: [
+      { speaker: '{player}', portrait: 'heroine', text: '(노래와 대답 사이의 쉼표 구간. 얼마나 쉬었다가 피아노로 대답할까?)', munan: true, choices: [
         { label: '반 박 쉬고 재빠르게 맞장구치기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=반 박 쉬고 대답', sound: 'c1_rest_half' },
         { label: '한 박 쉬고 따뜻하게 받아 주기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=한 박 쉬고 대답', sound: 'c1_rest_one' },
         { label: '두 박 넉넉히 비우고 여운으로 대답하기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=두 박 쉬고 대답', sound: 'c1_rest_two' }
@@ -429,7 +429,7 @@
       { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '내가 한 줄 힘차게 선창하면 교인들이 “아멘!” 하고 화답하는 뜨거운 에너지가 가스펠의 심장이죠.' },
       { speaker: '{player}', portrait: 'heroine', text: '그런데 왜 조용한 통기타가 아니라, 앰프에 연결하는 전기 기타를 메고 계세요?' },
       { speaker: ROSETTA, portrait: 'npc', text: '사실 그게 내 제일 큰 고민이에요. 나는 일요일엔 교회에서 노래하지만, 저녁엔 길 건너 시끌벅적한 세속 클럽 무대에도 서거든요.' },
-      { speaker: ROSETTA, portrait: 'npc', text: '교회 어른들은 “왜 거친 전기 기타를 들고 클럽에 나가냐”고 눈치를 주고, 클럽 손님들은 “교회 노래는 심심하지 않냐”고 낯설어해요. 아가씨 생각엔 어때요? 내가 교회 밖으로 나온 게 잘못일까요?', choices: [
+      { speaker: ROSETTA, portrait: 'npc', text: '교회 어른들은 “왜 거친 전기 기타를 들고 클럽에 나가냐”고 눈치를 주고, 클럽 손님들은 “교회 노래는 심심하지 않냐”고 낯설어해요. 어떻게 생각해요? 내가 교회 밖으로 나온 게 잘못일까요?', choices: [
         { label: '신나는 리듬과 희망은 교회 밖 사람들에게도 필요해요!', next: 'c1_ros_1_b' },
         { label: '장소에 맞춰 소리만 잘 조절하면 둘 다 빛날 거예요!', next: 'c1_ros_1_b' }
       ] }
@@ -456,22 +456,22 @@
     ],
     c1_ros_club_long: [
       { speaker: ROSETTA, portrait: 'npc', text: '(길게 뻗은 앰프의 거친 울림이 벽을 때리며 강렬한 에너지를 만든다. 로제타가 씨익 웃는다.)' },
-      { speaker: ROSETTA, portrait: 'npc', text: '하하, 이 거친 소리 멋지죠? 훗날 사람들이 이런 소리를 록 기타라고 부르게 될지도 몰라요. 이제 작은 교회로 돌아가서 비교해 봐요!', setFlag: 'c1_ros_club' }
+      { speaker: ROSETTA, portrait: 'npc', text: '하하, 이 거친 소리 멋지죠? 시끌벅적한 클럽에선 이렇게 강약(셈여림)을 확 키워야 소리가 뚫고 나와요. 이제 작은 교회로 돌아가서 비교해 봐요!', setFlag: 'c1_ros_club' }
     ],
 
     // 1-7 시스터 로제타 사프 3단계: 교회 울림 & 로큰롤의 대모
     c1_ros_church: [
       { speaker: '{player}', portrait: 'heroine', text: '(다시 돌아온 돌벽의 작은 교회. 여기선 작은 소리도 천장까지 길게 퍼진다.)' },
       { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '자, 돌벽으로 된 이 교회는 소리가 오래 남아요. 아까 클럽이랑 다르게 여기선 기타 대답을 어떻게 둘까요?', choices: [
-        { label: '짧게 끊어 보기', next: 'c1_ros_church_short', setFlag: 'c1_ros_churchPick=짧고 또렷하게' },
-        { label: '돌벽 울림을 타고 길게 퍼지게 두기', next: 'c1_ros_church_long', setFlag: 'c1_ros_churchPick=길게 울리게' }
+        { label: '스타카토로 짧게 끊어 치기', next: 'c1_ros_church_short', setFlag: 'c1_ros_churchPick=스타카토로 또렷하게' },
+        { label: '서스테인으로 길게 울리기', next: 'c1_ros_church_long', setFlag: 'c1_ros_churchPick=서스테인으로 길게 울리게' }
       ] }
     ],
     c1_ros_church_short: [
       { speaker: ROSETTA, portrait: 'npc', text: '(짧게 끊으니 돌벽의 잔향이 뒤따라오며 살짝 겹친다.) 여기선 조금 길게 둬도 공간이 다 받아 줘요.' }
     ],
     c1_ros_church_long: [
-      { speaker: ROSETTA, portrait: 'npc', text: '(길게 둔 기타 음이 돌벽을 타고 천천히 퍼진다. 로제타가 눈을 감고 그 울림이 끝날 때까지 기다린다.) 그렇지, 여기선 이렇게!' }
+      { speaker: ROSETTA, portrait: 'npc', text: '(서스테인으로 길게 울린 기타 음이 돌벽을 타고 천천히 퍼진다. 로제타가 눈을 감고 그 울림이 끝날 때까지 기다린다.) 그렇지, 여기선 이렇게!' }
     ],
     c1_ros_done: [
       { speaker: ROSETTA, portrait: 'npc', recordId: 'down_by_the_riverside', text: '(엘비스 프레슬리나 척 베리가 나오기도 훨씬 전인 1930~40년대에, 이미 전기 기타를 거칠게 튕기며 찬송가에 스윙 리듬을 얹은 사람.)' },

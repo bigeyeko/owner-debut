@@ -186,12 +186,12 @@
       c3_sonny_take1: [
         { speaker: SONNY, portrait: 'npc', recordId: 'st_thomas', text: '(짧게 끊은 음 사이로 강바람 소리가 휙 들어온다. 소니가 씩 웃는다.) 오, 귀가 밝네요! 여백이 시원하죠?' },
         { speaker: '{player}', portrait: 'heroine', text: '(화려한 기교를 뽐내지 않아도, 작은 음 조각 하나의 호흡만 바꾸면 완전히 새로운 즉흥이 되는구나!)' },
-        { speaker: SONNY, portrait: 'npc', text: '이 악보 메모, 거리 건너 반지하 클럽의 기타리스트 짐 홀한테 좀 전해 줄래요? 훗날 피아노 없이 같이 《The Bridge》 앨범을 만들 친구예요. 그다음엔 합주실의 마일스랑 빌도 꼭 만나 봐요!', setFlag: 'c3_metSonny', onShow: 'studyUnlocked:study_c3_bebop_sonny', addNote: '3장(소니): 춤 음악에서 ‘듣는 예술(비밥·모던 재즈)’로 바뀐 배경과, 소니 롤린스가 다리 위에서 네 음만으로 즉흥을 다듬은 고민을 들었다.' }
+        { speaker: SONNY, portrait: 'npc', text: '이 악보 메모, 거리 건너 반지하 클럽의 기타리스트 짐 홀한테 좀 전해 줄래요? 피아노 없이 같이 호흡 맞춰 보려는 기타리스트 친구예요. 그다음엔 합주실의 마일스랑 빌도 꼭 만나 봐요!', setFlag: 'c3_metSonny', onShow: 'studyUnlocked:study_c3_bebop_sonny', addNote: '3장(소니): 춤 음악에서 ‘듣는 예술(비밥·모던 재즈)’로 바뀐 배경과, 소니 롤린스가 다리 위에서 네 음만으로 즉흥을 다듬은 고민을 들었다.' }
       ],
       c3_sonny_take2: [
         { speaker: SONNY, portrait: 'npc', recordId: 'st_thomas', text: '(길게 뻗은 ‘도’ 음이 다리 철골을 울리며 멀리까지 퍼진다. 소니가 눈을 찡긋한다.) 오, 따뜻하게 들리죠? 강물 위로 쭉 뻗어 나가네요.' },
         { speaker: '{player}', portrait: 'heroine', text: '(화려한 기교를 뽐내지 않아도, 작은 음 조각의 길이를 내가 정하면 그게 곧 내 호흡이 되는구나!)' },
-        { speaker: SONNY, portrait: 'npc', text: '이 악보 메모, 거리 건너 반지하 클럽의 기타리스트 짐 홀한테 좀 전해 줄래요? 훗날 피아노 없이 같이 《The Bridge》 앨범을 만들 친구예요. 그다음엔 합주실의 마일스랑 빌도 꼭 만나 봐요!', setFlag: 'c3_metSonny', onShow: 'studyUnlocked:study_c3_bebop_sonny', addNote: '3장(소니): 춤 음악에서 ‘듣는 예술(비밥·모던 재즈)’로 바뀐 배경과, 소니 롤린스가 다리 위에서 네 음만으로 즉흥을 다듬은 고민을 들었다.' }
+        { speaker: SONNY, portrait: 'npc', text: '이 악보 메모, 거리 건너 반지하 클럽의 기타리스트 짐 홀한테 좀 전해 줄래요? 피아노 없이 같이 호흡 맞춰 보려는 기타리스트 친구예요. 그다음엔 합주실의 마일스랑 빌도 꼭 만나 봐요!', setFlag: 'c3_metSonny', onShow: 'studyUnlocked:study_c3_bebop_sonny', addNote: '3장(소니): 춤 음악에서 ‘듣는 예술(비밥·모던 재즈)’로 바뀐 배경과, 소니 롤린스가 다리 위에서 네 음만으로 즉흥을 다듬은 고민을 들었다.' }
       ],
       c3_sonny_wait: [
         { speaker: SONNY, portrait: 'npc', recordId: 'st_thomas', text: '짐 홀은 거리 건너 반지하 클럽에 있어요. 메모 전해 주고 합주실도 꼭 들러 봐요!' }
@@ -333,7 +333,7 @@
         { speaker: OTIS, portrait: 'npc', text: '하하, 강아지가 휘파람 좋아하네! 북쪽 디트로이트 모타운에서 왔어요? 거긴 깔끔하고 세련됐죠. 근데 우리 남부 멤피스 ‘스택스(Stax)’는 좀 달라요.' },
         { speaker: OTIS, portrait: 'npc', text: '우린 화려하게 꾸미기보다 땀 냄새 나는 거친 진심을 그대로 담아요. 인종차별이 심한 남부인데도, 우리 녹음실 안에선 흑인·백인 연주자가 벽 없이 한 팀으로 연주하거든요.' },
         { speaker: '{player}', portrait: 'heroine', text: '아! 세련된 북부 ‘모타운’이랑, 날것의 진심을 담는 남부 ‘스택스’가 1960년대 소울의 양대 산맥이구나! 그런데 방금 마지막 절은 왜 가사 대신 휘파람을 부셨어요?' },
-        { speaker: OTIS, portrait: 'npc', recordId: 'dock_of_the_bay', text: '원래 난 무대에서 목청껏 소리 지르는 노래로 유명했거든. 근데 이번엔 바닷가에 앉아 쉬는 잔잔한 노래를 쓰고 싶었어. 마지막 가사를 아직 못 적어서 일단 휘파람으로 채워 둔 거야. 이상한가?', choices: [
+        { speaker: OTIS, portrait: 'npc', recordId: 'dock_of_the_bay', text: '원래 전 무대에서 목청껏 소리 지르는 노래로 유명했거든요. 근데 이번엔 바닷가에 앉아 쉬는 잔잔한 노래를 쓰고 싶었어요. 마지막 가사를 아직 못 적어서 일단 휘파람으로 채워 둔 거예요. 이상한가요?', choices: [
           { label: '아니요! 비워 둔 휘파람이라서 오히려 제일 오래 기억에 남아요', next: 'c4_otis_1_b' },
           { label: '힘을 빼고 진심을 담으니 마음이 훨씬 편안해져요', next: 'c4_otis_1_b' }
         ] }
@@ -348,7 +348,7 @@
 
       // ④ 스티비 원더 (순서 가드 + 2단계 심화 퀘스트 + Superstition 연결!)
       c4_stevie_pre: [
-        { speaker: STEVIE, portrait: 'npc', recordId: 'superstition', text: '(톡톡 튀는 전기 건반 리프를 치다가 밝게 웃는다.) 안녕! 귀여운 강아지 발소리가 들리네. 마빈이 지금 테이프 찾느라 정신없을 텐데, 위쪽 마빈 스튜디오부터 들러 주고 와요! 그다음에 내 음악 얘기 제대로 들려줄게.' }
+        { speaker: STEVIE, portrait: 'npc', recordId: 'superstition', text: '(톡톡 튀는 전기 건반 리프를 치다가 밝게 웃는다.) 안녕! 귀여운 강아지 발소리가 들리네. 마빈이 지금 테이프 찾느라 정신없을 텐데, 위쪽 마빈 스튜디오부터 들러 주고 와요! 그다음에 제 음악 얘기 제대로 들려드릴게요.' }
       ],
       c4_stevie_1: [
         { speaker: STEVIE, portrait: 'npc', recordId: 'superstition', text: '(분수대 앞, 톡톡 튀는 전기 건반(클라비넷)을 신나게 치다가 벌떡 일어나 드럼 의자로, 다시 신시사이저 쪽으로 오가며 웃는다.)' },
@@ -479,8 +479,8 @@
         { speaker: WOODY, portrait: 'npc', text: '안녕! 강아지가 물그릇부터 찾네. 근데 왜 그렇게 인상을 쓰고 노트를 노려보고 있어요?' },
         { speaker: '{player}', portrait: 'heroine', text: '가사를 쓰려는데 자꾸 멋지고 거창한 시처럼 써야 할 것 같아서 한 줄도 못 적겠어요… 그런데 선생님, ‘포크(Folk) 음악’이 정확히 뭐예요?' },
         { speaker: WOODY, portrait: 'npc', text: '어려운 말 아니에요! ‘포크’는 그냥 ‘보통 사람들’이란 뜻이에요. 1930년대 대공황 때 집과 일자리를 잃은 사람들이 기차를 타고 떠돌면서, 화려한 악기 대신 낡은 통기타 하나 들고 서로의 삶과 아픔을 노래로 주고받은 게 시작이죠.' },
-        { speaker: WOODY, portrait: 'npc', text: '그래서 포크 가사엔 거창한 꾸밈이 없어요. 내가 직접 본 먼지 바람, 굶주린 이웃, 그리고 지금 눈앞에 있는 작은 사물 하나를 거짓말 없이 적는 거예요. 훗날 밥 딜런 같은 젊은이들이 내 노래를 듣고 “아, 가사로 세상과 내 마음을 말할 수 있구나!” 하고 깨달았죠.' },
-        { speaker: '{player}', portrait: 'heroine', text: '(눈앞에 보이는 진짜 풍경… 세리의 빨간 리드줄, 낡은 밥그릇, 밤 11시 40분에 켜 두던 스탠드 불빛!)' },
+        { speaker: WOODY, portrait: 'npc', text: '그래서 포크 가사엔 거창한 꾸밈이 없어요. 내가 직접 본 먼지 바람, 굶주린 이웃, 그리고 지금 눈앞에 있는 작은 사물 하나를 거짓말 없이 적는 거예요. 꾸밈없는 가사 한 줄이 세상을 흔들 수 있거든요.' },
+        { speaker: '{player}', portrait: 'heroine', text: '(아, 이렇게 눈앞의 현실을 담백하게 쓰는 포크 형식이 나중에 밥 딜런 같은 후배들한테 이어졌구나… 내 눈앞의 진짜 풍경은 세리의 빨간 리드줄, 낡은 밥그릇, 밤 11시 40분의 스탠드 불빛!)' },
         { speaker: WOODY, portrait: 'npc', text: '강아지 밥그릇도 훌륭한 노래가 될걸요? 진짜로 본 건 절대 거짓말을 안 하니까요.', setFlag: 'c5_metWoody', onShow: 'studyUnlocked:study_c5_folk_woody', addNote: '5장(우디): 1930년대 보통 사람들의 삶을 통기타로 노래하며 탄생한 ‘포크(Folk)’의 기원과, 꾸밈없이 진짜 본 것을 적는 가사 철학을 배웠다.' },
         { speaker: '세리', portrait: 'seri', text: '(밥그릇이라는 단어에 귀가 번쩍! 컹!)' },
         { speaker: '{player}', portrait: 'heroine', text: '(이제 창가 집의 조니 미첼 씨한테도 가 보자.)' }
@@ -754,7 +754,7 @@
       // ③ 펠라 쿠티 · 아프로비트와 폴리리듬(서로 양보하며 겹치는 리듬)
       c7_fela_1: [
         { speaker: FELA, portrait: 'npc', recordId: 'water_no_get_enemy', text: '(나이지리아 라고스에서 온 펠라 쿠티와 드러머 토니 앨런이 〈Water No Get Enemy〉를 합주 중이다. 드럼, 색소폰, 기타, 셰이커가 각기 다른 주기로 겹겹이 쌓인다.)' },
-        { speaker: FELA, portrait: 'npc', text: '거기 서 있지 말고 발부터 굴러 봐요! 발이 먼저 움직이면 제대로 들은 거야!' },
+        { speaker: FELA, portrait: 'npc', text: '거기 서 있지 말고 발부터 굴러 봐요! 발이 먼저 움직이면 제대로 들은 거예요!' },
         { speaker: '세리', portrait: 'seri', text: '(셰이커 소리에 맞춰 앞발을 리드미컬하게 톡, 톡 구른다! 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '우와, 악기가 열 개도 넘게 같이 치는데 하나도 안 시끄럽고 최면처럼 빨려 들어와요! 이게 무슨 장르예요?' },
         { speaker: FELA, portrait: 'npc', recordId: 'water_no_get_enemy', text: '내가 만든 ‘아프로비트(Afrobeat)’예요! 미국 유학 시절 재즈랑 제임스 브라운의 펑크(Funk)를 들으며 고민했죠. “우리 서아프리카 전통 타악기 리듬이랑 이걸 합치면 어떨까?”' },
@@ -768,17 +768,17 @@
 
       // ④ 밥 말리 · 레게(Reggae)의 뒷박과 작은 섬에서 세계로 퍼진 평화의 노래
       c7_marley_1: [
-        { speaker: MARLEY, portrait: 'npc', text: '(부두 끝 햇살 아래, ‘하나-둘-셋-넷’ 중 첫 박을 비우고 둘째·넷째 뒷박에만 기타를 찰랑— 쪼개 치며 미소 짓는다.)' },
-        { speaker: MARLEY, portrait: 'npc', text: '어서 와요. 강아지도 뒷박을 타네.' },
-        { speaker: '세리', portrait: 'seri', text: '(뒷박마다 고개를 까딱, 까딱. 🐾)' },
+        { speaker: MARLEY, portrait: 'npc', text: '(부두 끝 햇살 아래, ‘하나-둘-셋-넷’ 중 첫 박을 비우고 둘째·넷째 박에 기타를 스타카토로 짧게 끊어 치며 미소 짓는다.)' },
+        { speaker: MARLEY, portrait: 'npc', text: '어서 와요. 강아지도 엇박 리듬을 타네.' },
+        { speaker: '세리', portrait: 'seri', text: '(엇박마다 고개를 까딱, 까딱. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '어? 보통 노래는 ‘쿵!’ 하고 첫 박을 세게 밟잖아요. 근데 왜 여기 ‘레게(Reggae)’ 음악은 첫 박을 비워 두세요?' },
         { speaker: MARLEY, portrait: 'npc', text: '자메이카의 뜨거운 햇살 아래선 급하게 달릴 필요가 없거든요. 첫 박을 비워 두고 뒤에서 한 박 늦게 밀어 주면, 파도 타듯 몸이 느긋하게 출렁이죠.' },
         { speaker: MARLEY, portrait: 'npc', text: '작은 카리브해 섬나라의 가난한 동네에서 태어난 이 느긋한 리듬이 왜 전 세계에서 사랑받게 됐을까요? 화려한 기교 대신, 누구나 따라 부르며 평화와 위로를 나눌 수 있는 ‘제일 소중한 한 줄’을 지켰기 때문이에요. 다 덜어내도 제일 버리기 싫은 한 줄만 남기면 돼요.' },
         { speaker: '{player}', portrait: 'heroine', text: '(덜어내는 건 포기하는 게 아니라, 진짜 남기고 싶은 한 줄을 더 또렷하게 세우는 일이었구나.)' },
-        { speaker: MARLEY, portrait: 'npc', text: '자, 이제 터비한테 가서 빈자리 한번 열어 봐요.', setFlag: 'c7_metMarley', addNote: '7장(밥 말리): 첫 박을 비워 파도처럼 출렁이는 ‘레게’의 뒷박 리듬과, 가난한 섬에서 세계의 평화 노래가 된 이유를 배웠다.' }
+        { speaker: MARLEY, portrait: 'npc', text: '자, 이제 터비한테 가서 빈자리 한번 열어 봐요.', setFlag: 'c7_metMarley', addNote: '7장(밥 말리): 첫 박을 비우고 엇박을 스타카토로 짚는 ‘레게’의 박자감과, 가난한 섬에서 세계의 평화 노래가 된 이유를 배웠다.' }
       ],
       c7_marley_after: [
-        { speaker: MARLEY, portrait: 'npc', text: '(바닷바람 속에서 느긋하게 뒷박 기타를 튕긴다.)' }
+        { speaker: MARLEY, portrait: 'npc', text: '(바닷바람 속에서 느긋하게 엇박 기타를 짧게 끊어 친다.)' }
       ],
 
       // ⑤ 킹 터비 재방문 · 빈 박 선택 & 소절 획득
@@ -792,8 +792,8 @@
       ],
       c7_jam_done: [
         { speaker: TUBBY, portrait: 'npc', text: '(페이더를 다시 살짝 올리며 엄지를 척 들어 보인다.) 오, 공간이 딱 열렸네요. 훨씬 살아나죠?' },
-        { speaker: '세리', portrait: 'seri', text: '(비어 있는 박자마다 꼬리를 바닥에 한 번씩 툭— ♪)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(1장의 쉼표가 숨 쉬는 자리였다면, 7장의 빈 박은 몸이 저절로 흔들리는 자리구나.)', onShow: 'barGained:c7', setFlag: 'c7_doorOpen', addNote: '「산책」 소절 7: 킹 터비의 덥 믹싱에서 소리를 덜어내 공간을 연 빈 박.' },
+        { speaker: '세리', portrait: 'seri', text: '(쉼표 자리마다 꼬리를 바닥에 한 번씩 툭— ♪)' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(1장의 쉼표가 호흡을 고르는 자리였다면, 7장의 쉼표와 드롭은 리듬의 강약으로 몸을 흔드는 자리구나.)', onShow: 'barGained:c7', setFlag: 'c7_doorOpen', addNote: '「산책」 소절 7: 킹 터비의 덥 믹싱에서 소리를 덜어내 공간을 연 쉼표와 드롭.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 7장 레게·덥·아프로비트 이야기가 정리됐어! 킹 터비의 믹싱 데스크가 소리를 자유자재로 다루기 시작하면서, 이제는 아예 전기로 세상에 없던 소리를 빚어내는 전자음악의 시대가 열려.)', onShow: 'studyUnlocked:study_c7_reggae_dub' },
         { speaker: '{player}', portrait: 'heroine', text: '(딩동— 닫혀 있던 남쪽 국제공항 탑승 게이트가 해방됐어! 비행기를 타고 8장 「빛의 공방」으로 떠나자.)', onShow: 'toast:🔓 국제공항 탑승 게이트가 해방되었어요! (✈️ 8장 · 빛의 공방행)' }
       ],
@@ -804,7 +804,7 @@
       // ⑥ 잠긴 공항 게이트 / 해방 후 탑승 선택지
       c7_locked: [
         { speaker: '{player}', portrait: 'heroine', text: '(국제공항 탑승 게이트가 굳게 잠겨 있다. 안내 전광판엔 「빛의 공방행 · 전자음악의 탄생지」라 적혀 있어.)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(킹 터비, 펠라 쿠티, 밥 말리와 함께 7장의 빈 박 소절을 완성하면 탑승 게이트가 열릴 거야.)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(킹 터비, 펠라 쿠티, 밥 말리와 함께 7장의 쉼표와 드롭 소절을 완성하면 탑승 게이트가 열릴 거야.)' }
       ],
       c7_leave: [
         { speaker: '세리', portrait: 'seri', text: '(해방된 국제공항 탑승구 앞에서 푸른 불빛이 반짝이는 비행기를 향해 꼬리를 흔든다. 🐾)' },
@@ -898,7 +898,7 @@
       c8_donna_1: [
         { speaker: DONNA, portrait: 'npc', recordId: 'i_feel_love', text: '(프로듀서 조르조 모로더의 자동 반복 신시사이저(시퀀서)가 한 치의 흔들림 없이 달리는 〈I Feel Love〉 비트 위에서, 도나 서머가 숨을 길게 실어 노래를 뻗는다.)' },
         { speaker: '{player}', portrait: 'heroine', text: '우와…! 1970년대 디스코는 원래 오케스트라랑 밴드가 직접 연주하는 거 아니었어요? 여긴 사람 연주자 없이 기계가 혼자 계속 반복해서 치고 있네요!' },
-        { speaker: DONNA, portrait: 'npc', recordId: 'i_feel_love', text: '맞아요! 1977년 오늘, 조르조랑 내가 처음으로 “밴드 없이 전자 기계의 반복 박자만으로 댄스곡을 만들어 보자”고 도전한 거예요. 훗날 전 세계 클럽 음악과 EDM이 전부 여기서 출발하게 되죠.' },
+        { speaker: DONNA, portrait: 'npc', recordId: 'i_feel_love', text: '맞아요! 1977년 오늘, 조르조랑 내가 처음으로 “밴드 없이 시퀀서의 반복 박자만으로 댄스곡을 만들어 보자”고 도전한 거예요. 지금껏 아무도 안 가 본 미래의 클럽 사운드죠.' },
         { speaker: DONNA, portrait: 'npc', text: '처음엔 나도 고민했어요. “기계가 너무 칼같이 정확해서, 내 목소리까지 기계처럼 딱딱해지면 어떡하지?” 근데 막상 불러 보니 정반대였어요. 기계가 흔들림 없이 바닥을 꽉 잡아 주니까, 내 목소리는 오히려 마음 놓고 길게 숨 쉬며 날아오를 수 있더라고요!' },
         { speaker: '{player}', portrait: 'heroine', text: '(작업실 노트북 메트로놈 앞에서 늘 쫓기던 내 고민이랑 똑같아…! 기계가 바닥을 지켜 줄수록, 그 위에서 내 호흡은 오히려 더 자유로워지는구나!)' },
         { speaker: DONNA, portrait: 'npc', text: '자, 〈I Feel Love〉의 전자 박자 위에 당신만의 호흡을 한번 얹어 볼래요?', munan: true, choices: [
@@ -983,7 +983,7 @@
       c9_herc_1: [
         { speaker: HERC, portrait: 'npc', recordId: 'rappers_delight', text: '(주인이 내민 빨간 스티커 LP를 보고 활짝 웃는다.) 아, 그 판 거기 있었네! 고마워요, 강아지가 찾았어요? 센스 있네!' },
         { speaker: '{player}', portrait: 'heroine', text: '네! 근데 똑같은 레코드를 왜 두 장이나 올려놓으시는 거예요? 비싼 악기도 없이 턴테이블 두 대만 있네요?' },
-        { speaker: HERC, portrait: 'npc', text: '여기 1973년 브롱크스는 가난한 동네라 악기 살 돈도, 비싼 클럽에 갈 돈도 없어요. 그래서 7장 자메이카 사운드 시스템처럼 동네 공원에 스피커를 꺼내 파티를 열었죠. 근데 지켜보니까 사람들이 노래 전체보다, 보컬이 빠지고 드럼만 신나게 터지는 10초짜리 간주(‘브레이크’)에서 제일 미친 듯이 춤추더라고요!' },
+        { speaker: HERC, portrait: 'npc', text: '여기 1973년 브롱크스는 가난한 동네라 악기 살 돈도, 비싼 클럽에 갈 돈도 없어요. 그래서 고향 자메이카의 사운드 시스템처럼 동네 공원에 스피커를 꺼내 파티를 열었죠. 근데 지켜보니까 사람들이 노래 전체보다, 보컬이 빠지고 드럼만 신나게 터지는 10초짜리 간주(‘브레이크’)에서 제일 미친 듯이 춤추더라고요!' },
         { speaker: HERC, portrait: 'npc', recordId: 'rappers_delight', text: '(한쪽 판의 10초 드럼 구간이 끝나자마자, 반대쪽 턴테이블에 올려 둔 똑같은 판의 드럼 구간으로 매끄럽게 넘긴다!) 그래서 똑같은 판 두 장을 번갈아 돌려서 그 10초짜리 드럼을 5분, 10분 끝없이 늘려 버렸어요. 그 위에서 친구들이 마이크 잡고 리듬에 맞춰 말을 얹기 시작했고— 그게 바로 ‘랩’과 ‘힙합’의 시작이죠!' },
         { speaker: '{player}', portrait: 'heroine', text: '(와…! 악기 살 돈이 없어서 이미 나온 레코드 두 장을 악기처럼 이어 붙인 발상에서, 전 세계를 바꾼 힙합과 ‘샘플링’ 문화가 태어났구나!)' },
         { speaker: HERC, portrait: 'npc', text: '잠깐 저쪽 딜라랑 실비아한테도 들러 보고 올래요? 이따 내 옆에서 턴테이블 넘길 타이밍 같이 봐 줘요!', setFlag: 'c9_metHerc', addNote: '9장(쿨 허크): 1973년 브롱크스에서 똑같은 LP 두 장으로 드럼 ‘브레이크’를 끝없이 이어 붙여 힙합과 샘플링의 문을 연 DJ 쿨 허크를 만났다.' }
@@ -995,7 +995,7 @@
       // ③ 제이 딜라 · 샘플링 예술과 ‘사람 손맛 스윙(딜라 스윙)’
       c9_dilla_1: [
         { speaker: DILLA, portrait: 'npc', recordId: 'dont_cry', text: '(전설적인 비트메이커 제이 딜라가 《Donuts》의 〈Don\'t Cry〉를 만들며 옛 소울 음반의 짧은 보컬 조각을 샘플러 패드로 두드린다. 기계 격자에서 미세하게 어긋난 드럼이 묘하게 살아 숨 쉰다.)' },
-        { speaker: DILLA, portrait: 'npc', text: '어, 들어와 봐요. 방금 4장 옛날 소울 레코드에서 1초짜리 목소리 조각을 잘라 내서 새 멜로디로 이어 붙였어요. 이걸 ‘샘플링’이라고 하죠. 근데 내 드럼, 좀 흔들리는 거 들렸어요?' },
+        { speaker: DILLA, portrait: 'npc', text: '어, 들어와 봐요. 방금 옛날 모타운 소울 레코드에서 1초짜리 목소리 조각을 잘라 내서 새 멜로디로 이어 붙였어요. 이걸 ‘샘플링’이라고 하죠. 근데 내 드럼, 좀 흔들리는 거 들렸어요?' },
         { speaker: '{player}', portrait: 'heroine', text: '네! 컴퓨터로 찍으면 박자가 칼같이 딱딱 맞잖아요. 근데 일부러 살짝 늦추신 건가요? 이상하게 그게 훨씬 사람 숨결 같고 편하게 들려요!' },
         { speaker: DILLA, portrait: 'npc', recordId: 'dont_cry', text: '정확해요! 힙합 기계엔 박자를 칼같이 자동 정렬해 주는 기능(퀀타이즈)이 있는데, 나는 그게 너무 로봇 같아서 고민 끝에 그 기능을 아예 꺼 버렸어요. 대신 손가락으로 직접 두드려 심장 뛰듯 미세하게 어긋난 리듬(‘딜라 스윙’)을 만들었죠.' },
         { speaker: '세리', portrait: 'seri', text: '(느긋하게 출렁이는 비트에 맞춰 고개를 까딱거린다. 🐾)' },
@@ -1023,7 +1023,7 @@
         { speaker: HERC, portrait: 'npc', recordId: 'rappers_delight', text: '마침 잘 왔어요! 이제 다음 턴테이블 넘길 타이밍 같이 봐 줘요!' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(이미 나온 레코드의 한 조각을 이어 새 노래의 심장을 만드는 브레이크. 「산책」의 리듬 루프는 어떤 느낌으로 이어 볼까?)', munan: true, choices: [
           { label: '박자가 딱 떨어지게 이어 붙인 루프', next: 'c9_jam_done', setFlag: 'bar_c9=딱 떨어지는 브레이크 루프', sound: 'c9_break_loop' },
-          { label: '살짝 뒤로 당겨 흔들리는 스윙 루프', next: 'c9_jam_done', setFlag: 'bar_c9=살짝 당긴 스윙 브레이크', sound: 'c9_break_swing' }
+          { label: '박자를 살짝 뒤로 밀어 치는 레이백 스윙 루프', next: 'c9_jam_done', setFlag: 'bar_c9=레이백 스윙 브레이크', sound: 'c9_break_swing' }
         ] }
       ],
       c9_jam_done: [
@@ -1092,7 +1092,7 @@
         { speaker: '세리', portrait: 'seri', text: '(야외 무대 쪽에서 익숙한 냄새와 낯선 불빛이 동시에 느껴지는지, 꼬리를 크게 흔들며 주인을 올려다본다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(가방에서 「산책」 노트를 꺼내 본다. 1967년 비 오는 런던에서 젖었던 종이 귀퉁이가 이제 열 장 가까이 빼곡해졌다.)' },
         { speaker: '{player}', portrait: 'heroine', text: '(1장의 쉼표, 2장에 처음 적은 내 이름, 3장의 즉흥, 4장의 후렴, 5장의 첫 가사…)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(6장에서 떨리던 손을 붙잡고 끝까지 쳐 낸 마디, 7장의 빈 박, 8장의 숨, 9장의 이어 붙인 브레이크까지.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(6장에서 떨리던 손을 붙잡고 끝까지 쳐 낸 마디, 7장의 쉼표와 드롭, 8장의 신스 프레이즈, 9장의 이어 붙인 브레이크까지.)' },
         { speaker: '{player}', portrait: 'heroine', text: '(이제 딱 마지막 한 칸만 남았다. 이 마지막 리듬을 내가 정하면… 정말 현실로 돌아가게 되는 걸까?)' },
         { speaker: '세리', portrait: 'seri', text: '(주인의 손을 코로 톡 밀어 올린다. 괜찮다는 듯 눈을 천천히 깜빡인다. 💛)' },
         { speaker: '{player}', portrait: 'heroine', text: '응, 마지막까지 제대로 듣고 정하자. 옥상 무대의 프린스 씨, 그리고 야외 무대의 마이클·퀸시 씨한테 가 보자.' }
@@ -1102,12 +1102,12 @@
       c10_prince_1: [
         { speaker: PRINCE, portrait: 'npc', recordId: 'when_doves_cry', text: '(1984년 미니애폴리스 옥상 무대. 프린스가 〈When Doves Cry〉를 최종 믹싱하다가, 베이스 트랙 스위치를 통째로 꺼 버리고 씨익 웃는다.)' },
         { speaker: '{player}', portrait: 'heroine', text: '어?! 잠깐만요, 댄스곡에서 베이스를 아예 빼 버리시면 어떡해요?! 심지어 이 곡 악기들 전부 혼자 연주하셨다면서요!' },
-        { speaker: PRINCE, portrait: 'npc', text: '(스피커를 가리키며 눈썹을 살짝 올린다.) 맞아, 4장의 스티비 원더처럼 나도 작곡부터 기타·드럼·신스·프로듀싱까지 혼자 다 했어. 근데 1980년대 팝 시장에선 다들 똑같은 공식대로 베이스 쾅쾅 깔아 놓잖아. 그게 너무 심심해서 고민했지. 한번 들어 봐, 비어 보여?' },
+        { speaker: PRINCE, portrait: 'npc', text: '(스피커를 가리키며 눈썹을 살짝 올린다.) 맞아, 스티비 원더처럼 나도 작곡부터 기타·드럼·신스·프로듀싱까지 혼자 다 했어. 근데 1980년대 팝 시장에선 다들 똑같은 공식대로 베이스 쾅쾅 깔아 놓잖아. 그게 너무 심심해서 고민했지. 한번 들어 봐, 비어 보여?' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'when_doves_cry', text: '(스피커 앞에 귀를 기울인다. 베이스가 없는데도 드럼 머신의 마른 타격음 위로 기타와 보컬이 소름 돋게 강렬하게 꽂힌다!)' },
         { speaker: '세리', portrait: 'seri', text: '(베이스가 없는데도 귀를 쫑긋 세우고 리듬에 맞춰 고개를 까딱거린다. ♪)' },
         { speaker: PRINCE, portrait: 'npc', text: '없어도 들리면, 빼는 게 더 세지. 남들이 다 넣는 걸 불안해서 그냥 따라 넣는 게 제일 심심한 거야. 네 곡의 기준은 네가 정해.' },
         { speaker: '{player}', portrait: 'heroine', text: '(…아. "무난하다"는 말이 왜 그렇게 아팠는지 이제 완전히 알겠다. 남들이 다 넣는 걸 불안해서 그대로 따라 넣었기 때문이었어!)' },
-        { speaker: PRINCE, portrait: 'npc', text: '강아지가 눈빛 좋네. 자, 퀸시랑 마이클 기다리겠다. 가서 네 곡 기준을 네 손으로 찍고 와요.', setFlag: 'c10_metPrince', addNote: '10장(프린스): 1인 프로듀서 프린스가 1984년 〈When Doves Cry〉에서 댄스곡의 상식이던 베이스를 통째로 덜어내며 자기 기준을 세운 이야기를 들었다.' }
+        { speaker: PRINCE, portrait: 'npc', text: '강아지가 눈빛 좋네. 자, 퀸시랑 마이클 기다리겠다. 가서 네 곡 기준을 네 손으로 찍고 와.', setFlag: 'c10_metPrince', addNote: '10장(프린스): 1인 프로듀서 프린스가 1984년 〈When Doves Cry〉에서 댄스곡의 상식이던 베이스를 통째로 덜어내며 자기 기준을 세운 이야기를 들었다.' }
       ],
       c10_prince_after: [
         { speaker: PRINCE, portrait: 'npc', recordId: 'when_doves_cry', text: '(기타 넥을 가볍게 짚으며 씩 웃는다.) 네 기준대로 가.' }
@@ -1121,11 +1121,11 @@
         { speaker: MJ, portrait: 'npc', recordId: 'billie_jean', text: '(〈Billie Jean〉의 29초짜리 드럼·베이스 도입부에 맞춰, 입으로 비트와 베이스를 먼저 흥얼거리며 발끝으로 박자를 짚는다.)' },
         { speaker: QUINCY, portrait: 'npc', text: '(악보대에 놓인 주인의 「산책」 노트를 천천히 넘겨 보더니 환하게 웃는다.) 와, 여기까지 진짜 많은 마을을 걸어왔네요! 1장 블루스·가스펠부터 2장 재즈, 4장 소울, 6장 록, 8장 신시사이저, 9장 힙합까지 다 들어 있어요.' },
         { speaker: '{player}', portrait: 'heroine', text: '그런데 마이클 씨랑 퀸시 씨의 《Thriller》 앨범은 왜 전 세계에서 역사상 가장 많이 팔린 ‘팝(Pop)’의 정점이 된 거예요?' },
-        { speaker: QUINCY, portrait: 'npc', text: '그동안 라디오에선 흑인 음악 채널과 백인 록 채널이 벽처럼 나뉘어 있었어요. 우린 그 벽을 다 부수고 싶었죠! 4장의 소울 그루브에 6장의 록 기타, 8장의 신시사이저, 완벽한 스튜디오 편곡을 한 앨범에 다 녹여 냈어요.' },
+        { speaker: QUINCY, portrait: 'npc', text: '그동안 라디오에선 흑인 음악 채널과 백인 록 채널이 벽처럼 나뉘어 있었어요. 우린 그 벽을 다 부수고 싶었죠! 소울 그루브에 록 기타, 신시사이저, 완벽한 스튜디오 편곡을 한 앨범에 다 녹여 냈어요.' },
         { speaker: MJ, portrait: 'npc', recordId: 'billie_jean', text: '거기에 1980년대 ‘MTV’ 뮤직비디오 시대가 열리면서, 이제 음악은 귀로만 듣는 게 아니라 눈으로 보고 춤추는 종합 예술이 됐죠! 난 악보를 쓰지 않고 머릿속 드럼, 베이스, 코러스를 전부 입으로 녹음해서 프로듀서 퀸시랑 완성했어요. 자, 당신의 「산책」 마지막 리듬도 직접 정해 볼래요?' },
         { speaker: '세리', portrait: 'seri', text: '(무대 가장자리에 앉아 반짝이는 눈으로 주인의 손끝만 가만히 바라본다. ♪)' },
         { speaker: '{player}', portrait: 'heroine', text: '(1장부터 9장까지 걸어온 모든 음악사의 뿌리가 지금 내 손끝에서 하나로 모인다. 이제 누구의 흉내도 아닌— 내 마지막 리듬을 정할 차례다!)', munan: true, choices: [
-          { label: '발걸음처럼 단단히 걷는 정박 리듬(포켓)', next: 'c10_jam_done', setFlag: 'bar_c10=단단히 걷는 포켓 리듬', sound: 'c10_groove_pocket' },
+          { label: '드럼과 베이스가 단단히 맞물리는 그루브(포켓)', next: 'c10_jam_done', setFlag: 'bar_c10=단단한 포켓 그루브', sound: 'c10_groove_pocket' },
           { label: '반 박 살짝 당겨 어깨가 들썩이는 리듬(싱코페이션)', next: 'c10_jam_done', setFlag: 'bar_c10=가볍게 들썩이는 리듬', sound: 'c10_groove_sync' }
         ] }
       ],
@@ -1344,7 +1344,7 @@
       { speaker: '라타 망게슈카르 ✎', portrait: 'npc', text: '음악엔 국경이 없어요. 서양 팝만이 아니라 아시아와 세계 곳곳에도 각자의 눈물과 기쁨이 담긴 거대한 대중음악사가 흐르고 있답니다.', setFlag: 'x1_studied', onShow: 'studyUnlocked:study_x1_india_raga', addNote: 'X1(라타 망게슈카르): 인도 영화음악(발리우드)을 대표하는 플레이백 가수의 노래와 동서양 음악의 만남을 들었다.' }
     ],
     x2_ymo: [
-      { speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc', recordId: 'behind_the_mask', text: '(도쿄 골목의 신시사이저 작업실. 〈Behind the Mask〉의 경쾌한 전자 리프가 울려 퍼진다.) 어서 와요! 8장에서 본 서양의 신시사이저를, 우리 일본의 옐로 매직 오케스트라(YMO)는 아시아의 감각으로 재해석해 봤어요.' },
+      { speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc', recordId: 'behind_the_mask', text: '(도쿄 골목의 신시사이저 작업실. 〈Behind the Mask〉의 경쾌한 전자 리프가 울려 퍼진다.) 어서 와요! 서양에서 발전한 신시사이저를, 우리 일본의 옐로 매직 오케스트라(YMO)는 아시아의 감각으로 재해석해 봤어요.' },
       { speaker: '{player}', portrait: 'heroine', text: '어?! 이 〈Behind the Mask〉 멜로디, 마이클 잭슨과 에릭 클랩튼도 리메이크했던 곡이잖아요!' },
       { speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc', recordId: 'behind_the_mask', text: '맞아요. 서양 음악을 받아들이기만 하던 동아시아가, 이제는 거꾸로 전 세계 일렉트로닉·힙합·팝에 영감을 주는 시대를 열었죠. 1980년대 일본의 세련된 ‘시티팝’도 그렇게 세계로 퍼져 나갔고요.', setFlag: 'x2_studied', onShow: 'studyUnlocked:study_x2_eastasia_kpop', addNote: 'X2(YMO·사카모토): 서양 신시사이저를 아시아 감각으로 재해석해 전 세계 팝과 테크노에 영향을 준 일본 전자음악을 배웠다.' }
     ],

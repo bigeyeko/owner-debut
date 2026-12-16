@@ -412,7 +412,7 @@
     if (id === 'global_c7') {
       if (!f.c7_metTubby) return '킹 터비의 스튜디오에 들러 덥(Dub) 믹싱을 체험해 보세요.';
       if (!f.c7_metFela || !f.c7_metMarley) return '펠라 쿠티의 아프로비트와 부두 끝 밥 말리의 레게 이야기를 들어 보세요.';
-      if (!f.bar_c7) return '킹 터비에게 돌아가 함께 빈 박 소절을 완성해 보세요.';
+      if (!f.bar_c7) return '킹 터비에게 돌아가 함께 쉼표와 드롭 소절을 완성해 보세요.';
       return '7장 완결! 해방된 국제공항 탑승구(✈️)에서 8장 「빛의 공방」으로 떠나 보세요.';
     }
     if (id === 'light_c8') {

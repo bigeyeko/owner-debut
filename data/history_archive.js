@@ -19,12 +19,12 @@
       x: 1110, y: 500,
       title: '작업실 턴테이블 위의 12인치 LP와 78 RPM',
       subtitle: '마이크로그루브(Microgroove)가 바꾼 앨범의 시대',
-      hint: '다현의 작업실 오른쪽 LP 턴테이블 선반 근처를 살펴봐.',
+      hint: '작업실 오른쪽 LP 턴테이블 선반 근처를 살펴봐.',
       wikiFile: '78_rpm.jpg',
       searchQuery: 'LP record 78 rpm',
       imageCredit: 'Wikimedia Commons · Vintage 78 RPM Records',
       story: '1948년 컬럼비아 레코드가 33⅓ RPM 12인치 LP를 공개하기 전까지, 음반 한 면에는 고작 3~4분짜리 78 RPM 셸락(Shellac) 곡 하나만 담겼다. LP의 등장으로 비로소 한 장의 음반에 40분 넘는 "서사"와 "앨범 단위 예술"이 가능해졌다.',
-      trivia: '다현의 작업실 LP 선반에는 1920년대 셸락 복각판부터 2020년대 인디 바이닐까지 시대를 건너는 판들이 꽂혀 있다.',
+      trivia: '작업실 LP 선반에는 1920년대 셸락 복각판부터 2020년대 인디 바이닐까지 시대를 건너는 판들이 꽂혀 있다.',
       keywords: ['턴테이블', 'LP', '바이닐', '레코드', '작업실', '78']
     },
     {
@@ -57,7 +57,7 @@
       year: '2026',
       era: '프롤로그 · 작업실',
       x: 780, y: 495,
-      title: '연필 자국이 남은 다현의 자작곡 스케치 악보',
+      title: '연필 자국이 남은 자작곡 스케치 악보',
       subtitle: '지우고 고친 오선지 한 장에서 시작되는 데뷔의 첫 음',
       hint: '작업실 중앙 피아노와 책상 사이 바닥에 떨어진 반짝이는 악보를 찾아봐!',
       wikiFile: 'Esquema_de_grabación_multipista_de_Pet_Sounds.jpg',
@@ -1126,7 +1126,7 @@
       wikiFile: 'Compact_audio_cassette_1.jpg',
       searchQuery: 'Digital audio workstation bedroom pop',
       imageCredit: 'Wikimedia Commons · From Analog Demo to Bedroom DAW',
-      story: '2000년대 이후 디지털 오디오 워크스테이션(DAW)과 홈레코딩 인터페이스가 보급되면서, 거대 레이블 스튜디오를 빌리지 않고도 방 안에서 빌보드 1위와 그래미 올해의 앨범을 만드는 시대가 열렸다. 다현의 작업실 노트북 역시 그 긴 역사의 최전선이다.',
+      story: '2000년대 이후 디지털 오디오 워크스테이션(DAW)과 홈레코딩 인터페이스가 보급되면서, 거대 레이블 스튜디오를 빌리지 않고도 방 안에서 빌보드 1위와 그래미 올해의 앨범을 만드는 시대가 열렸다. 이 작은 작업실 노트북 역시 그 긴 역사의 최전선이다.',
       trivia: '빌리 아일리시와 피니어스 남매의 《When We All Fall Asleep, Where Do We Go?》는 실제 침실의 소형 장비로 녹음돼 그래미 주요 4부문을 석권했다.',
       keywords: ['DAW', '홈레코딩', '베드룸 팝', '노트북', '스트리밍', '프로듀싱']
     },
@@ -1278,7 +1278,7 @@
       wikiFile: 'Abbey_Rd_Studios.jpg',
       searchQuery: 'Live concert stage history',
       imageCredit: 'Wikimedia Commons · Recording & Live Heritage',
-      story: '1920년대 천막 무대의 황동 나팔, 1959년 윌리엄스버그 다리의 강바람, 디트로이트의 지하 스튜디오, 브롱크스의 턴테이블을 지나 마침내 다현과 세리가 서는 오늘 밤의 무대. 음악은 언제나 누군가의 작은 방에서 시작해 시대를 건넌다.',
+      story: '1920년대 천막 무대의 황동 나팔, 1959년 윌리엄스버그 다리의 강바람, 디트로이트의 지하 스튜디오, 브롱크스의 턴테이블을 지나 마침내 세리와 함께 서는 오늘 밤의 무대. 음악은 언제나 누군가의 작은 방에서 시작해 시대를 건넌다.',
       trivia: '세리가 무대 뒤에서 흔드는 꼬리 소리는 그 어떤 메트로놈보다 정확한 템포다.',
       keywords: ['데뷔', '에필로그', '무대', '공연장']
     },
@@ -1298,7 +1298,7 @@
       wikiFile: '78_rpm.jpg',
       searchQuery: 'Vinyl LP pressing debut single',
       imageCredit: 'Wikimedia Commons · First Pressing Vinyl Archive',
-      story: '여정 속에서 마주친 408명의 거장과 수많은 발명품·사진·악보는 모두 하나의 질문으로 모인다. "당신은 오늘 어떤 진심을 들려줄 건가요?" 다현의 첫 싱글이 따뜻한 턴테이블 위에서 조용히 돌아간다.',
+      story: '여정 속에서 마주친 408명의 거장과 수많은 발명품·사진·악보는 모두 하나의 질문으로 모인다. "당신은 오늘 어떤 진심을 들려줄 건가요?" 첫 싱글이 따뜻한 턴테이블 위에서 조용히 돌아간다.',
       trivia: '어느 시대에 태어났든, 첫 음을 누르는 순간의 두근거림은 백 년 전이나 지금이나 똑같다.',
       keywords: ['카페', '싱글', '에필로그', '데뷔', 'LP']
     }
