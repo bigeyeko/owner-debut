@@ -33,19 +33,18 @@
   //    (지정되지 않은 나머지 사료는 은은한 4각 별빛 반짝임으로만 표시)
   // =========================================================================
   const STORY_PROP_SPRITES = {
-    arc_d00_sheet:     { src: 'assets/props/prop_sheet_pencil.png',  size: 74 },
-    arc_p_abbey:       { src: 'assets/props/prop_framed_photo.png',  size: 76 },
-    arc_rehearsal_reel:{ src: 'assets/props/prop_tape_reel.png',     size: 74 },
-    arc_c1_horn:       { src: 'assets/props/prop_acoustic_horn.png', size: 112 },
-    arc_c2_armstrong_ad:{ src: 'assets/props/prop_vinyl_sleeve.png', size: 98 },
-    arc_c3_miles:      { src: 'assets/props/prop_vinyl_sleeve.png',  size: 98 },
-    arc_c4_motown:     { src: 'assets/props/prop_framed_photo.png',  size: 96 },
-    arc_c5_brill:      { src: 'assets/props/prop_sheet_pencil.png',  size: 92 },
-    arc_c6_strat:      { src: 'assets/props/prop_vintage_guitar.png',size: 112 },
-    arc_c8_walkman:    { src: 'assets/props/prop_walkman.png',       size: 96 },
-    arc_c9_tr808:      { src: 'assets/props/prop_tr808.png',         size: 108 },
-    arc_x2_808_ymo:    { src: 'assets/props/prop_tr808.png',         size: 108 },
-    arc_d13_cafe:      { src: 'assets/props/prop_vinyl_sleeve.png',  size: 76 }
+    arc_p_abbey:       { src: 'assets/props/prop_framed_photo.png?v=2',  size: 76 },
+    arc_rehearsal_reel:{ src: 'assets/props/prop_tape_reel.png?v=2',     size: 74 },
+    arc_c1_horn:       { src: 'assets/props/prop_acoustic_horn.png?v=2', size: 112 },
+    arc_c2_armstrong_ad:{ src: 'assets/props/prop_vinyl_sleeve.png?v=2', size: 98 },
+    arc_c3_miles:      { src: 'assets/props/prop_vinyl_sleeve.png?v=2',  size: 98 },
+    arc_c4_motown:     { src: 'assets/props/prop_framed_photo.png?v=2',  size: 96 },
+    arc_c5_brill:      { src: 'assets/props/prop_sheet_pencil.png?v=2',  size: 92 },
+    arc_c6_strat:      { src: 'assets/props/prop_vintage_guitar.png?v=2',size: 112 },
+    arc_c8_walkman:    { src: 'assets/props/prop_walkman.png?v=2',       size: 96 },
+    arc_c9_tr808:      { src: 'assets/props/prop_tr808.png?v=2',         size: 108 },
+    arc_x2_808_ymo:    { src: 'assets/props/prop_tr808.png?v=2',         size: 108 },
+    arc_d13_cafe:      { src: 'assets/props/prop_vinyl_sleeve.png?v=2',  size: 76 }
   };
 
   const propImgCache = {};
@@ -479,15 +478,6 @@
   // 3. 스토리 & 퀘스트 연계 돌발 미션 13종 (전달 퀘스트 없을 때 슬림 배너로 표시)
   // =========================================================================
   const SURPRISE_MISSIONS = [
-    {
-      id: 'sm_d00',
-      sceneId: 'studio_d00',
-      triggerFlag: null,
-      title: '작업실의 작은 기록들 살펴보기',
-      desc: '포털을 열기 전, 작업실 턴테이블과 자작곡 악보를 살펴봐.',
-      targets: ['arc_d00_vinyl', 'arc_d00_sheet'],
-      rewardNote: '[⚡ 돌발 미션 완료 · D00] 12인치 LP와 자작곡 악보 — 내 방에서 시작되는 음악사의 출발점을 기록했다.'
-    },
     {
       id: 'sm_c1',
       sceneId: 'roots_d01',
@@ -1147,8 +1137,9 @@
     const meta = getMeta();
     const modeInfo = meta.modes[item.mode] || { icon: '🏛️', label: '아카이브', color: '#c49030' };
     const symInfo = SYMBOL_META[item.visualType] || { icon: '📚', label: '역사 자료' };
-    const imgUrl = item.wikiFile ? wmImg(item.wikiFile) : '';
-    const imgPage = item.wikiFile ? wmPage(item.wikiFile) : '';
+    const isLocalImg = !!item.localImg;
+    const imgUrl = isLocalImg ? item.localImg : (item.wikiFile ? wmImg(item.wikiFile) : '');
+    const imgPage = (!isLocalImg && item.wikiFile) ? wmPage(item.wikiFile) : '';
     const q = item.searchQuery || item.title;
     const linkedRec = item.recordId && Array.isArray(window.GAME_RECORDS)
       ? window.GAME_RECORDS.find((r) => r.id === item.recordId)
@@ -1170,8 +1161,8 @@
       </div>
       <div class="ha-title">${escHtml(item.title)}</div>
       <div class="ha-sub">${escHtml(item.subtitle)}</div>
-      <div class="ha-photo-wrap" id="ha-photo-wrap">
-        ${imgUrl ? `<img id="ha-real-img" src="${imgUrl}" alt="${escHtml(item.title)}" loading="eager" referrerpolicy="no-referrer" />` : ''}
+      <div class="ha-photo-wrap" id="ha-photo-wrap"${isLocalImg ? ' style="background:radial-gradient(circle at 50% 45%,#3c2f24 0%,#211a14 100%);padding:16px"' : ''}>
+        ${imgUrl ? `<img id="ha-real-img" src="${imgUrl}" alt="${escHtml(item.title)}" loading="eager" referrerpolicy="no-referrer"${isLocalImg ? ' style="background:transparent;max-height:230px"' : ''} />` : ''}
         <div class="ha-photo-credit" id="ha-photo-credit">${escHtml(item.imageCredit || 'Wikimedia Commons Archive')}</div>
       </div>
       <div class="ha-story">${escHtml(item.story)}</div>
@@ -1444,26 +1435,33 @@
     ctx.restore();
   }
 
-  function drawArchiveItemsOnCanvas(game) {
+  function isPickedUpAndGone(game, it) {
+    if (!it || !isFound(game, it.id)) return false;
+    // 보물찾기(treasure) · 숨은그림찾기(hidden) 물건은 주우면 바닥에서 깔끔하게 사라짐 (보물함에서 언제든 다시 열람 가능)
+    return it.mode === 'treasure' || it.mode === 'hidden';
+  }
+
+  // 바닥/탁자 유물 본체와 반짝임은 캐릭터보다 뒤 레이어에서 그려 세리·주인공을 가리지 않도록 분리
+  function drawArchivePropsBehindChars(game, worldCtx) {
     const sc = game.currentScene;
     if (!sc) return;
     const items = getSceneArchiveItems(sc);
-    const errandsHere = getDeliverableErrandsHere(game);
-    if (!items.length && !errandsHere.length) return;
+    if (!items.length) {
+      game._activeArchiveItem = null;
+      return;
+    }
 
-    const ctx = game.ctx;
+    const ctx = worldCtx || game.ctx;
     const now = performance.now() * 0.001;
     const isWide = sc.mode === 'wide-roam';
     const scale = isWide ? 1.15 : 0.92;
-
-    ctx.save();
-    ctx.scale(game.camera.zoom, game.camera.zoom);
-    ctx.translate(-game.camera.x, -game.camera.y);
 
     let nearest = null;
     let nearestDist = Infinity;
 
     for (const it of items) {
+      if (isPickedUpAndGone(game, it)) continue;
+
       const found = isFound(game, it.id);
       const dist = Math.hypot(it.x - game.player.x, it.y - game.player.y);
       const propSpec = STORY_PROP_SPRITES[it.id];
@@ -1479,7 +1477,7 @@
 
       const twinkle = 0.52 + 0.48 * Math.sin(now * 2.4 + it.x * 0.03);
 
-      // (1) 스토리 핵심 유물: 게임 화풍 수채화 투명 PNG를 바닥/탁자에 자연스럽게 밀착 배치 (둥둥 모션 없음!)
+      // (1) 스토리 핵심 유물: 투명 PNG를 바닥/탁자에 밀착 배치 (캐릭터 뒤 레이어)
       if (propSpec) {
         const img = getPropImage(propSpec.src);
         if (img) {
@@ -1488,21 +1486,18 @@
           const dw = img.naturalWidth * ratio;
           const dh = img.naturalHeight * ratio;
 
-          // 바닥에 자연스럽게 스며드는 따뜻한 접촉 그림자
           ctx.save();
           const sh = ctx.createRadialGradient(it.x, it.y + 4, 2, it.x, it.y + 4, dw * 0.48);
-          sh.addColorStop(0, 'rgba(34, 22, 12, 0.36)');
+          sh.addColorStop(0, 'rgba(34, 22, 12, 0.34)');
           sh.addColorStop(1, 'rgba(34, 22, 12, 0)');
           ctx.fillStyle = sh;
           ctx.beginPath();
           ctx.ellipse(it.x, it.y + 4, dw * 0.48, Math.max(8, dh * 0.16), 0, 0, Math.PI * 2);
           ctx.fill();
 
-          // 수채화 유물 본체 (고정 배치)
           ctx.drawImage(img, it.x - dw * 0.5, it.y - dh * 0.84, dw, dh);
           ctx.restore();
 
-          // 아직 발견 전일 때만 모서리에 아주 은은한 4각 별빛 한 점
           if (!found) {
             drawAnimeStarlight(ctx, it.x + dw * 0.28, it.y - dh * 0.66, 9 * scale, 0.85 * twinkle, '255, 232, 165');
           }
@@ -1515,7 +1510,7 @@
         const prox = dist < 230 ? 0.88 : 0.24;
         drawAnimeStarlight(ctx, it.x, it.y, 11 * scale, prox * twinkle, '210, 195, 255');
       } else if (it.mode === 'treasure') {
-        drawAnimeStarlight(ctx, it.x, it.y, (found ? 9 : 14) * scale, (found ? 0.42 : 0.92) * twinkle, found ? '170, 235, 195' : '255, 224, 145');
+        drawAnimeStarlight(ctx, it.x, it.y, 14 * scale, 0.92 * twinkle, '255, 224, 145');
       } else {
         ctx.save();
         ctx.strokeStyle = found ? 'rgba(150, 225, 180, 0.36)' : `rgba(255, 232, 175, ${0.42 * twinkle})`;
@@ -1528,7 +1523,29 @@
       }
     }
 
-    // (3) 진행 중인 [✨ 미니 전달 퀘스트] 대상 아티스트 옆 금빛 비콘
+    game._activeArchiveItem = nearest;
+  }
+
+  // [E] 안내 말풍선과 전달 퀘스트 비콘만 캐릭터 앞 레이어에서 표시
+  function drawArchiveOverlayOnTop(game) {
+    const sc = game.currentScene;
+    if (!sc) return;
+    const errandsHere = getDeliverableErrandsHere(game);
+    const nearest = game._activeArchiveItem;
+    if (!nearest && !errandsHere.length) {
+      game._activeSparkleErrand = null;
+      return;
+    }
+
+    const ctx = game.ctx;
+    const now = performance.now() * 0.001;
+    const isWide = sc.mode === 'wide-roam';
+    const scale = isWide ? 1.15 : 0.92;
+
+    ctx.save();
+    ctx.scale(game.camera.zoom, game.camera.zoom);
+    ctx.translate(-game.camera.x, -game.camera.y);
+
     let nearestErrand = null;
     let nearestErrDist = Infinity;
     for (const er of errandsHere) {
@@ -1544,7 +1561,6 @@
       }
     }
 
-    game._activeArchiveItem = nearest;
     game._activeSparkleErrand = nearestErrand;
 
     if (nearestErrand && !game.dialogueState && !game.synthOpen) {
@@ -1552,7 +1568,7 @@
       if (typeof game.drawSpeechPill === 'function') {
         game.drawSpeechPill(ctx, nearestErrand.targetX, nearestErrand.targetY - 95 * scale, label, 'rgba(62, 38, 102, 0.92)', '#ffeeb8');
       }
-    } else if (nearest && !game.dialogueState && !game.synthOpen && !game.activeClue) {
+    } else if (nearest && !isPickedUpAndGone(game, nearest) && !game.dialogueState && !game.synthOpen && !game.activeClue) {
       const sym = SYMBOL_META[nearest.visualType] || { icon: '🖼️' };
       const label = `[E] ${sym.icon} ${nearest.title}`;
       if (typeof game.drawSpeechPill === 'function') {
@@ -1598,10 +1614,11 @@
         }
       }
 
-      // 2순위: 유물 / 반짝임 탭
+      // 2순위: 유물 / 반짝임 탭 (이미 주운 보물/숨은 물건은 건너뜀)
       const items = getSceneArchiveItems(game.currentScene);
       const hitRadius = isWide ? 64 : 50;
       for (const it of items) {
+        if (isPickedUpAndGone(game, it)) continue;
         const hitY = STORY_PROP_SPRITES[it.id] ? it.y - 26 : it.y;
         if (Math.hypot(it.x - wx, hitY - wy) <= hitRadius) {
           e.stopPropagation();
@@ -1817,9 +1834,18 @@
 
     if (!proto.__haRenderWrapped) {
       proto.__haRenderWrapped = true;
+      const origDrawChar = proto.drawCharacterSprite;
+      proto.drawCharacterSprite = function (ctx) {
+        if (!this._haPropsDrawnThisFrame) {
+          this._haPropsDrawnThisFrame = true;
+          try { drawArchivePropsBehindChars(this, ctx); } catch (e) {}
+        }
+        return origDrawChar.apply(this, arguments);
+      };
       const origAtmo = proto.renderAtmosphericLighting;
       proto.renderAtmosphericLighting = function (ctx, sc) {
-        try { drawArchiveItemsOnCanvas(this); } catch (e) {}
+        this._haPropsDrawnThisFrame = false;
+        try { drawArchiveOverlayOnTop(this); } catch (e) {}
         return origAtmo.call(this, ctx, sc);
       };
     }
