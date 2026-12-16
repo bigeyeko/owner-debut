@@ -724,8 +724,10 @@
   }
 
   function updateTopBanner(game, justTriggered) {
+    // 맥락 없는 랜덤 현장 탐구·돌발 배너는 표시하지 않고, 스토리 대화 시점에만 사료 버튼으로 자연스럽게 연결
     const banner = document.getElementById('ha-surprise-banner');
-    if (!banner) return;
+    if (banner) banner.classList.remove('show');
+    return;
     if (!game || !game.currentScene || game.dialogueState || game.synthOpen) {
       banner.classList.remove('show');
       return;
@@ -1440,8 +1442,10 @@
     return it.mode === 'treasure' || it.mode === 'hidden';
   }
 
-  // 바닥/탁자 유물 본체와 반짝임은 캐릭터보다 뒤 레이어에서 그려 세리·주인공을 가리지 않도록 분리
+  // 맥락 없이 맵에 흩뿌려지는 랜덤 소품·반짝임은 렌더링하지 않음 (스토리 대화 중 키워드 연동 & 보물함으로만 제공)
   function drawArchivePropsBehindChars(game, worldCtx) {
+    if (game) game._activeArchiveItem = null;
+    return;
     const sc = game.currentScene;
     if (!sc) return;
     const items = getSceneArchiveItems(sc);
@@ -1525,8 +1529,10 @@
     game._activeArchiveItem = nearest;
   }
 
-  // [E] 안내 말풍선과 전달 퀘스트 비콘만 캐릭터 앞 레이어에서 표시
+  // 맥락 없는 맵 오버레이 비콘 비활성화
   function drawArchiveOverlayOnTop(game) {
+    if (game) game._activeSparkleErrand = null;
+    return;
     const sc = game.currentScene;
     if (!sc) return;
     const errandsHere = getDeliverableErrandsHere(game);
@@ -1579,6 +1585,8 @@
   }
 
   function bindCanvasTap(game) {
+    // 맥락 없는 맵 아카이브 탭 비활성화
+    return;
     const canvas = game.canvas;
     if (!canvas || canvas.__haTapBound) return;
     canvas.__haTapBound = true;
