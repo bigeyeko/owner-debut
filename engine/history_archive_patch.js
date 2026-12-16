@@ -62,7 +62,7 @@
 
   // =========================================================================
   // 2. 반짝이 줍기 → 아티스트에게 전달하는 [✨ 미니 전달 퀘스트] 12종
-  //    (각 아티스트의 실제 게임 내 존댓말 톤 & 해당 연대기 개연성에 100% 맞춤)
+  //    (전달 후 2가지 질문 선택지로 아티스트와 직접 티키타카 소통!)
   // =========================================================================
   const SPARKLE_ERRANDS = [
     {
@@ -74,12 +74,30 @@
       targetX: 2050, targetY: 1505,
       itemName: '새빌 로 골목 주소 메모',
       pickupHint: '레지널드 드와이트에게 새빌 로 골목 메모를 보여 줄까?',
-      rewardNote: '[✨ 전달 완료 · 1967 런던] 레지널드 드와이트에게 새빌 로 골목 메모를 전했다. 언젠가 자기 이름을 건 곡을 녹음하고 싶다는 다짐이 묻어났다.',
+      rewardNote: '[✨ 전달 완료 · 1967 런던] 레지널드 드와이트와 새빌 로 스튜디오 골목 이야기를 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', text: '(런던 거리에서 주운 새빌 로 골목 메모를 레지널드 씨에게 건넨다.)' },
-        { speaker: '레지널드 드와이트 ✎', portrait: 'npc', text: '어, 새빌 로 건물 주소가 적혀 있네요? 런던엔 음악 하는 사람들이 모이는 골목이 참 많아요. 저도 언젠가 저런 스튜디오에서 제 곡을 직접 녹음해 보고 싶어요.' },
-        { speaker: '세리', portrait: 'seri', text: '(레지널드의 구두 옆에서 꼬리를 살랑살랑 흔든다. ♪)' }
-      ]
+        {
+          speaker: '레지널드 드와이트 ✎', portrait: 'npc',
+          text: '어, 새빌 로 건물 주소가 적혀 있네요? 요즘 런던은 골목마다 녹음실이랑 출판사가 빼곡해요. 저도 매일 피아노 앞에서 데모 테이프를 만들고 있거든요.',
+          choices: [
+            { label: '“요즘 런던 스튜디오 분위기는 어때요?”', next: '__sparkle_errand_err_p_reggie_a' },
+            { label: '“레지널드 씨도 직접 곡을 쓰시나요?”', next: '__sparkle_errand_err_p_reggie_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '레지널드 드와이트 ✎', portrait: 'npc', text: '예전엔 악보대로 깔끔하게만 녹음했는데, 요즘은 테이프를 거꾸로 돌리거나 방 울림까지 그대로 담아 버려요. 녹음실 자체가 거대한 악기가 된 느낌이랄까요.' },
+          { speaker: '세리', portrait: 'seri', text: '(레지널드의 구두 옆에서 꼬리를 살랑살랑 흔든다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(1967년 런던의 공기가 바로 이런 거구나… 수첩에 잘 적어 둬야지.)' }
+        ],
+        b: [
+          { speaker: '레지널드 드와이트 ✎', portrait: 'npc', text: '네, 사실 남의 곡 반주만 하다가 이제 막 제 멜로디를 쓰기 시작했어요. 좋은 작사가 친구만 만나면 언젠가 제 이름을 걸고 무대에 서고 싶어요.' },
+          { speaker: '세리', portrait: 'seri', text: '(응원하듯 앞발을 가볍게 톡 들어 올린다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(아직 무명인 젊은 피아니스트의 눈빛이 반짝인다. 꼭 멋진 무대에 서실 거예요!)' }
+        ]
+      }
     },
     {
       id: 'err_c1_guitarist',
@@ -90,12 +108,30 @@
       targetX: 2050, targetY: 1180,
       itemName: '로제타 사프의 기타 사진',
       pickupHint: '교차로 기타리스트에게 로제타 사프의 기타 사진을 보여 주자!',
-      rewardNote: '[✨ 전달 완료 · C1] 교차로 기타리스트에게 시스터 로제타 사프의 일렉트릭 기타 사진을 보여 주었다.',
+      rewardNote: '[✨ 전달 완료 · C1] 교차로 기타리스트와 시스터 로제타 사프의 일렉트릭 가스펠 기타 이야기를 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', text: '(길목에서 찾은 시스터 로제타 사프의 기타 사진을 보여 드린다.)' },
-        { speaker: '교차로 기타리스트 ✎', portrait: 'npc', text: '세상에, 교회 가스펠에 저렇게 거친 전기 기타 소리를 얹다니… 처음 들어 보는 결이네요. 오늘 밤 제 기타로도 한 번 흉내 내 봐야겠어요. 보여 줘서 고마워요!' },
-        { speaker: '세리', portrait: 'seri', text: '(기타 케이스에 코를 톡 대며 기뻐한다. 🐾)' }
-      ]
+        {
+          speaker: '교차로 기타리스트 ✎', portrait: 'npc',
+          text: '세상에, 교회 가스펠에 저렇게 거친 전기 기타 소리를 얹다니… 처음 들어 보는 결이네요. 보여 줘서 고마워요!',
+          choices: [
+            { label: '“통기타랑 전기 기타 소리가 그렇게 다른가요?”', next: '__sparkle_errand_err_c1_guitarist_a' },
+            { label: '“가스펠이랑 블루스는 원래 따로 놀았나요?”', next: '__sparkle_errand_err_c1_guitarist_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '교차로 기타리스트 ✎', portrait: 'npc', text: '시끄러운 술집이나 큰 예배당에선 통기타 소리가 금방 묻히거든요. 그런데 앰프에 꽂아 볼륨을 확 키우면, 줄이 살짝 찢어지면서 오히려 심장을 때리는 힘이 생겨요.' },
+          { speaker: '세리', portrait: 'seri', text: '(기타 케이스에 코를 톡 대며 고개를 끄덕인다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(현장의 필요에서 태어난 찌그러진 소리가 새 음악을 열었구나!)' }
+        ],
+        b: [
+          { speaker: '교차로 기타리스트 ✎', portrait: 'npc', text: '토요일 밤엔 술집에서 블루스를 부르고, 일요일 아침엔 교회에서 가스펠을 불렀죠. 로제타 사프처럼 그 경계를 허물어 버리니까 리듬이 훨씬 뜨거워지네요!' },
+          { speaker: '세리', portrait: 'seri', text: '(신난 듯 꼬리를 두 번 탁탁 친다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(경계를 넘나드는 용기에서 늘 새로운 장르가 시작되는구나.)' }
+        ]
+      }
     },
     {
       id: 'err_c2_lil',
@@ -106,12 +142,30 @@
       targetX: 420, targetY: 600,
       itemName: '1928 오케이 레코드 광고 전단',
       pickupHint: '부두 클럽 피아노 앞의 릴 하딘에게 오케이 레코드 광고 전단을 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C2] 부두 클럽의 릴 하딘에게 1928년 오케이 레코드 〈Hotter Than That〉 지면 광고를 전했다.',
+      rewardNote: '[✨ 전달 완료 · C2] 부두 클럽의 릴 하딘과 1928년 핫 파이브 세션과 솔로 재즈의 탄생을 이야기했다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', text: '(항구 게시판 앞에서 찾은 1928년 오케이 레코드 광고 전단을 피아노 위에 올려 둔다.)' },
-        { speaker: '릴 하딘 ✎', portrait: 'npc', text: '어머, 오케이 레코드 지면 광고가 벌써 나왔네요! 루이가 트럼펫으로 쭉 치고 나갈 때, 뒤에서 제가 피아노로 얼마나 꽉 받쳐 줬는데요. 잘 주워 오셨어요!' },
-        { speaker: '세리', portrait: 'seri', text: '(피아노 페달 옆에서 조용히 꼬리를 흔든다. ♪)' }
-      ]
+        {
+          speaker: '릴 하딘 ✎', portrait: 'npc',
+          text: '어머, 오케이 레코드 지면 광고가 벌써 나왔네요! 루이가 트럼펫으로 쭉 치고 나갈 때, 뒤에서 제가 피아노로 얼마나 꽉 받쳐 줬는데요.',
+          choices: [
+            { label: '“예전 뉴올리언스 재즈랑 뭐가 달라진 거예요?”', next: '__sparkle_errand_err_c2_lil_a' },
+            { label: '“녹음실에선 악보 없이 다 즉흥으로 치셨나요?”', next: '__sparkle_errand_err_c2_lil_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '릴 하딘 ✎', portrait: 'npc', text: '예전엔 관악기들이 다 같이 얽혀서 합주하는 게 전부였어요. 그런데 핫 파이브부턴 한 사람이 앞으로 쭉 나와서 자기 이야기를 솔로로 들려주기 시작했죠!' },
+          { speaker: '세리', portrait: 'seri', text: '(피아노 페달 옆에서 조용히 꼬리를 흔든다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(집단 합주에서 개인 솔로이스트의 시대로 넘어가는 딱 그 순간이구나.)' }
+        ],
+        b: [
+          { speaker: '릴 하딘 ✎', portrait: 'npc', text: '뼈대랑 편곡은 제가 밤새 악보로 잡아 뒀어요! 탄탄한 바탕이 있어야 루이도 마음 놓고 트럼펫을 하늘 끝까지 날려 보낼 수 있거든요.' },
+          { speaker: '세리', portrait: 'seri', text: '(릴 하딘의 악보 끝을 바라보며 반짝반짝 눈을 빛낸다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(자유로운 즉흥 뒤에도 늘 보이지 않는 단단한 편곡이 숨어 있구나.)' }
+        ]
+      }
     },
     {
       id: 'err_c3_sonny',
@@ -122,12 +176,30 @@
       targetX: 3250, targetY: 1180,
       itemName: '엘라 피츠제럴드 스캣 악보',
       pickupHint: '철제 다리 위의 소니 롤린스에게 엘라의 스캣 악보를 전해 주자!',
-      rewardNote: '[✨ 전달 완료 · C3] 윌리엄스버그 다리의 소니 롤린스에게 엘라 피츠제럴드의 스캣 악보를 전했다.',
+      rewardNote: '[✨ 전달 완료 · C3] 윌리엄스버그 다리의 소니 롤린스와 엘라의 스캣·호흡 프레이징에 대해 대화를 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'without_a_song', text: '(골목에서 주운 엘라 피츠제럴드의 스캣 악보를 소니 롤린스 씨에게 건넨다.)' },
-        { speaker: '소니 롤린스 ✎', portrait: 'npc', text: '엘라 씨 목소리는 제 색소폰보다도 더 악기 같아요. 가사 없이 저렇게 호흡만으로 날아다니는 프레이징, 다리 위에서 혼자 불 때마다 늘 떠올려요. 고마워요.' },
-        { speaker: '세리', portrait: 'seri', text: '(강바람에 귀를 펄럭이며 꼬리를 흔든다. 🐾)' }
-      ]
+        {
+          speaker: '소니 롤린스 ✎', portrait: 'npc',
+          text: '엘라 씨 목소리는 제 색소폰보다도 더 악기 같아요. 가사 없이 저렇게 호흡만으로 날아다니는 프레이징, 다리 위에서 혼자 불 때마다 늘 떠올려요.',
+          choices: [
+            { label: '“목소리로 악기처럼 부른다는 게 어떤 느낌이에요?”', next: '__sparkle_errand_err_c3_sonny_a' },
+            { label: '“다리 위에서 혼자 연습하면 뭐가 제일 좋아요?”', next: '__sparkle_errand_err_c3_sonny_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '소니 롤린스 ✎', portrait: 'npc', text: '가사 뜻에 묶이지 않고 음색이랑 리듬에만 집중하는 거예요. “두바-다바” 같은 짧은 음절 하나로도 관악기 못지않은 스윙을 만들 수 있거든요.' },
+          { speaker: '세리', portrait: 'seri', text: '(강바람에 귀를 펄럭이며 꼬리를 흔든다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(목소리도 결국 가장 자유로운 악기 중 하나구나.)' }
+        ],
+        b: [
+          { speaker: '소니 롤린스 ✎', portrait: 'npc', text: '지하철이 지나가는 굉음 속에선 기교가 소용없어요. 딱 필요한 음 하나를 얼마나 깊이, 진심으로 부느냐만 남거든요. 비워야 진짜 소리가 들리더라고요.' },
+          { speaker: '세리', portrait: 'seri', text: '(강물 너머를 바라보며 조용히 앉는다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(나도 내 곡에서 덜어낼 음을 먼저 찾아봐야겠다.)' }
+        ]
+      }
     },
     {
       id: 'err_c4_stevie',
@@ -138,12 +210,30 @@
       targetX: 2320, targetY: 680,
       itemName: '클라비넷 D6 조율 메모',
       pickupHint: '녹음실 앞 스티비 원더에게 클라비넷 D6 조율 메모를 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C4] 스티비 원더에게 호너 클라비넷 D6 조율 메모를 전했다. 16비트 펑크 리프의 비밀이 수첩에 새겨졌다.',
+      rewardNote: '[✨ 전달 완료 · C4] 스티비 원더와 호너 클라비넷 D6의 타악기적 그루브와 멀티트랙 쌓기 비법을 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', text: '(시장 동쪽에서 찾은 호너 클라비넷 D6 조율 메모를 스티비 원더 씨에게 건넨다.)' },
-        { speaker: '스티비 원더 ✎', portrait: 'npc', text: '아, 호너 클라비넷 조율 메모네요! 건반을 누를 때 안쪽 금속 현을 톡 때리는 그 타격감이 끝내주거든요. 이걸 몇 트랙 겹쳐 쌓으면 리듬 자체가 저절로 춤을 추기 시작해요!' },
-        { speaker: '세리', portrait: 'seri', text: '(16비트 리듬에 맞춰 앞발을 톡톡 구른다. ♪)' }
-      ]
+        {
+          speaker: '스티비 원더 ✎', portrait: 'npc',
+          text: '아, 호너 클라비넷 조율 메모네요! 건반을 누를 때 안쪽 금속 현을 톡 때리는 그 타격감이 끝내주거든요.',
+          choices: [
+            { label: '“피아노가 아니라 기타처럼 쫀득한 이유가 그거였군요?”', next: '__sparkle_errand_err_c4_stevie_a' },
+            { label: '“녹음할 때 클라비넷을 한 번만 치시는 게 아니에요?”', next: '__sparkle_errand_err_c4_stevie_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '스티비 원더 ✎', portrait: 'npc', text: '맞아요! 원래 옛날 클래식 악기 구조를 전기로 바꾼 건데, 리듬에 맞춰 스타카토로 툭툭 끊어 치면 어떤 기타보다도 펑키한 그루브가 터져 나와요!' },
+          { speaker: '세리', portrait: 'seri', text: '(16비트 리듬에 맞춰 앞발을 톡톡 구른다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(건반이 멜로디뿐 아니라 타악기처럼 리듬을 쪼갤 수도 있구나!)' }
+        ],
+        b: [
+          { speaker: '스티비 원더 ✎', portrait: 'npc', text: '한 트랙만 깔아도 좋지만, 조금씩 다른 리듬으로 여섯, 일곱 겹을 겹쳐 쌓으면 건반 하나로도 거대한 펑크 밴드가 춤추는 소리가 나거든요.' },
+          { speaker: '세리', portrait: 'seri', text: '(신나서 꼬리를 빙글빙글 돌린다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(같은 악기라도 겹치는 리듬에 따라 완전히 다른 입체감이 생기는구나!)' }
+        ]
+      }
     },
     {
       id: 'err_c5_carole',
@@ -154,12 +244,30 @@
       targetX: 960, targetY: 1380,
       itemName: '커피하우스 라이브 사진',
       pickupHint: '작은 공연장의 캐럴 킹에게 커피하우스 라이브 사진을 전해 주자!',
-      rewardNote: '[✨ 전달 완료 · C5] 캐럴 킹에게 소극장 커피하우스 라이브 사진을 전했다.',
+      rewardNote: '[✨ 전달 완료 · C5] 캐럴 킹과 브릴 빌딩 분업 작곡에서 1인칭 싱어송라이터로 나아간 이야기를 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'its_too_late', text: '(언덕길에서 찾은 작은 커피하우스 무대 사진을 캐럴 킹 씨에게 전한다.)' },
-        { speaker: '캐럴 킹 ✎', portrait: 'npc', text: '작은 커피하우스 무대 사진이네요… 브릴 빌딩 방에서 남을 위해 곡을 쓸 때도 좋았지만, 이렇게 관객 바로 앞에서 제 목소리로 부를 때 비로소 노래가 제 것이 되는 기분이에요.' },
-        { speaker: '세리', portrait: 'seri', text: '(따뜻한 미소에 꼬리를 살랑인다. 🐾)' }
-      ]
+        {
+          speaker: '캐럴 킹 ✎', portrait: 'npc',
+          text: '작은 커피하우스 무대 사진이네요… 브릴 빌딩 방에서 남을 위해 곡을 쓸 때도 좋았지만, 관객 바로 앞에서 제 목소리로 부를 때 비로소 노래가 제 것이 되는 기분이에요.',
+          choices: [
+            { label: '“브릴 빌딩 시절엔 하루에 어떻게 곡을 쓰셨어요?”', next: '__sparkle_errand_err_c5_carole_a' },
+            { label: '“직접 부르기로 결심했을 때 안 떨리셨나요?”', next: '__sparkle_errand_err_c5_carole_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '캐럴 킹 ✎', portrait: 'npc', text: '아침마다 작은 방 업라이트 피아노 앞에 출근해서, 옆방 작곡가들 피아노 소리를 들으며 멜로디를 짜냈어요. 그 치열한 훈련 덕분에 지금도 곡 구조가 몸에 배어 있죠.' },
+          { speaker: '세리', portrait: 'seri', text: '(따뜻한 미소에 꼬리를 살랑인다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(매일 피아노 앞에 앉아 써 내려간 시간들이 결국 자기만의 목소리가 되는구나.)' }
+        ],
+        b: [
+          { speaker: '캐럴 킹 ✎', portrait: 'npc', text: '엄청 떨렸죠! 하지만 화려한 기교보다 내가 겪은 하루를 솔직하게 들려주니까, 오히려 관객들이 자기 이야기처럼 고개를 끄덕여 주더라고요.' },
+          { speaker: '세리', portrait: 'seri', text: '(다현의 손등에 코를 살며시 댄다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(나도 완벽하게 부르려 애쓰기보다 내 진심부터 담아 봐야지.)' }
+        ]
+      }
     },
     {
       id: 'err_c6_beatles',
@@ -170,12 +278,30 @@
       targetX: 1620, targetY: 840,
       itemName: '무그 신스 패치 표',
       pickupHint: '골목 녹음실의 빌리 프레스턴에게 무그 신스 패치 표를 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C6] 골목 녹음실의 빌리 프레스턴에게 무그 신시사이저 패치 표를 전했다.',
+      rewardNote: '[✨ 전달 완료 · C6] 골목 녹음실의 빌리 프레스턴과 무그 모듈러 신시사이저의 케이블 패치 원리를 이야기했다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', text: '(전자 공방 근처에서 찾은 무그 신시사이저 패치 표를 녹음실 문 앞에 건넨다.)' },
-        { speaker: '빌리 프레스턴 ✎', portrait: 'npc', text: '오, 무그 패치 표를 주워 오셨네요? 선을 어디에 꽂느냐에 따라 소리가 확확 달라져서 방금까지 머리 싸매고 있었거든요. 이 세팅이면 새 녹음에 딱이겠어요!' },
-        { speaker: '세리', portrait: 'seri', text: '(녹음실 문 앞에서 신나게 한 바퀴 돈다. ♪)' }
-      ]
+        {
+          speaker: '빌리 프레스턴 ✎', portrait: 'npc',
+          text: '오, 무그 패치 표를 주워 오셨네요? 선을 어디에 꽂느냐에 따라 소리가 확확 달라져서 방금까지 머리 싸매고 있었거든요!',
+          choices: [
+            { label: '“저 많은 케이블을 다 직접 꽂아야 소리가 나나요?”', next: '__sparkle_errand_err_c6_beatles_a' },
+            { label: '“록 밴드 사운드에 전자음이 잘 어울릴까요?”', next: '__sparkle_errand_err_c6_beatles_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '빌리 프레스턴 ✎', portrait: 'npc', text: '그럼요! 저장 버튼 같은 게 없어서, 마음에 드는 음색이 나오면 이렇게 종이에 선 위치를 일일이 그려 둬야 해요. 한 번 뽑으면 똑같은 소리를 다시 못 찾거든요.' },
+          { speaker: '세리', portrait: 'seri', text: '(복잡한 선 그림을 보고 고개를 갸웃한다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(지금은 클릭 한 번이면 부르는 프리셋을 예전엔 종이에 그려 가며 찾았구나!)' }
+        ],
+        b: [
+          { speaker: '빌리 프레스턴 ✎', portrait: 'npc', text: '거친 기타랑 드럼 위로 따뜻한 아날로그 신스 선율이 딱 얹히면, 듣는 사람 귀에 완전히 새로운 공간이 열려요. 음악엔 정해진 악기 제한 같은 건 없으니까요!' },
+          { speaker: '세리', portrait: 'seri', text: '(녹음실 문 앞에서 신나게 한 바퀴 돈다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(록과 전자악기가 처음 손을 맞잡는 순간을 눈앞에서 본 기분이야.)' }
+        ]
+      }
     },
     {
       id: 'err_c7_tubby',
@@ -186,12 +312,30 @@
       targetX: 3120, targetY: 1480,
       itemName: '콩고 룸바 78 RPM 셸락 판',
       pickupHint: '카리브 믹싱 데크의 킹 터비에게 콩고 룸바 78 RPM 판을 들려주자!',
-      rewardNote: '[✨ 전달 완료 · C7] 킹 터비에게 콩고 룸바 78 RPM 음반을 전했다. 대서양을 순환하는 리듬의 연결고리를 확인했다.',
+      rewardNote: '[✨ 전달 완료 · C7] 킹 터비와 대서양을 건너 순환한 리듬, 그리고 덥(Dub) 리믹스 철학을 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(항구 노점에서 찾은 콩고 룸바 78 RPM 판을 믹싱 데크 옆에 올려 둔다.)' },
-        { speaker: '킹 터비 ✎', portrait: 'npc', text: '오, 콩고 룸바 78회전 판이네요! 쿠바 리듬이 바다를 건너 아프리카에서 다시 피어난 소리예요. 리듬엔 국경이 없죠. 이 드럼 줄기만 남기고 스프링 리버브를 살짝 걸어 볼까요?' },
-        { speaker: '세리', portrait: 'seri', text: '(메아리 소리에 귀를 쫑긋 세운다. 🐾)' }
-      ]
+        {
+          speaker: '킹 터비 ✎', portrait: 'npc',
+          text: '오, 콩고 룸바 78회전 판이네요! 쿠바 리듬이 바다를 건너 아프리카에서 다시 피어난 소리예요. 리듬엔 국경이 없죠.',
+          choices: [
+            { label: '“쿠바 음악이 아프리카로 다시 건너갔다고요?”', next: '__sparkle_errand_err_c7_tubby_a' },
+            { label: '“이 판으로 덥(Dub) 믹싱을 하면 어떻게 변해요?”', next: '__sparkle_errand_err_c7_tubby_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '킹 터비 ✎', portrait: 'npc', text: '맞아요! 원래 아프리카에서 건너간 리듬이 쿠바에서 음반이 됐고, 그 78회전 판이 배를 타고 콩고 항구로 돌아가 새 기타 연주를 낳았죠. 음악은 늘 돌고 돌아 더 풍성해져요.' },
+          { speaker: '세리', portrait: 'seri', text: '(바닷바람을 맡으며 꼬리를 흔든다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(대중음악이 한 나라 안에서만 자란 게 아니라 바다를 건너며 섞였구나!)' }
+        ],
+        b: [
+          { speaker: '킹 터비 ✎', portrait: 'npc', text: '믹싱 콘솔에서 보컬을 싹 빼고 드럼이랑 베이스만 남긴 뒤, 빈 자리에 스프링 리버브 메아리를 훅 던져 넣는 거예요. 엔지니어가 콘솔로 직접 연주하는 셈이죠!' },
+          { speaker: '세리', portrait: 'seri', text: '(메아리 소리에 귀를 쫑긋 세운다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(덜어내고 메아리를 채우는 이 감각이 오늘날 리믹스 문화의 시작이구나!)' }
+        ]
+      }
     },
     {
       id: 'err_c8_donna',
@@ -202,12 +346,30 @@
       targetX: 2940, targetY: 1240,
       itemName: '디지털 FM 건반 음색 카드',
       pickupHint: '야간 데크의 도나 서머에게 반짝이는 건반 음색 카드를 보여 줄까?',
-      rewardNote: '[✨ 전달 완료 · C8] 도나 서머에게 맑은 디지털 FM 건반 음색 카드를 전했다.',
+      rewardNote: '[✨ 전달 완료 · C8] 도나 서머와 아날로그 신스 비트에서 맑은 디지털 건반 음색으로 확장되는 전자 댄스 사운드를 이야기했다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'i_feel_love', text: '(네온 아케이드에서 찾은 건반 음색 카드를 도나 서머 씨에게 보여 드린다.)' },
-        { speaker: '도나 서머 ✎', portrait: 'npc', text: '어머, 유리알처럼 맑은 건반 음색이네요? 우리가 쓰는 아날로그 신스랑은 완전히 다른 결이에요. 밤새 춤추는 플로어에 이런 반짝임 하나 얹으면 분위기가 확 살겠는데요?' },
-        { speaker: '세리', portrait: 'seri', text: '(네온 불빛 아래에서 꼬리를 흔든다. ♪)' }
-      ]
+        {
+          speaker: '도나 서머 ✎', portrait: 'npc',
+          text: '어머, 유리알처럼 맑은 건반 음색이네요? 우리가 쓰는 아날로그 신스랑은 완전히 다른 결이에요.',
+          choices: [
+            { label: '“기계 비트 위에서 노래하면 차갑지 않나요?”', next: '__sparkle_errand_err_c8_donna_a' },
+            { label: '“이런 맑은 전자음은 어떤 곡에 잘 어울릴까요?”', next: '__sparkle_errand_err_c8_donna_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '도나 서머 ✎', portrait: 'npc', text: '오히려 반대예요! 기계가 한 치의 흔들림 없이 심장 박동처럼 비트를 밀어 주면, 그 위에서 제 목소리가 훨씬 더 뜨겁고 자유롭게 날아오를 수 있거든요.' },
+          { speaker: '세리', portrait: 'seri', text: '(네온 불빛 아래에서 리듬에 맞춰 꼬리를 흔든다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(차가운 기계 리듬과 따뜻한 사람 목소리의 대비가 전자 팝의 매력이구나!)' }
+        ],
+        b: [
+          { speaker: '도나 서머 ✎', portrait: 'npc', text: '밤거리를 달리는 신스 팝이나 감성적인 발라드에 얹으면, 네온 불빛이 반짝이는 것처럼 곡 전체가 단번에 환해질 거예요!' },
+          { speaker: '세리', portrait: 'seri', text: '(반짝이는 네온을 올려다보며 눈을 깜빡인다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(아날로그의 두툼함과 디지털의 맑음이 나란히 공존하는 시대구나.)' }
+        ]
+      }
     },
     {
       id: 'err_c9_herc',
@@ -218,12 +380,30 @@
       targetX: 1120, targetY: 580,
       itemName: '테크닉스 SL-1200 전단',
       pickupHint: '두 턴테이블 데크의 DJ 쿨 허크에게 SL-1200 전단을 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C9] DJ 쿨 허크에게 테크닉스 SL-1200 다이렉트 드라이브 턴테이블 전단을 전했다.',
+      rewardNote: '[✨ 전달 완료 · C9] DJ 쿨 허크와 두 턴테이블로 드럼 브레이크를 연장하는 힙합 탄생의 비밀을 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(블록 파티 부스 근처에서 찾은 테크닉스 SL-1200 전단을 쿨 허크 씨에게 건넨다.)' },
-        { speaker: 'DJ 쿨 허크 ✎', portrait: 'npc', text: '오, 다이렉트 드라이브 턴테이블 전단이네요? 손으로 판을 잡았다 놔도 힘있게 바로 돌아간다면서요. 이거 두 대만 있으면 드럼 구간을 밤새도록 이어 붙일 수 있겠는데요!' },
-        { speaker: '세리', portrait: 'seri', text: '(비트에 맞춰 고개를 까딱까딱 흔든다. 🐾)' }
-      ]
+        {
+          speaker: 'DJ 쿨 허크 ✎', portrait: 'npc',
+          text: '오, 다이렉트 드라이브 턴테이블 전단이네요? 손으로 판을 잡았다 놔도 힘있게 바로 돌아간다면서요!',
+          choices: [
+            { label: '“왜 똑같은 레코드판 두 장을 번갈아 트는 거예요?”', next: '__sparkle_errand_err_c9_herc_a' },
+            { label: '“턴테이블이 단순한 재생기가 아니라 악기가 됐네요!”', next: '__sparkle_errand_err_c9_herc_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: 'DJ 쿨 허크 ✎', portrait: 'npc', text: '파티에서 춤추는 친구들이 제일 열광하는 건 노래 중간에 드럼만 10초쯤 나오는 ‘브레이크’ 구간이거든요. 판 두 장을 번갈아 돌리면 그 신나는 10초를 10분으로 늘릴 수 있어요!' },
+          { speaker: '세리', portrait: 'seri', text: '(비트에 맞춰 고개를 까딱까딱 흔든다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(춤추는 사람들을 위한 작은 아이디어 하나가 힙합 전체를 열었구나!)' }
+        ],
+        b: [
+          { speaker: 'DJ 쿨 허크 ✎', portrait: 'npc', text: '맞아요! 악기 살 돈이 없어도, 이미 있는 레코드 두 장이랑 손끝 감각만 있으면 얼마든지 새 리듬을 연주할 수 있다는 걸 브롱크스가 증명한 셈이죠.' },
+          { speaker: '세리', portrait: 'seri', text: '(앞발로 바닥을 톡톡 두드리며 호응한다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(가진 게 적어도 상상력으로 새 악기를 만들어 낸 거구나.)' }
+        ]
+      }
     },
     {
       id: 'err_c10_mj',
@@ -234,12 +414,30 @@
       targetX: 3120, targetY: 1380,
       itemName: '1982 신형 콤팩트 디스크(CD)',
       pickupHint: '야외 무대의 마이클 잭슨에게 올해 새로 나온 콤팩트 디스크를 보여 줄까?',
-      rewardNote: '[✨ 전달 완료 · C10] 마이클 잭슨 & 퀸시 존스에게 1982년 신형 콤팩트 디스크(CD)를 보여 주었다.',
+      rewardNote: '[✨ 전달 완료 · C10] 마이클 잭슨과 1982년 콤팩트 디스크(CD)의 등장과 완벽한 스튜디오 사운드 철학을 나누었다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'billie_jean', text: '(레코드 타워 앞에서 찾은 은빛 콤팩트 디스크를 마이클 잭슨 씨에게 보여 드린다.)' },
-        { speaker: '마이클 잭슨 ✎', portrait: 'npc', text: '이게 올해 새로 나온 그 은빛 디스크예요? 바늘 잡음 없이 우리가 스튜디오에서 공들여 쌓은 소리가 그대로 담긴다면서요. 퀸시, 이 판으로 들으면 드럼 소리가 훨씬 또렷하겠어요!' },
-        { speaker: '세리', portrait: 'seri', text: '(무대 불빛 아래서 당당하게 앞발을 든다. ✨)' }
-      ]
+        {
+          speaker: '마이클 잭슨 ✎', portrait: 'npc',
+          text: '이게 올해 새로 나온 그 은빛 디스크예요? 바늘 잡음 없이 우리가 스튜디오에서 공들여 쌓은 소리가 그대로 담긴다면서요.',
+          choices: [
+            { label: '“LP보다 잡음이 없으면 사운드 작업 방식도 달라질까요?”', next: '__sparkle_errand_err_c10_mj_a' },
+            { label: '“스튜디오에서 소리를 고를 때 제일 중요하게 보는 건 뭐예요?”', next: '__sparkle_errand_err_c10_mj_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '마이클 잭슨 ✎', portrait: 'npc', text: '그럼요! 작은 숨소리나 손가락 튕기는 소리까지 또렷하게 들리니까, 드럼 킥 하나, 코러스 한 겹까지 훨씬 더 정교하게 다듬어야 해요. 퀸시랑 밤새 믹스를 다시 듣게 생겼네요!' },
+          { speaker: '세리', portrait: 'seri', text: '(무대 불빛 아래서 당당하게 앞발을 든다. ✨)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(매체가 바뀔 때마다 음악을 만드는 디테일도 함께 진화하는구나.)' }
+        ],
+        b: [
+          { speaker: '마이클 잭슨 ✎', portrait: 'npc', text: '전주 2초만 들어도 몸이 저절로 움직이게 만드는 리듬이요! 아무리 첨단 장비가 좋아져도, 결국 듣는 사람의 심장을 뛰게 만드는 건 진심과 그루브예요.' },
+          { speaker: '세리', portrait: 'seri', text: '(신난 듯 꼬리를 빠르게 흔든다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(전주 2초에 모든 진심을 담는 것… 데뷔곡 작업할 때 꼭 기억해야지!)' }
+        ]
+      }
     },
     {
       id: 'err_x2_ymo',
@@ -250,12 +448,30 @@
       targetX: 3080, targetY: 520,
       itemName: '서울 밤거리의 자작곡 악보',
       pickupHint: '도쿄 스튜디오의 사카모토 류이치 & YMO에게 서울 자작곡 악보를 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · X2] 사카모토 류이치 & YMO에게 서울 밤거리 자작곡 악보를 전했다.',
+      rewardNote: '[✨ 전달 완료 · X2] 사카모토 류이치 & YMO와 동아시아 고유의 선율 감각과 전자음악의 만남을 이야기했다.',
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'behind_the_mask', text: '(LP 바 골목에서 찾은 자작곡 악보를 사카모토 류이치 씨에게 건넨다.)' },
-        { speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc', text: '어, 서울 밤거리에서 쓴 자작곡 악보네요? 선율이 담백하면서도 묘하게 여운이 남아요. 자기 언어의 호흡으로 풀어낸 노래는 결국 바다를 건너 누구에게나 닿게 돼 있어요.' },
-        { speaker: '세리', portrait: 'seri', text: '(따뜻한 여운에 꼬리를 천천히 흔든다. ♪)' }
-      ]
+        {
+          speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc',
+          text: '어, 서울 밤거리에서 쓴 자작곡 악보네요? 선율이 담백하면서도 묘하게 여운이 남아요.',
+          choices: [
+            { label: '“서양 장르 안에서 우리만의 색깔을 어떻게 찾을 수 있을까요?”', next: '__sparkle_errand_err_x2_ymo_a' },
+            { label: '“전자음악에도 동아시아 특유의 정서가 담길 수 있나요?”', next: '__sparkle_errand_err_x2_ymo_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc', text: '서양 팝을 그대로 복제하려 하면 늘 2등이 돼요. 대신 우리가 어릴 때부터 듣고 자란 말의 억양과 호흡을 리듬 위에 얹으면, 세상에 하나뿐인 새 팝이 태어나죠.' },
+          { speaker: '세리', portrait: 'seri', text: '(따뜻한 여운에 꼬리를 천천히 흔든다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(내 언어와 내 호흡으로 쓰는 노래… 그게 진짜 내 색깔이 되는구나.)' }
+        ],
+        b: [
+          { speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc', text: '그럼요. 신시사이저와 드럼 머신은 그냥 붓일 뿐이에요. 그 붓으로 동아시아 밤거리의 여백과 선율을 그리니까 오히려 서구 뮤지션들이 먼저 열광하더라고요.' },
+          { speaker: '세리', portrait: 'seri', text: '(다현의 발밑에 기분 좋게 기대어 앉는다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(어느 시대의 장비든 결국 그 안에 무엇을 그리느냐가 가장 중요하구나.)' }
+        ]
+      }
     }
   ];
 
@@ -488,11 +704,16 @@
     if (typeof game.addNote === 'function') game.addNote(er.rewardNote);
     if (typeof game.setSeriBubble === 'function') game.setSeriBubble('🐾 전달 완료! ✨', 3.0);
 
-    // 실제 게임 대화창으로 아티스트 반응 재생!
+    // 실제 게임 대화창으로 아티스트 반응 + 2가지 질문 분기 대화 재생!
     if (typeof game.startDialogue === 'function' && Array.isArray(er.dialogue)) {
       const dlgId = '__sparkle_errand_' + er.id;
       if (!window.GAME_DIALOGUES) window.GAME_DIALOGUES = {};
       window.GAME_DIALOGUES[dlgId] = er.dialogue;
+      if (er.branches && typeof er.branches === 'object') {
+        Object.entries(er.branches).forEach(([k, lines]) => {
+          if (Array.isArray(lines)) window.GAME_DIALOGUES[dlgId + '_' + k] = lines;
+        });
+      }
       game.startDialogue(dlgId);
     } else if (typeof game.showToast === 'function') {
       game.showToast(`✨ ${er.targetName}에게 "${er.itemName}" 전달 완료!`);
