@@ -176,12 +176,14 @@
   });
 
   // C10 → 현실로 돌아가는 문 (메인 스토리 끝에서 flags.epilogueUnlocked)
-  if (S.pop_c10 && !S.pop_c10.interactables.some((it) => it.targetScene === 'epilogue_d13_venue')) {
+  if (S.pop_c10 && !S.pop_c10.interactables.some((it) => it.id === 'c10_to_epilogue')) {
     S.pop_c10.interactables.push({
       id: 'c10_to_epilogue', type: 'door', x: 1860, y: 2200, radius: 130,
-      prompt: '→ [E] 현실로 돌아가는 문 (D13 에필로그)',
-      action: 'transition', targetScene: 'epilogue_d13_venue', targetSpawn: { x: ROOM.spawn.x, y: ROOM.spawn.y },
-      requiresFlag: 'epilogueUnlocked', lockedDialogueId: 'd13_epilogue_locked', highlightColor: '#fff3b0'
+      transitKind: 'portal', unlockFlag: 'epilogueUnlocked',
+      lockedPrompt: '🔒 [E] 굳게 닫힌 빛의 문',
+      openPrompt: '🌀 [E] 해방된 현실 귀환의 문 (D13 · 첫 무대)',
+      prompt: '🔒 [E] 굳게 닫힌 빛의 문',
+      action: 'dialogue', dialogueId: 'c10_epilogue_gate', highlightColor: '#fff3b0'
     });
   }
 })();
