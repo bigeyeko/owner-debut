@@ -249,7 +249,9 @@
     // 선택지 버튼은 타이핑 중엔 숨겨져 있어서 눌리지 않음(visibility:hidden)
 
     // ── ② 말 걸 때 카메라 · 대화창 튀어오름 · 화자별 동적 포커싱 ────
-    const isMobileViewport = () => (game.viewWidth || window.innerWidth) <= 760 || (window.innerHeight > window.innerWidth * 1.15);
+    const isPortraitMobile = () => (game.viewWidth || window.innerWidth) <= 760 && (game.viewHeight || window.innerHeight) >= (game.viewWidth || window.innerWidth);
+    const isLandscapeMobile = () => (game.viewHeight || window.innerHeight) <= 520 && (game.viewWidth || window.innerWidth) > (game.viewHeight || window.innerHeight);
+    const isMobileViewport = () => isPortraitMobile() || isLandscapeMobile();
 
     function normName(s) {
       return String(s || '').replace(/[✎🐾🎵🎼()·\s]/g, '').toLowerCase();
@@ -426,8 +428,9 @@
       const fx = smoothFx !== null ? smoothFx : actor.x;
       const fy = smoothFy !== null ? smoothFy : actor.y - 60;
       const cx = actor.x + (fx - actor.x) * focusW + lookX * (1 - focusW);
-      // 모바일 세로 화면은 하단 대화창에 가리지 않게 카메라를 아래로 내려 인물을 상단 중앙에 배치
-      const dialogueYOffset = viewH * (mobile ? 0.17 : 0.05) * focusW;
+      // 모바일 세로/가로 화면 모두 하단 대화창에 인물이 가리지 않게 상단 중앙으로 자동 프레이밍
+      const offsetRatio = isPortraitMobile() ? 0.17 : (isLandscapeMobile() ? 0.12 : 0.05);
+      const dialogueYOffset = viewH * offsetRatio * focusW;
       const cy = actor.y + (fy - actor.y) * focusW + dialogueYOffset + lookY * (1 - focusW);
       const dX = Math.max(0, Math.min(Math.max(0, sc.worldWidth - viewW), cx - viewW / 2));
       const dY = Math.max(0, Math.min(Math.max(0, sc.worldHeight - viewH), cy - viewH / 2));

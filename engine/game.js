@@ -107,12 +107,19 @@ class MusicWalkGame {
 
   getBaseZoom(sc) {
     if (!sc) return 1.0;
+    const fitW = sc.worldWidth ? this.viewWidth / sc.worldWidth : 1.0;
+    const fitH = sc.worldHeight ? this.viewHeight / sc.worldHeight : 1.0;
+    const cover = Math.max(fitW, fitH);
     if (sc.mode === 'wide-roam' && sc.bgImage) {
-      const fitW = this.viewWidth / sc.worldWidth;
-      const fitH = this.viewHeight / sc.worldHeight;
-      return Math.max(fitW, fitH, 0.58);
+      const minZ = this.viewHeight <= 520 ? 0.48 : 0.58;
+      return Math.max(cover, minZ);
     }
-    return sc.cameraZoom || 1.0;
+    const base = sc.cameraZoom || 1.0;
+    // 모바일(세로/가로 모두)에서는 화면 높이에 맞게 자연스럽게 맞춤(검은 여백 방지)
+    if (this.viewWidth <= 760 || this.viewHeight <= 520) {
+      return Math.max(cover, Math.min(base, Math.max(cover, 0.58)));
+    }
+    return Math.max(base, cover);
   }
 
   preloadAssets() {
@@ -156,7 +163,16 @@ class MusicWalkGame {
   }
 
   bindEvents() {
-    window.addEventListener('resize', () => this.resize());
+    const onResize = () => this.resize();
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', () => {
+      this.resize();
+      setTimeout(onResize, 160);
+      setTimeout(onResize, 380);
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', onResize);
+    }
 
     window.addEventListener('keydown', (e) => {
       if (document.getElementById('title-screen').style.display !== 'none') return;
@@ -308,7 +324,7 @@ class MusicWalkGame {
         btn.style.left = `${(whiteIdx / whiteCount) * 100}%`;
         btn.innerHTML = `<span class="pk-en">${n.en || n.id}</span>`;
       }
-      btn.addEventListener('mousedown', (ev) => {
+      btn.addEventListener('pointerdown', (ev) => {
         ev.preventDefault();
         this.triggerNote(n);
       });
