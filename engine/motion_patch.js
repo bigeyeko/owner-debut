@@ -98,8 +98,11 @@
     const im = new Image();
     im.onload = () => {
       imgs[key] = im;
-      cleanQueue.push({ key, im });
-      pumpClean();
+      // 주인공 의상(outfit/walk)은 이미 정밀 누끼·디프린지 완료됨: 런타임 흰색 파먹기 방지
+      if (!key.startsWith('outfit:') && !key.startsWith('walk:')) {
+        cleanQueue.push({ key, im });
+        pumpClean();
+      }
     };
     im.onerror = () => { imgs[key] = null; };
     im.src = src;
@@ -121,12 +124,12 @@
         }
       });
       spec.outfitOptions.forEach((o) => {
-        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png`);
-        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png`);
+        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=2`);
+        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=2`);
         // 머리 모양별 그림 (예: onepiece@long_straight.png)
         spec.hairOptions.forEach((h) => {
-          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png`);
-          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png`);
+          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=2`);
+          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=2`);
         });
       });
     }
@@ -349,30 +352,51 @@
       ctx.scale(turnScale(m) * hop.sx, (1 + breath) * hop.sy);
       ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 6, W, H);
       const scId = this.currentScene && this.currentScene.id;
-      const holdingLeash = !emoteImg && (
-        (scId === 'studio_d00' && this.flags && this.flags.p2_hasLeash) ||
-        (scId === 'p_studio_1967')
-      );
+      const holdingLeash = !emoteImg && scId === 'studio_d00' && this.flags && this.flags.p2_hasLeash;
       if (holdingLeash) {
-        const mx = W * 0.27;
-        const my = -H * 0.56;
-        const sway = Math.sin(t * 7) * 2.5 * cs;
+        // seri_idle.png 기준 실제 입(주둥이) 위치
+        const mx = W * 0.415;
+        const my = -H * 0.705;
+        const sway = Math.sin(t * 6.5) * 2.2 * cs + (walking ? Math.sin(phase) * 2.8 * cs : 0);
+        const lw = Math.max(1.7, 2.4 * cs);
         ctx.save();
-        ctx.strokeStyle = '#c8342d';
-        ctx.lineWidth = Math.max(2.4, 3.2 * cs);
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
+        // 1) 아래로 자연스럽게 늘어진 고리 외곽선
+        ctx.strokeStyle = '#5c1f1c';
+        ctx.lineWidth = lw + 1.5 * cs;
         ctx.beginPath();
-        ctx.moveTo(mx, my);
-        ctx.quadraticCurveTo(mx + 10 * cs + sway, my + 12 * cs, mx + 6 * cs + sway, my + 24 * cs);
-        ctx.quadraticCurveTo(mx - 1 * cs + sway, my + 30 * cs, mx - 5 * cs + sway, my + 22 * cs);
-        ctx.quadraticCurveTo(mx - 6 * cs + sway, my + 12 * cs, mx, my);
+        ctx.moveTo(mx - 1.5 * cs, my + 0.5 * cs);
+        ctx.bezierCurveTo(mx + 7 * cs + sway * 0.5, my + 9 * cs, mx + 12 * cs + sway, my + 24 * cs, mx + 5 * cs + sway, my + 31 * cs);
+        ctx.bezierCurveTo(mx - 2 * cs + sway, my + 35 * cs, mx - 5 * cs + sway * 0.6, my + 22 * cs, mx + 0.5 * cs, my + 2 * cs);
         ctx.stroke();
-        ctx.strokeStyle = '#f28b82';
-        ctx.lineWidth = Math.max(0.9, 1.1 * cs);
+        // 2) 빨간 가죽 줄 본체
+        ctx.strokeStyle = '#c83a32';
+        ctx.lineWidth = lw;
+        ctx.stroke();
+        // 3) 줄 위 따뜻한 하이라이트
+        ctx.strokeStyle = '#ee8678';
+        ctx.lineWidth = Math.max(0.7, 0.9 * cs);
         ctx.beginPath();
-        ctx.moveTo(mx + 1 * cs, my + 2 * cs);
-        ctx.quadraticCurveTo(mx + 8 * cs + sway, my + 12 * cs, mx + 5 * cs + sway, my + 21 * cs);
+        ctx.moveTo(mx + 0.5 * cs, my + 3 * cs);
+        ctx.quadraticCurveTo(mx + 8 * cs + sway * 0.7, my + 16 * cs, mx + 5 * cs + sway, my + 28 * cs);
+        ctx.stroke();
+        // 4) 짧은 끝줄 + 황동 고리
+        ctx.strokeStyle = '#5c1f1c';
+        ctx.lineWidth = lw + 1.1 * cs;
+        ctx.beginPath();
+        ctx.moveTo(mx + 1 * cs, my + 1 * cs);
+        ctx.quadraticCurveTo(mx + 9 * cs + sway * 0.4, my + 5 * cs, mx + 12 * cs + sway * 0.7, my + 13 * cs);
+        ctx.stroke();
+        ctx.strokeStyle = '#c83a32';
+        ctx.lineWidth = lw * 0.85;
+        ctx.stroke();
+        ctx.fillStyle = '#e6b85c';
+        ctx.strokeStyle = '#6e4c1a';
+        ctx.lineWidth = Math.max(0.8, 0.9 * cs);
+        ctx.beginPath();
+        ctx.arc(mx + 12.5 * cs + sway * 0.7, my + 14.5 * cs, 2.2 * cs, 0, TAU);
+        ctx.fill();
         ctx.stroke();
         ctx.restore();
       }

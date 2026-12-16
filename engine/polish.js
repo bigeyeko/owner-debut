@@ -14,7 +14,7 @@
 (function attachPolish() {
   const now = () => performance.now() / 1000;
 
-  // ── 효과음 (Web Audio 합성, 생성형 AI 없음) ───────────────────────
+  // ── 효과음 (Web Audio 합성, Safari 제스처 잠금 해제 포함) ──────────
   let ac = null;
   function audio() {
     if (!ac) {
@@ -22,22 +22,45 @@
       if (!AC) return null;
       ac = new AC();
     }
-    if (ac.state === 'suspended') ac.resume();
+    if (ac.state === 'suspended') {
+      try { ac.resume(); } catch (e) {}
+    }
     return ac;
   }
-  // 아주 짧은 나무 건반 같은 '톡'
-  function blip(freq, vol = 0.05, dur = 0.045) {
+  function unlockAudio() {
     const a = audio();
     if (!a) return;
+    if (a.state === 'suspended') {
+      try { a.resume(); } catch (e) {}
+    }
+    try {
+      const b = a.createBuffer(1, 1, 22050);
+      const s = a.createBufferSource();
+      s.buffer = b;
+      s.connect(a.destination);
+      s.start(0);
+    } catch (e) {}
+    if (window.gameSynth && window.gameSynth.ctx && window.gameSynth.ctx.state === 'suspended') {
+      try { window.gameSynth.ctx.resume(); } catch (e) {}
+    }
+  }
+  ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((ev) => {
+    window.addEventListener(ev, unlockAudio, { capture: true, passive: true });
+  });
+
+  // 아주 짧은 나무 건반 같은 '톡' (BGM 위에서도 또렷하게 들리도록 음량 보강)
+  function blip(freq, vol = 0.18, dur = 0.05) {
+    const a = audio();
+    if (!a || a.state === 'suspended') return;
     const t = a.currentTime;
     const o = a.createOscillator();
     const g = a.createGain();
     const f = a.createBiquadFilter();
     o.type = 'triangle';
     o.frequency.setValueAtTime(freq, t);
-    o.frequency.exponentialRampToValueAtTime(freq * 0.82, t + dur);
+    o.frequency.exponentialRampToValueAtTime(freq * 0.84, t + dur);
     f.type = 'lowpass';
-    f.frequency.value = 2600;
+    f.frequency.value = 3200;
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -47,10 +70,11 @@
   }
   // 장면 전환 때 부드러운 '쉬익' (필터 걸린 잡음)
   function whoosh() {
+    if (!typingSound) return;
     const a = audio();
-    if (!a) return;
+    if (!a || a.state === 'suspended') return;
     const t = a.currentTime;
-    const len = Math.floor(a.sampleRate * 0.6);
+    const len = Math.floor(a.sampleRate * 0.55);
     const buf = a.createBuffer(1, len, a.sampleRate);
     const d = buf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
@@ -60,11 +84,11 @@
     f.type = 'bandpass';
     f.Q.value = 0.9;
     f.frequency.setValueAtTime(380, t);
-    f.frequency.exponentialRampToValueAtTime(1500, t + 0.5);
+    f.frequency.exponentialRampToValueAtTime(1600, t + 0.45);
     const g = a.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.035, t + 0.18);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.58);
+    g.gain.exponentialRampToValueAtTime(0.14, t + 0.14);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.52);
     src.connect(f); f.connect(g); g.connect(a.destination);
     src.start(t);
   }
@@ -72,6 +96,22 @@
   const SOUND_KEY = 'wjds_typing_sound';
   let typingSound = true;
   try { typingSound = localStorage.getItem(SOUND_KEY) !== 'off'; } catch (e) { /* 무시 */ }
+
+  window.gameSfx = {
+    isEnabled: () => typingSound,
+    setEnabled: (v) => {
+      typingSound = !!v;
+      try { localStorage.setItem(SOUND_KEY, typingSound ? 'on' : 'off'); } catch (e) {}
+      if (typingSound) { unlockAudio(); blip(660, 0.18, 0.055); }
+    },
+    toggle: () => {
+      window.gameSfx.setEnabled(!typingSound);
+      return typingSound;
+    },
+    blip,
+    whoosh,
+    unlock: unlockAudio
+  };
 
   function install() {
     const game = window.gameInstance;
@@ -155,7 +195,7 @@
         if (typingSound && Math.floor(typer.shown / 2) !== Math.floor(prev / 2) && /[^\s.,!?…·()\-~"'“”‘’]/.test(ch) && now() - typer.last > 0.05) {
           typer.last = now();
           const seriLine = line && line.portrait === 'seri';
-          blip(typer.pitch * (1 + (Math.random() - 0.5) * 0.08), seriLine ? 0.03 : 0.045, seriLine ? 0.03 : 0.045);
+          blip(typer.pitch * (1 + (Math.random() - 0.5) * 0.08), seriLine ? 0.14 : 0.18, seriLine ? 0.038 : 0.05);
         }
         if (typer.shown >= typer.full.length) finishTyping();
       }, 16);
@@ -262,22 +302,7 @@
     // ── ④ BGM 크로스페이드 · 루프 이음새 ─────────────────────────
     upgradeBgm();
 
-    // ── 메뉴: 타이핑 소리 켬/끔 ───────────────────────────────────
-    const drawer = document.getElementById('rpg-menu-drawer');
-    if (drawer) {
-      const btn = document.createElement('button');
-      btn.className = 'drawer-item';
-      const label = () => { btn.textContent = `⌨ 타이핑 소리 ${typingSound ? '켜짐' : '꺼짐'}`; };
-      label();
-      btn.addEventListener('click', () => {
-        typingSound = !typingSound;
-        try { localStorage.setItem(SOUND_KEY, typingSound ? 'on' : 'off'); } catch (e) { /* 무시 */ }
-        label();
-        if (typingSound) blip(660);
-      });
-      const divider = drawer.querySelector('.drawer-divider');
-      drawer.insertBefore(btn, divider || null);
-    }
+    // ── 메뉴 중복 버튼 제거: 하단 사운드 박스의 [효과음 (타이핑)] 토글과 단일 연동 ──
   }
 
   // ── BGM 매니저 보강 ───────────────────────────────────────────

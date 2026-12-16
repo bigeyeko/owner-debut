@@ -141,8 +141,13 @@
       p2_nose:     { src: 'assets/cg_p2_nose.webp',   cap: '세리가 촉촉한 코로 주인을 툭툭 건드렸다' },
       p2_paw:      { src: 'assets/cg_p2_paw.webp',    cap: '세리가 앞발로 소매를 톡톡 두드렸다' },
       p2_keyboard: { src: 'assets/cg_p2_laptop.webp', cap: '세리의 앞발이 노트북 건반을 꾹 누르는 순간…' },
-      p2_leash:    { src: 'assets/cg_p2_leash.png',   cap: '빨간 리드줄을 물고 와 주인 곁에 내려놓는 세리' }
+      p2_leash:    { src: 'assets/cg_p2_leash.webp',  cap: '빨간 리드줄을 물고 와 주인 곁에 내려놓는 세리' }
     };
+    // 프롤로그 컷신 미리 로드 (대화 진입 시 지연·잔상 방지)
+    Object.values(P2_CG_MAP).forEach((item) => {
+      const pre = new Image();
+      pre.src = item.src;
+    });
     const p2El = document.createElement('div');
     p2El.id = 'p2-cg-overlay';
     p2El.innerHTML = '<div class="p2-frame"><img alt=""></div><div class="p2-cap"></div>';

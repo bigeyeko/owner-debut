@@ -219,6 +219,20 @@
         background: #fef3c7; color: #78350f; font-size: 12px; font-weight: 700; cursor: pointer;
       }
       .nb-study-play:hover { background: #fde68a; }
+      .dlg-nav-controls {
+        position: absolute; top: 10px; right: 14px; z-index: 6;
+        display: flex; align-items: center; gap: 6px;
+      }
+      .dlg-nav-btn {
+        height: 26px; padding: 0 10px; border-radius: 999px;
+        border: 1px solid rgba(154, 136, 198, 0.45);
+        background: rgba(255, 252, 248, 0.9); color: #5b4d78;
+        font: 600 12px/1 'Pretendard', sans-serif; cursor: pointer;
+        display: inline-flex; align-items: center; gap: 3px;
+        transition: background .14s ease, color .14s ease, opacity .14s ease;
+      }
+      .dlg-nav-btn:hover { background: #f2ecff; color: #362756; }
+      .dlg-nav-btn:disabled { opacity: 0.32; cursor: default; pointer-events: none; }
     `;
     document.head.appendChild(st);
   }
@@ -479,11 +493,16 @@
     }
 
     function syncSfxUI() {
-      if (!sfxBtn) return;
+      const isOn = window.gameSfx ? window.gameSfx.isEnabled() : (localStorage.getItem('wjds_typing_sound') !== 'off');
+      if (sfxBtn) {
+        sfxBtn.textContent = isOn ? '켜짐' : '꺼짐';
+        sfxBtn.classList.toggle('on', isOn);
+      }
       const tsType = document.getElementById('ts-opt-type');
-      const isOn = tsType ? tsType.classList.contains('on') : (localStorage.getItem('wjds_type_sound') !== '0');
-      sfxBtn.textContent = isOn ? '켜짐' : '꺼짐';
-      sfxBtn.classList.toggle('on', isOn);
+      if (tsType) {
+        tsType.textContent = isOn ? '켜짐' : '꺼짐';
+        tsType.classList.toggle('on', isOn);
+      }
     }
 
     if (muteBtn && bgm) {
@@ -503,17 +522,17 @@
     if (sfxBtn) {
       sfxBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        const tsType = document.getElementById('ts-opt-type');
-        if (tsType) {
-          tsType.click();
-          setTimeout(syncSfxUI, 80);
-        } else {
-          const next = !sfxBtn.classList.contains('on');
-          try { localStorage.setItem('wjds_type_sound', next ? '1' : '0'); } catch (err) {}
-          syncSfxUI();
-        }
+        if (window.gameSfx) window.gameSfx.toggle();
+        syncSfxUI();
       });
-      setTimeout(syncSfxUI, 180);
+      setTimeout(syncSfxUI, 120);
+    }
+    const tsTypeBtn = document.getElementById('ts-opt-type');
+    if (tsTypeBtn) {
+      tsTypeBtn.addEventListener('click', () => {
+        if (window.gameSfx) window.gameSfx.toggle();
+        syncSfxUI();
+      });
     }
     if (bgm) {
       const prevOnChange = bgm.onChange;
@@ -854,6 +873,78 @@
         closeCareBar();
       }
     });
+
+    // 6. 대화창 이전 대사(← / Backspace) & 닫기(✕ / ESC) 버튼
+    const dlgPanel = document.getElementById('dialogue-panel');
+    const dlgBox = document.getElementById('dialogue-box');
+    if (dlgPanel && !document.getElementById('dlg-nav-controls')) {
+      const nav = document.createElement('div');
+      nav.id = 'dlg-nav-controls';
+      nav.className = 'dlg-nav-controls';
+      nav.innerHTML = `
+        <button type="button" id="btn-dlg-prev" class="dlg-nav-btn" title="이전 대사 (← / Backspace)">‹ 이전</button>
+        <button type="button" id="btn-dlg-close" class="dlg-nav-btn" title="대화 닫기 (ESC)">✕</button>
+      `;
+      dlgPanel.appendChild(nav);
+      const prevBtn = document.getElementById('btn-dlg-prev');
+      const closeBtn = document.getElementById('btn-dlg-close');
+
+      const updateDlgNav = () => {
+        const ds = game.dialogueState;
+        if (prevBtn) prevBtn.disabled = !ds || ds.index <= 0;
+      };
+
+      const goPrevLine = () => {
+        const ds = game.dialogueState;
+        if (!ds || ds.index <= 0) return;
+        ds.index -= 1;
+        game.renderDialogueLine();
+        updateDlgNav();
+        if (window.gameSfx && window.gameSfx.isEnabled()) window.gameSfx.blip(520, 0.14, 0.045);
+      };
+
+      const closeDialogueSafely = () => {
+        if (!game.dialogueState) return;
+        game.dialogueState = null;
+        game._motionTalker = null;
+        game._motionArtist = null;
+        if (dlgBox) dlgBox.classList.remove('open', 'polish-typing', 'polish-pop');
+        const p2Cg = document.getElementById('p2-cg-overlay');
+        if (p2Cg) p2Cg.classList.remove('show');
+        const storyCg = document.getElementById('story-cg-stage');
+        if (storyCg) storyCg.classList.remove('show');
+        if (game.currentScene) game.camera.targetZoom = game.getBaseZoom(game.currentScene);
+        if (window.gameSfx && window.gameSfx.isEnabled()) window.gameSfx.blip(420, 0.12, 0.04);
+      };
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', (e) => { e.stopPropagation(); goPrevLine(); });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => { e.stopPropagation(); closeDialogueSafely(); });
+      }
+
+      const origRenderNav = game.renderDialogueLine.bind(game);
+      game.renderDialogueLine = function () {
+        origRenderNav();
+        updateDlgNav();
+      };
+
+      window.addEventListener('keydown', (e) => {
+        if (!game.dialogueState) return;
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+        if (e.key === 'Backspace' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          e.stopPropagation();
+          goPrevLine();
+        } else if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          closeDialogueSafely();
+        }
+      }, true);
+    }
 
     setTimeout(syncQuestBar, 150);
   }
