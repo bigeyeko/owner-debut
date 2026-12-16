@@ -968,13 +968,14 @@
       }, true);
     }
 
-    // 7. 모바일 네이티브 터치 이동 (화면 탭/드래그 이동 + NPC/오브젝트 탭 자동 상호작용 + 물결 표시 + 플로팅 액션 버튼)
+    // 7. 모바일 네이티브 터치 이동 (1탭 이동 · 2탭/버튼 상호작용 · 핀치 줌 · 자동이동)
     if (!document.getElementById('mobile-touch-pad')) {
       const pad = document.createElement('div');
       pad.id = 'mobile-touch-pad';
       pad.innerHTML = `
-        <div class="mtp-hint" id="mtp-hint">👆 화면을 터치해 이동 · 인물 터치 시 자동 대화</div>
+        <div class="mtp-hint" id="mtp-hint">👆 터치로 이동 · 두 번 터치나 [대화·입장]으로 상호작용</div>
         <div class="mtp-actions">
+          <button type="button" class="mtp-act-btn auto" id="mtp-btn-auto">🧭 자동이동</button>
           <button type="button" class="mtp-act-btn" id="mtp-btn-f">🐾 세리</button>
           <button type="button" class="mtp-act-btn primary" id="mtp-btn-e">대화·입장</button>
         </div>
@@ -982,6 +983,7 @@
       (document.getElementById('game-container') || document.body).appendChild(pad);
 
       const hintEl = document.getElementById('mtp-hint');
+      const btnAuto = document.getElementById('mtp-btn-auto');
       const btnE = document.getElementById('mtp-btn-e');
       const btnF = document.getElementById('mtp-btn-f');
       let hintDismissed = false;
@@ -1000,31 +1002,29 @@
       syncPadTitleVis();
       setInterval(syncPadTitleVis, 400);
 
-      if (btnE) {
-        btnE.addEventListener('click', (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          touchGoal = null;
-          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'e', bubbles: true }));
-        });
-      }
-      if (btnF) {
-        btnF.addEventListener('click', (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          touchGoal = null;
-          if (typeof game.triggerSeriPawTrick === 'function') game.triggerSeriPawTrick();
-        });
-      }
-
-      // ── 캔버스 직접 탭/드래그 이동 & 스마트 상호작용 ──
+      // ── 캔버스 직접 탭/드래그 이동 · 2탭 상호작용 · 핀치 줌 · 자동이동 ──
       const canvas = document.getElementById('game-canvas');
-      let touchGoal = null; // { x, y, interactTarget, lastX, lastY, stuckTimer }
+      let touchGoal = null; // { x, y, interactTarget, autoInteract, isAutoMove, lastX, lastY, stuckTimer }
       let draggingId = null;
       let dragStartClientX = 0;
       let dragStartClientY = 0;
       let isDragging = false;
+      let selectedTarget = null;
+      let lastTapTarget = null;
+      let lastTapTime = 0;
+      let lastSeriTapTime = 0;
+      const activePointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1.0;
+      let isPinching = false;
       const ripples = []; // { x, y, t0, kind: 'move' | 'interact' }
+
+      function syncAutoBtn() {
+        if (!btnAuto) return;
+        const on = !!(touchGoal && touchGoal.isAutoMove);
+        btnAuto.classList.toggle('active', on);
+        btnAuto.textContent = on ? '🧭 이동 중' : '🧭 자동이동';
+      }
 
       function addRipple(wx, wy, kind) {
         ripples.push({ x: wx, y: wy, t0: performance.now() / 1000, kind: kind || 'move' });
@@ -1054,32 +1054,131 @@
         return !!game.currentScene;
       }
 
+      function findAutoMoveTarget(sc) {
+        if (!sc) return null;
+        const f = game.flags || {};
+        const list = (sc.interactables || []).filter((it) => it && typeof it.x === 'number');
+        const byId = (id) => list.find((it) => it.id === id);
+
+        if (sc.id === 'studio_d00') {
+          if (!f.p_asleep) return byId('p1_laptop') || byId('d00_laptop') || list[0];
+          if (!f.p_played) return (!f.p_wokeTried && byId('p2_owner')) || byId('p2_keyboard') || byId('p2_owner') || list[0];
+          return byId('p3_door') || list.find((it) => it.action === 'transition') || list[0];
+        }
+        if (sc.id === 'p_studio_1967') {
+          return list.find((it) => it.action === 'transition') || list[0];
+        }
+        if (sc.id === 'p6_london_hall') {
+          if (!f.p_jammed) return list.find((it) => it.action === 'dialogue' || it.action === 'synth') || list[0];
+          return list.find((it) => it.action === 'transition') || list[0];
+        }
+        if (typeof game.resolveNavTarget === 'function' && sc.mode === 'wide-roam') {
+          const navTgt = game.resolveNavTarget(sc);
+          if (navTgt) return navTgt;
+        }
+        const nonSynth = list.find((it) => it.action !== 'synth' && it.id !== 'd00_piano');
+        return nonSynth || list[0] || null;
+      }
+
+      function startAutoMove() {
+        if (!canTouchWalk()) return;
+        if (touchGoal && touchGoal.isAutoMove) {
+          touchGoal = null;
+          syncAutoBtn();
+          game.showToast('자동 이동을 멈췄어요.');
+          return;
+        }
+        const sc = game.currentScene;
+        const tgt = findAutoMoveTarget(sc);
+        if (!tgt) {
+          game.showToast('이동할 목표가 없어요.');
+          return;
+        }
+        dismissHint();
+        const actor = game.seriMode ? game.seri : game.player;
+        addRipple(tgt.x, tgt.y, 'interact');
+        selectedTarget = tgt;
+        if (game.activeInteractable === tgt || game.activeClue === tgt || Math.hypot(tgt.x - actor.x, tgt.y - actor.y) <= Math.max(44, (tgt.radius || 72) - 10)) {
+          touchGoal = null;
+          syncAutoBtn();
+          game.tryInteract();
+          return;
+        }
+        touchGoal = {
+          x: tgt.x,
+          y: tgt.y,
+          interactTarget: tgt,
+          autoInteract: true,
+          isAutoMove: true,
+          lastX: actor.x,
+          lastY: actor.y,
+          stuckTimer: 0
+        };
+        syncAutoBtn();
+      }
+      game.startAutoMove = startAutoMove;
+
+      if (btnAuto) {
+        btnAuto.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          startAutoMove();
+        });
+      }
+      if (btnE) {
+        btnE.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          touchGoal = null;
+          selectedTarget = null;
+          syncAutoBtn();
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'e', bubbles: true }));
+        });
+      }
+      if (btnF) {
+        btnF.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopPropagation();
+          touchGoal = null;
+          syncAutoBtn();
+          if (typeof game.triggerSeriPawTrick === 'function') game.triggerSeriPawTrick();
+        });
+      }
+
+      // 모바일에서 좌상단 퀘스트 문구를 터치하면 바로 자동이동
+      const qBarEl = document.getElementById('btn-quest-bar');
+      if (qBarEl) {
+        qBarEl.addEventListener('click', (ev) => {
+          if (!isMobileTouchEnv()) return;
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          startAutoMove();
+        }, true);
+      }
+
       function findTappedInteractable(sc, wx, wy) {
         let best = null;
         let bestD = Infinity;
 
-        // 1) 상호작용 지점 직접 탭 (인물 상체/머리 쪽을 탭하는 경우도 넓게 인식)
         const list = sc.interactables || [];
         for (let i = 0; i < list.length; i++) {
           const it = list[i];
           if (!it || typeof it.x !== 'number') continue;
-          const hitR = Math.max(it.radius || 72, 86);
+          const hitR = Math.max(it.radius || 68, 76);
           const dBase = Math.hypot(wx - it.x, wy - it.y);
-          const dBody = Math.hypot(wx - it.x, wy - (it.y - 46));
+          const dBody = Math.hypot(wx - it.x, wy - (it.y - 42));
           const d = Math.min(dBase, dBody);
           if (d <= hitR && d < bestD) { bestD = d; best = it; }
         }
 
-        // 2) 미수집 단서 탭
         const clues = sc.clues || [];
         for (let i = 0; i < clues.length; i++) {
           const c = clues[i];
           if (!c || (game.collectedClues && game.collectedClues.has(c.id))) continue;
           const d = Math.hypot(wx - c.x, wy - c.y);
-          if (d <= 82 && d < bestD) { bestD = d; best = c; }
+          if (d <= 78 && d < bestD) { bestD = d; best = c; }
         }
 
-        // 3) NPC / 카메오 스프라이트를 직접 탭한 경우 가장 가까운 상호작용 지점 연결
         if (!best) {
           const npcs = [];
           if (Array.isArray(sc.npcs)) npcs.push(...sc.npcs);
@@ -1088,7 +1187,7 @@
             const n = npcs[i];
             if (!n || typeof n.x !== 'number') continue;
             const d = Math.hypot(wx - n.x, wy - (n.y - 54));
-            if (d <= 72) {
+            if (d <= 68) {
               let nearIt = null;
               let nearD = 150;
               for (let j = 0; j < list.length; j++) {
@@ -1104,9 +1203,28 @@
       }
 
       if (canvas) {
+        const blockSafariGesture = (e) => { e.preventDefault(); };
+        canvas.addEventListener('gesturestart', blockSafariGesture, { passive: false });
+        canvas.addEventListener('gesturechange', blockSafariGesture, { passive: false });
+
         canvas.addEventListener('pointerdown', (e) => {
           const isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen' || window.innerWidth <= 760;
           if (!isTouchLike) return;
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          // 두 손가락이 닿는 즉시 이동 취소하고 핀치 줌 모드 전환
+          if (activePointers.size >= 2) {
+            isPinching = true;
+            touchGoal = null;
+            draggingId = null;
+            isDragging = false;
+            syncAutoBtn();
+            const pts = Array.from(activePointers.values());
+            pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
+            pinchStartZoom = game.userZoom || 1.0;
+            return;
+          }
+
           if (careBar && careBar.classList.contains('open')) {
             closeCareBar();
             return;
@@ -1116,19 +1234,23 @@
           if (!world) return;
           dismissHint();
 
+          const nowMs = performance.now();
           const sc = game.currentScene;
           const actor = game.seriMode ? game.seri : game.player;
           const tappedIt = findTappedInteractable(sc, world.x, world.y);
 
-          // 세리를 직접 탭하면 세리 교감 바 열기
+          // 세리는 두 번 터치할 때만 교감 바 열기 (지나가다 잘못 터치 방지)
           if (!tappedIt && !game.seriMode && game.seri) {
             const dSeri = Math.hypot(world.x - game.seri.x, world.y - (game.seri.y - 28));
-            if (dSeri <= 56) {
+            if (dSeri <= 54 && nowMs - lastSeriTapTime < 440) {
+              lastSeriTapTime = 0;
               addRipple(game.seri.x, game.seri.y, 'interact');
               touchGoal = null;
+              syncAutoBtn();
               if (typeof game.triggerSeriPawTrick === 'function') game.triggerSeriPawTrick();
               return;
             }
+            if (dSeri <= 54) lastSeriTapTime = nowMs;
           }
 
           draggingId = e.pointerId;
@@ -1137,21 +1259,53 @@
           isDragging = false;
 
           if (tappedIt) {
-            addRipple(tappedIt.x, tappedIt.y, 'interact');
-            if (game.activeInteractable === tappedIt || game.activeClue === tappedIt) {
-              touchGoal = null;
-              game.tryInteract();
-              return;
+            const isDoubleTap = (lastTapTarget === tappedIt && (nowMs - lastTapTime) < 440);
+            const isSecondSelectNear = (selectedTarget === tappedIt) && (
+              game.activeInteractable === tappedIt ||
+              game.activeClue === tappedIt ||
+              Math.hypot(tappedIt.x - actor.x, tappedIt.y - actor.y) <= Math.max(52, (tappedIt.radius || 72) + 8)
+            );
+            lastTapTarget = tappedIt;
+            lastTapTime = nowMs;
+            selectedTarget = tappedIt;
+
+            if (isDoubleTap || isSecondSelectNear) {
+              addRipple(tappedIt.x, tappedIt.y, 'interact');
+              if (game.activeInteractable === tappedIt || game.activeClue === tappedIt) {
+                touchGoal = null;
+                selectedTarget = null;
+                syncAutoBtn();
+                game.tryInteract();
+                return;
+              }
+              touchGoal = {
+                x: tappedIt.x,
+                y: tappedIt.y,
+                interactTarget: tappedIt,
+                autoInteract: true,
+                isAutoMove: false,
+                lastX: actor.x,
+                lastY: actor.y,
+                stuckTimer: 0
+              };
+            } else {
+              // 1회 터치: 가까이 걸어가기만 하고 절대 자동 실행하지 않음 (오터치 방지)
+              addRipple(tappedIt.x, tappedIt.y, 'move');
+              touchGoal = {
+                x: tappedIt.x,
+                y: tappedIt.y,
+                interactTarget: tappedIt,
+                autoInteract: false,
+                isAutoMove: false,
+                lastX: actor.x,
+                lastY: actor.y,
+                stuckTimer: 0
+              };
             }
-            touchGoal = {
-              x: tappedIt.x,
-              y: tappedIt.y,
-              interactTarget: tappedIt,
-              lastX: actor.x,
-              lastY: actor.y,
-              stuckTimer: 0
-            };
+            syncAutoBtn();
           } else {
+            selectedTarget = null;
+            lastTapTarget = null;
             const dest = (sc._roadPolygons && sc._roadPolygons.length)
               ? snapToNearestRoad(sc, world.x, world.y)
               : world;
@@ -1160,18 +1314,32 @@
               x: dest.x,
               y: dest.y,
               interactTarget: null,
+              autoInteract: false,
+              isAutoMove: false,
               lastX: actor.x,
               lastY: actor.y,
               stuckTimer: 0
             };
+            syncAutoBtn();
           }
         }, { passive: true });
 
         canvas.addEventListener('pointermove', (e) => {
+          if (activePointers.has(e.pointerId)) {
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          }
+          if (isPinching && activePointers.size >= 2 && pinchStartDist > 0) {
+            const pts = Array.from(activePointers.values());
+            const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+            const next = pinchStartZoom * (dist / pinchStartDist);
+            if (typeof game.applyUserZoom === 'function') game.applyUserZoom(next, true);
+            return;
+          }
           if (draggingId === null || e.pointerId !== draggingId) return;
-          if (!canTouchWalk()) { draggingId = null; isDragging = false; touchGoal = null; return; }
+          if (!canTouchWalk()) { draggingId = null; isDragging = false; touchGoal = null; syncAutoBtn(); return; }
           if (!isDragging && Math.hypot(e.clientX - dragStartClientX, e.clientY - dragStartClientY) > 14) {
             isDragging = true;
+            selectedTarget = null;
           }
           if (!isDragging) return;
           const world = clientToWorld(e.clientX, e.clientY);
@@ -1185,13 +1353,21 @@
             x: dest.x,
             y: dest.y,
             interactTarget: null,
+            autoInteract: false,
+            isAutoMove: false,
             lastX: actor.x,
             lastY: actor.y,
             stuckTimer: 0
           };
+          syncAutoBtn();
         }, { passive: true });
 
         const endDrag = (e) => {
+          activePointers.delete(e.pointerId);
+          if (activePointers.size < 2) {
+            isPinching = false;
+            pinchStartDist = 0;
+          }
           if (draggingId !== null && e.pointerId === draggingId) {
             draggingId = null;
             isDragging = false;
@@ -1199,37 +1375,6 @@
         };
         canvas.addEventListener('pointerup', endDrag, { passive: true });
         canvas.addEventListener('pointercancel', endDrag, { passive: true });
-
-        // 두 손가락 핀치 줌 (모바일 지도 확대/축소)
-        let pinchStartDist = 0;
-        let pinchStartZoom = 1.0;
-        canvas.addEventListener('touchstart', (e) => {
-          if (e.touches && e.touches.length === 2) {
-            touchGoal = null;
-            draggingId = null;
-            isDragging = false;
-            const dx = e.touches[0].clientX - e.touches[1].clientX;
-            const dy = e.touches[0].clientY - e.touches[1].clientY;
-            pinchStartDist = Math.hypot(dx, dy) || 1;
-            pinchStartZoom = game.userZoom || 1.0;
-          }
-        }, { passive: true });
-        canvas.addEventListener('touchmove', (e) => {
-          if (e.touches && e.touches.length === 2 && pinchStartDist > 0) {
-            e.preventDefault();
-            touchGoal = null;
-            const dx = e.touches[0].clientX - e.touches[1].clientX;
-            const dy = e.touches[0].clientY - e.touches[1].clientY;
-            const dist = Math.hypot(dx, dy);
-            const next = pinchStartZoom * (dist / pinchStartDist);
-            if (typeof game.applyUserZoom === 'function') game.applyUserZoom(next);
-          }
-        }, { passive: false });
-        const endPinch = (e) => {
-          if (!e.touches || e.touches.length < 2) pinchStartDist = 0;
-        };
-        canvas.addEventListener('touchend', endPinch, { passive: true });
-        canvas.addEventListener('touchcancel', endPinch, { passive: true });
       }
 
       // 키보드 직접 입력·장면 전환·대화 시작 시 터치 목적지 자동 해제
@@ -1237,18 +1382,24 @@
         const k = (e.key || '').toLowerCase();
         if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
           touchGoal = null;
+          syncAutoBtn();
         }
       });
       const origLoadTouch = game.loadScene.bind(game);
       game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
         touchGoal = null;
+        selectedTarget = null;
+        lastTapTarget = null;
         isDragging = false;
         draggingId = null;
+        isPinching = false;
+        activePointers.clear();
         ripples.length = 0;
+        syncAutoBtn();
         origLoadTouch(sceneId, customSpawn, withFade);
       };
 
-      // 매 프레임 터치 목적지 이동 구동 (가상 WASD 주입 → 기존 충돌/도로/세리모드 100% 호환)
+      // 매 프레임 터치 목적지 / 자동이동 구동 (가상 WASD 주입 → 기존 충돌/도로/세리모드 100% 호환)
       const origUpdateTouch = game.update.bind(game);
       game.update = function (dt) {
         const injected = [];
@@ -1260,12 +1411,16 @@
           const dy = touchGoal.y - actor.y;
           const dist = Math.hypot(dx, dy);
           const tgt = touchGoal.interactTarget;
+          const arrivedTgt = tgt && (this.activeInteractable === tgt || this.activeClue === tgt || dist <= Math.max(42, (tgt.radius || 72) - 12));
 
-          if (tgt && (this.activeInteractable === tgt || this.activeClue === tgt || dist <= Math.max(42, (tgt.radius || 74) - 12))) {
+          if (arrivedTgt) {
+            const shouldInteract = !!touchGoal.autoInteract;
             touchGoal = null;
-            triggerAfter = true;
+            syncAutoBtn();
+            if (shouldInteract) triggerAfter = true;
           } else if (!tgt && !isDragging && dist <= 16) {
             touchGoal = null;
+            syncAutoBtn();
           } else {
             const dead = 10;
             if (dx > dead && !this.keys.d) { this.keys.d = true; injected.push('d'); }
@@ -1275,6 +1430,7 @@
           }
         } else if (touchGoal && !canTouchWalk()) {
           touchGoal = null;
+          syncAutoBtn();
         }
 
         origUpdateTouch(dt);
@@ -1288,12 +1444,15 @@
         } else if (touchGoal && !isDragging) {
           const actor = this.seriMode ? this.seri : this.player;
           touchGoal.stuckTimer += dt;
-          if (touchGoal.stuckTimer >= 0.28) {
+          if (touchGoal.stuckTimer >= 0.32) {
             const moved = Math.hypot(actor.x - touchGoal.lastX, actor.y - touchGoal.lastY);
             touchGoal.lastX = actor.x;
             touchGoal.lastY = actor.y;
             touchGoal.stuckTimer = 0;
-            if (moved < 4) touchGoal = null;
+            if (moved < 4) {
+              touchGoal = null;
+              syncAutoBtn();
+            }
           }
         }
 

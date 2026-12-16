@@ -836,6 +836,7 @@
       if (doorHit) return doorHit;
       return pool[0];
     }
+    game.resolveNavTarget = resolveNavTarget;
 
     function refreshNavListUI(sc, target) {
       if (!navBox) return;

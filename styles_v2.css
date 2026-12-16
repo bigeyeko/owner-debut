@@ -829,6 +829,12 @@ body:has(#dialogue-box.open) #hud-bottom-left { opacity: 0 !important; pointer-e
   background: linear-gradient(180deg, #f3a9c3, #d1799a);
   box-shadow: 0 0 0 4px rgba(243, 169, 195, 0.34), 0 8px 22px rgba(90, 32, 70, 0.32);
 }
+#mobile-touch-pad .mtp-act-btn.auto.active {
+  background: linear-gradient(180deg, #ffe7a8, #f0be67);
+  color: #3a2710;
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 224, 140, 0.4), 0 6px 18px rgba(80, 52, 16, 0.28);
+}
 #mobile-touch-pad .mtp-act-btn:active { transform: scale(0.94); }
 
 /* 대화창·모달·세리 교감 바·메뉴 드로어 열릴 땐 터치 패드 및 줌 버튼 숨김 */
@@ -922,47 +928,47 @@ body:has(#rpg-menu-drawer.open) #hud-zoom-ctrl {
   }
   .dialogue-panel {
     width: 100% !important;
-    min-height: 92px !important;
+    min-height: 80px !important;
     overflow: visible !important;
-    padding: 20px 13px 14px 13px !important;
+    padding: 16px 12px 11px 12px !important;
     border-radius: 16px !important;
   }
   .nameplate-wrap {
     left: 74px !important;
-    top: -13px !important;
+    top: -12px !important;
     z-index: 5;
   }
   #game-container .dialogue-speaker {
-    min-width: 68px !important;
-    padding: 3px 12px !important;
-    font-size: 11.5px !important;
+    min-width: 64px !important;
+    padding: 2.5px 11px !important;
+    font-size: 10.5px !important;
   }
   #game-container .dialogue-text {
-    font-size: 13px !important;
-    line-height: 1.56 !important;
-    min-height: 34px !important;
+    font-size: 11.8px !important;
+    line-height: 1.52 !important;
+    min-height: 28px !important;
     max-height: 24vh;
     overflow-y: auto;
     word-break: keep-all;
   }
   #game-container .dialogue-panel.tone-seri .dialogue-text {
-    font-size: 15px !important;
+    font-size: 13.5px !important;
   }
   #game-container .dialogue-panel.tone-poetic .dialogue-text {
-    font-size: 13px !important;
-    line-height: 1.62 !important;
+    font-size: 11.8px !important;
+    line-height: 1.56 !important;
   }
   #game-container .dialogue-choices {
-    gap: 6px !important;
-    margin-top: 8px !important;
+    gap: 5px !important;
+    margin-top: 7px !important;
   }
   #game-container .choice-btn {
-    font-size: 12px !important;
-    padding: 7px 11px !important;
-    border-radius: 11px !important;
+    font-size: 11.5px !important;
+    padding: 6px 10px !important;
+    border-radius: 10px !important;
   }
-  .dlg-nav-controls { top: 6px !important; right: 8px !important; gap: 4px !important; }
-  .dlg-nav-btn { height: 22px !important; padding: 0 7px !important; font-size: 10.5px !important; }
+  .dlg-nav-controls { top: -13px !important; right: 10px !important; gap: 4px !important; z-index: 6 !important; }
+  .dlg-nav-btn { height: 23px !important; padding: 0 8px !important; font-size: 10.5px !important; background: rgba(255, 251, 249, 0.96) !important; box-shadow: 0 3px 10px rgba(48, 32, 86, 0.16) !important; }
 
   /* 모바일 플로팅 액션 버튼 & 토스트 컴팩트화 */
   #mobile-touch-pad .mtp-act-btn {
@@ -1150,21 +1156,28 @@ body:has(#rpg-menu-drawer.open) #hud-zoom-ctrl {
   #hud-top-left .quest-status-bar {
     width: auto !important;
     max-width: 62vw !important;
-    padding: 3px 9px !important;
-    gap: 5px !important;
-    background: rgba(28, 22, 48, 0.54) !important;
-    border: 1px solid rgba(255, 250, 245, 0.28) !important;
-    box-shadow: 0 4px 12px rgba(24, 16, 48, 0.2) !important;
+    padding: 1px 0 !important;
+    gap: 4px !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
   #game-container .quest-bar-text {
     font-size: 10.5px !important;
-    color: rgba(255, 250, 245, 0.94) !important;
+    color: rgba(255, 252, 246, 0.96) !important;
     font-weight: 600 !important;
+    text-shadow: 0 1px 6px rgba(18, 12, 36, 0.88), 0 0 2px rgba(18, 12, 36, 0.72) !important;
+  }
+  .quest-diamond {
+    font-size: 9px !important;
+    color: #ffd5e5 !important;
+    text-shadow: 0 1px 4px rgba(18, 12, 36, 0.85) !important;
   }
   .quest-qmark {
-    width: 15px !important;
-    height: 15px !important;
-    font-size: 9.5px !important;
+    display: none !important;
   }
 
   /* 모바일 메뉴 내부 화면 확대/축소 컨트롤 */
@@ -1262,35 +1275,36 @@ body:has(#rpg-menu-drawer.open) #hud-zoom-ctrl {
     font-size: 11px !important;
   }
 
-  /* 상단 좌측: 원형 프로필 + 이름 + 작은 현재위치 글래스 배지 */
+  /* 상단 좌측: 배경 없는 미니멀 원형 프로필 + 깔끔한 텍스트 */
   #hud-top-left {
-    max-width: 64vw !important;
+    max-width: 62vw !important;
   }
   #hud-top-left .region-header {
     display: inline-flex !important;
+    flex-direction: row !important;
     align-items: center !important;
-    gap: 8px !important;
-    padding: 4px 12px 4px 4px !important;
-    border-radius: 999px !important;
-    background: rgba(28, 22, 48, 0.56) !important;
-    border: 1px solid rgba(255, 250, 245, 0.34) !important;
-    box-shadow: 0 6px 18px rgba(24, 16, 48, 0.24) !important;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    gap: 7px !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     pointer-events: auto !important;
   }
   .mobile-profile-avatar-btn {
     display: block !important;
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     padding: 0;
     border-radius: 50%;
-    border: 2px solid rgba(255, 250, 245, 0.95);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
     overflow: hidden;
     background: #f5efff;
     flex-shrink: 0;
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(24, 16, 48, 0.3);
+    box-shadow: 0 2px 8px rgba(24, 16, 48, 0.35);
   }
   .mobile-profile-avatar-btn img {
     width: 100%;
@@ -1311,15 +1325,18 @@ body:has(#rpg-menu-drawer.open) #hud-zoom-ctrl {
     font-family: var(--ui-font);
     font-size: 10px;
     font-weight: 700;
-    line-height: 1.1;
-    color: #ffe3b8;
-    letter-spacing: 0.02em;
+    line-height: 1.15;
+    color: #ffe8c8;
+    text-shadow: 0 1px 5px rgba(18, 12, 36, 0.88);
+    letter-spacing: 0.01em;
   }
   #game-container .region-title {
-    font-size: 12.5px !important;
-    line-height: 1.15 !important;
+    font-size: 12px !important;
+    line-height: 1.18 !important;
     font-weight: 700 !important;
-    max-width: 40vw;
+    color: #fff !important;
+    text-shadow: 0 1px 6px rgba(18, 12, 36, 0.9), 0 0 2px rgba(18, 12, 36, 0.7) !important;
+    max-width: 38vw;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

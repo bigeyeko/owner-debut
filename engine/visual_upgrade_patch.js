@@ -187,11 +187,14 @@
     game.getBaseZoom = function (sc) {
       let z = origGetBaseZoom(sc);
       if (sc && sc.mode === 'wide-roam') z *= 1.08;
+      let minCover = 0.35;
       if (sc && sc.bgImage && sc.worldWidth && sc.worldHeight) {
-        const minCover = Math.max(this.viewWidth / sc.worldWidth, this.viewHeight / sc.worldHeight);
+        minCover = Math.max(this.viewWidth / sc.worldWidth, this.viewHeight / sc.worldHeight);
         if (z < minCover) z = minCover;
       }
-      return Math.min(2.4, Math.max(0.55, z * (this.userZoom || 1.0)));
+      const u = this.userZoom || 1.0;
+      const floorZ = sc && sc.mode === 'wide-roam' ? Math.max(0.32, minCover * 0.98) : Math.max(0.42, minCover * 0.62);
+      return Math.min(2.6, Math.max(floorZ, z * u));
     };
 
     const origDrawChar = game.drawCharacterSprite.bind(game);
@@ -284,8 +287,8 @@
     zoomCtrl.id = 'hud-zoom-ctrl';
     zoomCtrl.innerHTML = '<button type="button" id="btn-zoom-out" title="축소 (-)">−</button><span class="z-pct" id="zoom-pct" title="기본 크기로">100%</span><button type="button" id="btn-zoom-in" title="확대 (+)">+</button>';
     document.body.appendChild(zoomCtrl);
-    function applyZoom(val) {
-      const clamped = Math.min(2.0, Math.max(0.6, Math.round(val * 100) / 100));
+    function applyZoom(val, immediate) {
+      const clamped = Math.min(2.2, Math.max(0.55, Math.round(val * 100) / 100));
       game.userZoom = clamped;
       const pctText = `${Math.round(game.userZoom * 100)}%`;
       const pctEl = document.getElementById('zoom-pct');
@@ -295,6 +298,7 @@
       if (game.currentScene) {
         const nextZ = game.getBaseZoom(game.currentScene);
         game.camera.targetZoom = nextZ;
+        if (immediate) game.camera.zoom = nextZ;
       }
     }
     game.applyUserZoom = applyZoom;
