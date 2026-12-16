@@ -285,16 +285,26 @@
     zoomCtrl.innerHTML = '<button type="button" id="btn-zoom-out" title="축소 (-)">−</button><span class="z-pct" id="zoom-pct" title="기본 크기로">100%</span><button type="button" id="btn-zoom-in" title="확대 (+)">+</button>';
     document.body.appendChild(zoomCtrl);
     function applyZoom(val) {
-      game.userZoom = Math.min(1.8, Math.max(0.7, Math.round(val * 10) / 10));
+      const clamped = Math.min(2.0, Math.max(0.6, Math.round(val * 100) / 100));
+      game.userZoom = clamped;
+      const pctText = `${Math.round(game.userZoom * 100)}%`;
       const pctEl = document.getElementById('zoom-pct');
-      if (pctEl) pctEl.textContent = `${Math.round(game.userZoom * 100)}%`;
-      if (game.currentScene) game.camera.targetZoom = game.getBaseZoom(game.currentScene);
+      if (pctEl) pctEl.textContent = pctText;
+      const drawerPct = document.getElementById('drawer-zoom-pct');
+      if (drawerPct) drawerPct.textContent = pctText;
+      if (game.currentScene) {
+        const nextZ = game.getBaseZoom(game.currentScene);
+        game.camera.targetZoom = nextZ;
+      }
     }
+    game.applyUserZoom = applyZoom;
     const origLoadSceneZoom = game.loadScene.bind(game);
     game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
       game.userZoom = 1.0;
       const pctEl = document.getElementById('zoom-pct');
       if (pctEl) pctEl.textContent = '100%';
+      const drawerPct = document.getElementById('drawer-zoom-pct');
+      if (drawerPct) drawerPct.textContent = '100%';
       const res = origLoadSceneZoom(sceneId, customSpawn, withFade);
       if (this.currentScene) {
         this.camera.targetZoom = this.getBaseZoom(this.currentScene);
@@ -302,21 +312,26 @@
       }
       return res;
     };
-    document.getElementById('btn-zoom-in').addEventListener('click', () => applyZoom(game.userZoom + 0.15));
-    document.getElementById('btn-zoom-out').addEventListener('click', () => applyZoom(game.userZoom - 0.15));
-    document.getElementById('zoom-pct').addEventListener('click', () => applyZoom(1.0));
+    const bindZoomBtn = (id, fn) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); fn(); });
+    };
+    bindZoomBtn('btn-zoom-in', () => applyZoom((game.userZoom || 1.0) + 0.15));
+    bindZoomBtn('btn-zoom-out', () => applyZoom((game.userZoom || 1.0) - 0.15));
+    bindZoomBtn('zoom-pct', () => applyZoom(1.0));
     window.addEventListener('wheel', (e) => {
       if (document.querySelector('.modal-backdrop.open') || game.dialogueState || game.synthOpen) return;
       const title = document.getElementById('title-screen');
       if (title && title.style.display !== 'none') return;
       if (Math.abs(e.deltaY) < 4) return;
-      applyZoom(game.userZoom + (e.deltaY < 0 ? 0.1 : -0.1));
+      applyZoom((game.userZoom || 1.0) + (e.deltaY < 0 ? 0.1 : -0.1));
     }, { passive: true });
     window.addEventListener('keydown', (e) => {
       const tag = (e.target && e.target.tagName) || '';
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if (e.key === '=' || e.key === '+') applyZoom(game.userZoom + 0.15);
-      else if (e.key === '-') applyZoom(game.userZoom - 0.15);
+      if (e.key === '=' || e.key === '+') applyZoom((game.userZoom || 1.0) + 0.15);
+      else if (e.key === '-') applyZoom((game.userZoom || 1.0) - 0.15);
       else if (e.key === '0') applyZoom(1.0);
     });
 

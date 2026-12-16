@@ -519,11 +519,18 @@
       const t = now();
       duckTarget = t < duckUntil ? 0.25 : 1;
       duck += (duckTarget - duck) * 0.25;
+      const silent = bgm.isMuted || bgm.baseVolume <= 0.001;
       players.forEach((p, i) => {
         const target = i === cur ? 1 : 0;
         gains[i] += (target - gains[i]) * 0.09; // 약 1초 크로스페이드
+        if (silent) {
+          p.muted = true;
+          if (!p.paused) p.pause();
+          return;
+        }
+        p.muted = false;
         if (gains[i] < 0.005 && i !== cur && i !== loading && !p.paused) { p.pause(); gains[i] = 0; }
-        const v = bgm.isMuted ? 0 : bgm.baseVolume * gains[i] * duck * seamGain(p);
+        const v = bgm.baseVolume * gains[i] * duck * seamGain(p);
         p.volume = Math.max(0, Math.min(1, v));
       });
     }, 50);
@@ -545,16 +552,25 @@
       const track = tracks.find((t) => t.id === trackId);
       if (!track) return;
       wantTrack = trackId;
+      if (this.isMuted || this.baseVolume <= 0.001) {
+        this.currentTrack = track;
+        this._pendingTrack = trackId;
+        players.forEach((p) => { p.muted = true; if (!p.paused) p.pause(); });
+        this.isPlaying = false;
+        if (this.onChange) this.onChange(track, false, '');
+        return;
+      }
       if (this.currentTrack && this.currentTrack.id === trackId && this.isPlaying) return;
       const nextIdx = 1 - cur;
       const p = players[nextIdx];
       p.loop = loop;
+      p.muted = false;
       gains[nextIdx] = 0;
       const files = [track.file].concat(ALT_FILES[trackId] || []);
       loading = nextIdx;
       trySources(p, files, () => {
         if (loading === nextIdx) loading = -1;
-        if (wantTrack !== trackId) { p.pause(); return; }
+        if (wantTrack !== trackId || this.isMuted) { p.pause(); return; }
         cur = nextIdx;
         this.audio = p;
         this.currentTrack = track;
@@ -588,17 +604,66 @@
         this._userPaused = true;
         if (this.onChange) this.onChange(this.currentTrack, false, '일시정지');
       } else {
+        this.isMuted = false;
         this._userPaused = false;
-        p.play().then(() => {
-          this.isPlaying = true;
-          if (this.onChange) this.onChange(this.currentTrack, true, '');
-        }).catch(() => {});
+        p.muted = false;
+        if (this.baseVolume <= 0.001) this.baseVolume = 0.42;
+        if (p.src) {
+          p.play().then(() => {
+            this.isPlaying = true;
+            if (this.onChange) this.onChange(this.currentTrack, true, '');
+          }).catch(() => {});
+        } else {
+          this.playTrack(this.currentTrack.id || 'main_blue');
+        }
       }
+    };
+
+    bgm.setVolume = function (v) {
+      const clamped = Math.max(0, Math.min(1, Number(v) || 0));
+      this.baseVolume = clamped;
+      if (clamped <= 0.001) {
+        this.isMuted = true;
+        this._userPaused = true;
+        players.forEach((p) => { p.muted = true; if (!p.paused) p.pause(); });
+        this.isPlaying = false;
+      } else {
+        this.isMuted = false;
+        this._userPaused = false;
+        players.forEach((p) => { p.muted = false; p.volume = clamped; });
+        const p = players[cur];
+        if (p && p.paused && p.src) {
+          p.play().then(() => { this.isPlaying = true; if (this.onChange) this.onChange(this.currentTrack, true, ''); }).catch(() => {});
+        } else if (!this.isPlaying && (this._pendingTrack || wantTrack)) {
+          this.playTrack(this._pendingTrack || wantTrack);
+        }
+      }
+      if (this.onChange) this.onChange(this.currentTrack, this.isPlaying, '');
     };
 
     bgm.toggleMute = function () {
       this.isMuted = !this.isMuted;
-      if (this.onChange) this.onChange(this.currentTrack, this.isPlaying, this.isMuted ? '음소거' : '');
+      if (this.isMuted) {
+        // iOS Safari는 audio.volume 변경을 무시하므로 반드시 muted=true + pause() 호출
+        this._userPaused = true;
+        players.forEach((p) => { p.muted = true; if (!p.paused) p.pause(); });
+        this.isPlaying = false;
+        if (this.onChange) this.onChange(this.currentTrack, false, '음소거');
+      } else {
+        this._userPaused = false;
+        if (this.baseVolume <= 0.001) this.baseVolume = 0.42;
+        players.forEach((p) => { p.muted = false; });
+        const p = players[cur];
+        if (p && p.src) {
+          p.play().then(() => {
+            this.isPlaying = true;
+            if (this.onChange) this.onChange(this.currentTrack, true, '');
+          }).catch(() => {});
+        } else {
+          this.playTrack(this._pendingTrack || wantTrack || 'main_blue');
+        }
+        if (this.onChange) this.onChange(this.currentTrack, this.isPlaying, '');
+      }
     };
   }
 

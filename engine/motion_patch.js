@@ -354,48 +354,50 @@
       const scId = this.currentScene && this.currentScene.id;
       const holdingLeash = !emoteImg && scId === 'studio_d00' && this.flags && this.flags.p2_hasLeash;
       if (holdingLeash) {
-        // seri_idle.png 기준 실제 입(주둥이) 위치
-        const mx = W * 0.415;
-        const my = -H * 0.705;
-        const sway = Math.sin(t * 6.5) * 2.2 * cs + (walking ? Math.sin(phase) * 2.8 * cs : 0);
-        const lw = Math.max(1.7, 2.4 * cs);
+        // 정지(seri_idle)와 걷기(seri_walk) 프레임 각각 입(주둥이) 위치에 밀착
+        const mx = walking ? W * 0.34 : W * 0.36;
+        const my = walking ? -H * 0.56 : -H * 0.64;
+        const trail = walking ? -4.5 * cs : 0;
+        const sway = Math.sin(t * 5.0) * 1.2 * cs + (walking ? Math.sin(phase) * 1.4 * cs : 0);
+        const lw = Math.max(1.5, 2.0 * cs);
         ctx.save();
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        // 1) 아래로 자연스럽게 늘어진 고리 외곽선
+        // 1) 입에 살짝 물려 턱 아래로 자연스럽게 늘어진 고리 외곽선
         ctx.strokeStyle = '#5c1f1c';
-        ctx.lineWidth = lw + 1.5 * cs;
+        ctx.lineWidth = lw + 1.2 * cs;
         ctx.beginPath();
-        ctx.moveTo(mx - 1.5 * cs, my + 0.5 * cs);
-        ctx.bezierCurveTo(mx + 7 * cs + sway * 0.5, my + 9 * cs, mx + 12 * cs + sway, my + 24 * cs, mx + 5 * cs + sway, my + 31 * cs);
-        ctx.bezierCurveTo(mx - 2 * cs + sway, my + 35 * cs, mx - 5 * cs + sway * 0.6, my + 22 * cs, mx + 0.5 * cs, my + 2 * cs);
+        ctx.moveTo(mx - 1.0 * cs, my);
+        ctx.bezierCurveTo(
+          mx + 3.5 * cs + trail * 0.4 + sway * 0.4, my + 6 * cs,
+          mx + 5.5 * cs + trail + sway, my + 14 * cs,
+          mx + 1.0 * cs + trail + sway, my + 16.5 * cs
+        );
+        ctx.bezierCurveTo(
+          mx - 3.5 * cs + trail + sway * 0.7, my + 17.5 * cs,
+          mx - 4.0 * cs + trail * 0.5 + sway * 0.4, my + 10 * cs,
+          mx + 0.5 * cs, my + 1.0 * cs
+        );
         ctx.stroke();
         // 2) 빨간 가죽 줄 본체
         ctx.strokeStyle = '#c83a32';
         ctx.lineWidth = lw;
         ctx.stroke();
-        // 3) 줄 위 따뜻한 하이라이트
-        ctx.strokeStyle = '#ee8678';
-        ctx.lineWidth = Math.max(0.7, 0.9 * cs);
-        ctx.beginPath();
-        ctx.moveTo(mx + 0.5 * cs, my + 3 * cs);
-        ctx.quadraticCurveTo(mx + 8 * cs + sway * 0.7, my + 16 * cs, mx + 5 * cs + sway, my + 28 * cs);
-        ctx.stroke();
-        // 4) 짧은 끝줄 + 황동 고리
+        // 3) 짧은 끝줄 + 작은 황동 고리
         ctx.strokeStyle = '#5c1f1c';
-        ctx.lineWidth = lw + 1.1 * cs;
+        ctx.lineWidth = lw + 0.9 * cs;
         ctx.beginPath();
-        ctx.moveTo(mx + 1 * cs, my + 1 * cs);
-        ctx.quadraticCurveTo(mx + 9 * cs + sway * 0.4, my + 5 * cs, mx + 12 * cs + sway * 0.7, my + 13 * cs);
+        ctx.moveTo(mx + 0.5 * cs, my + 0.5 * cs);
+        ctx.quadraticCurveTo(mx + 4.5 * cs + trail * 0.4 + sway * 0.4, my + 3.5 * cs, mx + 6.0 * cs + trail * 0.7 + sway * 0.7, my + 8.5 * cs);
         ctx.stroke();
         ctx.strokeStyle = '#c83a32';
-        ctx.lineWidth = lw * 0.85;
+        ctx.lineWidth = lw * 0.82;
         ctx.stroke();
         ctx.fillStyle = '#e6b85c';
         ctx.strokeStyle = '#6e4c1a';
-        ctx.lineWidth = Math.max(0.8, 0.9 * cs);
+        ctx.lineWidth = Math.max(0.7, 0.8 * cs);
         ctx.beginPath();
-        ctx.arc(mx + 12.5 * cs + sway * 0.7, my + 14.5 * cs, 2.2 * cs, 0, TAU);
+        ctx.arc(mx + 6.2 * cs + trail * 0.7 + sway * 0.7, my + 9.5 * cs, 1.7 * cs, 0, TAU);
         ctx.fill();
         ctx.stroke();
         ctx.restore();

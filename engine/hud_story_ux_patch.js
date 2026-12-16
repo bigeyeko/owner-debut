@@ -324,12 +324,34 @@
     });
   }
 
+  function isMobileTouchEnv() {
+    return window.innerWidth <= 760 || window.innerHeight <= 520 || (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+  }
+
+  function cleanMobilePrompt(str) {
+    const s = String(str || '');
+    if (!isMobileTouchEnv()) return s;
+    return s
+      .replace(/\(WASD로[^)]*\)/gi, '')
+      .replace(/\(WASD\)/gi, '')
+      .replace(/\bWASD\s*로\s*/gi, '화면을 터치해 ')
+      .replace(/\bWASD\b/gi, '')
+      .replace(/\[E\]\s*를\s*눌러\s*보세요/g, '터치해 보세요')
+      .replace(/\[E\]\s*/g, '')
+      .replace(/\s*·\s*N으로\s*보기/gi, '')
+      .replace(/\s*\(N\)/gi, '')
+      .replace(/\s*\(C\)/gi, '')
+      .replace(/\s*\(M\)/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
   function getCurrentObjective(sc, f) {
     if (!sc) return '세리와 함께 음악 여행을 시작해 보세요.';
     const id = sc.id;
     if (id === 'studio_d00') {
-      if (!f.p_asleep) return '작업실 책상 앞 노트북으로 다가가 [E]를 눌러 보세요.';
-      if (!f.p_played) return '세리를 움직여(WASD) 잠든 주인을 깨우고, 책상 위로 올라가 보세요.';
+      if (!f.p_asleep) return isMobileTouchEnv() ? '작업실 책상 앞 노트북을 터치해 보세요.' : '작업실 책상 앞 노트북으로 다가가 [E]를 눌러 보세요.';
+      if (!f.p_played) return isMobileTouchEnv() ? '화면을 터치해 세리를 움직여 잠든 주인을 깨우고, 책상 위로 올라가 보세요.' : '세리를 움직여(WASD) 잠든 주인을 깨우고, 책상 위로 올라가 보세요.';
       return '열린 문 너머로 나가 보세요.';
     }
     if (id === 'p_studio_1967') return '오른쪽 열린 현관문으로 나가 비 오는 1967년 런던 거리를 살펴보세요.';
@@ -1177,6 +1199,37 @@
         };
         canvas.addEventListener('pointerup', endDrag, { passive: true });
         canvas.addEventListener('pointercancel', endDrag, { passive: true });
+
+        // 두 손가락 핀치 줌 (모바일 지도 확대/축소)
+        let pinchStartDist = 0;
+        let pinchStartZoom = 1.0;
+        canvas.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 2) {
+            touchGoal = null;
+            draggingId = null;
+            isDragging = false;
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            pinchStartDist = Math.hypot(dx, dy) || 1;
+            pinchStartZoom = game.userZoom || 1.0;
+          }
+        }, { passive: true });
+        canvas.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
+            touchGoal = null;
+            const dx = e.touches[0].clientX - e.touches[1].clientX;
+            const dy = e.touches[0].clientY - e.touches[1].clientY;
+            const dist = Math.hypot(dx, dy);
+            const next = pinchStartZoom * (dist / pinchStartDist);
+            if (typeof game.applyUserZoom === 'function') game.applyUserZoom(next);
+          }
+        }, { passive: false });
+        const endPinch = (e) => {
+          if (!e.touches || e.touches.length < 2) pinchStartDist = 0;
+        };
+        canvas.addEventListener('touchend', endPinch, { passive: true });
+        canvas.addEventListener('touchcancel', endPinch, { passive: true });
       }
 
       // 키보드 직접 입력·장면 전환·대화 시작 시 터치 목적지 자동 해제
@@ -1304,6 +1357,152 @@
           ctx.restore();
         };
       }
+    }
+
+    // 8. 모바일 상단 HUD 슬림화 (좌측 상단 프로필+작은 현재위치 배지 / 우측 상단 아이콘 메뉴 통합)
+    const regionHeader = document.querySelector('#hud-top-left .region-header');
+    const locTitleEl = document.getElementById('hud-loc-title');
+    if (regionHeader && locTitleEl && !document.getElementById('mobile-profile-pill')) {
+      const avatarBtn = document.createElement('button');
+      avatarBtn.type = 'button';
+      avatarBtn.id = 'mobile-profile-pill';
+      avatarBtn.className = 'mobile-profile-avatar-btn';
+      avatarBtn.title = '내 프로필 · 「산책」 작업 노트';
+      avatarBtn.innerHTML = '<img src="assets/cg_heroine_selfie.webp" alt="프로필" />';
+      avatarBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (typeof game.openBarsNote === 'function') game.openBarsNote();
+        else if (typeof game.openNotebookModal === 'function') game.openNotebookModal();
+      });
+
+      const nameEl = document.createElement('div');
+      nameEl.id = 'mobile-player-name';
+      nameEl.className = 'mobile-player-name';
+      nameEl.textContent = game.playerName || '다현';
+
+      const locStack = document.createElement('div');
+      locStack.className = 'mobile-loc-stack';
+      regionHeader.insertBefore(avatarBtn, regionHeader.firstChild);
+      regionHeader.insertBefore(locStack, locTitleEl);
+      locStack.appendChild(nameEl);
+      locStack.appendChild(locTitleEl);
+
+      const syncPlayerName = () => {
+        nameEl.textContent = game.playerName || '다현';
+      };
+      const startBtn = document.getElementById('start-game-btn');
+      if (startBtn) startBtn.addEventListener('click', () => setTimeout(syncPlayerName, 60));
+      const origLoadProfile = game.loadScene.bind(game);
+      game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
+        syncPlayerName();
+        origLoadProfile(sceneId, customSpawn, withFade);
+      };
+      setTimeout(syncPlayerName, 300);
+    }
+
+    const menuDrawer = document.getElementById('rpg-menu-drawer');
+    const worldMapDrawerBtn = document.getElementById('btn-worldmap');
+    if (menuDrawer && !document.getElementById('btn-drawer-notebook-mobile')) {
+      const closeDrawer = () => menuDrawer.classList.remove('open');
+      const mobileItems = [
+        { id: 'btn-drawer-notebook-mobile', label: '📓 음악 수첩', onClick: () => game.openNotebookModal() },
+        { id: 'btn-drawer-wardrobe-mobile', label: '👗 옷장 · 헤어', onClick: () => game.openWardrobeModal() },
+        { id: 'btn-drawer-bars-mobile', label: '🎼 작업 노트', onClick: () => (typeof game.openBarsNote === 'function' ? game.openBarsNote() : game.openNotebookModal()) }
+      ];
+      mobileItems.forEach((it) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = it.id;
+        b.className = 'drawer-item mobile-only-drawer-item';
+        b.textContent = it.label;
+        b.addEventListener('click', () => {
+          closeDrawer();
+          it.onClick();
+        });
+        if (worldMapDrawerBtn && worldMapDrawerBtn.parentNode === menuDrawer) {
+          menuDrawer.insertBefore(b, worldMapDrawerBtn);
+        } else {
+          menuDrawer.prepend(b);
+        }
+      });
+
+      // 모바일 화면에서는 메뉴 항목 텍스트도 한눈에 들어오게 간략화 (PC 텍스트는 유지)
+      const SHORT_LABELS = [
+        [/12개 음악 마을 지도/, '🗺️ 마을 지도'],
+        [/대중음악사 음반장/, '💿 음반장 (LP)'],
+        [/합성음 피아노 건반/, '🎹 피아노 건반'],
+        [/아티스트 도감/, '📖 아티스트 도감'],
+        [/408 아티스트 명부/, '🎙️ 아티스트 명부'],
+        [/지금 저장/, '💾 저장'],
+        [/저장 지우고 처음부터/, '🗑️ 초기화']
+      ];
+      const syncMenuLabels = () => {
+        const compact = window.innerWidth <= 760 || window.innerHeight <= 520;
+        menuDrawer.querySelectorAll('.drawer-item:not(.mobile-only-drawer-item)').forEach((btn) => {
+          if (!btn.dataset.fullLabel) btn.dataset.fullLabel = btn.textContent.trim();
+          if (!compact) {
+            btn.textContent = btn.dataset.fullLabel;
+            return;
+          }
+          const hit = SHORT_LABELS.find(([rx]) => rx.test(btn.dataset.fullLabel));
+          if (hit) btn.textContent = hit[1];
+        });
+      };
+      setTimeout(syncMenuLabels, 260);
+      window.addEventListener('resize', syncMenuLabels);
+      window.addEventListener('orientationchange', () => setTimeout(syncMenuLabels, 200));
+
+      // 모바일 메뉴 안에 컴팩트 화면 확대/축소 컨트롤 추가
+      const soundBox = menuDrawer.querySelector('.drawer-sound-box');
+      if (soundBox && !document.getElementById('drawer-zoom-row')) {
+        const zRow = document.createElement('div');
+        zRow.id = 'drawer-zoom-row';
+        zRow.className = 'drawer-zoom-row';
+        zRow.innerHTML = '<span>🔍 화면 크기</span><span class="drawer-zoom-btns"><button type="button" id="btn-drawer-zoom-out" aria-label="축소">−</button><span class="dz-pct" id="drawer-zoom-pct">100%</span><button type="button" id="btn-drawer-zoom-in" aria-label="확대">+</button></span>';
+        soundBox.parentNode.insertBefore(zRow, soundBox);
+        const stepZoom = (delta) => {
+          if (typeof game.applyUserZoom === 'function') game.applyUserZoom((game.userZoom || 1.0) + delta);
+        };
+        document.getElementById('btn-drawer-zoom-out').addEventListener('click', (e) => { e.stopPropagation(); stepZoom(-0.15); });
+        document.getElementById('btn-drawer-zoom-in').addEventListener('click', (e) => { e.stopPropagation(); stepZoom(0.15); });
+        document.getElementById('drawer-zoom-pct').addEventListener('click', (e) => { e.stopPropagation(); if (typeof game.applyUserZoom === 'function') game.applyUserZoom(1.0); });
+      }
+    }
+
+    // 9. 모바일 환경에서는 토스트·말풍선 프롬프트의 키보드 안내([E], WASD, N) 자동 제거
+    if (typeof game.showToast === 'function' && !game._mobileToastWrapped) {
+      game._mobileToastWrapped = true;
+      const origToast = game.showToast.bind(game);
+      game.showToast = function (msg, ms) {
+        return origToast(cleanMobilePrompt(msg), ms);
+      };
+    }
+    if (typeof game.drawSpeechPill === 'function' && !game._mobilePillWrapped) {
+      game._mobilePillWrapped = true;
+      const origSpeech = game.drawSpeechPill.bind(game);
+      game.drawSpeechPill = function (ctx, x, y, text, bg, fg) {
+        const raw = String(text || '');
+        if (isMobileTouchEnv() && raw.includes('[E]')) {
+          const cleaned = cleanMobilePrompt(raw);
+          ctx.save();
+          ctx.font = '700 13.5px "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif';
+          const w = ctx.measureText(cleaned).width + 22;
+          ctx.fillStyle = bg || 'rgba(22, 28, 46, 0.92)';
+          ctx.strokeStyle = 'rgba(255, 228, 160, 0.78)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(x - w / 2, y - 15, w, 28, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = fg || '#fff8e6';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(cleaned, x, y - 1);
+          ctx.restore();
+          return;
+        }
+        return origSpeech(ctx, x, y, cleanMobilePrompt(raw), bg, fg);
+      };
     }
 
     setTimeout(syncQuestBar, 150);

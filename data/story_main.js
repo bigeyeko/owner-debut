@@ -61,9 +61,9 @@
     });
     studio.interactables.push(
       // P-2 세리 조작: 주인 깨우기
-      { id: 'p2_owner', type: 'npc', x: 600, y: 600, radius: 115, prompt: '🐾 [E] 주인 깨우기', action: 'dialogue', dialogueId: 'p2_owner', showIf: 'p_asleep', hideIf: 'p_played', seriOnly: true, highlightColor: '#ffd27d' },
+      { id: 'p2_owner', type: 'npc', x: 545, y: 605, radius: 110, prompt: '🐾 [E] 주인 깨우기', action: 'dialogue', dialogueId: 'p2_owner', showIf: 'p_asleep', hideIf: 'p_played', seriOnly: true, highlightColor: '#ffd27d' },
       { id: 'p2_leash', type: 'object', x: 1085, y: 520, radius: 105, prompt: '🐾 [E] 현관 빨간 리드줄 물기', action: 'dialogue', dialogueId: 'p2_leash_pick', showIf: 'p_asleep', hideIf: 'p2_hasLeash', seriOnly: true, highlightColor: '#ff9e8a' },
-      { id: 'p2_keyboard', type: 'object', x: 600, y: 470, radius: 100, prompt: '🐾 [E] 책상 위로 폴짝!', action: 'dialogue', dialogueId: 'p2_keyboard', showIf: 'p_tried', hideIf: 'p_played', seriOnly: true, highlightColor: '#ffe8a3' }
+      { id: 'p2_keyboard', type: 'object', x: 415, y: 565, radius: 105, prompt: '🐾 [E] 책상 위로 폴짝!', action: 'dialogue', dialogueId: 'p2_keyboard', showIf: 'p_tried', hideIf: 'p_played', seriOnly: true, highlightColor: '#ffe8a3' }
     );
     studio.storyPose = { showIf: 'p_asleep', hideIf: 'p_played', frame: 0, x: 545, y: 610, h: 215 };
   }
