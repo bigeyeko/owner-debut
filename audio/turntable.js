@@ -100,9 +100,18 @@ class MiniLpTurntable {
         border-color: transparent; color: #fff;
       }
       #yt-mini-dock .ytm-btn-app:hover { background: linear-gradient(180deg, #ff516f, #e02445); color: #fff; }
-      @media (max-width: 560px) {
-        #yt-mini-dock { bottom: 10px; padding: 6px 8px; gap: 5px; }
-        #yt-mini-dock .ytm-btn { height: 26px; padding: 0 7px; font-size: 11px; }
+      @media (max-width: 760px) {
+        #yt-mini-dock {
+          top: max(54px, calc(env(safe-area-inset-top) + 46px));
+          bottom: auto;
+          padding: 5px 8px;
+          gap: 5px;
+          max-width: 92vw;
+        }
+        #yt-mini-dock .ytm-disc { width: 22px; height: 22px; }
+        #yt-mini-dock .ytm-title { font-size: 11px; }
+        #yt-mini-dock .ytm-sub { font-size: 9.5px; }
+        #yt-mini-dock .ytm-btn { height: 24px; padding: 0 7px; font-size: 10.5px; }
       }
     `;
     document.head.appendChild(style);

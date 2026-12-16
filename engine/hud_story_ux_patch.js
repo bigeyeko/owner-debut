@@ -975,8 +975,7 @@
       pad.innerHTML = `
         <div class="mtp-hint" id="mtp-hint">👆 터치로 이동 · 두 번 터치나 [대화·입장]으로 상호작용</div>
         <div class="mtp-actions">
-          <button type="button" class="mtp-act-btn auto" id="mtp-btn-auto">🧭 자동이동</button>
-          <button type="button" class="mtp-act-btn" id="mtp-btn-f">🐾 세리</button>
+          <button type="button" class="mtp-act-btn auto" id="mtp-btn-auto">자동이동</button>
           <button type="button" class="mtp-act-btn primary" id="mtp-btn-e">대화·입장</button>
         </div>
       `;
@@ -985,7 +984,6 @@
       const hintEl = document.getElementById('mtp-hint');
       const btnAuto = document.getElementById('mtp-btn-auto');
       const btnE = document.getElementById('mtp-btn-e');
-      const btnF = document.getElementById('mtp-btn-f');
       let hintDismissed = false;
       const dismissHint = () => {
         if (hintDismissed) return;
@@ -1023,7 +1021,7 @@
         if (!btnAuto) return;
         const on = !!(touchGoal && touchGoal.isAutoMove);
         btnAuto.classList.toggle('active', on);
-        btnAuto.textContent = on ? '🧭 이동 중' : '🧭 자동이동';
+        btnAuto.textContent = on ? '자동이동 중' : '자동이동';
       }
 
       function addRipple(wx, wy, kind) {
@@ -1135,15 +1133,7 @@
           window.dispatchEvent(new KeyboardEvent('keydown', { key: 'e', bubbles: true }));
         });
       }
-      if (btnF) {
-        btnF.addEventListener('click', (ev) => {
-          ev.preventDefault();
-          ev.stopPropagation();
-          touchGoal = null;
-          syncAutoBtn();
-          if (typeof game.triggerSeriPawTrick === 'function') game.triggerSeriPawTrick();
-        });
-      }
+
 
       // 모바일에서 좌상단 퀘스트 문구를 터치하면 바로 자동이동
       const qBarEl = document.getElementById('btn-quest-bar');
@@ -1239,18 +1229,16 @@
           const actor = game.seriMode ? game.seri : game.player;
           const tappedIt = findTappedInteractable(sc, world.x, world.y);
 
-          // 세리는 두 번 터치할 때만 교감 바 열기 (지나가다 잘못 터치 방지)
+          // 세리를 직접 터치하면 바로 세리 교감 바 열기
           if (!tappedIt && !game.seriMode && game.seri) {
             const dSeri = Math.hypot(world.x - game.seri.x, world.y - (game.seri.y - 28));
-            if (dSeri <= 54 && nowMs - lastSeriTapTime < 440) {
-              lastSeriTapTime = 0;
+            if (dSeri <= 58) {
               addRipple(game.seri.x, game.seri.y, 'interact');
               touchGoal = null;
               syncAutoBtn();
               if (typeof game.triggerSeriPawTrick === 'function') game.triggerSeriPawTrick();
               return;
             }
-            if (dSeri <= 54) lastSeriTapTime = nowMs;
           }
 
           draggingId = e.pointerId;
