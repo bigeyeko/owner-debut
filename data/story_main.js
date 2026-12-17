@@ -118,7 +118,7 @@
     interactables: [
       { id: 'p6_hall', type: 'door', x: 3490, y: 955, radius: 145, prompt: '→ [E] 작은 홀 (피아노 소리)', action: 'dialogue', dialogueId: 'p6_hall', showIf: 'p_toHall', hideIf: 'p_jammed', highlightColor: '#ffe8a3' },
       { id: 'p7_record', type: 'object', x: 3305, y: 1045, radius: 145, prompt: '[E] 낡은 레코드에 세리 코 대기', action: 'dialogue', dialogueId: 'p7_record', showIf: 'p_gotRecord', hideIf: 'p_doorOpen', highlightColor: '#ffd27d' },
-      { id: 'p7_door', type: 'door', x: 3885, y: 940, radius: 145, transitKind: 'portal', unlockFlag: 'p_doorOpen', lockedPrompt: '🔒 [E] 굳게 닫힌 시간의 문', openPrompt: '🌀 [E] 해방된 시간의 포탈 (1장 · 뿌리의 교차로)', prompt: '🔒 [E] 굳게 닫힌 시간의 문', action: 'dialogue', dialogueId: 'p7_door_gate', highlightColor: '#ffe8a3' }
+      { id: 'p7_door', type: 'door', x: 3885, y: 940, radius: 145, transitKind: 'portal', unlockFlag: 'p_doorOpen', lockedPrompt: '🔒 [E] 굳게 닫힌 낡은 문', openPrompt: '🌀 [E] 열린 빛의 문 너머로 (1장 · 뿌리의 교차로)', prompt: '🔒 [E] 굳게 닫힌 낡은 문', action: 'dialogue', dialogueId: 'p7_door_gate', highlightColor: '#ffe8a3' }
     ],
     clues: [],
     npcs: [
@@ -261,25 +261,28 @@
     // P-7 문 ✎
     p7_record: [
       { speaker: '세리', portrait: 'seri', text: '(레코드에 코를 대고 킁킁— 꼬리가 점점 빨라진다.)', onShow: 'playStLouis' },
-      { speaker: '{player}', portrait: 'heroine', text: '(레코드 홈에서 1920년대 블루스의 따뜻한 코넷 소리가 흘러나오자, 아까까지 빗속에 굳게 잠겨 있던 광장 끝 「시간의 문」이 빛을 내며 스르르 해방된다!)', setFlag: 'p_doorOpen', onShow: 'toast:🔓 시간의 포탈이 해방되었어요! 오른쪽 광장의 시간의 포탈로 가서 1장으로 출발하세요.', addNote: '프롤로그 끝: 베시 스미스 "St. Louis Blues" 레코드의 울림으로 1장 뿌리의 교차로로 향하는 시간의 포탈이 해방되었다.' }
+      { speaker: '{player}', portrait: 'heroine', text: '(레코드 홈에서 1920년대 블루스의 따뜻한 코넷 소리가 흘러나오자, 아까까지 빗속에 굳게 닫혀 있던 광장 끝 낡은 문이 빛을 내며 스르르 열린다!)' },
+      { speaker: '{player}', portrait: 'heroine', text: '어…? 작업실로 돌아가는 문은 아까 닫혀 버렸고, 대신 저 낡은 문이 열렸어. 그런데 문 너머에서 들리는 건 우리 집이 아니라… 방금 레지널드 씨가 준 1920년대 블루스 소리잖아?' },
+      { speaker: '{player}', portrait: 'heroine', text: '(잠깐. 세리가 끊겨 버린 내 곡 「안녕, 파랑」을 틀었을 때 여기로 왔고, 방금 레지널드 씨랑 첫 마디를 붙이고 레코드를 받자마자 저 문이 열렸어…)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(설마… 끊긴 내 노래의 뒷마디를 끝까지 찾아 완성해야 원래 작업실로 돌아갈 수 있는 걸까?)', setFlag: 'p_doorOpen', onShow: 'toast:🔓 광장 끝 낡은 문이 열렸어요! 문 너머로 세리를 따라가 보세요.', addNote: '프롤로그 끝: 베시 스미스 "St. Louis Blues" 레코드의 울림에 광장 끝 문이 열렸다. 끊긴 노래의 뒷마디를 따라가면 집으로 돌아갈 길도 찾을 수 있을지 모른다.' }
     ],
     p7_door_locked: [
-      { speaker: '{player}', portrait: 'heroine', text: '(빗속에 덩그러니 서 있는 낡은 아치형 문… 아무리 밀어도 꿈쩍도 안 하네. 대체 어디로 통하는 문일까?)' },
+      { speaker: '{player}', portrait: 'heroine', text: '(빗속에 덩그러니 서 있는 낡은 아치형 문… 아무리 밀어도 꿈쩍도 안 하네. 집으로 돌아가는 문은 아닌 것 같은데, 대체 어디로 통하는 문일까?)' },
       { speaker: '세리', portrait: 'seri', text: '(문 틈새 냄새를 맡아 보더니 고개를 갸웃하고 거리 쪽을 돌아본다. 🐾)' },
       { speaker: '{player}', portrait: 'heroine', text: '(먼저 이 런던 거리에서 할 일을 끝내고 다시 와 보자.)' }
     ],
     p7_door_confirm: [
-      { speaker: '{player}', portrait: 'heroine', text: '(굳게 닫혀 있던 문이 해방되어 「시간의 포탈」로 열렸다! 너머로 1920년대 블루스 마을의 따뜻한 소리가 들려와. 지금 1장 「뿌리의 교차로」로 출발할까?)', choices: [
-        { label: '🌀 시간의 포탈로 1장 「뿌리의 교차로」 출발하기', next: 'p7_door_go' },
-        { label: '1967 런던을 조금 더 둘러보기', next: 'p7_door_stay' }
+      { speaker: '{player}', portrait: 'heroine', text: '(원래 작업실로 바로 돌아가는 길은 아직 안 보이지만… 어쩌면 레지널드 씨 말대로 음악의 처음 뿌리부터 따라가다 보면, 끊긴 내 노래도 집으로 돌아가는 문도 찾을 수 있을지 몰라.)', choices: [
+        { label: '🌀 세리를 따라 문 너머로 들어가 본다 (1장 · 뿌리의 교차로)', next: 'p7_door_go' },
+        { label: '잠깐, 비 오는 런던 거리를 조금만 더 둘러본다', next: 'p7_door_stay' }
       ] }
     ],
     p7_door_go: [
-      { speaker: '세리', portrait: 'seri', text: '(꼬리를 힘차게 흔들며 해방된 포탈 너머로 폴짝 뛰어든다! 🐾)' },
-      { speaker: '{player}', portrait: 'heroine', text: '가자, 세리야! 우리 음악 여행의 첫 번째 마을이야.' }
+      { speaker: '세리', portrait: 'seri', text: '(꼬리를 힘차게 흔들며 열린 문 너머로 먼저 폴짝 뛰어든다! 🐾)' },
+      { speaker: '{player}', portrait: 'heroine', text: '…그래, 여기 가만히 서 있어 봐야 집으로 가는 길은 안 열리겠지. 세리야, 네가 앞장서 줘. 일단 한 번 따라가 볼게.' }
     ],
     p7_door_stay: [
-      { speaker: '{player}', portrait: 'heroine', text: '(조금만 더 비 오는 런던 거리를 둘러보고 출발하자.)' }
+      { speaker: '{player}', portrait: 'heroine', text: '(조금만 더 비 오는 런던 거리를 둘러보고 들어가자.)' }
     ]
   });
 

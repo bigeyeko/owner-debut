@@ -1,7 +1,12 @@
-// 《우리 주인 데뷔시키기》 1+2 혼합 실제 역사 아카이브 · 화풍 수채화 핵심 유물 · 반짝이→아티스트 전달 퀘스트 · 408 아티스트 사료 엔진
-// 1) 스토리상 핵심 유물 13곳: 게임 화풍(따뜻한 수채화 애니풍) 투명 PNG를 바닥/탁자에 밀착 배치 (둥둥 모션 X)
-// 2) 그 외 사료: 배경에 자연스럽게 녹아드는 금빛 4각 별빛 반짝임 → 주우면 해당 시대 아티스트에게 가져다주는 [✨ 미니 전달 퀘스트] 12종 발동!
-// 3) 대화 중 역사 키워드 자동 감지 → #story-media-bar에 [🖼️ 실제 역사 사진·사료] 버튼 자동 첨부
+// 《우리 주인 데뷔시키기》 스토리·아티스트 연동 역사 아카이브 & 부탁 퀘스트 엔진 (v12)
+// 1) 평소 맵은 깔끔하게 유지 (맥락 없는 랜덤 유물·반짝임 표시 X)
+// 2) 아티스트 부탁 퀘스트 13종 (프롤로그~X2 각 1종):
+//    - 아티스트와 스토리 대화를 마치면 자연스럽게 찾아오기 부탁 발동
+//    - 부탁을 받은 순간에만 해당 유물 딱 1개가 실제 도로 위에 나타남
+//    - 찾아서 아티스트에게 전달하면 감사 반응 + 2가지 질문 티키타카 대화 후 완료!
+// 3) 나머지 스토리·대화 사료 44종:
+//    - 맵 바닥에 뿌리지 않고, 아티스트와 대화하거나 스토리를 진행하면 보물함에 자연스럽게 기록
+//    - 대화창 아래 [🖼️ 실제 역사 사진·사료] 버튼으로 언제든 사진·이야기 열람 가능
 // 4) 도감(codex_ui.js) & 🏛️ 역사 보물함 408명 전 아티스트 실시간 Wikipedia 사진 + 1차 사료 연동
 
 (function () {
@@ -29,21 +34,20 @@
   };
 
   // =========================================================================
-  // 1. 스토리상 핵심 유물 → 실제 게임 화풍(수채화 투명 PNG) 배치 맵
-  //    (지정되지 않은 나머지 사료는 은은한 4각 별빛 반짝임으로만 표시)
+  // 1. 핵심 유물 수채화 소품 스프라이트 (부탁받은 퀘스트 유물이 스폰될 때만 사용)
   // =========================================================================
   const STORY_PROP_SPRITES = {
-    arc_rehearsal_reel:{ src: 'assets/props/prop_tape_reel.png?v=2',     size: 74 },
-    arc_c1_horn:       { src: 'assets/props/prop_acoustic_horn.png?v=2', size: 112 },
-    arc_c2_armstrong_ad:{ src: 'assets/props/prop_vinyl_sleeve.png?v=2', size: 98 },
-    arc_c3_miles:      { src: 'assets/props/prop_vinyl_sleeve.png?v=2',  size: 98 },
-    arc_c4_motown:     { src: 'assets/props/prop_framed_photo.png?v=2',  size: 96 },
-    arc_c5_brill:      { src: 'assets/props/prop_sheet_pencil.png?v=2',  size: 92 },
-    arc_c6_strat:      { src: 'assets/props/prop_vintage_guitar.png?v=2',size: 112 },
-    arc_c8_walkman:    { src: 'assets/props/prop_walkman.png?v=2',       size: 96 },
-    arc_c9_tr808:      { src: 'assets/props/prop_tr808.png?v=2',         size: 108 },
-    arc_x2_808_ymo:    { src: 'assets/props/prop_tr808.png?v=2',         size: 108 },
-    arc_d13_cafe:      { src: 'assets/props/prop_vinyl_sleeve.png?v=2',  size: 76 }
+    arc_rehearsal_reel:  { src: 'assets/props/prop_tape_reel.png?v=2',      size: 74 },
+    arc_c1_horn:         { src: 'assets/props/prop_acoustic_horn.png?v=2',  size: 112 },
+    arc_c2_armstrong_ad: { src: 'assets/props/prop_vinyl_sleeve.png?v=2',   size: 98 },
+    arc_c3_miles:        { src: 'assets/props/prop_vinyl_sleeve.png?v=2',   size: 98 },
+    arc_c4_motown:       { src: 'assets/props/prop_framed_photo.png?v=2',   size: 96 },
+    arc_c5_brill:        { src: 'assets/props/prop_sheet_pencil.png?v=2',   size: 92 },
+    arc_c6_strat:        { src: 'assets/props/prop_vintage_guitar.png?v=2', size: 112 },
+    arc_c8_walkman:      { src: 'assets/props/prop_walkman.png?v=2',        size: 96 },
+    arc_c9_tr808:        { src: 'assets/props/prop_tr808.png?v=2',          size: 108 },
+    arc_x2_808_ymo:      { src: 'assets/props/prop_tr808.png?v=2',          size: 108 },
+    arc_d13_cafe:        { src: 'assets/props/prop_vinyl_sleeve.png?v=2',   size: 76 }
   };
 
   const propImgCache = {};
@@ -59,8 +63,9 @@
   }
 
   // =========================================================================
-  // 2. 반짝이 줍기 → 아티스트에게 전달하는 [✨ 미니 전달 퀘스트] 12종
-  //    (전달 후 2가지 질문 선택지로 아티스트와 직접 티키타카 소통!)
+  // 2. 아티스트 부탁 → 찾아오기 → 전달 퀘스트 13종 (프롤로그 + C1~C10 + X1~X2)
+  //    - triggerFlag가 켜지면 아티스트가 직접 찾아와 달라고 부탁함
+  //    - 부탁 받은 순간에만 pickupRel(검증된 도로 좌표)에 딱 1개 스폰!
   // =========================================================================
   const SPARKLE_ERRANDS = [
     {
@@ -68,16 +73,25 @@
       archiveId: 'arc_p_savile',
       sceneId: 'p_london_1967',
       targetSceneId: 'p_london_1967',
+      targetNpcId: 'npc_p0_reggie',
+      targetInteractableId: null,
+      triggerFlag: 'p_toHall',
       targetName: '레지널드 드와이트',
       targetX: 2050, targetY: 1505,
+      pickupRel: [0.76, 0.50],
       itemName: '새빌 로 골목 주소 메모',
-      pickupHint: '레지널드 드와이트에게 새빌 로 골목 메모를 보여 줄까?',
-      rewardNote: '[✨ 전달 완료 · 1967 런던] 레지널드 드와이트와 새빌 로 스튜디오 골목 이야기를 나누었다.',
+      searchHint: '런던 거리 오른쪽 건물 앞 길가에서 찾아보자!',
+      pickupHint: '레지널드 드와이트에게 새빌 로 골목 메모를 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · 1967 런던] 레지널드 드와이트에게 새빌 로 골목 메모를 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '레지널드 드와이트 ✎', portrait: 'npc', text: '참, 아까 비를 피해 뛰다가 오른쪽 건물 앞 길가에 「새빌 로 골목 주소 메모」를 떨어뜨린 것 같아요. 가는 길에 보이시면 좀 주워다 주실 수 있을까요?' },
+        { speaker: '세리', portrait: 'seri', text: '(오른쪽 건물 앞 길가를 향해 코를 킁킁거리며 귀를 쫑긋 세운다. 🐾)' }
+      ],
       dialogue: [
-        { speaker: '{player}', portrait: 'heroine', text: '(런던 거리에서 주운 새빌 로 골목 메모를 레지널드 씨에게 보여 드린다.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(런던 거리 오른쪽 건물 앞 길가에서 주운 새빌 로 골목 메모를 레지널드 씨에게 건넨다.)' },
         {
           speaker: '레지널드 드와이트 ✎', portrait: 'npc',
-          text: '어, 새빌 로 건물 주소가 적혀 있네요? 요즘 런던은 골목마다 녹음실이랑 출판사가 빼곡해요. 저도 매일 피아노 앞에서 데모 테이프를 만들고 있거든요.',
+          text: '아, 여기 있었네요! 찾아 줘서 정말 고마워요. 요즘 런던은 새빌 로 골목마다 녹음실이랑 출판사가 빼곡하거든요. 저도 매일 피아노 앞에서 데모 테이프를 만들고 있어요.',
           choices: [
             { label: '“요즘 런던 스튜디오 분위기는 어때요?”', next: '__sparkle_errand_err_p_reggie_a' },
             { label: '“레지널드 씨도 직접 곡을 쓰시나요?”', next: '__sparkle_errand_err_p_reggie_b' }
@@ -102,16 +116,25 @@
       archiveId: 'arc_c1_tharpe',
       sceneId: 'roots_d01',
       targetSceneId: 'roots_d01',
+      targetNpcId: 'npc_c1_stroll',
+      targetInteractableId: null,
+      triggerFlag: 'c1_bessie1',
       targetName: '교차로 기타리스트',
       targetX: 2050, targetY: 1180,
+      pickupRel: [0.68, 0.52],
       itemName: '로제타 사프의 기타 사진',
-      pickupHint: '교차로 기타리스트에게 로제타 사프의 기타 사진을 보여 주자!',
-      rewardNote: '[✨ 전달 완료 · C1] 교차로 기타리스트와 시스터 로제타 사프의 일렉트릭 가스펠 기타 이야기를 나누었다.',
+      searchHint: '뿌리의 교차로 동쪽 클럽 앞 길목에서 찾아보자!',
+      pickupHint: '교차로 기타리스트에게 로제타 사프의 기타 사진을 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C1] 교차로 기타리스트에게 시스터 로제타 사프의 기타 사진을 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '교차로 기타리스트 ✎', portrait: 'npc', text: '저기, 혹시 동쪽 클럽 앞 길목 지나가실 일 있어요? 거기서 소중히 간직하던 「로제타 사프의 기타 사진」을 흘렸지 뭐예요. 찾으시면 저한테 좀 전해 주세요!' },
+        { speaker: '세리', portrait: 'seri', text: '(동쪽 길목 쪽을 바라보며 꼬리를 탁탁 친다. 🐾)' }
+      ],
       dialogue: [
-        { speaker: '{player}', portrait: 'heroine', text: '(길목에서 찾은 시스터 로제타 사프의 기타 사진을 보여 드린다.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(동쪽 길목에서 찾은 시스터 로제타 사프의 기타 사진을 전해 드린다.)' },
         {
           speaker: '교차로 기타리스트 ✎', portrait: 'npc',
-          text: '세상에, 교회 무대에서 저렇게 큰 전기 기타를 앰프에 꽂고 연주하다니… 사진만 봐도 소리가 얼마나 거칠고 뜨거울지 상상이 가네요! 보여 줘서 고마워요.',
+          text: '세상에, 찾아 주셨군요! 교회 무대에서 저렇게 큰 전기 기타를 앰프에 꽂고 연주하는 모습… 사진만 봐도 소리가 얼마나 거칠고 뜨거울지 상상이 가네요! 정말 고마워요.',
           choices: [
             { label: '“통기타랑 전기 기타 소리가 그렇게 다른가요?”', next: '__sparkle_errand_err_c1_guitarist_a' },
             { label: '“가스펠이랑 블루스는 원래 따로 놀았나요?”', next: '__sparkle_errand_err_c1_guitarist_b' }
@@ -136,16 +159,25 @@
       archiveId: 'arc_c2_armstrong_ad',
       sceneId: 'harbor_d02',
       targetSceneId: 'c2_pier_club',
+      targetNpcId: 'npc_c2_lil',
+      targetInteractableId: 'c2r_lil',
+      triggerFlag: 'c2_memo',
       targetName: '릴 하딘 (부두 클럽)',
       targetX: 420, targetY: 600,
+      pickupRel: [0.38, 0.56],
       itemName: '1928 오케이 레코드 광고 전단',
-      pickupHint: '부두 클럽 피아노 앞의 릴 하딘에게 오케이 레코드 광고 전단을 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C2] 부두 클럽의 릴 하딘과 1928년 핫 파이브 세션과 솔로 재즈의 탄생을 이야기했다.',
+      searchHint: '푸른 항구 중앙 부두 앞 길가에서 찾아보자!',
+      pickupHint: '선착장 재즈 클럽의 릴 하딘에게 오케이 레코드 광고 전단을 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C2] 부두 클럽의 릴 하딘에게 1928년 오케이 레코드 광고 전단을 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '릴 하딘 ✎', portrait: 'npc', text: '아, 혹시 항구로 나가실 때 부두 앞 길가에 바람에 날아간 「1928 오케이 레코드 광고 전단」 좀 찾아다 줄 수 있어요? 우리 핫 파이브 새 음반 광고거든요!' },
+        { speaker: '세리', portrait: 'seri', text: '(부두 쪽 바닷바람 냄새를 맡으며 킁킁거린다. 🐾)' }
+      ],
       dialogue: [
-        { speaker: '{player}', portrait: 'heroine', text: '(항구 게시판 앞에서 찾은 1928년 오케이 레코드 광고 전단을 릴 하딘 씨에게 건넨다.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(항구 부두 앞 길가에서 찾은 1928년 오케이 레코드 광고 전단을 릴 하딘 씨에게 건넨다.)' },
         {
           speaker: '릴 하딘 ✎', portrait: 'npc',
-          text: '어머, 오케이 레코드 신문 광고가 벌써 나왔네요! 루이가 트럼펫으로 쭉 치고 나갈 때, 뒤에서 제가 피아노로 얼마나 꽉 받쳐 줬는데요.',
+          text: '어머, 찾아다 주셨네요! 오케이 레코드 신문 광고가 진짜 멋지게 나왔죠? 루이가 트럼펫으로 쭉 치고 나갈 때, 뒤에서 제가 피아노로 얼마나 꽉 받쳐 줬는데요.',
           choices: [
             { label: '“예전 뉴올리언스 재즈랑 뭐가 달라진 거예요?”', next: '__sparkle_errand_err_c2_lil_a' },
             { label: '“녹음실에선 악보 없이 다 즉흥으로 치셨나요?”', next: '__sparkle_errand_err_c2_lil_b' }
@@ -170,16 +202,25 @@
       archiveId: 'arc_c3_ella',
       sceneId: 'ny_street_1959',
       targetSceneId: 'ny_street_1959',
+      targetNpcId: 'npc_sonny_bridge',
+      targetInteractableId: 'c3_bridge_sonny',
+      triggerFlag: 'c3_metSonny',
       targetName: '소니 롤린스',
       targetX: 3250, targetY: 1180,
+      pickupRel: [0.62, 0.72],
       itemName: '엘라 피츠제럴드 스캣 악보',
-      pickupHint: '철제 다리 위의 소니 롤린스에게 엘라의 스캣 악보를 전해 주자!',
-      rewardNote: '[✨ 전달 완료 · C3] 윌리엄스버그 다리의 소니 롤린스와 엘라의 스캣·호흡 프레이징에 대해 대화를 나누었다.',
+      searchHint: '1959 뉴욕 남동쪽 클럽 골목 길가에서 찾아보자!',
+      pickupHint: '다리 위의 소니 롤린스에게 엘라의 스캣 악보를 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C3] 다리 위의 소니 롤린스에게 엘라의 스캣 악보를 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '소니 롤린스 ✎', portrait: 'npc', text: '참, 아까 남동쪽 클럽 골목을 지나오다 「엘라 피츠제럴드 스캣 악보」를 떨어뜨렸나 봐요. 혹시 내려가는 길에 찾으면 여기 다리 위로 좀 가져다줄래요?' },
+        { speaker: '세리', portrait: 'seri', text: '(다리 아래 클럽 골목 쪽을 향해 귀를 쫑긋 세운다. 🐾)' }
+      ],
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'without_a_song', text: '(골목에서 주운 엘라 피츠제럴드의 스캣 악보를 소니 롤린스 씨에게 건넨다.)' },
         {
           speaker: '소니 롤린스 ✎', portrait: 'npc',
-          text: '엘라 씨 목소리는 웬만한 색소폰보다도 더 악기 같아요. 가사 없이 호흡만으로 자유롭게 날아다니는 그 선율, 다리 위에서 혼자 불 때마다 늘 떠올려요.',
+          text: '찾아 주셔서 고마워요! 엘라 씨 목소리는 웬만한 색소폰보다도 더 악기 같아요. 가사 없이 호흡만으로 자유롭게 날아다니는 그 선율, 다리 위에서 혼자 불 때마다 늘 떠올려요.',
           choices: [
             { label: '“목소리로 악기처럼 부른다는 게 어떤 느낌이에요?”', next: '__sparkle_errand_err_c3_sonny_a' },
             { label: '“다리 위에서 혼자 연습하면 뭐가 제일 좋아요?”', next: '__sparkle_errand_err_c3_sonny_b' }
@@ -204,11 +245,20 @@
       archiveId: 'arc_c4_clavinet',
       sceneId: 'market_c4',
       targetSceneId: 'market_c4',
+      targetNpcId: 'npc_c4_stevie',
+      targetInteractableId: 'c4_stevie',
+      triggerFlag: 'c4_metStevie',
       targetName: '스티비 원더',
       targetX: 2320, targetY: 680,
+      pickupRel: [0.70, 0.58],
       itemName: '클라비넷 D6 조율 메모',
-      pickupHint: '녹음실 앞 스티비 원더에게 클라비넷 D6 조율 메모를 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C4] 스티비 원더와 호너 클라비넷 D6의 타악기적 그루브와 멀티트랙 쌓기 비법을 나누었다.',
+      searchHint: '리듬의 시장 동쪽 시장 골목에서 찾아보자!',
+      pickupHint: '스티비 원더에게 클라비넷 D6 조율 메모를 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C4] 스티비 원더에게 호너 클라비넷 D6 조율 메모를 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '스티비 원더 ✎', portrait: 'npc', text: '아, 맞다! 동쪽 시장 골목 쪽에 「클라비넷 D6 조율 메모」를 두고 온 것 같아요. 혹시 지나가는 길에 찾으시면 저한테 좀 가져다주실래요?' },
+        { speaker: '세리', portrait: 'seri', text: '(시장 동쪽 골목을 향해 앞발을 톡톡 구른다. 🐾)' }
+      ],
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', text: '(시장 동쪽에서 찾은 호너 클라비넷 D6 조율 메모를 스티비 원더 씨에게 차근차근 읽어 드린다.)' },
         {
@@ -238,16 +288,25 @@
       archiveId: 'arc_c5_zanzibar',
       sceneId: 'wind_c5',
       targetSceneId: 'wind_c5',
+      targetNpcId: 'npc_c5_carole',
+      targetInteractableId: 'c5_carole',
+      triggerFlag: 'c5_metCarole',
       targetName: '캐럴 킹',
       targetX: 960, targetY: 1380,
+      pickupRel: [0.34, 0.42],
       itemName: '커피하우스 라이브 사진',
-      pickupHint: '작은 공연장의 캐럴 킹에게 커피하우스 라이브 사진을 전해 주자!',
-      rewardNote: '[✨ 전달 완료 · C5] 캐럴 킹과 브릴 빌딩 분업 작곡에서 1인칭 싱어송라이터로 나아간 이야기를 나누었다.',
+      searchHint: '바람의 언덕 왼쪽 오두막·커피하우스 근처에서 찾아보자!',
+      pickupHint: '캐럴 킹에게 커피하우스 라이브 사진을 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C5] 캐럴 킹에게 커피하우스 라이브 사진을 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '캐럴 킹 ✎', portrait: 'npc', text: '참, 아까 왼쪽 언덕 커피하우스 근처에 두고 온 「커피하우스 라이브 사진」이 하나 있어요. 우디랑 조니 만나러 가는 길에 보이시면 좀 챙겨다 주실래요?' },
+        { speaker: '세리', portrait: 'seri', text: '(왼쪽 언덕길을 향해 꼬리를 살랑인다. 🐾)' }
+      ],
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'its_too_late', text: '(언덕길에서 찾은 작은 커피하우스 무대 사진을 캐럴 킹 씨에게 전한다.)' },
         {
           speaker: '캐럴 킹 ✎', portrait: 'npc',
-          text: '작은 커피하우스 무대 사진이네요… 브릴 빌딩 방에서 남을 위해 곡을 쓸 때도 좋았지만, 관객 바로 앞에서 제 목소리로 부를 때 비로소 노래가 제 것이 되는 기분이에요.',
+          text: '찾아다 주셨네요, 고마워요… 브릴 빌딩 방에서 남을 위해 곡을 쓸 때도 좋았지만, 이렇게 작은 무대에서 관객 바로 앞에서 제 목소리로 부를 때 비로소 노래가 제 것이 되는 기분이에요.',
           choices: [
             { label: '“브릴 빌딩 시절엔 하루에 어떻게 곡을 쓰셨어요?”', next: '__sparkle_errand_err_c5_carole_a' },
             { label: '“직접 부르기로 결심했을 때 안 떨리셨나요?”', next: '__sparkle_errand_err_c5_carole_b' }
@@ -272,16 +331,25 @@
       archiveId: 'arc_c6_moog',
       sceneId: 'electric_c6',
       targetSceneId: 'electric_c6',
+      targetNpcId: 'npc_c6_beatles',
+      targetInteractableId: 'c6_beatles',
+      triggerFlag: 'c6_metBeatles',
       targetName: '빌리 프레스턴 & 비틀스',
       targetX: 1620, targetY: 840,
+      pickupRel: [0.74, 0.48],
       itemName: '무그 신스 패치 표',
-      pickupHint: '골목 녹음실의 빌리 프레스턴에게 무그 신스 패치 표를 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C6] 골목 녹음실의 빌리 프레스턴과 무그 모듈러 신시사이저의 케이블 패치 원리를 이야기했다.',
+      searchHint: '전기의 거리 동쪽 전자 공방 근처에서 찾아보자!',
+      pickupHint: '골목 녹음실의 빌리 프레스턴에게 무그 신스 패치 표를 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C6] 빌리 프레스턴에게 무그 신스 패치 표를 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '빌리 프레스턴 ✎', portrait: 'npc', text: '잠깐, 혹시 동쪽 전자 공방 쪽 지나가세요? 아까 신시사이저 케이블 위치를 적어 둔 「무그 신스 패치 표」를 거기 두고 왔거든요. 찾으시면 좀 가져다주세요!' },
+        { speaker: '세리', portrait: 'seri', text: '(동쪽 거리를 향해 귀를 쫑긋 세운다. 🐾)' }
+      ],
       dialogue: [
-        { speaker: '{player}', portrait: 'heroine', text: '(전자 공방 근처에서 찾은 무그 신시사이저 패치 표를 녹음실 앞의 빌리 프레스턴 씨에게 건넨다.)' },
+        { speaker: '{player}', portrait: 'heroine', text: '(전자 공방 근처에서 찾은 무그 신시사이저 패치 표를 빌리 프레스턴 씨에게 건넨다.)' },
         {
           speaker: '빌리 프레스턴 ✎', portrait: 'npc',
-          text: '오, 무그 패치 표를 주워 오셨네요? 선을 어디에 꽂느냐에 따라 소리가 확확 달라져서 방금까지 머리 싸매고 있었거든요!',
+          text: '오, 찾아 오셨네요! 선을 어디에 꽂느냐에 따라 소리가 확확 달라져서 방금까지 머리 싸매고 있었거든요. 살았다!',
           choices: [
             { label: '“저 많은 케이블을 다 직접 꽂아야 소리가 나나요?”', next: '__sparkle_errand_err_c6_beatles_a' },
             { label: '“록 밴드 사운드에 전자음이 잘 어울릴까요?”', next: '__sparkle_errand_err_c6_beatles_b' }
@@ -306,16 +374,25 @@
       archiveId: 'arc_c7_78global',
       sceneId: 'global_c7',
       targetSceneId: 'global_c7',
+      targetNpcId: 'npc_c7_tubby',
+      targetInteractableId: 'c7_tubby',
+      triggerFlag: 'c7_metTubby',
       targetName: '킹 터비',
       targetX: 3120, targetY: 1480,
+      pickupRel: [0.64, 0.72],
       itemName: '콩고 룸바 78 RPM 셸락 판',
-      pickupHint: '카리브 믹싱 데크의 킹 터비에게 콩고 룸바 78 RPM 판을 들려주자!',
-      rewardNote: '[✨ 전달 완료 · C7] 킹 터비와 대서양을 건너 순환한 리듬, 그리고 덥(Dub) 리믹스 철학을 나누었다.',
+      searchHint: '세계의 광장 아래쪽 항구 노점 근처에서 찾아보자!',
+      pickupHint: '킹 터비에게 콩고 룸바 78 RPM 판을 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C7] 킹 터비에게 콩고 룸바 78 RPM 판을 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '킹 터비 ✎', portrait: 'npc', text: '아, 부두 쪽 가시는 길에 항구 노점 근처에서 「콩고 룸바 78 RPM 셸락 판」 좀 찾아다 줄래요? 오늘 덥 믹싱에 써 보고 싶던 귀한 판이거든요!' },
+        { speaker: '세리', portrait: 'seri', text: '(아래쪽 항구 노점 방향을 향해 킁킁거린다. 🐾)' }
+      ],
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(항구 노점에서 찾은 콩고 룸바 78 RPM 판을 믹싱 데크 옆에 올려 둔다.)' },
         {
           speaker: '킹 터비 ✎', portrait: 'npc',
-          text: '오, 콩고 룸바 78회전 판이네요! 쿠바 리듬이 바다를 건너 아프리카에서 다시 피어난 소리예요. 리듬엔 국경이 없죠.',
+          text: '오, 바로 이거예요! 쿠바 리듬이 바다를 건너 아프리카에서 다시 피어난 소리죠. 찾아다 줘서 정말 고마워요.',
           choices: [
             { label: '“쿠바 음악이 아프리카로 다시 건너갔다고요?”', next: '__sparkle_errand_err_c7_tubby_a' },
             { label: '“이 판으로 덥(Dub) 믹싱을 하면 어떻게 변해요?”', next: '__sparkle_errand_err_c7_tubby_b' }
@@ -340,16 +417,25 @@
       archiveId: 'arc_c8_dx7',
       sceneId: 'light_c8',
       targetSceneId: 'light_c8',
+      targetNpcId: 'npc_c8_donna',
+      targetInteractableId: 'c8_donna',
+      triggerFlag: 'c8_metWendy',
       targetName: '도나 서머',
       targetX: 2940, targetY: 1240,
+      pickupRel: [0.68, 0.50],
       itemName: '디지털 FM 건반 음색 카드',
-      pickupHint: '야간 데크의 도나 서머에게 반짝이는 건반 음색 카드를 보여 줄까?',
-      rewardNote: '[✨ 전달 완료 · C8] 도나 서머와 아날로그 신스 비트에서 맑은 디지털 건반 음색으로 확장되는 전자 댄스 사운드를 이야기했다.',
+      searchHint: '빛의 거리 동쪽 네온 아케이드 근처에서 찾아보자!',
+      pickupHint: '야간 데크의 도나 서머에게 디지털 건반 음색 카드를 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C8] 도나 서머에게 디지털 FM 건반 음색 카드를 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '도나 서머 ✎', portrait: 'npc', text: '혹시 동쪽 네온 아케이드 쪽에 떨어져 있다는 「디지털 FM 건반 음색 카드」 좀 찾아다 줄 수 있어요? 유리알처럼 맑은 새 건반 소리가 들어 있다던데 궁금해서요!' },
+        { speaker: '세리', portrait: 'seri', text: '(반짝이는 동쪽 네온 거리를 바라보며 꼬리를 흔든다. 🐾)' }
+      ],
       dialogue: [
-        { speaker: '{player}', portrait: 'heroine', recordId: 'i_feel_love', text: '(네온 아케이드에서 찾은 디지털 건반 음색 카드를 보여 드리며, 방금 들어 본 맑은 소리를 설명해 드린다.)' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'i_feel_love', text: '(네온 아케이드에서 찾은 디지털 건반 음색 카드를 도나 서머 씨에게 전해 드린다.)' },
         {
           speaker: '도나 서머 ✎', portrait: 'npc',
-          text: '어머, 유리알처럼 맑은 종소리가 난다고요? 우리가 쓰는 두툼한 아날로그 신스랑은 완전히 다른 결이겠네요!',
+          text: '어머, 찾아 주셨군요! 유리알처럼 맑은 종소리가 난다고요? 우리가 쓰는 두툼한 아날로그 신스랑은 완전히 다른 결이겠네요!',
           choices: [
             { label: '“기계 비트 위에서 노래하면 차갑지 않나요?”', next: '__sparkle_errand_err_c8_donna_a' },
             { label: '“이런 맑은 전자음은 어떤 곡에 잘 어울릴까요?”', next: '__sparkle_errand_err_c8_donna_b' }
@@ -374,16 +460,25 @@
       archiveId: 'arc_c9_sl1200',
       sceneId: 'hiphop_c9',
       targetSceneId: 'hiphop_c9',
+      targetNpcId: 'npc_c9_herc',
+      targetInteractableId: 'c9_herc',
+      triggerFlag: 'c9_metHerc',
       targetName: 'DJ 쿨 허크',
       targetX: 1120, targetY: 580,
+      pickupRel: [0.56, 0.78],
       itemName: '테크닉스 SL-1200 전단',
-      pickupHint: '두 턴테이블 데크의 DJ 쿨 허크에게 SL-1200 전단을 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · C9] DJ 쿨 허크와 두 턴테이블로 드럼 브레이크를 연장하는 힙합 탄생의 비밀을 나누었다.',
+      searchHint: '비트의 거리 아래쪽 블록 파티 광장에서 찾아보자!',
+      pickupHint: 'DJ 쿨 허크에게 테크닉스 SL-1200 전단을 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C9] DJ 쿨 허크에게 테크닉스 SL-1200 전단을 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: 'DJ 쿨 허크 ✎', portrait: 'npc', text: '아, 저쪽 광장 아래에 새로 나온 「테크닉스 SL-1200 전단」을 떨어뜨렸는데, 혹시 딜라 만나러 가는 길에 주워다 줄 수 있어요? 손으로 긁어도 안 멈추는 턴테이블이라던데!' },
+        { speaker: '세리', portrait: 'seri', text: '(광장 아래쪽을 향해 신나게 꼬리를 흔든다. 🐾)' }
+      ],
       dialogue: [
-        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(블록 파티 부스 근처에서 찾은 테크닉스 SL-1200 전단을 쿨 허크 씨에게 건넨다.)' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(블록 파티 광장에서 찾은 테크닉스 SL-1200 전단을 쿨 허크 씨에게 건넨다.)' },
         {
           speaker: 'DJ 쿨 허크 ✎', portrait: 'npc',
-          text: '오, 다이렉트 드라이브 턴테이블 전단이네요? 손으로 판을 잡았다 놔도 힘 있게 바로 돌아간다면서요!',
+          text: '오, 찾아다 줬군요! 다이렉트 드라이브 턴테이블 전단 맞네. 손으로 판을 잡았다 놔도 힘 있게 바로 돌아간다면서요!',
           choices: [
             { label: '“왜 똑같은 레코드판 두 장을 번갈아 트는 거예요?”', next: '__sparkle_errand_err_c9_herc_a' },
             { label: '“턴테이블이 단순한 재생기가 아니라 악기가 됐네요!”', next: '__sparkle_errand_err_c9_herc_b' }
@@ -408,16 +503,25 @@
       archiveId: 'arc_c10_cd',
       sceneId: 'pop_c10',
       targetSceneId: 'pop_c10',
+      targetNpcId: 'npc_c10_mj',
+      targetInteractableId: 'c10_mj_quincy',
+      triggerFlag: 'c10_metPrince',
       targetName: '마이클 잭슨 & 퀸시',
       targetX: 3120, targetY: 1380,
+      pickupRel: [0.38, 0.64],
       itemName: '1982 신형 콤팩트 디스크(CD)',
-      pickupHint: '야외 무대의 마이클 잭슨에게 올해 새로 나온 콤팩트 디스크를 보여 줄까?',
-      rewardNote: '[✨ 전달 완료 · C10] 마이클 잭슨과 1982년 콤팩트 디스크(CD)의 등장과 완벽한 스튜디오 사운드 철학을 나누었다.',
+      searchHint: '팝의 광장 왼쪽 레코드 타워 앞 광장에서 찾아보자!',
+      pickupHint: '마이클 잭슨에게 신형 콤팩트 디스크(CD)를 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · C10] 마이클 잭슨에게 1982년 신형 콤팩트 디스크(CD)를 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '마이클 잭슨 ✎', portrait: 'npc', text: '혹시 광장 왼쪽 레코드 타워 앞에 도착해 있다는 「1982 신형 콤팩트 디스크(CD)」 샘플 좀 가져다줄 수 있어요? 잡음 없는 새 은빛 디스크라던데 꼭 들어 보고 싶거든요!' },
+        { speaker: '세리', portrait: 'seri', text: '(왼쪽 광장 쪽을 향해 눈을 반짝인다. 🐾)' }
+      ],
       dialogue: [
-        { speaker: '{player}', portrait: 'heroine', recordId: 'billie_jean', text: '(레코드 타워 앞에서 찾은 은빛 콤팩트 디스크를 마이클 잭슨 씨에게 보여 드린다.)' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'billie_jean', text: '(레코드 타워 앞에서 찾은 은빛 콤팩트 디스크를 마이클 잭슨 씨에게 전해 드린다.)' },
         {
           speaker: '마이클 잭슨 ✎', portrait: 'npc',
-          text: '이게 올해 새로 나온 그 은빛 디스크예요? 바늘 잡음 없이 우리가 스튜디오에서 공들여 쌓은 소리가 그대로 담긴다면서요.',
+          text: '와, 고마워요! 이게 올해 새로 나온 그 은빛 디스크군요? 바늘 잡음 없이 우리가 스튜디오에서 공들여 쌓은 소리가 그대로 담긴다면서요.',
           choices: [
             { label: '“LP보다 잡음이 없으면 사운드 작업 방식도 달라질까요?”', next: '__sparkle_errand_err_c10_mj_a' },
             { label: '“스튜디오에서 소리를 고를 때 제일 중요하게 보는 건 뭐예요?”', next: '__sparkle_errand_err_c10_mj_b' }
@@ -438,20 +542,72 @@
       }
     },
     {
+      id: 'err_x1_ravi',
+      archiveId: 'arc_x1_cbgb',
+      sceneId: 'echo_x1',
+      targetSceneId: 'echo_x1',
+      targetNpcId: 'npc_x1_ravi',
+      targetInteractableId: 'x1_ravi',
+      triggerFlag: 'x1_studied',
+      targetName: '라비 샹카르',
+      targetX: 1120, targetY: 880,
+      pickupRel: [0.68, 0.62],
+      itemName: '뉴욕 CBGB 라이브 사진',
+      searchHint: '메아리의 언덕 오른쪽 승강장 앞 길가에서 찾아보자!',
+      pickupHint: '라비 샹카르에게 뉴욕 CBGB 라이브 사진을 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · X1] 라비 샹카르에게 뉴욕 CBGB 라이브 사진을 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '라비 샹카르 ✎', portrait: 'npc', text: '참, 오른쪽 승강장 앞 벤치 쪽에 여행객이 두고 간 「뉴욕 CBGB 라이브 사진」이 있다고 하더군요. 주류 밖 작은 무대의 열기가 담긴 사진이라는데, 찾아다 주실 수 있나요?' },
+        { speaker: '세리', portrait: 'seri', text: '(오른쪽 승강장 앞을 향해 꼬리를 흔든다. 🐾)' }
+      ],
+      dialogue: [
+        { speaker: '{player}', portrait: 'heroine', text: '(승강장 앞에서 찾은 뉴욕 CBGB 클럽 라이브 사진을 라비 샹카르 씨에게 보여 드린다.)' },
+        {
+          speaker: '라비 샹카르 ✎', portrait: 'npc',
+          text: '오, 찾아 주셨군요! 화려한 큰 극장이 아니어도 자기만의 진심을 연주하는 작은 무대가 세상을 바꾸는 건, 인도든 뉴욕이든 똑같네요.',
+          choices: [
+            { label: '“작은 무대만의 특별한 힘이 있을까요?”', next: '__sparkle_errand_err_x1_ravi_a' },
+            { label: '“서로 다른 나라의 음악이 만나면 어떤 일이 생기나요?”', next: '__sparkle_errand_err_x1_ravi_b' }
+          ]
+        }
+      ],
+      branches: {
+        a: [
+          { speaker: '라비 샹카르 ✎', portrait: 'npc', text: '관객의 숨소리가 바로 앞에서 들리는 곳에선 거짓말을 할 수가 없어요. 그래서 가장 솔직하고 새로운 소리들이 늘 작은 무대에서 시작되죠.' },
+          { speaker: '세리', portrait: 'seri', text: '(시타르 울림에 귀를 기울이며 고개를 끄덕인다. ♪)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(무대의 크기가 아니라, 그 안에 담긴 진심이 음악을 크게 만드는구나.)' }
+        ],
+        b: [
+          { speaker: '라비 샹카르 ✎', portrait: 'npc', text: '서로의 뿌리를 존중하며 귀를 열면, 혼자서는 평생 떠올리지 못했을 새로운 울림이 태어나요. 국경은 지도 위에만 있지, 소리 위엔 없거든요.' },
+          { speaker: '세리', portrait: 'seri', text: '(따뜻한 눈빛으로 꼬리를 살랑인다. 🐾)' },
+          { speaker: '{player}', portrait: 'heroine', text: '(열린 귀로 세상을 듣는 마음이 내 음악도 더 넓혀 줄 거야.)' }
+        ]
+      }
+    },
+    {
       id: 'err_x2_ymo',
       archiveId: 'arc_x2_walkman_seoul',
       sceneId: 'eastasia_x2',
       targetSceneId: 'eastasia_x2',
+      targetNpcId: 'npc_x2_ymo',
+      targetInteractableId: 'x2_ymo',
+      triggerFlag: 'x2_studied',
       targetName: '사카모토 류이치 & YMO',
       targetX: 3080, targetY: 520,
+      pickupRel: [0.36, 0.72],
       itemName: '서울 밤거리의 자작곡 악보',
-      pickupHint: '도쿄 스튜디오의 사카모토 류이치 & YMO에게 서울 자작곡 악보를 전해 줄까?',
-      rewardNote: '[✨ 전달 완료 · X2] 사카모토 류이치 & YMO와 동아시아 고유의 선율 감각과 전자음악의 만남을 이야기했다.',
+      searchHint: '동아시아의 거리 왼쪽 아래 LP 바 앞 골목에서 찾아보자!',
+      pickupHint: '사카모토 류이치 & YMO에게 서울 자작곡 악보를 전해 주자!',
+      rewardNote: '[✨ 부탁 완료 · X2] 사카모토 류이치 & YMO에게 서울 밤거리의 자작곡 악보를 찾아 전해 주었다.',
+      requestDialogue: [
+        { speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc', text: '혹시 왼쪽 아래 LP 바 앞 골목에서 「서울 밤거리의 자작곡 악보」를 보셨나요? 아까 한국 뮤지션 친구가 건네려다 흘렸다고 하던데, 찾으시면 꼭 한 번 보고 싶어요!' },
+        { speaker: '세리', portrait: 'seri', text: '(LP 바 앞 골목을 향해 꼬리를 흔든다. 🐾)' }
+      ],
       dialogue: [
         { speaker: '{player}', portrait: 'heroine', recordId: 'behind_the_mask', text: '(LP 바 골목에서 찾은 서울 밤거리의 자작곡 악보를 사카모토 류이치 씨에게 보여 드린다.)' },
         {
           speaker: '사카모토 류이치 & YMO ✎', portrait: 'npc',
-          text: '어, 악보 귀퉁이에 서울 밤거리에서 썼다고 적혀 있네요? 악보만 훑어봐도 선율이 담백하고 묘하게 여운이 남아요.',
+          text: '어, 찾아 주셨네요! 악보 귀퉁이에 서울 밤거리에서 썼다고 적혀 있어요. 악보만 훑어봐도 선율이 담백하고 묘하게 여운이 남아요.',
           choices: [
             { label: '“서양 장르 안에서 우리만의 색깔을 어떻게 찾을 수 있을까요?”', next: '__sparkle_errand_err_x2_ymo_a' },
             { label: '“전자음악에도 동아시아 특유의 정서가 담길 수 있나요?”', next: '__sparkle_errand_err_x2_ymo_b' }
@@ -474,128 +630,36 @@
   ];
 
   // =========================================================================
-  // 3. 스토리 & 퀘스트 연계 돌발 미션 13종 (전달 퀘스트 없을 때 슬림 배너로 표시)
+  // 3. 스토리 진행 시 자동 기록되는 대화·역사 사료 매핑 (바닥 반짝임 X)
   // =========================================================================
-  const SURPRISE_MISSIONS = [
-    {
-      id: 'sm_c1',
-      sceneId: 'roots_d01',
-      triggerFlag: null,
-      title: '1920년대 천막 녹음의 비밀 찾기',
-      desc: '어쿠스틱 녹음 나팔·베시 스미스·로제타 사프의 현장 사료를 찾아봐.',
-      targets: ['arc_c1_horn', 'arc_c1_bessie', 'arc_c1_tharpe'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C1] 어쿠스틱 녹음 나팔·베시 스미스·로제타 사프의 1920~30년대 실제 사료를 모두 모았다.'
-    },
-    {
-      id: 'sm_c2',
-      sceneId: 'harbor_d02',
-      triggerFlag: null,
-      title: '항구 도시의 스윙 & 보컬 사료 수집',
-      desc: '루이 암스트롱의 1928년 광고와 빌리 홀리데이·듀크 엘링턴의 기록을 찾아봐.',
-      targets: ['arc_c2_armstrong_ad', 'arc_c2_ellington', 'arc_c2_billie'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C2] 뉴올리언스에서 스윙·재즈 보컬로 이어진 1928~47년 실제 아카이브를 완성했다.'
-    },
-    {
-      id: 'sm_c3',
-      sceneId: 'ny_street_1959',
-      triggerFlag: 'sq_c3_hasMemo',
-      fallbackOnEnter: true,
-      title: '1959 뉴욕 · 여백의 재즈 현장 검증',
-      desc: '윌리엄스버그 다리, 마일스 데이비스 LP, 레스 폴의 기록을 찾아봐.',
-      targets: ['arc_c3_bridge', 'arc_c3_miles', 'arc_c3_lespaul'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C3] 1959년 모달 재즈와 윌리엄스버그 다리, 멀티트랙 오버더빙의 실제 사료를 연결했다.'
-    },
-    {
-      id: 'sm_c4',
-      sceneId: 'market_c4',
-      triggerFlag: 'sq_c4_hasDisc',
-      fallbackOnEnter: true,
-      title: '디트로이트 모타운 vs 멤피스 스택스 현장 취재',
-      desc: '히츠빌 USA 액자와 스택스 레코드, 클라비넷 사료를 찾아봐.',
-      targets: ['arc_c4_motown', 'arc_c4_stax', 'arc_c4_clavinet'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C4] 모타운·스택스 스튜디오 실제 사진과 클라비넷 D6 사료를 모두 수집했다.'
-    },
-    {
-      id: 'sm_c5',
-      sceneId: 'wind_c5',
-      triggerFlag: 'sq_c5_hasBowl',
-      fallbackOnEnter: true,
-      title: '브릴 빌딩에서 《Pet Sounds》까지',
-      desc: '브릴 빌딩 악보와 비치 보이스의 멀티트랙 배치도를 찾아봐.',
-      targets: ['arc_c5_brill', 'arc_c5_tape_craft'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C5] 브릴 빌딩과 《Pet Sounds》 녹음 도면을 통해 1960년대 팝 작곡의 진화를 기록했다.'
-    },
-    {
-      id: 'sm_c6',
-      sceneId: 'electric_c6',
-      triggerFlag: 'sq_c6_hasReel',
-      fallbackOnEnter: true,
-      title: '전기의 거리 · 사운드 혁명 3대 유물',
-      desc: '스트라토캐스터 기타, 지미 헨드릭스, 무그 신시사이저의 기록을 찾아봐.',
-      targets: ['arc_c6_strat', 'arc_c6_hendrix', 'arc_c6_moog'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C6] 일렉트릭 기타·피드백·무그 신시사이저 3대 혁명 유물을 모두 확인했다.'
-    },
-    {
-      id: 'sm_c7',
-      sceneId: 'global_c7',
-      triggerFlag: 'sq_c7_hasSpring',
-      fallbackOnEnter: true,
-      title: '대서양을 건넌 리듬의 증거 찾기',
-      desc: '아프로-라틴 리듬, 콩고 78 RPM, 휴대용 필드 레코더를 찾아봐.',
-      targets: ['arc_c7_armstrong_world', 'arc_c7_78global', 'arc_c7_hidden_reel'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C7] 대서양을 오간 78 RPM 룸바와 필드 레코딩의 세계 음악사 연결고리를 기록했다.'
-    },
-    {
-      id: 'sm_c8',
-      sceneId: 'light_c8',
-      triggerFlag: 'sq_c8_hasTape',
-      fallbackOnEnter: true,
-      title: '1980년대 전자 사운드 3종 수집',
-      desc: '린드럼, 야마하 DX7, 소니 워크맨 1호기를 빛의 거리에서 찾아봐.',
-      targets: ['arc_c8_linndrum', 'arc_c8_dx7', 'arc_c8_walkman'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C8] 린드럼·DX7·워크맨 1호기 — 1980년대 팝의 소리와 청취 문화를 바꾼 3대 기기를 모았다.'
-    },
-    {
-      id: 'sm_c9',
-      sceneId: 'hiphop_c9',
-      triggerFlag: 'sq_c9_hasCrayon',
-      fallbackOnEnter: true,
-      title: '1973 브롱크스 힙합 탄생의 4대 증거',
-      desc: '1520 세지윅, SL-1200, TR-808, 제이 딜라 MPC 3000을 찾아봐.',
-      targets: ['arc_c9_sedgwick', 'arc_c9_sl1200', 'arc_c9_tr808', 'arc_c9_mpc3000'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C9] 브롱크스 1520 세지윅부터 SL-1200·TR-808·MPC 3000까지 힙합 4대 유물을 완성했다.'
-    },
-    {
-      id: 'sm_c10',
-      sceneId: 'pop_c10',
-      triggerFlag: 'sq_c10_hasCue',
-      fallbackOnEnter: true,
-      title: '디지털 팝 & 스튜디오 진화 확인',
-      desc: 'CD, 대형 믹싱 콘솔, 그리고 베드룸 DAW의 기록을 찾아봐.',
-      targets: ['arc_c10_cd', 'arc_c10_console', 'arc_c10_studio_daw'],
-      rewardNote: '[⚡ 돌발 미션 완료 · C10] CD 밀리언셀러 시대부터 대형 콘솔·베드룸 팝까지 현대 팝 제작의 변화를 정리했다.'
-    },
-    {
-      id: 'sm_x1',
-      sceneId: 'echo_x1',
-      triggerFlag: 'sq_x1_hasFilm',
-      fallbackOnEnter: true,
-      title: '언더그라운드 & DIY 인디 정신 찾기',
-      desc: '뉴욕 CBGB 무대와 인디 카세트 데모의 기록을 메아리역에서 찾아봐.',
-      targets: ['arc_x1_cbgb', 'arc_x1_diy_tape'],
-      rewardNote: '[⚡ 돌발 미션 완료 · X1] CBGB와 DIY 카세트 씬의 기록을 통해 주류 밖 음악의 힘을 확인했다.'
-    },
-    {
-      id: 'sm_x2',
-      sceneId: 'eastasia_x2',
-      triggerFlag: 'sq_x2_hasSlip',
-      fallbackOnEnter: true,
-      title: '도쿄와 서울 밤거리의 음악 사료',
-      desc: 'YMO의 TR-808, 한국 자작곡 악보, 음악다방·재즈 킷사 기록을 찾아봐.',
-      targets: ['arc_x2_808_ymo', 'arc_x2_walkman_seoul', 'arc_x2_hidden_cafe'],
-      rewardNote: '[⚡ 돌발 미션 완료 · X2] YMO·한국 싱어송라이터·음악감상실로 이어지는 동아시아 대중음악 아카이브를 완성했다.'
-    }
-  ];
+  const STORY_AUTO_UNLOCKS = {
+    p_gotRecord:   ['arc_p6_cavern'],
+    c1_bessie1:    ['arc_c1_horn', 'arc_c1_bessie'],
+    c1_ros_done:   ['arc_c1_guthrie'],
+    c1_bigmama1:   ['arc_c1_chess'],
+    c2_named:      ['arc_c2_ellington', 'arc_c2_preservation'],
+    c2_listened:   ['arc_c2_billie', 'arc_c2_shure55'],
+    c3_metSonny:   ['arc_c3_bridge'],
+    c3_metJim:     ['arc_jim_hall_sheet', 'arc_c3_lespaul'],
+    c3_doorOpen:   ['arc_c3_miles', 'arc_c3_hammond', 'arc_rehearsal_reel'],
+    c4_gotErrand:  ['arc_c4_motown'],
+    c4_metOtis:    ['arc_c4_stax'],
+    c4_doorOpen:   ['arc_c4_pbass', 'arc_c4_apollo'],
+    c5_metCarole:  ['arc_c5_brill'],
+    c5_doorOpen:   ['arc_c5_tape_craft', 'arc_c5_wurlitzer'],
+    c6_metBeatles: ['arc_c6_strat', 'arc_c6_hendrix'],
+    c6_doorOpen:   ['arc_c6_theremin', 'arc_c6_woodstock'],
+    c7_metTubby:   ['arc_c7_armstrong_world'],
+    c7_doorOpen:   ['arc_c7_hidden_reel', 'arc_c7_sun_studio'],
+    c8_metDelia:   ['arc_c8_linndrum'],
+    c8_doorOpen:   ['arc_c8_walkman', 'arc_c8_fairlight'],
+    c9_metHerc:    ['arc_c9_sedgwick'],
+    c9_metDilla:   ['arc_c9_mpc3000'],
+    c9_doorOpen:   ['arc_c9_tr808', 'arc_c9_tb303'],
+    c10_doorOpen:  ['arc_c10_console', 'arc_c10_studio_daw'],
+    x1_studied:    ['arc_x1_strat_shoegaze', 'arc_x1_diy_tape'],
+    x2_studied:    ['arc_x2_808_ymo', 'arc_x2_hidden_cafe']
+  };
 
   const wikiCache = {};
 
@@ -607,20 +671,8 @@
     return Array.isArray(window.GAME_ARTISTS_408) ? window.GAME_ARTISTS_408 : [];
   }
 
-  function getMeta() {
-    return window.HISTORY_ARCHIVE_META || {
-      modes: {
-        treasure: { label: '보물찾기', icon: '💎', color: '#f5b841', bg: 'rgba(245,184,65,0.16)' },
-        hidden:   { label: '숨은그림찾기', icon: '🔍', color: '#9c7ae8', bg: 'rgba(156,122,232,0.16)' },
-        exhibit:  { label: '전시·레코드', icon: '🖼️', color: '#58b4d1', bg: 'rgba(88,180,209,0.16)' }
-      },
-      categories: {
-        photo:     { label: '역사 사진', icon: '📷' },
-        invention: { label: '역사적 발명품', icon: '⚙️' },
-        object:    { label: '현장 물건·악기', icon: '🎸' },
-        album:     { label: '시대 명반', icon: '💿' }
-      }
-    };
+  function getErrandByArchiveId(archiveId) {
+    return SPARKLE_ERRANDS.find((e) => e.archiveId === archiveId) || null;
   }
 
   function isFound(game, id) {
@@ -657,26 +709,83 @@
   }
 
   // =========================================================================
-  // 전달 퀘스트 상태 조회 & 완료 처리
+  // 아티스트 위치 & 부탁 유물 위치 실시간 계산 (HD 리포지셔닝 100% 연동)
   // =========================================================================
-  function getActiveErrandsForScene(game) {
-    if (!game || !game.currentScene || !game.flags) return [];
+  function resolveErrandTargetPos(sc, er) {
+    if (!sc || !er) return { x: er ? er.targetX : 0, y: er ? er.targetY : 0 };
+    if (er.targetNpcId && Array.isArray(sc.npcs)) {
+      const npc = sc.npcs.find((n) => n && n.id === er.targetNpcId);
+      if (npc && Number.isFinite(npc.x) && Number.isFinite(npc.y)) {
+        return { x: npc.x, y: npc.y };
+      }
+    }
+    if (er.targetInteractableId && Array.isArray(sc.interactables)) {
+      const it = sc.interactables.find((o) => o && o.id === er.targetInteractableId);
+      if (it && Number.isFinite(it.x) && Number.isFinite(it.y)) {
+        return { x: it.x, y: it.y };
+      }
+    }
+    return { x: er.targetX, y: er.targetY };
+  }
+
+  function resolveErrandPickupPos(sc, er, item) {
+    if (sc && er && Array.isArray(er.pickupRel) && er.pickupRel.length === 2 && sc.worldWidth && sc.worldHeight) {
+      return {
+        x: Math.round(sc.worldWidth * er.pickupRel[0]),
+        y: Math.round(sc.worldHeight * er.pickupRel[1])
+      };
+    }
+    return { x: item ? item.x : 0, y: item ? item.y : 0 };
+  }
+
+  // =========================================================================
+  // 부탁 퀘스트 상태 조회 · 부탁 시작 · 완료 처리
+  // =========================================================================
+  function getErrandStage(game, er) {
+    const f = (game && game.flags) || {};
+    if (f['err_done_' + er.id]) return 'done';
+    if (f['arch_' + er.archiveId]) return 'deliver';
+    if (f['err_req_' + er.id]) return 'search';
+    if (!er.triggerFlag || f[er.triggerFlag]) return 'ready_to_ask';
+    return 'locked';
+  }
+
+  function getActiveSearchingErrandsHere(game) {
+    if (!game || !game.currentScene) return [];
     const scId = game.currentScene.id;
-    return SPARKLE_ERRANDS.filter((er) =>
-      game.flags['arch_' + er.archiveId] &&
-      !game.flags['err_done_' + er.id] &&
-      (er.targetSceneId === scId || er.sceneId === scId)
-    );
+    return SPARKLE_ERRANDS.filter((er) => er.sceneId === scId && getErrandStage(game, er) === 'search');
   }
 
   function getDeliverableErrandsHere(game) {
-    if (!game || !game.currentScene || !game.flags) return [];
+    if (!game || !game.currentScene) return [];
     const scId = game.currentScene.id;
-    return SPARKLE_ERRANDS.filter((er) =>
-      game.flags['arch_' + er.archiveId] &&
-      !game.flags['err_done_' + er.id] &&
-      er.targetSceneId === scId
-    );
+    return SPARKLE_ERRANDS.filter((er) => er.targetSceneId === scId && getErrandStage(game, er) === 'deliver');
+  }
+
+  function getReadyToAskErrandsHere(game) {
+    if (!game || !game.currentScene) return [];
+    const scId = game.currentScene.id;
+    return SPARKLE_ERRANDS.filter((er) => er.targetSceneId === scId && getErrandStage(game, er) === 'ready_to_ask');
+  }
+
+  function startErrandRequest(game, er) {
+    if (!game || !er) return;
+    if (!game.flags) game.flags = {};
+    if (game.flags['err_req_' + er.id] || game.flags['err_done_' + er.id]) return;
+
+    game.flags['err_req_' + er.id] = true;
+    game.flags['err_req_offered_' + er.id] = true;
+
+    if (typeof game.startDialogue === 'function' && Array.isArray(er.requestDialogue)) {
+      const dlgId = '__sparkle_errand_req_' + er.id;
+      if (!window.GAME_DIALOGUES) window.GAME_DIALOGUES = {};
+      window.GAME_DIALOGUES[dlgId] = er.requestDialogue;
+      game.startDialogue(dlgId);
+    }
+    if (typeof game.showToast === 'function') {
+      game.showToast(`🔍 ${er.targetName}의 부탁: 「${er.itemName}」 찾아오기`);
+    }
+    setTimeout(() => updateTopBanner(game), 200);
   }
 
   function completeSparkleErrand(game, er) {
@@ -685,6 +794,7 @@
     if (game.flags['err_done_' + er.id]) return;
 
     game.flags['err_done_' + er.id] = true;
+    game.flags['err_req_' + er.id] = true;
     try {
       if (window.gameSynth && typeof window.gameSynth.playPortalChime === 'function') {
         window.gameSynth.playPortalChime();
@@ -693,7 +803,6 @@
     if (typeof game.addNote === 'function') game.addNote(er.rewardNote);
     if (typeof game.setSeriBubble === 'function') game.setSeriBubble('🐾 전달 완료! ✨', 3.0);
 
-    // 실제 게임 대화창으로 아티스트 반응 + 2가지 질문 분기 대화 재생!
     if (typeof game.startDialogue === 'function' && Array.isArray(er.dialogue)) {
       const dlgId = '__sparkle_errand_' + er.id;
       if (!window.GAME_DIALOGUES) window.GAME_DIALOGUES = {};
@@ -707,27 +816,48 @@
     } else if (typeof game.showToast === 'function') {
       game.showToast(`✨ ${er.targetName}에게 "${er.itemName}" 전달 완료!`);
     }
-    setTimeout(() => updateTopBanner(game, false), 200);
+    setTimeout(() => updateTopBanner(game), 200);
   }
 
-  // =========================================================================
-  // 돌발 미션 & 전달 퀘스트 슬림 상단 배너
-  // =========================================================================
-  function getActiveSurpriseMission(game) {
-    if (!game || !game.currentScene) return null;
+  function syncStoryAutoUnlocks(game) {
+    if (!game || !game.flags) return;
+    const items = getItems();
+    for (const [flagName, archIds] of Object.entries(STORY_AUTO_UNLOCKS)) {
+      if (!game.flags[flagName]) continue;
+      for (const aid of archIds) {
+        if (!game.flags['arch_' + aid]) {
+          game.flags['arch_' + aid] = true;
+          const it = items.find((x) => x.id === aid);
+          if (it && typeof game.addNote === 'function') {
+            game.addNote(`[📚 역사 사료 기록] ${it.title}${it.year ? ` (${it.year})` : ''}`);
+          }
+        }
+      }
+    }
+  }
+
+  function checkAutoTriggerErrandRequest(game) {
+    if (!game || !game.currentScene || !game.flags || game.dialogueState || game.synthOpen) return;
     const scId = game.currentScene.id;
-    const m = SURPRISE_MISSIONS.find((x) => x.sceneId === scId);
-    if (!m) return null;
-    if (game.flags && game.flags['sm_done_' + m.id]) return null;
-    if (m.triggerFlag && !m.fallbackOnEnter && !(game.flags && game.flags[m.triggerFlag])) return null;
-    return m;
+    const candidate = SPARKLE_ERRANDS.find((er) =>
+      er.targetSceneId === scId &&
+      er.triggerFlag &&
+      game.flags[er.triggerFlag] &&
+      !game.flags['err_req_' + er.id] &&
+      !game.flags['err_req_offered_' + er.id] &&
+      !game.flags['err_done_' + er.id]
+    );
+    if (candidate) {
+      startErrandRequest(game, candidate);
+    }
   }
 
-  function updateTopBanner(game, justTriggered) {
-    // 맥락 없는 랜덤 현장 탐구·돌발 배너는 표시하지 않고, 스토리 대화 시점에만 사료 버튼으로 자연스럽게 연결
+  // =========================================================================
+  // 상단 슬림 배너: 오직 진행 중인 아티스트 부탁 퀘스트만 표시!
+  // =========================================================================
+  function updateTopBanner(game) {
     const banner = document.getElementById('ha-surprise-banner');
-    if (banner) banner.classList.remove('show');
-    return;
+    if (!banner) return;
     if (!game || !game.currentScene || game.dialogueState || game.synthOpen) {
       banner.classList.remove('show');
       return;
@@ -738,91 +868,70 @@
       return;
     }
 
-    // 1순위: 현재 씬에 활성화된 [✨ 미니 전달 퀘스트] 표시
-    const activeErrands = getActiveErrandsForScene(game);
-    if (activeErrands.length > 0) {
-      const er = activeErrands[0];
+    const scId = game.currentScene.id;
+    // 1순위: 찾아서 전달하러 가는 중
+    const deliver = SPARKLE_ERRANDS.find((er) =>
+      (er.targetSceneId === scId || er.sceneId === scId) &&
+      getErrandStage(game, er) === 'deliver'
+    );
+    if (deliver) {
       banner.innerHTML = `
-        <span class="ha-sm-tag">📦 전달 퀘스트</span>
-        <span class="ha-sm-title">${escHtml(er.targetName)}에게 「${escHtml(er.itemName)}」 전해주기</span>
+        <span class="ha-sm-tag">📦 부탁 전달</span>
+        <span class="ha-sm-title">${escHtml(deliver.targetName)}에게 「${escHtml(deliver.itemName)}」 전해주기</span>
       `;
       banner.dataset.mode = 'errand';
       banner.classList.add('show');
       return;
     }
 
-    // 2순위: 현재 씬의 [⚡ 스토리 연계 돌발 미션]
-    const m = getActiveSurpriseMission(game);
-    if (!m) {
-      banner.classList.remove('show');
+    // 2순위: 아티스트에게 부탁받아 찾는 중
+    const search = SPARKLE_ERRANDS.find((er) =>
+      (er.sceneId === scId || er.targetSceneId === scId) &&
+      getErrandStage(game, er) === 'search'
+    );
+    if (search) {
+      banner.innerHTML = `
+        <span class="ha-sm-tag">🔍 ${escHtml(search.targetName)}의 부탁</span>
+        <span class="ha-sm-title">「${escHtml(search.itemName)}」 찾기 · ${escHtml(search.searchHint)}</span>
+      `;
+      banner.dataset.mode = 'search';
+      banner.classList.add('show');
       return;
     }
 
-    const doneCount = m.targets.filter((tid) => isFound(game, tid)).length;
-    const total = m.targets.length;
-
-    if (doneCount >= total) {
-      if (!game.flags) game.flags = {};
-      if (!game.flags['sm_done_' + m.id]) {
-        game.flags['sm_done_' + m.id] = true;
-        try {
-          if (window.gameSynth && typeof window.gameSynth.playPortalChime === 'function') {
-            window.gameSynth.playPortalChime();
-          }
-        } catch (e) {}
-        if (typeof game.addNote === 'function') game.addNote(m.rewardNote);
-        if (typeof game.setSeriBubble === 'function') game.setSeriBubble('🐾 돌발 미션 완료! ✨', 3.2);
-        if (typeof game.showToast === 'function') game.showToast(`⚡ 돌발 미션 완료! "${m.title}"`);
-      }
-      banner.classList.remove('show');
-      return;
-    }
-
-    const isQuestLinked = m.triggerFlag && game.flags && game.flags[m.triggerFlag];
-    banner.innerHTML = `
-      <span class="ha-sm-tag">${isQuestLinked ? '⚡ 퀘스트 돌발' : '✨ 현장 탐구'}</span>
-      <span class="ha-sm-title">${escHtml(m.title)}</span>
-      <span class="ha-sm-cnt">${doneCount}/${total}</span>
-    `;
-    banner.dataset.mode = 'mission';
-    banner.classList.add('show');
-
-    if (justTriggered && typeof game.showToast === 'function') {
-      game.showToast(`⚡ 돌발 미션 발생! ${m.title}`);
-    }
+    banner.classList.remove('show');
   }
 
-  function markFound(game, item) {
+  function markFound(game, item, opts = {}) {
     if (!game || !item) return false;
     if (!game.flags) game.flags = {};
     const key = item.isArtist ? ('artarch_' + item.artistId) : ('arch_' + item.id);
     const first = !game.flags[key];
     game.flags[key] = true;
     if (first) {
-      const m = getMeta().modes[item.mode] || { icon: '🏛️', label: '아카이브' };
       const sym = SYMBOL_META[item.visualType] || { icon: '🖼️' };
-      const linkedErrand = !item.isArtist ? SPARKLE_ERRANDS.find((e) => e.archiveId === item.id) : null;
-      try {
-        if (window.gameSynth && typeof window.gameSynth.playSeriPawNote === 'function') {
-          window.gameSynth.playSeriPawNote();
-        }
-      } catch (e) {}
+      const linkedErrand = !item.isArtist ? getErrandByArchiveId(item.id) : null;
+      if (linkedErrand) game.flags['err_req_' + linkedErrand.id] = true;
+
+      if (!opts.silent) {
+        try {
+          if (window.gameSynth && typeof window.gameSynth.playSeriPawNote === 'function') {
+            window.gameSynth.playSeriPawNote();
+          }
+        } catch (e) {}
+      }
       if (typeof game.addNote === 'function') {
-        game.addNote(`[${sym.icon} ${m.label}] ${item.title}${item.year ? ` (${item.year})` : ''}`);
+        game.addNote(`[${sym.icon} 역사 사료] ${item.title}${item.year ? ` (${item.year})` : ''}`);
       }
       if (linkedErrand && !game.flags['err_done_' + linkedErrand.id]) {
         if (typeof game.setSeriBubble === 'function') game.setSeriBubble(`🐾 ${linkedErrand.targetName}한테 가자!`, 3.2);
-        if (typeof game.showToast === 'function') game.showToast(`📦 미니 퀘스트! ${linkedErrand.targetName}에게 "${linkedErrand.itemName}" 전해주기`);
-      } else {
-        if (typeof game.setSeriBubble === 'function') {
-          game.setSeriBubble(item.mode === 'treasure' ? '🐾 보물 찾았다!' : (item.mode === 'hidden' ? '🐾 숨은 사료 발견!' : '🐾 멋진 사료야!'), 2.6);
-        }
-        if (typeof game.showToast === 'function') {
-          game.showToast(`${sym.icon} ${m.label} 발견! "${item.title}"`);
-        }
+        if (typeof game.showToast === 'function') game.showToast(`📦 찾았다! ${linkedErrand.targetName}에게 「${linkedErrand.itemName}」 전해 주자`);
+      } else if (!opts.silent) {
+        if (typeof game.setSeriBubble === 'function') game.setSeriBubble('🐾 보물함에 기록됐어!', 2.4);
+        if (typeof game.showToast === 'function') game.showToast(`${sym.icon} 역사 사료 기록! "${item.title}"`);
       }
     }
-    setTimeout(() => updateTopBanner(game, false), 140);
+    setTimeout(() => updateTopBanner(game), 140);
     return first;
   }
 
@@ -931,9 +1040,9 @@
         z-index: 4200;
         display: flex; align-items: center; gap: 7px;
         padding: 5px 12px; border-radius: 999px;
-        background: rgba(24, 20, 34, 0.58);
+        background: rgba(24, 20, 34, 0.68);
         backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-        border: 1px solid rgba(255, 224, 155, 0.38);
+        border: 1px solid rgba(255, 224, 155, 0.44);
         color: #fff6e2; font-size: 11.5px; font-weight: 600;
         cursor: pointer; opacity: 0; pointer-events: none;
         transition: opacity 0.25s ease, transform 0.25s ease;
@@ -945,10 +1054,6 @@
       }
       .ha-sm-tag { color: #ffd77a; font-weight: 800; flex-shrink: 0; }
       .ha-sm-title { overflow: hidden; text-overflow: ellipsis; }
-      .ha-sm-cnt {
-        background: rgba(255, 215, 122, 0.22); color: #ffe8a8;
-        padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; flex-shrink: 0;
-      }
 
       .ha-modal-backdrop {
         position: fixed; inset: 0; z-index: 12000;
@@ -1135,8 +1240,10 @@
     const game = window.gameInstance;
     if (options.collect !== false && game) markFound(game, item);
 
-    const meta = getMeta();
-    const modeInfo = meta.modes[item.mode] || { icon: '🏛️', label: '아카이브', color: '#c49030' };
+    const linkedErrand = !item.isArtist ? getErrandByArchiveId(item.id) : null;
+    const modeInfo = linkedErrand
+      ? { icon: '📦', label: '아티스트 부탁', color: '#8a63d8', bg: 'rgba(156, 122, 232, 0.16)' }
+      : { icon: '💬', label: '대화·역사 사료', color: '#58b4d1', bg: 'rgba(88, 180, 209, 0.16)' };
     const symInfo = SYMBOL_META[item.visualType] || { icon: '📚', label: '역사 자료' };
     const isLocalImg = !!item.localImg;
     const imgUrl = isLocalImg ? item.localImg : (item.wikiFile ? wmImg(item.wikiFile) : '');
@@ -1146,14 +1253,13 @@
       ? window.GAME_RECORDS.find((r) => r.id === item.recordId)
       : null;
     const primarySources = Array.isArray(item.primarySources) ? item.primarySources : [];
-    const linkedErrand = !item.isArtist ? SPARKLE_ERRANDS.find((e) => e.archiveId === item.id) : null;
     const errandDone = linkedErrand && game && game.flags && game.flags['err_done_' + linkedErrand.id];
 
     const card = document.getElementById('history-archive-card');
     card.innerHTML = `
       <div class="ha-top">
         <div class="ha-badges">
-          <span class="ha-badge" style="background:${modeInfo.bg || 'rgba(245,184,65,0.16)'};border-color:${modeInfo.color || '#c49030'}">${modeInfo.icon} ${modeInfo.label}</span>
+          <span class="ha-badge" style="background:${modeInfo.bg};border-color:${modeInfo.color}">${modeInfo.icon} ${modeInfo.label}</span>
           <span class="ha-badge">${symInfo.icon} ${symInfo.label}</span>
           <span class="ha-badge">📅 ${escHtml(item.year)}</span>
           <span class="ha-badge">${escHtml(item.era)}</span>
@@ -1172,7 +1278,7 @@
         <div class="ha-errand-box">
           ${errandDone
             ? `✅ <b>전달 완료:</b> ${escHtml(linkedErrand.targetName)}에게 「${escHtml(linkedErrand.itemName)}」을(를) 전해 주었어!`
-            : `📦 <b>미니 전달 퀘스트 발생!</b> ${escHtml(linkedErrand.pickupHint)} (<b>${escHtml(linkedErrand.targetName)}</b> 근처의 금빛 반짝임에서 <b>[E]</b> 또는 탭!)`
+            : `📦 <b>전달하러 가자!</b> ${escHtml(linkedErrand.pickupHint)} (<b>${escHtml(linkedErrand.targetName)}</b> 옆 반짝임에서 <b>[E]</b> 또는 탭!)`
           }
         </div>
       ` : ''}
@@ -1242,32 +1348,51 @@
   }
 
   // =========================================================================
-  // 6. 🏛️ 역사 보물함 모달
+  // 6. 🏛️ 역사 보물함 모달 (실제 스토리·아티스트 부탁 흐름에 맞춘 정확한 안내)
   // =========================================================================
-  let currentVaultFilter = 'all';
+  let currentVaultFilter = 'here';
   let currentArtistChapter = 'ALL';
   let currentArtistQuery = '';
+
+  function buildItemHintText(game, it) {
+    const er = getErrandByArchiveId(it.id);
+    if (er) {
+      const stage = getErrandStage(game, er);
+      if (stage === 'search') return `🔍 ${er.targetName}의 부탁! ${er.searchHint}`;
+      if (stage === 'deliver') return `📦 찾았다! ${er.targetName}에게 돌아가 「${er.itemName}」을(를) 전해 주자.`;
+      if (stage === 'ready_to_ask') return `💬 ${er.targetName}에게 말을 걸어 찾아오기 부탁을 들어봐!`;
+      return `💬 ${er.targetName}와(과) 스토리 대화를 나누면 찾아오기 부탁을 받을 수 있어.`;
+    }
+    return `💬 ${it.era}에서 아티스트들과 대화하면 보물함에 자연스럽게 기록돼.`;
+  }
 
   function openArchiveVaultModal(initialFilter) {
     ensureUI();
     if (initialFilter) currentVaultFilter = initialFilter;
     const game = window.gameInstance;
+    syncStoryAutoUnlocks(game);
     const items = getItems();
     const artistItems = getArtistArchiveItems();
-    const meta = getMeta();
     const stat = countFound(game);
     const artStat = countArtistArchives(game);
     const curSceneId = game && game.currentScene ? game.currentScene.id : '';
-    const activeErrands = getActiveErrandsForScene(game);
-    const activeMission = getActiveSurpriseMission(game);
     const isArtistsTab = currentVaultFilter === 'artists408';
 
+    const activeSearch = SPARKLE_ERRANDS.find((er) =>
+      (er.sceneId === curSceneId || er.targetSceneId === curSceneId) && getErrandStage(game, er) === 'search'
+    );
+    const activeDeliver = SPARKLE_ERRANDS.find((er) =>
+      (er.sceneId === curSceneId || er.targetSceneId === curSceneId) && getErrandStage(game, er) === 'deliver'
+    );
+
+    const errandIds = new Set(SPARKLE_ERRANDS.map((e) => e.archiveId));
     let filtered = [];
     if (!isArtistsTab) {
       filtered = items.filter((it) => {
         if (currentVaultFilter === 'here') return it.sceneId === curSceneId;
-        if (currentVaultFilter === 'all') return true;
-        return it.mode === currentVaultFilter;
+        if (currentVaultFilter === 'errands') return errandIds.has(it.id);
+        if (currentVaultFilter === 'story') return !errandIds.has(it.id);
+        return true;
       });
     } else {
       const q = currentArtistQuery.trim().toLowerCase();
@@ -1278,31 +1403,35 @@
       });
     }
 
+    const doneErrands = SPARKLE_ERRANDS.filter((er) => getErrandStage(game, er) === 'done').length;
+
     const card = document.getElementById('archive-vault-card');
     card.innerHTML = `
       <div class="ha-top">
         <div>
-          <div class="ha-title" style="margin:0">🏛️ 대중음악사 보물함 & 전달 퀘스트</div>
-          <div class="ha-sub" style="margin:3px 0 0">핵심 수채화 유물과 반짝이는 사료를 찾아 아티스트에게 전하고, 408명 아카이브를 모아 봐!</div>
+          <div class="ha-title" style="margin:0">🏛️ 대중음악사 보물함 & 아티스트 부탁</div>
+          <div class="ha-sub" style="margin:3px 0 0">아티스트와 대화해 사료를 기록하고, 찾아달라는 부탁을 받으면 길가에서 찾아 전해 줘!</div>
         </div>
         <button type="button" class="ha-close" id="hv-close-btn">닫기 ✕</button>
       </div>
-      ${activeErrands.length ? `
+      ${activeDeliver ? `
         <div class="ha-errand-box" style="margin-bottom:10px">
-          📦 <b>진행 중인 전달 퀘스트:</b> ${escHtml(activeErrands[0].targetName)}에게 「${escHtml(activeErrands[0].itemName)}」 전해주기<br/>
-          ${escHtml(activeErrands[0].pickupHint)}
+          📦 <b>전달할 물건이 있어!</b> ${escHtml(activeDeliver.targetName)}에게 「${escHtml(activeDeliver.itemName)}」을(를) 전해 주자!
         </div>
-      ` : ''}
-      ${activeMission ? `
-        <div class="ha-trivia" style="margin-bottom:12px">
-          ⚡ <b>진행 중인 돌발 미션: ${escHtml(activeMission.title)}</b><br/>
-          ${escHtml(activeMission.desc)} (${activeMission.targets.filter(t => isFound(game, t)).length}/${activeMission.targets.length})
+      ` : (activeSearch ? `
+        <div class="ha-errand-box" style="margin-bottom:10px">
+          🔍 <b>${escHtml(activeSearch.targetName)}의 부탁:</b> 「${escHtml(activeSearch.itemName)}」 찾기<br/>
+          ${escHtml(activeSearch.searchHint)}
         </div>
-      ` : ''}
+      ` : '')}
       <div class="hv-progress-row">
         <div class="hv-stat">
-          <div class="hv-stat-label">시대 유물 · 사진 · 발명품</div>
-          <div class="hv-stat-val">${stat.found} / ${stat.total} 발견</div>
+          <div class="hv-stat-label">아티스트 부탁 (찾아오기)</div>
+          <div class="hv-stat-val">${doneErrands} / ${SPARKLE_ERRANDS.length} 완료</div>
+        </div>
+        <div class="hv-stat">
+          <div class="hv-stat-label">시대 유물 · 대화 사료</div>
+          <div class="hv-stat-val">${stat.found} / ${stat.total} 기록</div>
         </div>
         <div class="hv-stat">
           <div class="hv-stat-label">408 아티스트 실제 아카이브</div>
@@ -1311,10 +1440,9 @@
       </div>
       <div class="hv-tabs">
         <button type="button" class="hv-tab ${currentVaultFilter === 'here' ? 'active' : ''}" data-f="here">📍 현재 장소 (${items.filter(i => i.sceneId === curSceneId).length})</button>
-        <button type="button" class="hv-tab ${currentVaultFilter === 'all' ? 'active' : ''}" data-f="all">전체 유물 (${items.length})</button>
-        <button type="button" class="hv-tab ${currentVaultFilter === 'treasure' ? 'active' : ''}" data-f="treasure">💎 보물찾기</button>
-        <button type="button" class="hv-tab ${currentVaultFilter === 'hidden' ? 'active' : ''}" data-f="hidden">🔍 숨은그림찾기</button>
-        <button type="button" class="hv-tab ${currentVaultFilter === 'exhibit' ? 'active' : ''}" data-f="exhibit">🖼️ 전시·레코드</button>
+        <button type="button" class="hv-tab ${currentVaultFilter === 'errands' ? 'active' : ''}" data-f="errands">📦 아티스트 부탁 (${SPARKLE_ERRANDS.length})</button>
+        <button type="button" class="hv-tab ${currentVaultFilter === 'story' ? 'active' : ''}" data-f="story">💬 대화·스토리 사료 (${items.length - SPARKLE_ERRANDS.length})</button>
+        <button type="button" class="hv-tab ${currentVaultFilter === 'all' ? 'active' : ''}" data-f="all">전체 (${items.length})</button>
         <button type="button" class="hv-tab ${isArtistsTab ? 'active' : ''}" data-f="artists408">🎤 408 아티스트 (${artStat.found}/${artStat.total})</button>
       </div>
       ${isArtistsTab ? `
@@ -1327,21 +1455,29 @@
         </div>
       ` : ''}
       <div class="hv-grid">
-        ${filtered.length === 0 ? `<div style="grid-column:1/-1;padding:24px;text-align:center;color:#7a624a;font-size:13px">조건에 맞는 항목이 없어. 다른 탭이나 검색어를 확인해 봐!</div>` : filtered.slice(0, isArtistsTab ? 80 : 120).map((it) => {
+        ${filtered.length === 0 ? `<div style="grid-column:1/-1;padding:24px;text-align:center;color:#7a624a;font-size:13px">이 장소에 해당하는 항목이 없어. 다른 탭을 확인해 봐!</div>` : filtered.slice(0, isArtistsTab ? 80 : 120).map((it) => {
           const found = isFound(game, it.isArtist ? it.artistId : it.id);
-          const m = meta.modes[it.mode] || { icon: '🏛️', label: '아카이브' };
+          const er = !it.isArtist ? getErrandByArchiveId(it.id) : null;
+          const stage = er ? getErrandStage(game, er) : (found ? 'done' : 'locked');
           const sym = SYMBOL_META[it.visualType] || { icon: '📚', label: '자료' };
+          const tagLabel = er ? `📦 ${er.targetName} 부탁` : `💬 대화 사료 · ${it.chapter}`;
+          const tagColor = er ? '#7b52c9' : '#3a8aa6';
+          const statusText = er
+            ? (stage === 'done' ? '✓ 전달 완료' : (stage === 'deliver' ? '📦 전달 중' : (stage === 'search' ? '🔍 찾는 중' : '미수락')))
+            : (found ? '✓ 기록됨' : '미기록');
+          const statusColor = (stage === 'done' || found) ? '#2c7a4b' : (stage === 'search' || stage === 'deliver' ? '#7b52c9' : '#8a735b');
+
           return `
             <div class="hv-item ${found ? 'found' : ''}">
               <div class="hv-item-top">
-                <span style="font-weight:700;color:${m.color || '#8b6a35'}">${sym.icon} ${m.label} · ${escHtml(it.chapter)}</span>
-                <span style="font-weight:700;color:${found ? '#2c7a4b' : '#8a735b'}">${found ? '✓ 발견됨' : '미발견'}</span>
+                <span style="font-weight:700;color:${tagColor}">${escHtml(tagLabel)}</span>
+                <span style="font-weight:700;color:${statusColor}">${statusText}</span>
               </div>
-              <div class="hv-item-title">${(found || it.mode === 'exhibit' || isArtistsTab) ? escHtml(it.title) : `??? · 숨겨진 ${sym.label}`}</div>
+              <div class="hv-item-title">${(found || isArtistsTab || (er && stage !== 'locked')) ? escHtml(it.title) : `${sym.icon} ${escHtml(it.title)}`}</div>
               <div class="hv-item-meta">${escHtml(it.era)} · ${escHtml(it.year)}</div>
               ${(found || isArtistsTab)
                 ? `<button type="button" class="ha-btn primary hv-open-btn" data-id="${it.id}" data-artist="${it.isArtist ? '1' : '0'}" style="margin-top:auto;justify-content:center">🖼️ 실제 사진·사료 보기</button>`
-                : `<div class="hv-item-hint">💡 <b>힌트:</b> ${escHtml(it.hint)}</div>`
+                : `<div class="hv-item-hint">${escHtml(buildItemHintText(game, it))}</div>`
               }
             </div>
           `;
@@ -1385,102 +1521,79 @@
 
   // =========================================================================
   // 7. 캔버스 렌더러:
-  //    - 스토리 핵심 유물: 게임 화풍 수채화 투명 PNG + 바닥 밀착 그림자 (둥둥 X)
-  //    - 일반 사료: 은은한 4각 별빛 반짝임
-  //    - 진행 중 전달 퀘스트: 대상 아티스트 옆 금빛 전달 반짝임
+  //    - 평소 맵에는 아무것도 그리지 않음!
+  //    - 오직 아티스트가 찾아와 달라고 부탁한 유물 1개만 도로 위에 렌더링
+  //    - 찾은 뒤에는 부탁한 아티스트 옆에 전달 반짝임만 렌더링
   // =========================================================================
-  function getSceneArchiveItems(sc) {
-    if (!sc) return [];
-    const items = getItems().filter((it) => it.sceneId === sc.id);
-    if (sc.mode === 'wide-roam' && Array.isArray(sc._roadPolygons) && sc._roadPolygons.length) {
-      items.forEach((it) => {
-        if (!it._snapped && typeof window.snapToNearestRoad === 'function') {
-          it._snapped = true;
-          const p = window.snapToNearestRoad(sc, it.x, it.y);
-          if (p && Number.isFinite(p.x) && Number.isFinite(p.y)) {
-            it.x = Math.round(p.x);
-            it.y = Math.round(p.y);
-          }
-        }
-      });
-    }
-    return items;
-  }
-
   function drawAnimeStarlight(ctx, x, y, radius, alpha, tint) {
     ctx.save();
     ctx.translate(x, y);
     ctx.globalCompositeOperation = 'screen';
 
-    const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, radius * 2.2);
-    glow.addColorStop(0, `rgba(${tint}, ${alpha * 0.72})`);
-    glow.addColorStop(0.45, `rgba(${tint}, ${alpha * 0.22})`);
+    const glow = ctx.createRadialGradient(0, 0, 1, 0, 0, radius * 2.3);
+    glow.addColorStop(0, `rgba(${tint}, ${alpha * 0.78})`);
+    glow.addColorStop(0.45, `rgba(${tint}, ${alpha * 0.24})`);
     glow.addColorStop(1, `rgba(${tint}, 0)`);
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(0, 0, radius * 2.2, 0, Math.PI * 2);
+    ctx.arc(0, 0, radius * 2.3, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = `rgba(255, 250, 232, ${alpha * 0.92})`;
-    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = `rgba(255, 250, 232, ${alpha * 0.94})`;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(-radius * 1.15, 0); ctx.lineTo(radius * 1.15, 0);
-    ctx.moveTo(0, -radius * 1.15); ctx.lineTo(0, radius * 1.15);
+    ctx.moveTo(-radius * 1.2, 0); ctx.lineTo(radius * 1.2, 0);
+    ctx.moveTo(0, -radius * 1.2); ctx.lineTo(0, radius * 1.2);
     ctx.stroke();
 
     ctx.fillStyle = `rgba(255, 252, 240, ${alpha})`;
     ctx.beginPath();
-    ctx.arc(0, 0, Math.max(2, radius * 0.24), 0, Math.PI * 2);
+    ctx.arc(0, 0, Math.max(2.2, radius * 0.25), 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
   }
 
-  function isPickedUpAndGone(game, it) {
-    if (!it || !isFound(game, it.id)) return false;
-    // 보물찾기(treasure) · 숨은그림찾기(hidden) 물건은 주우면 바닥에서 깔끔하게 사라짐 (보물함에서 언제든 다시 열람 가능)
-    return it.mode === 'treasure' || it.mode === 'hidden';
-  }
-
-  // 맥락 없이 맵에 흩뿌려지는 랜덤 소품·반짝임은 렌더링하지 않음 (스토리 대화 중 키워드 연동 & 보물함으로만 제공)
   function drawArchivePropsBehindChars(game, worldCtx) {
-    if (game) game._activeArchiveItem = null;
-    return;
+    if (!game || !game.currentScene) return;
     const sc = game.currentScene;
-    if (!sc) return;
-    const items = getSceneArchiveItems(sc);
-    if (!items.length) {
+    const activeSearchErrands = getActiveSearchingErrandsHere(game);
+    if (!activeSearchErrands.length) {
       game._activeArchiveItem = null;
+      game._activeArchiveErrand = null;
       return;
     }
 
     const ctx = worldCtx || game.ctx;
     const now = performance.now() * 0.001;
     const isWide = sc.mode === 'wide-roam';
-    const scale = isWide ? 1.15 : 0.92;
+    const scale = isWide ? 1.2 : 0.95;
+    const items = getItems();
 
-    let nearest = null;
+    let nearestItem = null;
+    let nearestErrand = null;
     let nearestDist = Infinity;
 
-    for (const it of items) {
-      if (isPickedUpAndGone(game, it)) continue;
+    for (const er of activeSearchErrands) {
+      const it = items.find((x) => x.id === er.archiveId);
+      if (!it) continue;
+      const pos = resolveErrandPickupPos(sc, er, it);
+      const dist = Math.hypot(pos.x - game.player.x, pos.y - game.player.y);
+      const triggerR = isWide ? 165 : 135;
 
-      const found = isFound(game, it.id);
-      const dist = Math.hypot(it.x - game.player.x, it.y - game.player.y);
-      const propSpec = STORY_PROP_SPRITES[it.id];
-      const triggerR = propSpec ? (isWide ? 155 : 130) : (it.mode === 'exhibit' ? (isWide ? 145 : 125) : (isWide ? 120 : 105));
       if (dist < triggerR && dist < nearestDist) {
         nearestDist = dist;
-        nearest = it;
+        nearestItem = it;
+        nearestErrand = er;
       }
 
-      if (!found && it.mode === 'treasure' && dist < 290 && game.seri && game.seri.bubbleTimer <= 0 && !game.dialogueState) {
-        game.setSeriBubble('🐾 반짝이는 게 있어!', 2.0);
+      if (dist < 320 && game.seri && game.seri.bubbleTimer <= 0 && !game.dialogueState) {
+        game.setSeriBubble('🐾 부탁받은 게 저기 반짝여!', 2.2);
       }
 
-      const twinkle = 0.52 + 0.48 * Math.sin(now * 2.4 + it.x * 0.03);
+      const twinkle = 0.58 + 0.42 * Math.sin(now * 2.8);
+      const propSpec = STORY_PROP_SPRITES[it.id];
 
-      // (1) 스토리 핵심 유물: 투명 PNG를 바닥/탁자에 밀착 배치 (캐릭터 뒤 레이어)
       if (propSpec) {
         const img = getPropImage(propSpec.src);
         if (img) {
@@ -1490,55 +1603,48 @@
           const dh = img.naturalHeight * ratio;
 
           ctx.save();
-          const sh = ctx.createRadialGradient(it.x, it.y + 4, 2, it.x, it.y + 4, dw * 0.48);
+          const sh = ctx.createRadialGradient(pos.x, pos.y + 4, 2, pos.x, pos.y + 4, dw * 0.48);
           sh.addColorStop(0, 'rgba(34, 22, 12, 0.34)');
           sh.addColorStop(1, 'rgba(34, 22, 12, 0)');
           ctx.fillStyle = sh;
           ctx.beginPath();
-          ctx.ellipse(it.x, it.y + 4, dw * 0.48, Math.max(8, dh * 0.16), 0, 0, Math.PI * 2);
+          ctx.ellipse(pos.x, pos.y + 4, dw * 0.48, Math.max(8, dh * 0.16), 0, 0, Math.PI * 2);
           ctx.fill();
 
-          ctx.drawImage(img, it.x - dw * 0.5, it.y - dh * 0.84, dw, dh);
+          ctx.drawImage(img, pos.x - dw * 0.5, pos.y - dh * 0.84, dw, dh);
           ctx.restore();
 
-          if (!found) {
-            drawAnimeStarlight(ctx, it.x + dw * 0.28, it.y - dh * 0.66, 9 * scale, 0.85 * twinkle, '255, 232, 165');
-          }
+          drawAnimeStarlight(ctx, pos.x + dw * 0.25, pos.y - dh * 0.62, 12 * scale, 0.92 * twinkle, '255, 224, 130');
           continue;
         }
       }
 
-      // (2) 일반 사료: 배경 좌표에 고정된 은은한 4각 별빛 반짝임
-      if (it.mode === 'hidden' && !found) {
-        const prox = dist < 230 ? 0.88 : 0.24;
-        drawAnimeStarlight(ctx, it.x, it.y, 11 * scale, prox * twinkle, '210, 195, 255');
-      } else if (it.mode === 'treasure') {
-        drawAnimeStarlight(ctx, it.x, it.y, 14 * scale, 0.92 * twinkle, '255, 224, 145');
-      } else {
-        ctx.save();
-        ctx.strokeStyle = found ? 'rgba(150, 225, 180, 0.36)' : `rgba(255, 232, 175, ${0.42 * twinkle})`;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.ellipse(it.x, it.y + 6, 24 * scale, 9 * scale, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-        drawAnimeStarlight(ctx, it.x, it.y - 6, (found ? 8 : 11) * scale, (found ? 0.35 : 0.72) * twinkle, found ? '170, 235, 195' : '255, 236, 182');
-      }
+      // 은은한 바닥 링 + 금빛 4각 별빛 (아티스트가 부탁한 딱 1개의 유물)
+      ctx.save();
+      ctx.strokeStyle = `rgba(255, 224, 130, ${0.55 * twinkle})`;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.ellipse(pos.x, pos.y + 6, 26 * scale, 10 * scale, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+      drawAnimeStarlight(ctx, pos.x, pos.y - 8, 16 * scale, 0.95 * twinkle, '255, 222, 132');
     }
 
-    game._activeArchiveItem = nearest;
+    game._activeArchiveItem = nearestItem;
+    game._activeArchiveErrand = nearestErrand;
   }
 
-  // 맥락 없는 맵 오버레이 비콘 비활성화
   function drawArchiveOverlayOnTop(game) {
-    if (game) game._activeSparkleErrand = null;
-    return;
+    if (!game || !game.currentScene) return;
     const sc = game.currentScene;
-    if (!sc) return;
-    const errandsHere = getDeliverableErrandsHere(game);
-    const nearest = game._activeArchiveItem;
-    if (!nearest && !errandsHere.length) {
+    const errandsDeliver = getDeliverableErrandsHere(game);
+    const errandsAsk = getReadyToAskErrandsHere(game);
+    const nearestItem = game._activeArchiveItem;
+    const nearestErr = game._activeArchiveErrand;
+
+    if (!nearestItem && !errandsDeliver.length && !errandsAsk.length) {
       game._activeSparkleErrand = null;
+      game._activeAskErrand = null;
       return;
     }
 
@@ -1551,33 +1657,60 @@
     ctx.scale(game.camera.zoom, game.camera.zoom);
     ctx.translate(-game.camera.x, -game.camera.y);
 
-    let nearestErrand = null;
-    let nearestErrDist = Infinity;
-    for (const er of errandsHere) {
-      const bx = er.targetX + (isWide ? 48 : 34);
-      const by = er.targetY - (isWide ? 36 : 26);
-      const twinkle = 0.6 + 0.4 * Math.sin(now * 3.4);
-      drawAnimeStarlight(ctx, bx, by, 15 * scale, twinkle, '255, 215, 110');
+    // 1) 전달할 유물이 있는 아티스트 비콘
+    let nearestDeliver = null;
+    let nearestDeliverDist = Infinity;
+    for (const er of errandsDeliver) {
+      const tpos = resolveErrandTargetPos(sc, er);
+      const bx = tpos.x + (isWide ? 48 : 34);
+      const by = tpos.y - (isWide ? 42 : 30);
+      const twinkle = 0.62 + 0.38 * Math.sin(now * 3.4);
+      drawAnimeStarlight(ctx, bx, by, 16 * scale, twinkle, '255, 215, 110');
 
-      const d = Math.hypot(er.targetX - game.player.x, er.targetY - game.player.y);
-      if (d < (isWide ? 185 : 150) && d < nearestErrDist) {
-        nearestErrDist = d;
-        nearestErrand = er;
+      const d = Math.hypot(tpos.x - game.player.x, tpos.y - game.player.y);
+      if (d < (isWide ? 200 : 160) && d < nearestDeliverDist) {
+        nearestDeliverDist = d;
+        nearestDeliver = er;
       }
     }
+    game._activeSparkleErrand = nearestDeliver;
 
-    game._activeSparkleErrand = nearestErrand;
+    // 2) 기존 세이브 등에서 부탁을 아직 안 들은 아티스트 비콘
+    let nearestAsk = null;
+    let nearestAskDist = Infinity;
+    for (const er of errandsAsk) {
+      const tpos = resolveErrandTargetPos(sc, er);
+      const bx = tpos.x + (isWide ? 44 : 32);
+      const by = tpos.y - (isWide ? 56 : 42);
+      const twinkle = 0.55 + 0.45 * Math.sin(now * 2.6);
+      drawAnimeStarlight(ctx, bx, by, 12 * scale, twinkle, '205, 185, 255');
 
-    if (nearestErrand && !game.dialogueState && !game.synthOpen) {
-      const label = `[E] 📦 ${nearestErrand.targetName}에게 「${nearestErrand.itemName}」 전달`;
-      if (typeof game.drawSpeechPill === 'function') {
-        game.drawSpeechPill(ctx, nearestErrand.targetX, nearestErrand.targetY - 95 * scale, label, 'rgba(62, 38, 102, 0.92)', '#ffeeb8');
+      const d = Math.hypot(tpos.x - game.player.x, tpos.y - game.player.y);
+      if (d < (isWide ? 195 : 155) && d < nearestAskDist) {
+        nearestAskDist = d;
+        nearestAsk = er;
       }
-    } else if (nearest && !isPickedUpAndGone(game, nearest) && !game.dialogueState && !game.synthOpen && !game.activeClue) {
-      const sym = SYMBOL_META[nearest.visualType] || { icon: '🖼️' };
-      const label = `[E] ${sym.icon} ${nearest.title}`;
+    }
+    game._activeAskErrand = nearestAsk;
+
+    // 상호작용 말풍선 표시
+    if (nearestDeliver && !game.dialogueState && !game.synthOpen) {
+      const tpos = resolveErrandTargetPos(sc, nearestDeliver);
+      const label = `[E] 📦 ${nearestDeliver.targetName}에게 「${nearestDeliver.itemName}」 전달`;
       if (typeof game.drawSpeechPill === 'function') {
-        game.drawSpeechPill(ctx, nearest.x, nearest.y - 52 * scale, label, 'rgba(28, 24, 38, 0.86)', '#fff4d8');
+        game.drawSpeechPill(ctx, tpos.x, tpos.y - 98 * scale, label, 'rgba(62, 38, 102, 0.92)', '#ffeeb8');
+      }
+    } else if (nearestItem && nearestErr && !game.dialogueState && !game.synthOpen) {
+      const pos = resolveErrandPickupPos(sc, nearestErr, nearestItem);
+      const label = `[E] 💎 ${nearestErr.itemName} 줍기`;
+      if (typeof game.drawSpeechPill === 'function') {
+        game.drawSpeechPill(ctx, pos.x, pos.y - 54 * scale, label, 'rgba(34, 24, 48, 0.90)', '#ffeeb8');
+      }
+    } else if (nearestAsk && !game.dialogueState && !game.synthOpen) {
+      const tpos = resolveErrandTargetPos(sc, nearestAsk);
+      const label = `[E] 💬 ${nearestAsk.targetName}의 부탁 듣기`;
+      if (typeof game.drawSpeechPill === 'function') {
+        game.drawSpeechPill(ctx, tpos.x, tpos.y - 98 * scale, label, 'rgba(54, 42, 86, 0.90)', '#efe6ff');
       }
     }
 
@@ -1585,8 +1718,6 @@
   }
 
   function bindCanvasTap(game) {
-    // 맥락 없는 맵 아카이브 탭 비활성화
-    return;
     const canvas = game.canvas;
     if (!canvas || canvas.__haTapBound) return;
     canvas.__haTapBound = true;
@@ -1603,33 +1734,45 @@
       downPos = null;
       if (move > 18 || dt > 420) return;
 
+      const sc = game.currentScene;
       const rect = canvas.getBoundingClientRect();
       const wx = (e.clientX - rect.left) / game.camera.zoom + game.camera.x;
       const wy = (e.clientY - rect.top) / game.camera.zoom + game.camera.y;
+      const isWide = sc.mode === 'wide-roam';
 
-      const isWide = game.currentScene.mode === 'wide-roam';
-
-      // 1순위: 전달 퀘스트 비콘 탭
-      const errandsHere = getDeliverableErrandsHere(game);
-      for (const er of errandsHere) {
-        const bx = er.targetX + (isWide ? 48 : 34);
-        const by = er.targetY - (isWide ? 36 : 26);
-        if (Math.hypot(bx - wx, by - wy) <= (isWide ? 70 : 54)) {
+      // 1순위: 아티스트에게 부탁 유물 전달 탭
+      for (const er of getDeliverableErrandsHere(game)) {
+        const tpos = resolveErrandTargetPos(sc, er);
+        const bx = tpos.x + (isWide ? 48 : 34);
+        const by = tpos.y - (isWide ? 42 : 30);
+        if (Math.hypot(bx - wx, by - wy) <= (isWide ? 82 : 62)) {
           e.stopPropagation();
           completeSparkleErrand(game, er);
           return;
         }
       }
 
-      // 2순위: 유물 / 반짝임 탭 (이미 주운 보물/숨은 물건은 건너뜀)
-      const items = getSceneArchiveItems(game.currentScene);
-      const hitRadius = isWide ? 64 : 50;
-      for (const it of items) {
-        if (isPickedUpAndGone(game, it)) continue;
-        const hitY = STORY_PROP_SPRITES[it.id] ? it.y - 26 : it.y;
-        if (Math.hypot(it.x - wx, hitY - wy) <= hitRadius) {
+      // 2순위: 부탁받은 유물(딱 1개) 줍기 탭
+      const items = getItems();
+      for (const er of getActiveSearchingErrandsHere(game)) {
+        const it = items.find((x) => x.id === er.archiveId);
+        if (!it) continue;
+        const pos = resolveErrandPickupPos(sc, er, it);
+        if (Math.hypot(pos.x - wx, pos.y - wy) <= (isWide ? 80 : 60)) {
           e.stopPropagation();
           openArchiveItemModal(it, { collect: true });
+          return;
+        }
+      }
+
+      // 3순위: 부탁 듣기 비콘 탭
+      for (const er of getReadyToAskErrandsHere(game)) {
+        const tpos = resolveErrandTargetPos(sc, er);
+        const bx = tpos.x + (isWide ? 44 : 32);
+        const by = tpos.y - (isWide ? 56 : 42);
+        if (Math.hypot(bx - wx, by - wy) <= (isWide ? 74 : 58)) {
+          e.stopPropagation();
+          startErrandRequest(game, er);
           return;
         }
       }
@@ -1637,7 +1780,7 @@
   }
 
   // =========================================================================
-  // 8. 대화 중 역사 키워드 자동 매칭 → #story-media-bar 버튼
+  // 8. 대화 중 역사 키워드 자동 매칭 → 자연 기록 + #story-media-bar 버튼
   // =========================================================================
   function findMatchingArchiveForText(text, speaker, sceneId) {
     const combined = `${speaker || ''} ${text || ''}`.toLowerCase();
@@ -1646,6 +1789,8 @@
     let bestScore = 0;
 
     for (const it of items) {
+      // 아티스트가 찾아와 달라고 부탁하는 유물은 대화 키워드로 미리 자동 수집하지 않음
+      if (getErrandByArchiveId(it.id)) continue;
       let score = 0;
       const kws = Array.isArray(it.keywords) ? it.keywords : [];
       for (const kw of kws) {
@@ -1676,6 +1821,11 @@
     const oldBtn = document.getElementById('ha-dialogue-ref-btn');
     if (oldBtn) oldBtn.remove();
     if (!match) return;
+
+    // 대화 중 자연스럽게 언급된 사료는 보물함에 자동 기록!
+    if (!match.isArtist) {
+      markFound(game, match, { silent: true });
+    }
 
     let bar = document.getElementById('story-media-bar');
     const panel = document.getElementById('dialogue-panel');
@@ -1741,7 +1891,7 @@
         <a class="ha-codex-link" href="${wmSearch(artist.name)}" target="_blank" rel="noopener">📷 Wikimedia 실제 사진 찾기</a>
       </div>
       ${eraItems.length ? `
-        <div style="margin-top:8px;font-size:11px;color:#d6c7ae">이 시대의 현장 유물·사진 (${escHtml(chapterCode)}):</div>
+        <div style="margin-top:8px;font-size:11px;color:#d6c7ae">이 시대의 역사 사료 (${escHtml(chapterCode)}):</div>
         <div class="ha-codex-links">
           ${eraItems.map((it) => `<button type="button" class="ha-codex-link ha-era-jump" data-id="${it.id}">🖼️ ${escHtml(it.title)}</button>`).join('')}
         </div>
@@ -1804,7 +1954,7 @@
       const btn = document.createElement('button');
       btn.id = 'btn-history-vault';
       btn.className = 'drawer-item';
-      btn.textContent = '🏛️ 역사 보물함 & 전달 퀘스트';
+      btn.textContent = '🏛️ 역사 보물함 & 아티스트 부탁';
       btn.addEventListener('click', () => {
         drawer.classList.remove('open');
         openArchiveVaultModal('here');
@@ -1861,22 +2011,22 @@
       proto.__haInteractWrapped = true;
       const origInteract = proto.tryInteract;
       proto.tryInteract = function () {
-        // 1순위: 진행 중인 미니 전달 퀘스트 완료!
+        // 1순위: 부탁받은 유물 전달 완료!
         if (this._activeSparkleErrand && !this.dialogueState && !this.synthOpen) {
           completeSparkleErrand(this, this._activeSparkleErrand);
           return;
         }
-        // 2순위: 가까운 유물/반짝임 조사
-        if (!this.activeClue && this._activeArchiveItem && (!this.activeInteractable || this._activeArchiveItem.mode !== 'exhibit')) {
+        // 2순위: 부탁받은 유물 줍기!
+        if (this._activeArchiveItem && this._activeArchiveErrand && !this.dialogueState && !this.synthOpen) {
           openArchiveItemModal(this._activeArchiveItem, { collect: true });
           return;
         }
-        const before = this.dialogueState;
-        const beforeSynth = this.synthOpen;
-        origInteract.call(this);
-        if (!before && !this.dialogueState && !beforeSynth && !this.synthOpen && this._activeArchiveItem) {
-          openArchiveItemModal(this._activeArchiveItem, { collect: true });
+        // 3순위: 아직 부탁을 안 들은 아티스트에게 부탁 듣기!
+        if (this._activeAskErrand && !this.dialogueState && !this.synthOpen) {
+          startErrandRequest(this, this._activeAskErrand);
+          return;
         }
+        return origInteract.call(this);
       };
     }
 
@@ -1886,7 +2036,7 @@
       proto.renderDialogueLine = function () {
         const res = origRenderDlg.call(this);
         try {
-          updateTopBanner(this, false);
+          updateTopBanner(this);
           setTimeout(() => attachDialogueArchiveButton(this), 20);
         } catch (e) {}
         return res;
@@ -1900,7 +2050,11 @@
         const wasOpen = !!this.dialogueState;
         const res = origAdv.call(this);
         if (wasOpen && !this.dialogueState) {
-          setTimeout(() => updateTopBanner(this, true), 180);
+          setTimeout(() => {
+            syncStoryAutoUnlocks(this);
+            updateTopBanner(this);
+            checkAutoTriggerErrandRequest(this);
+          }, 360);
         }
         return res;
       };
@@ -1911,7 +2065,10 @@
       const origLoad = proto.loadScene;
       proto.loadScene = function (sceneId, customSpawn, withFade) {
         const res = origLoad.call(this, sceneId, customSpawn, withFade);
-        setTimeout(() => updateTopBanner(this, false), 520);
+        setTimeout(() => {
+          syncStoryAutoUnlocks(this);
+          updateTopBanner(this);
+        }, 480);
         return res;
       };
     }
@@ -1930,7 +2087,10 @@
       if (window.gameInstance) {
         clearInterval(waitGame);
         bindCanvasTap(window.gameInstance);
-        setTimeout(() => updateTopBanner(window.gameInstance, false), 600);
+        setTimeout(() => {
+          syncStoryAutoUnlocks(window.gameInstance);
+          updateTopBanner(window.gameInstance);
+        }, 600);
       }
     }, 250);
 

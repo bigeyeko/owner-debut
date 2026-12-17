@@ -411,22 +411,17 @@
     }
 
     function drawNpc(ctx, x, y, phase, type, m, t, cs, im, cfg, color, label, cameoOutfit, sc) {
-      const bpm = cfg.bpm || (sc && sc.bpm) || CFG.bpm || 92;
-      const beat = (t * bpm) / 60;
       const walking = m.moving;
       const hop = hopOffset(m, t);
-      const breath = walking ? 0 : Math.sin(t * 2.2 + m.seed) * 0.014;
-      const sway = walking ? 0 : Math.sin(beat * Math.PI + m.seed) * 0.032;   // 두 박에 한 번 왼쪽-오른쪽
-      const dip = walking ? 0 : Math.pow(Math.abs(Math.cos(beat * Math.PI)), 6) * 1.6 * cs; // 박마다 살짝 끄덕
+      // 서 있을 때는 차분히 제자리에 서 있도록 좌우 흔들림·박자 끄덕임 제거, 아주 미세한 숨쉬기만 유지
+      const breath = walking ? 0 : Math.sin(t * 1.4 + m.seed) * 0.0045;
       const s = Math.abs(Math.sin(phase));
       const bounce = (walking ? s * 5 * cs * m.moveAmt : 0) + hop.y * cs;
-      const tilt = walking ? Math.sin(phase) * 0.05 * m.moveAmt : sway;
+      const tilt = walking ? Math.sin(phase) * 0.04 * m.moveAmt : 0;
 
       if (!im) {
-        // 그림이 없는 인물: 예전 그림 위에 숨쉬기·흔들림·통!만 얹기
         ctx.save();
-        ctx.translate(x, y - bounce + dip);
-        ctx.rotate(walking ? 0 : sway);
+        ctx.translate(x, y - bounce);
         ctx.scale(hop.sx, hop.sy + breath);
         ctx.translate(-x, -y);
         origDraw(ctx, x, y, m.turn >= 0 ? 1 : -1, phase, type, color, label, cameoOutfit);
@@ -444,9 +439,9 @@
       ctx.translate(x, y);
       shadow(ctx, Math.min(W * 0.42, 34 * cs), bounce);
       ctx.save();
-      ctx.translate(0, -bounce + dip);
+      ctx.translate(0, -bounce);
       ctx.rotate(tilt);
-      ctx.scale(turnScale(m) * hop.sx * (1 - breath * 0.5), hop.sy + breath);
+      ctx.scale(turnScale(m) * hop.sx * (1 - breath * 0.4), hop.sy + breath);
       ctx.drawImage(im, -W / 2, -H + 4, W, H);
       ctx.restore();
       if (type === 'npc' && label && !this.dialogueState) {
