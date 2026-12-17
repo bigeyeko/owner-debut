@@ -118,10 +118,10 @@
         npc_n327:       [0.82, 0.43],
         npc_n328:       [0.87, 0.39]
       },
-      cameo: [0.82, 0.42],
-      car: [0.84, 0.48],
-      carPath: [[0.66, 0.56]],
-      carExit: [0.46, 0.65]
+      cameo: [0.83, 0.54],
+      car: [0.80, 0.50],
+      carPath: [[0.54, 0.60]],
+      carExit: [0.50, 1.06]
     },
 
     harbor_d02: {
@@ -155,10 +155,10 @@
         npc_g496:         [0.42, 0.68],
         npc_g487:         [0.69, 0.45]
       },
-      cameo: [0.72, 0.47],
-      car: [0.78, 0.44],
-      carPath: [[0.88, 0.39]],
-      carExit: [1.03, 0.39]
+      cameo: [0.71, 0.53],
+      car: [0.68, 0.49],
+      carPath: [[0.34, 0.65]],
+      carExit: [-0.06, 0.84]
     },
 
     ny_street_1959: {
@@ -209,10 +209,10 @@
         npc_g461:         [0.41, 0.82],
         npc_g479:         [0.48, 0.93]
       },
-      cameo: [0.27, 0.56],
-      car: [0.30, 0.60],
-      carPath: [[0.25, 0.80]],
-      carExit: [0.20, 1.04]
+      cameo: [0.32, 0.62],
+      car: [0.29, 0.58],
+      carPath: [[0.23, 0.80]],
+      carExit: [0.16, 1.06]
     },
 
     market_c4: {
@@ -236,10 +236,10 @@
         npc_c4_marvin: [0.29, 0.38],
         npc_c4_stevie: [0.44, 0.70]
       },
-      cameo: [0.23, 0.68],
-      car: [0.18, 0.76],
-      carPath: [[0.10, 0.86]],
-      carExit: [-0.03, 0.98]
+      cameo: [0.25, 0.74],
+      car: [0.22, 0.70],
+      carPath: [[0.10, 0.83]],
+      carExit: [-0.05, 0.98]
     },
 
     wind_c5: {
@@ -283,10 +283,10 @@
         npc_n297:      [0.55, 0.58],
         npc_n298:      [0.34, 0.70]
       },
-      cameo: [0.28, 0.73],
-      car: [0.22, 0.77],
-      carPath: [[0.14, 0.79]],
-      carExit: [-0.03, 0.82]
+      cameo: [0.37, 0.72],
+      car: [0.34, 0.68],
+      carPath: [[0.18, 0.78]],
+      carExit: [-0.05, 0.92]
     },
 
     electric_c6: {
@@ -315,10 +315,10 @@
         // 오른쪽 기타·앰프 악기점 쇼윈도 앞
         npc_n485:       [0.72, 0.38]
       },
-      cameo: [0.70, 0.72],
-      car: [0.76, 0.75],
-      carPath: [[0.86, 0.76]],
-      carExit: [1.03, 0.78]
+      cameo: [0.62, 0.68],
+      car: [0.66, 0.64],
+      carPath: [[0.84, 0.74]],
+      carExit: [1.05, 0.84]
     },
 
     global_c7: {
@@ -363,10 +363,10 @@
         npc_g455:     [0.50, 0.71],
         npc_g456:     [0.61, 0.74]
       },
-      cameo: [0.74, 0.54],
-      car: [0.80, 0.53],
-      carPath: [[0.88, 0.52]],
-      carExit: [1.03, 0.51]
+      cameo: [0.67, 0.59],
+      car: [0.64, 0.55],
+      carPath: [[0.32, 0.66]],
+      carExit: [-0.05, 0.78]
     },
 
     light_c8: {
@@ -418,10 +418,10 @@
         npc_g408:     [0.66, 0.78],
         npc_g423:     [0.76, 0.77]
       },
-      cameo: [0.71, 0.69],
-      car: [0.77, 0.70],
-      carPath: [[0.86, 0.70]],
-      carExit: [1.03, 0.70]
+      cameo: [0.66, 0.69],
+      car: [0.70, 0.65],
+      carPath: [[0.86, 0.75]],
+      carExit: [1.05, 0.85]
     },
 
     hiphop_c9: {
@@ -449,10 +449,10 @@
         // 그래피티 벽화 & 조명 계단 앞
         npc_n340:    [0.66, 0.72]
       },
-      cameo: [0.24, 0.78],
-      car: [0.18, 0.81],
-      carPath: [[0.10, 0.81]],
-      carExit: [-0.03, 0.81]
+      cameo: [0.25, 0.82],
+      car: [0.22, 0.78],
+      carPath: [[0.09, 0.85]],
+      carExit: [-0.05, 0.93]
     },
 
     pop_c10: {
@@ -481,10 +481,10 @@
         // 중앙 뒤편 프로듀서 스튜디오 앞
         npc_g393:   [0.55, 0.45]
       },
-      cameo: [0.26, 0.72],
-      car: [0.20, 0.75],
-      carPath: [[0.12, 0.76]],
-      carExit: [-0.03, 0.78]
+      cameo: [0.27, 0.78],
+      car: [0.24, 0.74],
+      carPath: [[0.10, 0.82]],
+      carExit: [-0.05, 0.90]
     },
 
     echo_x1: {
@@ -505,10 +505,10 @@
       npcs: {
         npc_x1_ravi: [0.32, 0.45]
       },
-      cameo: [0.74, 0.58],
-      car: [0.80, 0.58],
-      carPath: [[0.88, 0.58]],
-      carExit: [1.03, 0.58]
+      cameo: [0.65, 0.62],
+      car: [0.62, 0.58],
+      carPath: [[0.32, 0.72]],
+      carExit: [-0.05, 0.88]
     },
 
     eastasia_x2: {
@@ -528,10 +528,10 @@
       npcs: {
         npc_x2_ymo: [0.64, 0.53]
       },
-      cameo: [0.74, 0.62],
-      car: [0.80, 0.62],
-      carPath: [[0.89, 0.61]],
-      carExit: [1.03, 0.60]
+      cameo: [0.60, 0.66],
+      car: [0.64, 0.62],
+      carPath: [[0.84, 0.72]],
+      carExit: [1.05, 0.82]
     }
   };
 
@@ -755,7 +755,7 @@
         const cy = Math.round(cfg.cameo[1] * H);
         sc.cameo.x = cx;
         sc.cameo.y = cy;
-        if (sc.cameo.patrol) sc.cameo.patrol = [{ x: cx, y: cy }, { x: cx + 38, y: cy + 16 }];
+        if (sc.cameo.patrol) sc.cameo.patrol = [{ x: cx, y: cy }];
         if (sc.cameo.car) {
           const carPt = cfg.car || [cfg.cameo[0] + 0.04, cfg.cameo[1] + 0.01];
           const carX = Math.round(carPt[0] * W);
@@ -772,7 +772,8 @@
             sc.cameo.car.exitY = ey;
             sc.cameo.car._exitX0 = ex;
             sc.cameo.car._exitY0 = ey;
-            sc.cameo.car.flip = ex > carX;
+            const firstX = (cfg.carPath && cfg.carPath[0]) ? Math.round(cfg.carPath[0][0] * W) : ex;
+            sc.cameo.car.flip = firstX > carX;
           }
           sc.cameo.car._route = null;
         }
