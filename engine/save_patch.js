@@ -1,15 +1,16 @@
-// 《우리 주인 데뷔시키기》 localStorage + Wix 서버(postMessage) 자동 저장 / 불러오기 드롭인 패치
+// 《우리 주인 데뷔시키기》 localStorage + window.name + Wix 서버(postMessage) 자동 저장 / 불러오기 드롭인 패치
 // 사용법: index.html에서 engine/game.js (및 다른 패치) 아래에 <script src="engine/save_patch.js"></script>
 //
-// 저장 내용: 이름 · 현재 씬/위치 · flags · 숨은 이큐현 발견 · 음악 수첩 · 단서 발견 · 헤어/의상 · 408 아티스트 선택
-// 자동 저장: 씬 이동 직후 · 대화 종료 시 · 아티스트 선택 시 · 20초마다 · 탭을 닫거나 숨길 때
+// 저장 내용: 이름 · 현재 씬/위치 · flags · 숨은 이큐현 발견 · 음악 수첩 · 단서 발견 · 헤어/의상 · 408 아티스트 선택 · 진행 중 대화
+// 자동 저장: 씬 이동 직후 · 대화 시작/진행/종료 시 · 수첩 기록 시 · 5초마다 · 탭을 닫거나 새로고침/숨길 때 (Safari pagehide 포함)
 // 타이틀: 저장이 있으면 '이어하기' 버튼 표시, 새로 시작하면 덮어쓰기 확인
 // 메뉴: '지금 저장' · '저장 지우고 처음부터'
 
 (function attachSavePatch() {
   const SAVE_KEY = 'wjds_save_v1';
+  const WN_PREFIX = 'WJDS_WN_SAVE:';
   const SAVE_VERSION = 1;
-  const AUTOSAVE_MS = 20000;
+  const AUTOSAVE_MS = 5000;
 
   const storage = (() => {
     try {
@@ -18,21 +19,64 @@
       window.localStorage.removeItem(k);
       return window.localStorage;
     } catch (e) {
-      return null; // 사파리 개인 정보 보호 모드 등
+      return null; // 사파리 개인 정보 보호 모드 / ITP 차단 등
     }
   })();
 
-  function readSave() {
-    if (!storage) return null;
+  function isValidSave(data) {
+    return !!(data && data.v === SAVE_VERSION && data.sceneId && window.GAME_SCENES && window.GAME_SCENES[data.sceneId]);
+  }
+
+  function readWindowNameSave() {
     try {
-      const raw = storage.getItem(SAVE_KEY);
-      if (!raw) return null;
-      const data = JSON.parse(raw);
-      if (!data || data.v !== SAVE_VERSION || !window.GAME_SCENES[data.sceneId]) return null;
-      return data;
+      const wn = window.name || '';
+      if (!wn.startsWith(WN_PREFIX)) return null;
+      const data = JSON.parse(wn.slice(WN_PREFIX.length));
+      return isValidSave(data) ? data : null;
     } catch (e) {
       return null;
     }
+  }
+
+  function writeWindowNameSave(payload) {
+    try {
+      window.name = WN_PREFIX + JSON.stringify(payload);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function clearWindowNameSave() {
+    try {
+      if ((window.name || '').startsWith(WN_PREFIX)) window.name = '';
+    } catch (e) {}
+  }
+
+  function pickNewerSave(a, b) {
+    if (!isValidSave(a)) return isValidSave(b) ? b : null;
+    if (!isValidSave(b)) return a;
+    const ta = new Date(a.savedAt || 0).getTime() || 0;
+    const tb = new Date(b.savedAt || 0).getTime() || 0;
+    if (ta !== tb) return ta > tb ? a : b;
+    const na = Array.isArray(a.notes) ? a.notes.length : 0;
+    const nb = Array.isArray(b.notes) ? b.notes.length : 0;
+    return na >= nb ? a : b;
+  }
+
+  function readSave() {
+    let localData = null;
+    if (storage) {
+      try {
+        const raw = storage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (isValidSave(parsed)) localData = parsed;
+        }
+      } catch (e) {}
+    }
+    const wnData = readWindowNameSave();
+    return pickNewerSave(localData, wnData);
   }
 
   function install() {
@@ -42,6 +86,17 @@
 
     const titleEl = document.getElementById('title-screen');
     const inTitle = () => titleEl && titleEl.style.display !== 'none';
+    const inWixIframe = !!(window.parent && window.parent !== window);
+
+    function postToWix(msg) {
+      if (!inWixIframe) return;
+      try { window.parent.postMessage(msg, '*'); } catch (e) {}
+      try {
+        if (window.parent.parent && window.parent.parent !== window.parent) {
+          window.parent.parent.postMessage(msg, '*');
+        }
+      } catch (e) {}
+    }
 
     function collect() {
       const clues = [];
@@ -77,22 +132,22 @@
           savedLocal = true;
         } catch (e) {}
       }
-      // Wix iframe 환경이면 부모 창(Wix Velo)에도 서버 저장 요청 전송
-      if (window.parent && window.parent !== window) {
-        try {
-          window.parent.postMessage({ type: 'WJDS_SAVE', payload }, '*');
-        } catch (e) {}
+      const savedWN = writeWindowNameSave(payload);
+      // Wix iframe 환경이면 부모 창(Wix Velo) 및 상위 프레임에도 서버 저장 요청 전송
+      if (inWixIframe) {
+        postToWix({ type: 'WJDS_SAVE', payload });
       }
+      const ok = savedLocal || savedWN || inWixIframe;
       if (!silent) {
-        this.showToast(savedLocal || (window.parent !== window) ? '💾 저장했어요' : '저장 공간이 부족해 저장하지 못했어요');
+        this.showToast(ok ? '💾 저장했어요' : '저장 공간이 부족해 저장하지 못했어요');
       }
-      return savedLocal || (window.parent !== window);
+      return ok;
     };
 
     let pending = null;
     game.requestAutosave = function () {
       clearTimeout(pending);
-      pending = setTimeout(() => this.saveGame(true), 400);
+      pending = setTimeout(() => this.saveGame(true), 250);
     };
 
     game.applySave = function (data) {
@@ -121,9 +176,10 @@
     function mountContinueButton(existing) {
       const startBtn = document.getElementById('start-game-btn');
       if (!startBtn || !existing) return;
-      activeSaveData = existing;
-      const sc = window.GAME_SCENES[existing.sceneId];
-      const when = new Date(existing.savedAt);
+      activeSaveData = pickNewerSave(activeSaveData, existing);
+      const best = activeSaveData;
+      const sc = window.GAME_SCENES[best.sceneId];
+      const when = new Date(best.savedAt);
       const stamp = isNaN(when) ? '' : `${when.getMonth() + 1}/${when.getDate()} ${String(when.getHours()).padStart(2, '0')}:${String(when.getMinutes()).padStart(2, '0')}`;
       const place = (sc && sc.title ? sc.title : '').replace(/^(?:C\d{1,2}|X\d|D\d{2}|P\d)\s*·\s*/, '');
 
@@ -135,7 +191,7 @@
         cont.type = 'button';
         startBtn.parentNode.insertBefore(cont, startBtn.nextSibling);
         cont.addEventListener('click', () => {
-          const data = readSave() || activeSaveData;
+          const data = pickNewerSave(readSave(), activeSaveData);
           if (!data) return;
           game.applySave(data);
           titleEl.style.display = 'none';
@@ -159,13 +215,13 @@
           }
         });
       }
-      cont.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg> 이어하기<span class="ts-save-meta">${existing.playerName} · ${place}${stamp ? ` · ${stamp}` : ''}</span>`;
+      cont.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg> 이어하기<span class="ts-save-meta">${best.playerName} · ${place}${stamp ? ` · ${stamp}` : ''}</span>`;
 
       // 새로 시작 시 덮어쓰기 확인 (한 번만 바인딩)
       if (!overwriteHooked) {
         overwriteHooked = true;
         startBtn.addEventListener('click', (e) => {
-          if ((readSave() || activeSaveData) && !window.confirm('새로 시작하면 이전 저장이 덮어써져요. 계속할까요?')) {
+          if (pickNewerSave(readSave(), activeSaveData) && !window.confirm('새로 시작하면 이전 저장이 덮어써져요. 계속할까요?')) {
             e.stopImmediatePropagation();
             e.preventDefault();
           }
@@ -174,17 +230,6 @@
     }
 
     // ── 타이틀 화면 홈페이지 로그인 연동 (Wix Velo postMessage) ──────
-    const inWixIframe = !!(window.parent && window.parent !== window);
-    function postToWix(msg) {
-      if (!inWixIframe) return;
-      try { window.parent.postMessage(msg, '*'); } catch (e) {}
-      try {
-        if (window.parent.parent && window.parent.parent !== window.parent) {
-          window.parent.parent.postMessage(msg, '*');
-        }
-      } catch (e) {}
-    }
-
     const loginBtn = document.getElementById('ts-login-btn');
     let authState = { loggedIn: false, memberName: '' };
     let loginReplyTimer = null;
@@ -251,14 +296,19 @@
         }
         if (msg.type !== 'WJDS_LOAD_RESPONSE' || !msg.payload) return;
         const remote = msg.payload;
-        if (remote.v !== SAVE_VERSION || !window.GAME_SCENES[remote.sceneId]) return;
+        if (!isValidSave(remote)) return;
         const local = readSave();
-        const useRemote = !local || new Date(remote.savedAt || 0) >= new Date(local.savedAt || 0);
-        if (useRemote) {
+        const winner = pickNewerSave(local, remote);
+        if (winner === remote) {
           if (storage) {
             try { storage.setItem(SAVE_KEY, JSON.stringify(remote)); } catch (e) {}
           }
+          writeWindowNameSave(remote);
           mountContinueButton(remote);
+        } else if (local) {
+          // 로컬(또는 window.name)이 서버보다 최신이면 서버에도 최신본을 다시 동기화
+          postToWix({ type: 'WJDS_SAVE', payload: local });
+          mountContinueButton(local);
         }
       });
       postToWix({ type: 'WJDS_AUTH_STATUS_REQUEST' });
@@ -269,8 +319,18 @@
     const origLoadScene = game.loadScene.bind(game);
     game.loadScene = function (sceneId, customSpawn = null, withFade = true) {
       origLoadScene(sceneId, customSpawn, withFade);
-      setTimeout(() => this.saveGame(true), withFade ? 700 : 50);
+      setTimeout(() => this.saveGame(true), 60);
+      if (withFade) setTimeout(() => this.saveGame(true), 700);
     };
+
+    if (typeof game.openDialogue === 'function') {
+      const origOpen = game.openDialogue.bind(game);
+      game.openDialogue = function (id) {
+        const res = origOpen(id);
+        this.requestAutosave();
+        return res;
+      };
+    }
 
     const origAdvance = game.advanceDialogue.bind(game);
     game.advanceDialogue = function () {
@@ -279,7 +339,17 @@
       if (wasOpen) this.requestAutosave();
     };
 
+    if (typeof game.addNote === 'function') {
+      const origAddNote = game.addNote.bind(game);
+      game.addNote = function (text) {
+        const res = origAddNote(text);
+        this.requestAutosave();
+        return res;
+      };
+    }
+
     setInterval(() => game.saveGame(true), AUTOSAVE_MS);
+    window.addEventListener('pagehide', () => game.saveGame(true));
     window.addEventListener('beforeunload', () => game.saveGame(true));
     document.addEventListener('visibilitychange', () => { if (document.hidden) game.saveGame(true); });
 
@@ -295,8 +365,8 @@
       saveBtn.className = 'drawer-item';
       saveBtn.id = 'btn-save-now';
       const canSave = !!(storage || inWixIframe);
-      saveBtn.textContent = canSave ? '💾 지금 저장' : '💾 저장 불가 (브라우저 저장소 꺼짐)';
-      saveBtn.disabled = !canSave;
+      saveBtn.textContent = canSave ? '💾 지금 저장' : '💾 저장 (현재 탭 임시 저장)';
+      saveBtn.disabled = false;
       saveBtn.addEventListener('click', () => { drawer.classList.remove('open'); game.saveGame(false); });
 
       const resetBtn = document.createElement('button');
@@ -307,9 +377,8 @@
         drawer.classList.remove('open');
         if (!window.confirm('저장된 여정을 지우고 타이틀로 돌아갈까요? 되돌릴 수 없어요.')) return;
         if (storage) storage.removeItem(SAVE_KEY);
-        if (window.parent && window.parent !== window) {
-          try { window.parent.postMessage({ type: 'WJDS_RESET' }, '*'); } catch (e) {}
-        }
+        clearWindowNameSave();
+        if (inWixIframe) postToWix({ type: 'WJDS_RESET' });
         game.saveGame = () => false; // 새로고침 직전 자동 저장 방지
         window.location.reload();
       });

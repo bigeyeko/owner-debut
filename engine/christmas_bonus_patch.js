@@ -442,70 +442,141 @@
         cam: { s0: 1.00, s1: 1.07, x0: 0.0, y0: 0.0, x1: 0.0, y1: -0.012, dur: 9.5 },
         speaker: '🎄 크리스마스 번외편 · 눈 내리는 뉴욕 펜트하우스',
         side: 'none',
-        text: `함박눈이 흩날리는 맨해튼의 크리스마스 밤. 통창 너머 엠파이어 스테이트 빌딩이 반짝이는 하얀 펜트하우스에 전구를 두른 하얀 그랜드 피아노와 빨간 노드 키보드가 나란히 놓여 있다. 가운데 쇼파에는 루돌프 머리띠를 쓴 세리가 기분 좋게 자리 잡았다.`,
-        btnLabel: '🎹 하얀 그랜드 피아노 먼저 쳐 보기 ▶',
+        text: `함박눈이 흩날리는 맨해튼의 크리스마스 밤. 통창 너머 엠파이어 스테이트 빌딩이 반짝이는 하얀 펜트하우스에 전구를 두른 하얀 콘서트 그랜드 피아노와 빨간 노드 키보드가 나란히 놓여 있다. 가운데 쇼파에는 루돌프 머리띠를 쓴 세리가 기분 좋게 자리 잡았다.`,
+        btnLabel: '🎹 도입부 먼저 쳐 보기 (하얀 그랜드) ▶',
         action: null
       },
       {
         cg: 'dahyunSolo',
         cam: { s0: 1.01, s1: 1.08, x0: 0.015, y0: 0.0, x1: -0.012, y1: -0.015, dur: 11.0 },
-        speaker: `${p} (하얀 그랜드 피아노 · byKo)`,
+        speaker: `${p} (하얀 그랜드 피아노 · 도입부)`,
         side: 'ko',
-        text: `“대표님, 저 《The Christmas Song》 악보로 정리해 봤어요! 이 하얀 그랜드 피아노 소리가 너무 예뻐서 도입부부터 한번 쳐 볼게요.” (맑고 포근한 피아노 선율이 눈 내리는 거실에 번진다.)`,
-        btnLabel: '다음 (대표님 반응 보기) ▶',
-        action: { mode: 'ko', fromSec: 0, toSec: 16.5 }
+        text: `“대표님, 저 오늘 들려드리려고 《The Christmas Song》을 제 방식대로 편곡해 봤어요! 하얀 그랜드 피아노 울림이 너무 예뻐서 도입부부터 먼저 쳐 볼게요. 들어 보실래요?” (맑고 단정한 콘서트 그랜드 선율이 눈 내리는 거실에 번진다.)`,
+        btnLabel: '다음 (대표님 첫 감상 듣기) ▶',
+        action: { mode: 'ko', fromSec: 0, toSec: 16.5 },
+        compare: { label: '도입부 (0:00 ~ 0:16)', fromSec: 0, toSec: 16.5 }
       },
       {
         cg: 'ceoListen',
         cam: { s0: 1.03, s1: 1.08, x0: -0.018, y0: 0.0, x1: 0.020, y1: -0.010, dur: 9.5 },
-        speaker: '대표님 · 이큐현 (쇼파에서 감상 중)',
+        speaker: '대표님 · 이큐현 (쇼파에서 세리와 감상 중)',
         side: 'ko',
-        text: `(쇼파에서 세리 머리를 다정하게 쓰다듬으며 연주를 듣던 대표님이 흐뭇하게 웃는다.) “오, 화성 진행이랑 멜로디 정리가 진짜 깔끔하네! 세리도 귀 쫑긋 세우고 듣는 거 봐. 이번엔 내가 빨간 노드로 화답해 줄게.”`,
-        btnLabel: '🎹 대표님 노드 연주 듣기 ▶',
+        text: `(쇼파에서 세리 귀를 살살 쓰다듬으며 집중해서 듣던 대표님이 눈을 동그랗게 뜨며 웃는다.) “어? 잠깐만… ${p}아, 도입부 왼손 코드 보이싱을 진짜 깔끔하게 정리했네? 화성 뼈대가 한 음도 안 흔들리고 맑게 들려. 세리도 귀 쫑긋 세우고 듣는 거 봐.”`,
+        btnLabel: '다음 (다현의 비하인드 설명) ▶',
+        action: null
+      },
+      {
+        cg: 'dahyunSolo',
+        cam: { s0: 1.02, s1: 1.07, x0: -0.010, y0: -0.005, x1: 0.014, y1: 0.006, dur: 9.5 },
+        speaker: `${p} (건반 위에서 살짝 수줍게 웃으며)`,
+        side: 'ko',
+        text: `“헤헤, 이 부분은 제가 일부러 이렇게 해 봤어요! 예전엔 코드를 뭉뚱그려 쳤는데, 이번엔 왼손 탑노트가 멜로디랑 부딪히지 않게 한 음씩 정갈하게 쌓아 봤거든요. 그런데 뭔가… 대표님이 치시면 훨씬 포근한 느낌이 나던데, 뭐가 다른 걸까요?”`,
+        btnLabel: '🎹 대표님 EPiano로 같은 도입부 비교하기 ▶',
         action: null
       },
       {
         cg: 'ceoSolo',
         cam: { s0: 1.00, s1: 1.08, x0: -0.010, y0: 0.008, x1: 0.012, y1: -0.012, dur: 11.0 },
-        speaker: '대표님 · 이큐현 (빨간 노드 키보드 · byLee)',
+        speaker: '대표님 · 이큐현 (빨간 노드 EPiano · 도입부 비교)',
         side: 'lee',
-        text: `“이런 크리스마스 재즈 발라드는 정박에 꾹꾹 눌러 치기보다, 왼손 보이싱을 살짝 풀어 주고 강약에 여유를 두면 훨씬 따뜻해져. 들어 봐!” (벽난로 불빛 옆에서 몽글몽글한 일렉트릭 피아노 선율이 흐른다.)`,
-        btnLabel: '다음 (세리 반응 보기) ▶',
-        action: { mode: 'lee', fromSec: 0, toSec: 16.8 }
+        text: `“오, 딱 좋은 질문이야! 자, 똑같은 도입부인데 내가 빨간 노드 일렉트릭 피아노로 쳐 볼게. 네 연주랑 어디가 다른지 귀 기울여 들어 봐.” (벽난로 옆에서 몽글몽글하고 따뜻한 EPiano 선율이 한 템포 여유롭게 흘러나온다.)`,
+        btnLabel: '다음 (차이점 짚어 보기!) ▶',
+        action: { mode: 'lee', fromSec: 0, toSec: 16.8 },
+        compare: { label: '도입부 A/B 비교 (0:00 ~ 0:16)', fromSec: 0, toSec: 16.8 }
+      },
+      {
+        cg: 'dahyunListen',
+        cam: { s0: 1.02, s1: 1.08, x0: -0.016, y0: 0.0, x1: 0.018, y1: -0.010, dur: 10.0 },
+        speaker: `${p} (세리를 품에 안고 눈을 반짝이며)`,
+        side: 'lee',
+        text: `“어?! 대표님, 이거 진짜 다르네요! 악보는 거의 똑같은데 왜 이렇게 분위기가 확 달라지죠? 저는 정박에 맞춰서 또박또박 쳤는데, 대표님은 왼손을 먼저 살짝 깔고 오른손 멜로디가 숨 고르듯 반 박자 뒤에서 따라오는 느낌이에요!”`,
+        btnLabel: '다음 (대표님의 원포인트 코칭) ▶',
+        action: null,
+        compare: { label: '도입부 A/B 비교 (0:00 ~ 0:16)', fromSec: 0, toSec: 16.8 }
+      },
+      {
+        cg: 'ceoSolo',
+        cam: { s0: 1.02, s1: 1.08, x0: 0.010, y0: 0.0, x1: -0.012, y1: -0.010, dur: 10.5 },
+        speaker: '대표님 · 이큐현 (빨간 노드 EPiano · 강약 호흡 시범)',
+        side: 'lee',
+        text: `“와, 귀가 엄청 밝아졌네! 바로 그거야. ‘레이백(Lay-back)’이랑 강약 폭 차이거든. 2절(0:16~0:32)을 들어 보면, 아주 작은 고스트 노트는 속삭이듯 살짝 스치고, 정말 들려주고 싶은 탑노트만 꾹 눌러서 숨을 불어넣는 거야.”`,
+        btnLabel: '🐾 세리 반응 보기 ▶',
+        action: { mode: 'lee', fromSec: 16, toSec: 32.5 },
+        compare: { label: '2절 강약 폭 비교 (0:16 ~ 0:32)', fromSec: 16, toSec: 32.5 }
       },
       {
         cg: 'seriWatch',
         cam: { s0: 1.02, s1: 1.08, x0: 0.015, y0: -0.005, x1: -0.018, y1: 0.012, dur: 9.0 },
         speaker: '세리 (노드 키보드 옆 바닥 🐾)',
         side: 'lee',
-        text: `(포근한 연주 소리에 반했는지, 세리가 부드러운 러그 위에 얌전히 앉아 루돌프 머리띠를 까딱이며 대표님을 빤히 올려다본다. 꼬리가 살랑살랑 흔들린다! ♪)`,
-        btnLabel: '다음 (쇼파에서 같이 듣기) ▶',
+        text: `(대표님의 EPiano 트레몰로가 잔잔하게 울리자, 세리가 부드러운 러그 위에 얌전히 앉아 루돌프 머리띠를 까딱이며 두 사람을 번갈아 올려다본다. “멍! (둘 다 너무 좋아!)” 꼬리가 살랑살랑 리듬을 탄다! ♪)`,
+        btnLabel: '🎼 하얀 피아노 앞에서 브릿지 함께 맞추기 ▶',
+        action: null
+      },
+      {
+        cg: 'sheetTalk',
+        cam: { s0: 1.01, s1: 1.08, x0: 0.014, y0: 0.005, x1: -0.012, y1: -0.012, dur: 11.0 },
+        speaker: `${p} & 이큐현 대표님 (하얀 피아노 앞 악보 회의)`,
+        side: 'ko',
+        text: `대표님이 피아노 옆에 다가와 악보의 브릿지 구간(0:32~0:48)을 짚는다. “자, 여기 브릿지 봐 봐. 네가 만든 이 연결 라인 진짜 예쁘거든? 여기서 왼손을 조금 더 부드럽게 풀어 주고, 오른손 끝음만 한 숨 늦춰서 쳐 볼래?” ${p}가 고개를 끄덕이며 건반을 짚는다.`,
+        btnLabel: '🎹 다현의 브릿지 다시 들어 보기 ▶',
+        action: { mode: 'ko', fromSec: 32, toSec: 48.5 },
+        compare: { label: '브릿지 구간 비교 (0:32 ~ 0:48)', fromSec: 32, toSec: 48.5 }
+      },
+      {
+        cg: 'sheetTalk',
+        cam: { s0: 1.04, s1: 1.09, x0: -0.012, y0: -0.006, x1: 0.012, y1: 0.004, dur: 10.0 },
+        speaker: `${p} (눈이 반짝이며 대표님을 올려다본다)`,
+        side: 'ko',
+        text: `“아! 여기 브릿지 끝에서 다음 마디로 넘어갈 때, 저는 맑은 그랜드 피아노 느낌을 살리려고 고음으로 살짝 올려 봤거든요. 대표님 EPiano랑 번갈아 들으니까 서로 색깔이 완전 다르게 살아나네요! 혹시 다음 클라이맥스도 한번 비교해 볼까요?”`,
+        btnLabel: '🎹 클라이맥스(0:48~1:04) 내 연주 듣기 ▶',
+        action: null,
+        compare: { label: '브릿지 구간 비교 (0:32 ~ 0:48)', fromSec: 32, toSec: 48.5 }
+      },
+      {
+        cg: 'dahyunSolo',
+        cam: { s0: 1.02, s1: 1.09, x0: 0.010, y0: 0.004, x1: -0.014, y1: -0.012, dur: 11.0 },
+        speaker: `${p} (하얀 그랜드 피아노 · 클라이맥스)`,
+        side: 'ko',
+        text: `(하얀 그랜드 피아노의 높은 옥타브가 눈송이처럼 반짝이며 뻗어 나간다.) “이 부분! 겨울 밤하늘에 별이 확 퍼지는 느낌으로 쳐 봤어요. 어때요, 대표님?”`,
+        btnLabel: '🎹 대표님 EPiano 클라이맥스 비교 ▶',
+        action: { mode: 'ko', fromSec: 48, toSec: 64.5 },
+        compare: { label: '클라이맥스 비교 (0:48 ~ 1:04)', fromSec: 48, toSec: 64.5 }
+      },
+      {
+        cg: 'ceoListen',
+        cam: { s0: 1.02, s1: 1.08, x0: -0.012, y0: 0.0, x1: 0.014, y1: -0.008, dur: 10.5 },
+        speaker: '대표님 · 이큐현 (진심 어린 미소로)',
+        side: 'lee',
+        text: `(대표님이 감탄하며 잠시 말을 잇지 못하다가, 부드럽게 박수를 친다.) “야… ${p}아, 너 진짜 많이 늘었다. 진심으로.” (따뜻한 EPiano 화답이 여운처럼 이어진다.)`,
+        btnLabel: '다음 (대표님의 진심 어린 칭찬 듣기) ▶',
+        action: { mode: 'lee', fromSec: 48, toSec: 64.5 },
+        compare: { label: '클라이맥스 비교 (0:48 ~ 1:04)', fromSec: 48, toSec: 64.5 }
+      },
+      {
+        cg: 'sheetTalk',
+        cam: { s0: 1.01, s1: 1.07, x0: 0.008, y0: 0.004, x1: -0.008, y1: -0.008, dur: 10.0 },
+        speaker: '대표님 · 이큐현 (악보를 다정하게 덮어 주며)',
+        side: 'none',
+        text: `“예전엔 틀리지 않으려고 건반을 조심조심 누르던 느낌이 있었거든? 그런데 지금은 네가 ‘이 장면에서 어떤 소리를 들려주고 싶은지’가 선율에 그대로 묻어나. 같은 곡인데도 내 EPiano는 벽난로 앞 재즈 바 같고, 네 그랜드 피아노는 눈 내리는 창가 같아서 둘이 같이 치면 완벽해. 정말 고생 많았어.”`,
+        btnLabel: '다음 (뭉클해진 다현의 대답) ▶',
         action: null
       },
       {
         cg: 'dahyunListen',
-        cam: { s0: 1.02, s1: 1.08, x0: -0.016, y0: 0.0, x1: 0.018, y1: -0.010, dur: 10.5 },
-        speaker: `${p} (쇼파에서 세리를 안고 감상 중)`,
-        side: 'lee',
-        text: `(세리를 품에 폭 안은 채 대표님의 연주를 듣던 ${p}의 눈이 반짝인다.) “와… 확실히 박자를 살짝 뒤로 밀어(레이백) 넘기니까 공기가 훨씬 부드럽고 따뜻해지네요! 다음 브릿지 구간도 같이 맞춰 보고 싶어요.”`,
-        btnLabel: '🎼 피아노 앞 악보 함께 보기 ▶',
-        action: { mode: 'lee', fromSec: 32, toSec: 48.8 }
-      },
-      {
-        cg: 'sheetTalk',
-        cam: { s0: 1.01, s1: 1.08, x0: 0.014, y0: 0.005, x1: -0.012, y1: -0.012, dur: 10.5 },
-        speaker: `${p} & 이큐현 대표님 (하얀 피아노 앞 악보 회의)`,
-        side: 'ko',
-        text: `대표님이 피아노 옆에 서서 펼쳐진 악보의 한 마디를 가리킨다. “여기 브릿지 코드에서 텐션음 하나만 살짝 얹어 봐. 그럼 4마디씩 주고받을 때 둘이 딱 이어져!” ${p}가 고개를 끄덕이며 건반을 짚어 본다.`,
+        cam: { s0: 1.01, s1: 1.06, x0: -0.010, y0: 0.004, x1: 0.010, y1: -0.006, dur: 9.5 },
+        speaker: `${p} (얼굴이 환해지며)`,
+        side: 'none',
+        text: `“와… 대표님한테 그런 칭찬 들으니까 진짜 울컥하네요! 서로 다른 부분을 비교하면서 들으니까 제가 어떤 색깔로 치고 있었는지도 처음 알았어요. 오늘 배운 레이백이랑 강약 호흡, 내일 데뷔곡 작업할 때도 꼭 써먹어 볼게요!”`,
         btnLabel: '🍕 잠깐 쉬는 시간! 뉴욕 피자 타임 ▶',
-        action: { mode: 'ko', fromSec: 32, toSec: 48.5 }
+        action: null
       },
       {
         cg: 'pizzaBeg',
         cam: { s0: 1.01, s1: 1.07, x0: -0.010, y0: 0.008, x1: 0.010, y1: -0.008, dur: 9.0 },
         speaker: '🍕 쉬는 시간 · 피자 파티 & 세리의 항의',
         side: 'none',
-        text: `연주 중간에 시킨 따끈한 뉴욕 피자를 한 입 베어 무는 순간— 가운데 있던 세리가 앞발을 동동 구르며 간식 달라고 귀여운 떼를 쓰기 시작한다! “멍! (나도 크리스마스 간식 내놔!)” 두 사람이 웃음을 터뜨린다.`,
+        text: `열심히 합주 이야기를 나누고 시킨 따끈한 뉴욕 피자를 한 입 베어 무는 순간— 가운데 있던 세리가 앞발을 동동 구르며 간식 달라고 귀여운 떼를 쓰기 시작한다! “멍! (나도 열심히 들었으니까 크리스마스 간식 내놔!)” 두 사람이 웃음을 터뜨린다.`,
         btnLabel: '🦴 대표님이 세리 간식 챙겨 주기 ▶',
         action: null
       },
@@ -514,7 +585,7 @@
         cam: { s0: 1.01, s1: 1.08, x0: 0.012, y0: 0.006, x1: -0.010, y1: -0.008, dur: 9.0 },
         speaker: '대표님 · 이큐현 (세리에게 간식 주는 중 🦴)',
         side: 'none',
-        text: `대표님이 웃으며 러그에 무릎을 굽히고 뼈다귀 간식을 내밀자, 세리가 눈을 반짝이며 앞발을 척! 올려놓는다. “아이고, 우리 세리 손도 잘 주네.” 쇼파에서 턱을 괴고 바라보는 ${p}의 얼굴에도 따뜻한 미소가 번진다.`,
+        text: `대표님이 웃으며 러그에 무릎을 굽히고 뼈다귀 간식을 내밀자, 세리가 눈을 반짝이며 앞발을 척! 올려놓는다. “아이고, 우리 세리 손도 잘 주네. 오늘 제일 훌륭한 관객상이야.” 쇼파에서 턱을 괴고 바라보는 ${p}의 얼굴에도 따뜻한 미소가 번진다.`,
         btnLabel: '🎁 크리스마스 선물 교환하기 ▶',
         action: null
       },
@@ -533,15 +604,25 @@
         speaker: '😂 반전! 장난 선물 오픈',
         side: 'none',
         text: `뚜껑을 여는 순간— 선글라스 낀 노란 고무닭이 스프링을 타고 띠용!! 튀어나왔다! “대표님!! 진짜 이거 뭐예요?!” 볼이 빵빵해진 ${p}와 배를 잡고 빵 터진 대표님, 가운데서 어리둥절 고개를 갸웃하는 세리. 대표님: “하하, 농담이야! 진짜 선물은 트리 밑에 따로 숨겨 뒀어.”`,
-        btnLabel: '✨ 피날레: 4마디 교대 듀엣 듣기 ▶',
+        btnLabel: '🎹 엔딩 여운 비교하고 피날레 합주하기 ▶',
         action: null
+      },
+      {
+        cg: 'wide',
+        cam: { s0: 1.01, s1: 1.06, x0: -0.006, y0: 0.0, x1: 0.006, y1: -0.008, dur: 10.5 },
+        speaker: `${p} & 이큐현 대표님 (마지막 엔딩 호흡 맞추기)`,
+        side: 'both',
+        text: `“자, 마지막 엔딩(2:08~2:35)은 내가 중저음 EPiano로 포근하게 바닥을 깔아 줄 테니까, 네가 하얀 그랜드 피아노로 별빛처럼 맑게 마무리해 줘. 준비됐지? 원, 투, 쓰리…” 두 사람의 눈빛이 마주치고, 4마디씩 주고받는 크리스마스 듀엣이 시작된다.`,
+        btnLabel: '🌙 피날레: 4마디 교대 듀엣 완곡 감상 ▶',
+        action: { mode: 'ko', fromSec: 128, toSec: 155.2 },
+        compare: { label: '엔딩 여운 비교 (2:08 ~ 2:35)', fromSec: 128, toSec: 155.2 }
       },
       {
         cg: 'seriSleep',
         cam: { s0: 1.07, s1: 1.00, x0: 0.012, y0: -0.008, x1: -0.008, y1: 0.005, dur: 12.0 },
         speaker: '🌙 피날레 · 세리의 크리스마스 낮잠 & 4마디 교대 합주',
         side: 'both',
-        text: `한바탕 웃고 다시 시작된 하얀 그랜드 피아노와 빨간 노드의 4마디 교대 합주. 포근한 니트 담요에 웅크린 세리가 루돌프 머리띠를 쓴 채 행복한 미소로 스르르 잠든다. — 올겨울 제일 따뜻한 밤, 메리 크리스마스! 🎄✨`,
+        text: `하얀 그랜드 피아노의 투명한 울림과 빨간 노드 EPiano의 따뜻한 여운이 4마디마다 서로에게 말을 건네듯 교차한다. 포근한 니트 담요에 웅크린 세리가 루돌프 머리띠를 쓴 채 행복한 미소로 스르르 잠든다. — 올겨울 제일 따뜻한 밤, 메리 크리스마스! 🎄✨`,
         btnLabel: '✨ 4마디 교대 듀엣 처음부터 다시 듣기',
         action: { mode: 'alternate', fromSec: 0, toSec: 156 }
       }
@@ -808,6 +889,27 @@
     if (prevBtn) prevBtn.disabled = stepIdx === 0;
     renderDots();
 
+    const cmpBar = modal.querySelector('#xmas-compare-bar');
+    if (cmpBar) {
+      if (s.compare) {
+        cmpBar.style.display = 'flex';
+        cmpBar.innerHTML = `
+          <span class="xmas-cmp-lbl">🎧 구간 비교 · ${s.compare.label}</span>
+          <button type="button" class="xmas-btn ko" id="xmas-cmp-ko">🎹 내 연주 (그랜드)</button>
+          <button type="button" class="xmas-btn lee" id="xmas-cmp-lee">🎹 대표님 (EPiano)</button>
+        `;
+        cmpBar.querySelector('#xmas-cmp-ko').addEventListener('click', () => {
+          audio.play({ mode: 'ko', fromSec: s.compare.fromSec, toSec: s.compare.toSec });
+        });
+        cmpBar.querySelector('#xmas-cmp-lee').addEventListener('click', () => {
+          audio.play({ mode: 'lee', fromSec: s.compare.fromSec, toSec: s.compare.toSec });
+        });
+      } else {
+        cmpBar.style.display = 'none';
+        cmpBar.innerHTML = '';
+      }
+    }
+
     if (s.action) {
       audio.play(s.action);
     }
@@ -894,6 +996,13 @@
       }
       .xmas-speaker { font-size: 13px; font-weight: 700; color: #ffd984; margin-bottom: 5px; }
       .xmas-text { font-size: 14px; line-height: 1.65; color: #f6efe4; min-height: 44px; }
+      .xmas-compare-bar {
+        display: none; align-items: center; gap: 7px; flex-wrap: wrap;
+        margin-top: 9px; padding: 7px 10px; border-radius: 10px;
+        background: rgba(255, 224, 150, 0.08);
+        border: 1px dashed rgba(255, 214, 130, 0.34);
+      }
+      .xmas-cmp-lbl { font-size: 11.5px; color: #ffe4a8; font-weight: 700; margin-right: 4px; }
       .xmas-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
       .xmas-btn {
         background: rgba(255, 214, 122, 0.16); color: #fff3d6;
@@ -962,6 +1071,7 @@
           <div class="xmas-dialogue">
             <div class="xmas-speaker" id="xmas-speaker"></div>
             <div class="xmas-text" id="xmas-text"></div>
+            <div class="xmas-compare-bar" id="xmas-compare-bar"></div>
             <div class="xmas-actions">
               <div style="display:flex;gap:6px;flex-wrap:wrap;">
                 <button class="xmas-btn" id="xmas-prev-btn">◀ 이전 장면</button>

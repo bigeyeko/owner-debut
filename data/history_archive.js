@@ -25,17 +25,17 @@
       imageCredit: 'Wikimedia Commons · 3 Savile Row, London (Apple Corps)',
       story: '런던 새빌 로 3번지(3 Savile Row)는 애플 코어(Apple Corps) 본사가 있던 건물이다. 1969년 1월 30일 점심시간, 예고 없이 옥상에서 시작된 42분간의 공연은 런던 점심 거리를 멈춰 세웠고 대중음악사 가장 상징적인 장면으로 남았다.',
       trivia: '당시 바람 소리를 줄이기 위해 마이크에 여성용 스타킹을 씌워 녹음했다는 일화가 유명하다.',
-      keywords: ['새빌 로', '옥상', '런던', '애플', '루프탑']
+      keywords: ['새빌 로', '옥상', '애플', '루프탑']
     },
     {
       id: 'arc_p6_cavern',
-      sceneId: 'p6_london_hall',
-      chapter: 'P',
+      sceneId: 'electric_c6',
+      chapter: 'C6',
       mode: 'exhibit',
       category: 'photo',
       visualType: 'frame',
       year: '1957~1963',
-      era: '영국 브리티시 인베이전의 지하실',
+      era: 'C6 · 전기의 거리 · 1957~1963 리버풀',
       x: 680, y: 470,
       title: '리버풀 캐번 클럽 (The Cavern Club)',
       subtitle: '벽돌 아치 천장 아래 땀과 울림으로 빚어진 브리티시 록',
@@ -45,7 +45,7 @@
       imageCredit: 'Wikimedia Commons · The Cavern Club, Liverpool',
       story: '원래 재즈 클럽으로 문을 연 리버풀 매튜 스트리트의 캐번 클럽은 1960년대 초 비틀즈를 비롯해 영국 젊은 밴드들이 하루에도 몇 차례씩 무대에 오르던 성지였다. 습기 찬 벽돌 아치 천장의 거친 반향이 초기 브리티시 비트의 뼈대를 만들었다.',
       trivia: '비틀즈는 1961년부터 1963년까지 이곳에서만 무려 292회의 공연을 치렀다.',
-      keywords: ['캐번 클럽', '리버풀', '런던', '공연장', '비틀즈']
+      keywords: ['캐번 클럽', '리버풀', '비틀즈']
     },
     {
       id: 'arc_rehearsal_reel',
@@ -85,7 +85,7 @@
       imageCredit: 'Wikimedia Commons · Jazz Guitar & Modal Harmony Archive',
       story: '재즈 기타리스트 짐 홀(Jim Hall)은 빠른 속주 대신 단 몇 개의 음표와 투명한 보이싱으로 공간을 그리는 거장이었다. 빌 에반스와의 듀오나 소니 롤린스의 《The Bridge》에서 그의 기타는 반주를 넘어 곡의 호흡을 조율하는 나침반이었다.',
       trivia: '짐 홀은 젊은 기타리스트들에게 "음표를 더 넣기 전에 먼저 한 음을 덜어내 보라"고 조언하곤 했다.',
-      keywords: ['짐 홀', 'Jim Hall', '빌 에반스', '여백', '듀오', '기타']
+      keywords: ['짐 홀', 'Jim Hall', '빌 에반스']
     },
 
     // =========================================================================
@@ -109,7 +109,7 @@
       imageCredit: 'Wikimedia Commons · Victor V Disc Phonograph (ca. 1907)',
       story: '1925년 웨스턴 일렉트릭의 전기 마이크가 보급되기 전까지, 가수는 거대한 황동 나팔 앞에 바짝 서서 온몸으로 성량을 밀어 넣어야 했다. 소리의 공기 진동이 다이아프램과 바늘을 직접 흔들어 왁스 원반에 홈을 새기는 순수 기계식 녹음이었다.',
       trivia: '성량이 약한 가수는 나팔에 코가 닿을 듯이 가까이 섰고, 베시 스미스처럼 압도적인 성량을 가진 가수는 오히려 몇 발자국 뒤로 물러서서 노래했다.',
-      keywords: ['나팔', '축음기', '어쿠스틱', '전기 마이크', '베시', '녹음'],
+      keywords: ['나팔', '축음기', '어쿠스틱', '전기 마이크', '베시'],
       recordId: 'R001'
     },
     {
@@ -155,13 +155,13 @@
     },
     {
       id: 'arc_c1_guthrie',
-      sceneId: 'roots_d01',
-      chapter: 'C1',
+      sceneId: 'wind_c5',
+      chapter: 'C5',
       mode: 'hidden',
       category: 'object',
       visualType: 'guitar',
       year: '1943',
-      era: 'C1 · 저항 포크의 상징',
+      era: 'C5 · 바람의 언덕 · 1943 아메리칸 포크',
       x: 2940, y: 1180,
       title: '"이 기계는 파시스트를 죽인다" 우디 거스리의 기타',
       subtitle: '통기타 한 대로 대공황의 먼지 폭풍을 기록하다',
@@ -171,7 +171,7 @@
       imageCredit: 'Al Aumuller (1943) · Library of Congress (Public Domain)',
       story: '1943년 미국 의회도서관 소장 사진 속 우디 거스리의 어쿠스틱 기타에는 "THIS MACHINE KILLS FASCISTS"라는 문구가 선명하다. 그는 이 기타를 메고 화물열차를 타며 〈This Land Is Your Land〉를 노래했고, 훗날 밥 딜런이 뉴욕에 도착하자마자 병문안을 간 우상이 됐다.',
       trivia: '당시 미군 군수공장 기계에 붙어 있던 스티커 문구를 보고 기타에 직접 써 넣은 것이다.',
-      keywords: ['우디 거스리', 'Woody Guthrie', '포크', '기타', '대공황', '밥 딜런']
+      keywords: ['우디 거스리', 'Woody Guthrie', '대공황', '밥 딜런']
     },
     {
       id: 'arc_c1_chess',
@@ -275,7 +275,7 @@
       imageCredit: 'Wikimedia Commons · Shure 55S Unidyne Microphone',
       story: '1939년 출시된 슈어 55 유니딘은 세계 최초의 단일 지향성(Cardioid) 다이나믹 마이크였다. 뒤쪽 스피커 소리를 덜 받아들여 하울링을 획기적으로 줄였고, 가수들이 목청을 찢지 않고도 부드럽게 속삭이는 "크루닝(Crooning)" 창법과 훗날 엘비스의 무대 아이콘을 탄생시켰다.',
       trivia: '특유의 크롬 그릴 디자인은 1930년대 올즈모빌 자동차의 전면 라디에이터 그릴에서 영감을 받았다.',
-      keywords: ['마이크', '슈어', 'Shure 55', '크루닝', '엘라', '시나트라']
+      keywords: ['슈어', 'Shure 55', '크루닝', '엘라', '시나트라']
     },
     {
       id: 'arc_c2_preservation',
@@ -319,7 +319,7 @@
       imageCredit: 'Wikimedia Commons · Williamsburg Bridge, New York City',
       story: '1959년 정상에 올라 있던 색소폰 거장 소니 롤린스는 이웃에게 소음 피해를 주지 않으려 맨해튼과 브루클린을 잇는 윌리엄스버그 다리 보행로로 올라갔다. 지나가는 지하철 굉음 속에서 홀로 톤과 호흡을 갈고닦은 뒤, 1962년 복귀작 《The Bridge》를 발표했다.',
       trivia: '다리 위를 지나던 한 기자가 밤중에 색소폰 소리를 따라가다 소니 롤린스를 발견하면서 전설적인 일화가 세상에 알려졌다.',
-      keywords: ['윌리엄스버그', '다리', '소니 롤린스', 'Sonny Rollins', 'The Bridge', '색소폰'],
+      keywords: ['윌리엄스버그', '소니 롤린스', 'Sonny Rollins', 'The Bridge', '색소폰'],
       recordId: 'R014'
     },
     {
@@ -340,7 +340,7 @@
       imageCredit: 'Fred Palumbo (1955–56) · Library of Congress (Public Domain)',
       story: '1959년은 재즈의 기적 같은 해였다. 마일스 데이비스의 《Kind of Blue》, 존 콜트레인의 《Giant Steps》, 데이브 브루벡의 《Time Out》, 찰스 밍거스의 《Mingus Ah Um》이 모두 같은 해에 쏟아졌다. 마일스는 녹음 당일 아침에야 간단한 스케치만 건네며 즉흥의 순수함을 끌어냈다.',
       trivia: '《Kind of Blue》는 재즈 역사상 가장 많이 팔린 음반이며, 〈So What〉의 인트로는 빌 에반스와 폴 체임버스의 호흡으로 완성됐다.',
-      keywords: ['마일스 데이비스', 'Miles Davis', 'Kind of Blue', '1959', '모달', '여백']
+      keywords: ['마일스 데이비스', 'Miles Davis', 'Kind of Blue', '1959', '모달']
     },
     {
       id: 'arc_c3_ella',
@@ -444,7 +444,7 @@
       imageCredit: 'Wikimedia Commons · Stax Museum of American Soul Music, Memphis',
       story: '멤피스의 폐업한 극장을 개조한 스택스 레코드는 세련된 모타운과 달리 거칠고 땀 냄새 나는 남부 소울의 본산이었다. 인종 분리 정책이 극심하던 1960년대 미국 남부에서 흑인과 백인 뮤지션(부커 T. & 더 M.G.s)이 한 팀으로 연주하며 오티스 레딩의 명곡들을 빚어냈다.',
       trivia: '극장 객석의 비스듬한 경사 바닥과 두꺼운 커튼이 묘한 저음 울림을 만들어 스택스만의 독보적인 드럼·혼 사운드가 탄생했다.',
-      keywords: ['스택스', 'Stax', '멤피스', '오티스 레딩', '남부 소울', '소울']
+      keywords: ['스택스', 'Stax', '멤피스', '오티스 레딩', '남부 소울']
     },
     {
       id: 'arc_c4_clavinet',
@@ -484,7 +484,7 @@
       imageCredit: 'Wikimedia Commons · Vintage Fender Precision Bass',
       story: '1951년 레오 펜더가 프렛(Fret)을 박아 정확한 음정을 내는 일렉트릭 베이스를 발명하기 전까지, 밴드들은 거대한 더블베이스를 실어 날라야 했다. 모타운의 천재 베이시스트 제임스 제머슨은 1962년식 프레시전 베이스의 두꺼운 플랫와운드 줄을 검지 손가락 하나로만 튕겨 인류 역사상 가장 위대한 베이스 라인을 남겼다.',
       trivia: '제머슨은 자신의 베이스 넥이 살짝 휘어도 "그게 내 펑크 머신"이라며 절대 수리하지 않았다.',
-      keywords: ['프레시전 베이스', '베이스', '제임스 제머슨', '모타운', '그루브']
+      keywords: ['프레시전 베이스', '제임스 제머슨', '모타운', '그루브']
     },
     {
       id: 'arc_c4_apollo',
@@ -504,7 +504,7 @@
       imageCredit: 'Wikimedia Commons · Apollo Theater, Harlem NYC',
       story: '맨해튼 125번가 아폴로 극장의 "아마추어 나이트"는 매주 수요일 밤 신인들에게 무대를 내주던 꿈의 등용문이었다. 1962년 제임스 브라운이 이곳에서 자비를 들여 녹음한 《Live at the Apollo》는 펑크와 소울 라이브 음반의 불멸의 교과서가 됐다.',
       trivia: '아폴로 극장 무대 뒤에는 연주자들이 무대에 오르기 전 행운을 빌며 만지는 "희망의 나무(Tree of Hope)" 그루터기가 놓여 있다.',
-      keywords: ['아폴로', 'Apollo', '할렘', '제임스 브라운', '소울']
+      keywords: ['아폴로', 'Apollo', '할렘', '제임스 브라운']
     },
 
     // =========================================================================
@@ -528,7 +528,7 @@
       imageCredit: 'Wikimedia Commons · Brill Building, New York City',
       story: '맨해튼 브로드웨이 1619번지 브릴 빌딩에는 출판사·작곡가·데모 스튜디오가 한 건물에 모여 있었다. 캐롤 킹과 제리 고핀, 버트 바카락, 닐 세다카 등이 작은 방에 피아노 한 대씩 두고 출근해 매일 아침 멜로디를 써 내려가며 현대 팝송 구조를 완성했다.',
       trivia: '캐롤 킹은 1960년대 브릴 빌딩의 간판 작곡가였다가, 1971년 직접 노래한 《Tapestry》로 싱어송라이터 시대의 정점을 찍었다.',
-      keywords: ['브릴 빌딩', 'Brill Building', '캐롤 킹', '싱어송라이터', '작곡']
+      keywords: ['브릴 빌딩', 'Brill Building', '캐롤 킹', '싱어송라이터']
     },
     {
       id: 'arc_c5_zanzibar',
@@ -548,7 +548,7 @@
       imageCredit: 'New York Public Library · Cafe Zanzibar Performance (Public Domain)',
       story: '1960년대 그리니치 빌리지의 작은 커피하우스들은 밥 딜런·조니 미첼·사이먼 앤 가펑클이 기타 하나만 들고 새 노래를 시험하던 실험실이었다. 화려한 오케스트라 대신 시적인 가사와 진솔한 목소리 하나가 전 세계 젊은이들의 마음을 움직였다.',
       trivia: '당시 그리니치 빌리지 커피하우스의 상당수는 "모자 돌리기(Pass the Hat)" 팁만으로 신인 포크 가수들에게 무대를 내어 주었다.',
-      keywords: ['그리니치', '포크', '커피하우스', '밥 딜런', '조니 미첼', '싱어송라이터']
+      keywords: ['그리니치', '커피하우스', '밥 딜런', '조니 미첼', '싱어송라이터']
     },
     {
       id: 'arc_c5_tape_craft',
@@ -588,7 +588,7 @@
       imageCredit: 'Wikimedia Commons · Wurlitzer 1080 Jukebox (1947)',
       story: '1949년 RCA가 45 RPM 7인치 싱글을 내놓자, 네온 빛이 반짝이는 월리처 주크박스가 미국과 유럽의 다이너·카페마다 자리 잡았다. 한 곡의 인기는 주크박스에 얼마나 많은 동전이 들어가느냐로 곧장 측정됐다.',
       trivia: '주크박스는 기계식 로봇 팔이 선택된 LP/싱글 판을 집어 턴테이블에 올려놓는 정교한 기계공학의 결정체였다.',
-      keywords: ['주크박스', '월리처', '45 RPM', '싱글', '다이너']
+      keywords: ['주크박스', '월리처', '45 RPM', '다이너']
     },
 
     // =========================================================================
@@ -612,7 +612,7 @@
       imageCredit: 'Wikimedia Commons · Fender Stratocaster (CC BY 2.0)',
       story: '1954년 레오 펜더가 선보인 스트라토캐스터는 3개의 싱글코일 픽업과 갈비뼈에 맞게 깎은 컨투어 바디, 그리고 음정을 자유자재로 흔드는 트레몰로 브리지를 갖췄다. 버디 홀리에서 지미 헨드릭스, 에릭 클랩튼, 데이비드 길모어까지 록의 역사가 이 기타로 쓰였다.',
       trivia: '왼손잡이였던 지미 헨드릭스는 오른손용 스트라토캐스터를 거꾸로 뒤집어 줄을 반대로 매고 연주해 특유의 사운드를 만들었다.',
-      keywords: ['스트라토캐스터', '펜더', 'Fender', '일렉트릭 기타', '록']
+      keywords: ['스트라토캐스터', '펜더', 'Fender', '일렉트릭 기타']
     },
     {
       id: 'arc_c6_hendrix',
@@ -760,13 +760,13 @@
     },
     {
       id: 'arc_c7_sun_studio',
-      sceneId: 'afterhours_c7',
-      chapter: 'C7',
+      sceneId: 'afterhours_c1',
+      chapter: 'C1',
       mode: 'exhibit',
       category: 'photo',
       visualType: 'frame',
       year: '1950~1956',
-      era: 'C7 애프터아워즈 · 멤피스 선 스튜디오',
+      era: 'C1 · 뿌리의 교차로 · 1950~1956 멤피스',
       x: 680, y: 470,
       title: '선 스튜디오 (Sun Studio · 706 Union Ave)',
       subtitle: '블루스와 컨트리가 한 방에서 만나 로큰롤을 낳은 작은 녹음실',
@@ -800,7 +800,7 @@
       imageCredit: 'Wikimedia Commons · LinnDrum Digital Drum Machine',
       story: '로저 린(Roger Linn)이 개발한 LM-1과 1982년 후속작 린드럼은 실제 어쿠스틱 드럼을 디지털 샘플로 칩에 구워 넣은 최초의 대중적 드럼 머신이었다. 프린스의 《Purple Rain》, 마이클 잭슨의 〈Thriller〉, 아하의 〈Take On Me〉까지 1980년대 차트를 완전히 지배했다.',
       trivia: '프린스는 린드럼의 스네어 사운드 피치를 뚝 낮추고 기타 이펙터 페달을 통과시켜 자신만의 시그니처 림샷 사운드를 만들었다.',
-      keywords: ['린드럼', 'LinnDrum', '프린스', '드럼 머신', '80년대', '신스팝']
+      keywords: ['린드럼', 'LinnDrum', '프린스', '드럼 머신', '신스팝']
     },
     {
       id: 'arc_c8_dx7',
@@ -820,7 +820,7 @@
       imageCredit: 'Wikimedia Commons · Yamaha DX7 FM Synthesizer (1983)',
       story: '1983년 출시된 야마하 DX7은 스탠퍼드 대학 존 초우닝의 FM 합성 이론을 상용화한 최초의 대히트 디지털 신시사이저다. 11번 프리셋 "E.PIANO 1"은 휘트니 휴스턴·아하·시티팝까지 1980년대 중반 빌보드 1위 곡의 40% 이상에 쓰였을 정도다.',
       trivia: '프로그래밍 인터페이스가 워낙 까다로워 전 세계 연주자 대부분이 공장 출하 프리셋을 그대로 썼고, 그 덕분에 80년대 특유의 통일된 음색이 탄생했다.',
-      keywords: ['DX7', '야마하', 'FM 신시사이저', '신스팝', '일렉트릭 피아노', '80년대']
+      keywords: ['DX7', '야마하', 'FM 신시사이저', '신스팝', '일렉트릭 피아노']
     },
     {
       id: 'arc_c8_walkman',
@@ -944,7 +944,7 @@
       imageCredit: 'Wikimedia Commons · Akai MPC3000 Limited Edition',
       story: '로저 린이 설계한 아카이 MPC 3000은 4×4 배열의 16개 고무 패드로 오래된 재즈·소울 레코드 조각을 잘라(Chop) 실시간으로 연주하는 샘플러다. 전설의 프로듀서 제이 딜라(J Dilla)는 퀀타이즈(박자 자동 보정)를 끄고 손끝 감각으로 박자를 미세하게 밀고 당겨 21세기 모든 리듬의 문법을 바꿨다.',
       trivia: '제이 딜라가 실제로 사용하던 MPC 3000은 현재 미국 워싱턴 D.C. 스미스소니언 국립 아프리카계 미국인 역사문화박물관에 영구 전시되어 있다.',
-      keywords: ['MPC', 'MPC 3000', '제이 딜라', 'J Dilla', '샘플링', '퀀타이즈', '비트']
+      keywords: ['MPC', 'MPC 3000', '제이 딜라', 'J Dilla', '샘플링', '퀀타이즈']
     },
     {
       id: 'arc_c9_tb303',
@@ -988,7 +988,7 @@
       imageCredit: 'Wikimedia Commons · Sony Compact Disc (CC BY-SA 2.5)',
       story: '1982년 소니와 필립스가 공동 규격으로 선보인 CD는 레이저로 0과 1을 읽어 들이는 디지털 매체였다. 1990년대~2000년대 초반 전 세계 음반 시장 매출이 사상 최고치를 경신하던 시절, CD 케이스 속 가사집과 히든 트랙은 팬들의 보물이었다.',
       trivia: 'CD의 최대 수록 시간이 74분으로 정해진 배경에는 "베토벤 교향곡 9번(합창)을 한 장에 끊기지 않고 담기 위해서"라는 유명한 일화가 있다.',
-      keywords: ['CD', '콤팩트 디스크', '디지털', '밀리언셀러', '히든 트랙', '90년대']
+      keywords: ['CD', '콤팩트 디스크', '디지털', '밀리언셀러', '히든 트랙']
     },
     {
       id: 'arc_c10_console',
@@ -1008,7 +1008,7 @@
       imageCredit: 'Wikimedia Commons · Professional Studio Mixing Console',
       story: '수백 개의 페이더와 이퀄라이저 노브가 줄지어 선 대형 콘솔은 1980~2000년대 팝 명반 사운드의 심장이었다. 보컬은 귀 바로 앞에, 베이스는 바닥을 단단히 받치고, 코러스는 좌우 끝으로 펼치는 공간 배치의 마법이 이 콘솔 위에서 완성됐다.',
       trivia: '오늘날 컴퓨터 DAW 화면의 페이더와 플러그인 디자인 대부분이 이 아날로그 콘솔의 채널 스트립을 본뜬 것이다.',
-      keywords: ['믹싱', '콘솔', '스튜디오', '마스터링', '페이더', '프로듀서']
+      keywords: ['믹싱', '콘솔', '마스터링', '페이더', '프로듀서']
     },
     {
       id: 'arc_c10_studio_daw',
@@ -1136,7 +1136,7 @@
       imageCredit: 'Wikimedia Commons · Vintage Portable Cassette Player',
       story: '1980~90년대 한국 대중음악은 신중현의 사이키델릭, 산울림의 록, 유재하의 클래식 화성, 김현식·김광석의 서정, 서태지와 아이들의 힙합·뉴잭스윙 도입을 거치며 폭발적으로 진화했다. 이 모든 실험이 2000년대 이후 전 세계를 흔드는 K-POP의 단단한 토양이 됐다.',
       trivia: '유재하의 1집 《사랑하기 때문에》(1987)는 작사·작곡·편곡·연주를 모두 홀로 해낸 한국 싱어송라이터 역사의 이정표로 꼽힌다.',
-      keywords: ['한국', '서울', '유재하', '신중현', '산울림', '서태지', 'K-POP', '시티팝']
+      keywords: ['유재하', '신중현', '산울림', '서태지', 'K-POP', '시티팝']
     },
     {
       id: 'arc_x2_hidden_cafe',
@@ -1180,7 +1180,7 @@
       imageCredit: 'Wikimedia Commons · Recording & Live Heritage',
       story: '1920년대 천막 무대의 황동 나팔, 1959년 윌리엄스버그 다리의 강바람, 디트로이트의 지하 스튜디오, 브롱크스의 턴테이블을 지나 마침내 세리와 함께 서는 오늘 밤의 무대. 음악은 언제나 누군가의 작은 방에서 시작해 시대를 건넌다.',
       trivia: '세리가 무대 뒤에서 흔드는 꼬리 소리는 그 어떤 메트로놈보다 정확한 템포다.',
-      keywords: ['데뷔', '에필로그', '무대', '공연장']
+      keywords: ['에필로그']
     },
     {
       id: 'arc_d13_cafe',
@@ -1200,7 +1200,7 @@
       imageCredit: 'Wikimedia Commons · First Pressing Vinyl Archive',
       story: '여정 속에서 마주친 408명의 거장과 수많은 발명품·사진·악보는 모두 하나의 질문으로 모인다. "당신은 오늘 어떤 진심을 들려줄 건가요?" 첫 싱글이 따뜻한 턴테이블 위에서 조용히 돌아간다.',
       trivia: '어느 시대에 태어났든, 첫 음을 누르는 순간의 두근거림은 백 년 전이나 지금이나 똑같다.',
-      keywords: ['카페', '싱글', '에필로그', '데뷔', 'LP']
+      keywords: ['에필로그']
     }
   ];
 

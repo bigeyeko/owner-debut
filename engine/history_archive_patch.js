@@ -633,10 +633,8 @@
   // 3. 스토리 진행 시 자동 기록되는 대화·역사 사료 매핑 (바닥 반짝임 X)
   // =========================================================================
   const STORY_AUTO_UNLOCKS = {
-    p_gotRecord:   ['arc_p6_cavern'],
     c1_bessie1:    ['arc_c1_horn', 'arc_c1_bessie'],
-    c1_ros_done:   ['arc_c1_guthrie'],
-    c1_bigmama1:   ['arc_c1_chess'],
+    c1_bigmama1:   ['arc_c1_chess', 'arc_c7_sun_studio'],
     c2_named:      ['arc_c2_ellington', 'arc_c2_preservation'],
     c2_listened:   ['arc_c2_billie', 'arc_c2_shure55'],
     c3_metSonny:   ['arc_c3_bridge'],
@@ -646,11 +644,12 @@
     c4_metOtis:    ['arc_c4_stax'],
     c4_doorOpen:   ['arc_c4_pbass', 'arc_c4_apollo'],
     c5_metCarole:  ['arc_c5_brill'],
+    c5_metWoody:   ['arc_c1_guthrie'],
     c5_doorOpen:   ['arc_c5_tape_craft', 'arc_c5_wurlitzer'],
-    c6_metBeatles: ['arc_c6_strat', 'arc_c6_hendrix'],
+    c6_metBeatles: ['arc_p6_cavern', 'arc_c6_strat', 'arc_c6_hendrix'],
     c6_doorOpen:   ['arc_c6_theremin', 'arc_c6_woodstock'],
     c7_metTubby:   ['arc_c7_armstrong_world'],
-    c7_doorOpen:   ['arc_c7_hidden_reel', 'arc_c7_sun_studio'],
+    c7_doorOpen:   ['arc_c7_hidden_reel'],
     c8_metDelia:   ['arc_c8_linndrum'],
     c8_doorOpen:   ['arc_c8_walkman', 'arc_c8_fairlight'],
     c9_metHerc:    ['arc_c9_sedgwick'],
@@ -1780,10 +1779,31 @@
   }
 
   // =========================================================================
-  // 8. 대화 중 역사 키워드 자동 매칭 → 자연 기록 + #story-media-bar 버튼
+  // 8. 대화 중 역사 키워드 자동 매칭 → 현재 챕터·시대에 맞는 사료만 정확히 연결
   // =========================================================================
+  function getChapterForScene(sceneId) {
+    const s = String(sceneId || '').toLowerCase();
+    if (!s) return '';
+    if (s.startsWith('p_') || s.startsWith('p6_') || s.startsWith('p0') || s === 'studio_d00') return 'P';
+    if (s.includes('roots') || s.startsWith('c1_') || s === 'afterhours_c1') return 'C1';
+    if (s.includes('harbor') || s.startsWith('c2_') || s === 'afterhours_c2') return 'C2';
+    if (s.startsWith('ny_') || s.startsWith('c3_') || s === 'afterhours_c3') return 'C3';
+    if (s.includes('market') || s.startsWith('c4_') || s === 'afterhours_c4') return 'C4';
+    if (s.includes('wind') || s.startsWith('c5_') || s === 'afterhours_c5') return 'C5';
+    if (s.includes('electric') || s.startsWith('c6_') || s === 'afterhours_c6') return 'C6';
+    if (s.includes('global') || s.startsWith('c7_') || s === 'afterhours_c7') return 'C7';
+    if (s.includes('light') || s.startsWith('c8_') || s === 'afterhours_c8') return 'C8';
+    if (s.includes('hiphop') || s.startsWith('c9_') || s === 'afterhours_c9') return 'C9';
+    if (s.includes('pop_c10') || s.startsWith('c10_') || s === 'afterhours_c10') return 'C10';
+    if (s.includes('echo') || s.startsWith('x1_')) return 'X1';
+    if (s.includes('eastasia') || s.startsWith('x2_')) return 'X2';
+    if (s.includes('epilogue') || s.includes('d13')) return 'D13';
+    return '';
+  }
+
   function findMatchingArchiveForText(text, speaker, sceneId) {
     const combined = `${speaker || ''} ${text || ''}`.toLowerCase();
+    const curChapter = getChapterForScene(sceneId);
     const items = getItems();
     let best = null;
     let bestScore = 0;
@@ -1791,6 +1811,9 @@
     for (const it of items) {
       // 아티스트가 찾아와 달라고 부탁하는 유물은 대화 키워드로 미리 자동 수집하지 않음
       if (getErrandByArchiveId(it.id)) continue;
+      // 다른 시대·챕터의 역사 사료가 엉뚱한 장면에서 튀어나오지 않도록 엄격히 제한
+      if (curChapter && it.chapter && it.chapter !== curChapter) continue;
+      if (!curChapter && it.sceneId && it.sceneId !== sceneId) continue;
       let score = 0;
       const kws = Array.isArray(it.keywords) ? it.keywords : [];
       for (const kw of kws) {
@@ -1804,8 +1827,9 @@
 
     const artistItems = getArtistArchiveItems();
     for (const ait of artistItems) {
+      if (curChapter && ait.chapter && ait.chapter !== curChapter) continue;
       const nm = (ait.wikiArtistQuery || '').toLowerCase();
-      if (nm.length >= 2 && combined.includes(nm)) return ait;
+      if (nm.length >= 3 && combined.includes(nm)) return ait;
     }
     return null;
   }

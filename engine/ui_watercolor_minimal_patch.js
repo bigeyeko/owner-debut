@@ -739,109 +739,431 @@
       #rpg-menu-drawer .bgm-small-btn { border-radius: 6px !important; font-size: 11.5px !important; }
       #rpg-menu-drawer #btn-save-reset { color: #9c5264 !important; }
 
-      /* ════════════════ 7. 진짜 펼쳐진 가죽 수첩 UI (#notebook-modal) ════════════════ */
+      /* ════════════════ 7. 디자인 5번: 빈티지 트래블러 가죽 바인더 & 바이닐 스크랩북 수첩 (#notebook-modal) ════════════════ */
       #notebook-modal .modal-card {
-        width: min(820px, 94vw) !important;
-        max-height: 86vh !important;
-        padding: 14px !important;
-        border-radius: 16px !important;
-        background: linear-gradient(135deg, #684b3c 0%, #523a2e 50%, #634637 100%) !important;
-        border: 2px solid #8a6852 !important;
+        width: min(1020px, 95vw) !important;
+        max-height: 88vh !important;
+        padding: 18px 20px !important;
+        border-radius: 20px !important;
+        background:
+          radial-gradient(circle at 22% 18%, rgba(255, 220, 172, 0.14), transparent 52%),
+          radial-gradient(circle at 82% 84%, rgba(44, 20, 8, 0.34), transparent 58%),
+          linear-gradient(135deg, #865536 0%, #6b3f24 46%, #59321c 100%) !important;
+        border: 2.5px solid #4a2814 !important;
         box-shadow:
-          0 26px 68px rgba(18, 12, 24, 0.58),
-          inset 0 0 0 2px rgba(242, 218, 178, 0.22) !important;
+          0 28px 72px rgba(14, 9, 18, 0.68),
+          inset 0 1px 0 rgba(255, 224, 182, 0.32),
+          inset 0 0 0 6px rgba(84, 48, 26, 0.72),
+          inset 0 0 0 8px rgba(238, 206, 162, 0.26) !important;
         position: relative;
-        overflow: hidden !important;
+        overflow: visible !important;
         display: flex !important;
         flex-direction: column !important;
       }
       #notebook-modal .modal-card::before {
         content: '';
         position: absolute;
-        top: 0;
-        right: 54px;
-        width: 18px;
-        height: 46px;
-        background: linear-gradient(180deg, #b84b58 0%, #983642 100%);
-        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-        z-index: 5;
+        inset: 8px;
+        border-radius: 13px;
+        border: 1.5px dashed rgba(242, 212, 168, 0.34);
         pointer-events: none;
+        z-index: 2;
       }
-      .wc-journal-paper {
-        background:
-          linear-gradient(90deg, rgba(112, 82, 58, 0.14) 0%, rgba(255, 250, 240, 0) 3.5%, rgba(255, 250, 240, 0) 96.5%, rgba(112, 82, 58, 0.10) 100%),
-          repeating-linear-gradient(180deg, transparent 0px, transparent 29px, rgba(168, 146, 122, 0.13) 30px),
-          #fbf6ec;
+      .wc-jb-corner {
+        position: absolute;
+        width: 24px;
+        height: 24px;
+        z-index: 6;
+        pointer-events: none;
+        border: 3.5px solid #d4af64;
+        box-shadow: 0 2px 6px rgba(20, 10, 4, 0.45);
+      }
+      .wc-jb-corner.tl { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 18px 0 0 0; }
+      .wc-jb-corner.tr { top: -2px; right: -2px; border-left: none; border-bottom: none; border-radius: 0 18px 0 0; }
+      .wc-jb-corner.bl { bottom: -2px; left: -2px; border-right: none; border-top: none; border-radius: 0 0 0 18px; }
+      .wc-jb-corner.br { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 18px 0; }
+
+      .wc-binder-body {
+        display: flex;
+        align-items: stretch;
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        z-index: 3;
+      }
+      .wc-journal-spread {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(250px, 0.86fr) 34px minmax(0, 1.38fr);
         border-radius: 10px;
-        border: 1px solid rgba(176, 146, 114, 0.45);
-        box-shadow: inset 0 2px 14px rgba(96, 68, 44, 0.10);
-        padding: 18px 22px 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 26px rgba(24, 12, 6, 0.42);
+      }
+      .wc-jpage-left,
+      .wc-jpage-right {
+        position: relative;
         display: flex;
         flex-direction: column;
         min-height: 0;
-        flex: 1;
+        padding: 18px 20px 18px;
+        background:
+          radial-gradient(circle at 18% 14%, rgba(255, 250, 238, 0.72), transparent 55%),
+          radial-gradient(circle at 86% 88%, rgba(214, 186, 146, 0.28), transparent 58%),
+          repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(164, 134, 102, 0.13) 28px),
+          #f7eedc;
+        color: #3a291d;
+      }
+      .wc-jpage-left {
+        border-right: 1px solid rgba(138, 102, 68, 0.28);
+        box-shadow: inset -14px 0 22px -12px rgba(96, 62, 34, 0.28), inset 3px 0 0 rgba(216, 194, 162, 0.65);
+        justify-content: space-between;
+        gap: 12px;
+        overflow-y: auto;
+      }
+      .wc-jpage-right {
+        border-left: 1px solid rgba(138, 102, 68, 0.24);
+        box-shadow: inset 14px 0 22px -12px rgba(96, 62, 34, 0.28), inset -3px 0 0 rgba(216, 194, 162, 0.65);
         overflow: hidden;
       }
+
+      .wc-j-spine {
+        position: relative;
+        background: linear-gradient(90deg, #4b2b18 0%, #6b4127 50%, #4b2b18 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+        padding: 26px 0;
+        box-shadow: inset 0 0 12px rgba(16, 8, 4, 0.62);
+      }
+      .wc-j-ring {
+        width: 44px;
+        height: 11px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #f3dc9e 0%, #c89f52 46%, #7d5b24 100%);
+        border: 1px solid rgba(72, 46, 14, 0.72);
+        box-shadow: 0 3px 6px rgba(18, 10, 4, 0.48), inset 0 1px 1px rgba(255, 250, 224, 0.85);
+        position: relative;
+        z-index: 4;
+      }
+      .wc-j-ring::before,
+      .wc-j-ring::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #3d2415;
+        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+      }
+      .wc-j-ring::before { left: -6px; }
+      .wc-j-ring::after { right: -6px; }
+      .wc-j-ribbon {
+        position: absolute;
+        top: 0;
+        right: 4px;
+        width: 10px;
+        height: 54%;
+        background: linear-gradient(180deg, #9c5338 0%, #7d3c25 100%);
+        border-radius: 0 0 5px 5px;
+        box-shadow: 2px 4px 8px rgba(20, 10, 4, 0.35);
+        z-index: 3;
+        pointer-events: none;
+      }
+      .wc-j-ribbon::after {
+        content: '☀';
+        position: absolute;
+        bottom: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 15px;
+        color: #dfb462;
+        text-shadow: 0 2px 4px rgba(32, 18, 8, 0.55);
+      }
+
       #notebook-modal .modal-header {
-        margin-bottom: 12px !important;
+        margin-bottom: 6px !important;
         padding-bottom: 10px !important;
-        border-bottom: 1.5px solid rgba(164, 134, 104, 0.30) !important;
+        border-bottom: 1.5px solid rgba(154, 118, 84, 0.32) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
       }
       #notebook-modal .modal-header h2 {
-        font-family: var(--title-font), serif !important;
-        font-size: 20px !important;
-        color: #3d2c24 !important;
-        letter-spacing: 0.04em;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        color: #362316 !important;
+        letter-spacing: 0.03em;
+        margin: 0 !important;
         display: flex;
-        align-items: baseline;
-        gap: 9px;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .wc-journal-kicker {
+        font-family: 'Cormorant Garamond', var(--en-font), serif;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #8c6848;
+        font-weight: 600;
       }
       .wc-journal-sub {
-        font-family: var(--en-font), serif;
-        font-size: 13px;
+        font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
+        font-size: 14.5px;
         font-style: italic;
-        color: #937864;
-        font-weight: 400;
+        color: #8b5f3d;
+        font-weight: 500;
       }
-      .wc-journal-index {
+      .wc-j-header-btns {
         display: flex;
-        flex-wrap: wrap;
         gap: 6px;
-        margin-bottom: 14px;
-        padding-bottom: 10px;
-        border-bottom: 1px dashed rgba(164, 134, 104, 0.34);
+        align-items: center;
+        width: 100%;
       }
-      .wc-jtab {
-        padding: 7px 13px;
-        border-radius: 6px 6px 2px 2px;
-        border: 1px solid rgba(164, 134, 104, 0.34);
-        background: rgba(244, 234, 218, 0.72);
-        color: #5c4638;
-        font-family: var(--title-font), serif;
-        font-size: 13px;
+      #notebook-modal .modal-header .hud-btn {
+        background: rgba(255, 250, 240, 0.88) !important;
+        border: 1px solid rgba(152, 114, 78, 0.45) !important;
+        color: #4d3422 !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 12px !important;
+        padding: 4px 11px !important;
+        border-radius: 999px !important;
+      }
+      #notebook-modal .modal-header .hud-btn:hover {
+        background: #fff9ee !important;
+        border-color: #9e6c3e !important;
+      }
+
+      .wc-j-quest-card {
+        position: relative;
+        background: linear-gradient(180deg, #fffaf0 0%, #f5e6cc 100%);
+        border: 1px solid rgba(168, 126, 82, 0.48);
+        border-radius: 10px;
+        padding: 12px 14px 12px;
+        box-shadow: 0 4px 12px rgba(72, 46, 22, 0.10);
+      }
+      .wc-j-quest-card::before {
+        content: '📎';
+        position: absolute;
+        top: -10px;
+        right: 12px;
+        font-size: 16px;
+        filter: sepia(0.6) brightness(0.9);
+      }
+      .wc-j-quest-lbl {
+        font-family: 'Gowun Batang', serif;
+        font-size: 12.5px;
         font-weight: 700;
-        cursor: pointer;
-        transition: all 0.16s ease;
+        color: #8b5832;
+        margin-bottom: 5px;
+        letter-spacing: 0.04em;
       }
-      .wc-jtab:hover {
-        background: #fff9ee;
-        color: #3a281e;
-        border-color: rgba(146, 104, 72, 0.58);
+      .wc-j-quest-txt {
+        font-family: 'Gowun Batang', serif;
+        font-size: 13px;
+        line-height: 1.65;
+        color: #362418;
       }
-      .wc-jtab.active {
-        background: #4e3b68;
-        color: #fffaf0;
-        border-color: #4e3b68;
-        box-shadow: 0 3px 10px rgba(62, 44, 92, 0.22);
+
+      .wc-j-scrapbook {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 8px;
+        margin-top: auto;
+      }
+      .wc-j-vinyl-env {
+        position: relative;
+        width: 112px;
+        height: 82px;
+        flex-shrink: 0;
+      }
+      .wc-j-vinyl-disc {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 50% 50%, #e5b869 0 11px, #231d19 12px 15px, #2f2722 16px 22px, #1e1916 23px 29px, #2b2420 30px 100%);
+        box-shadow: 0 4px 10px rgba(24, 14, 8, 0.35);
+      }
+      .wc-j-vinyl-sleeve {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 82px;
+        height: 66px;
+        border-radius: 4px;
+        background: linear-gradient(145deg, #d8b589 0%, #c19766 100%);
+        border: 1px solid #9d7346;
+        box-shadow: 0 5px 12px rgba(48, 28, 12, 0.24);
+        padding: 7px 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+      }
+      .wc-j-vinyl-sleeve span {
+        font-family: 'Gowun Batang', serif;
+        font-size: 10px;
+        font-weight: 700;
+        color: #422814;
+        line-height: 1.3;
+      }
+      .wc-j-vinyl-sleeve small {
+        font-family: 'Cormorant Garamond', serif;
+        font-style: italic;
+        font-size: 11px;
+        color: #6b4222;
+        margin-top: 2px;
+      }
+      .wc-j-ticket {
+        flex: 1;
+        background: #fdf6e6;
+        border: 1.2px dashed rgba(154, 112, 72, 0.62);
+        border-radius: 6px;
+        padding: 8px 10px;
+        transform: rotate(-1.6deg);
+        box-shadow: 0 4px 10px rgba(64, 38, 18, 0.12);
+      }
+      .wc-j-ticket-head {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 10px;
+        letter-spacing: 0.11em;
+        color: #966b43;
+        border-bottom: 1px dotted rgba(154, 112, 72, 0.4);
+        padding-bottom: 3px;
+        margin-bottom: 4px;
+      }
+      .wc-j-ticket-body {
+        font-family: 'Gowun Batang', serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        line-height: 1.45;
+        color: #472e1c;
+      }
+
+      .wc-j-right-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        border-bottom: 1.5px solid rgba(154, 118, 84, 0.28);
+      }
+      .wc-j-right-title {
+        font-family: 'Gowun Batang', serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: #3a2518;
+        letter-spacing: 0.04em;
+      }
+      .wc-j-right-note {
+        font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
+        font-style: italic;
+        font-size: 13px;
+        color: #8c6240;
       }
       #notebook-modal #notebook-list {
         overflow-y: auto;
         flex: 1;
-        padding-right: 4px;
+        padding-right: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      #notebook-modal #notebook-list .note-item,
+      #notebook-modal #notebook-list .nb-card {
+        background: rgba(255, 252, 245, 0.88) !important;
+        border: 1px solid rgba(168, 132, 94, 0.36) !important;
+        border-left: 3.5px solid #b8844c !important;
+        border-radius: 9px !important;
+        padding: 10px 13px !important;
+        color: #352317 !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 13.5px !important;
+        line-height: 1.65 !important;
+        box-shadow: 0 3px 10px rgba(72, 46, 22, 0.07) !important;
       }
       #notebook-modal .nb-tabs {
         display: none !important;
+      }
+
+      .wc-journal-index {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        margin-left: -2px;
+        padding: 14px 0;
+        z-index: 5;
+        flex-shrink: 0;
+      }
+      .wc-jtab {
+        position: relative;
+        min-width: 92px;
+        padding: 10px 12px 10px 14px;
+        border-radius: 0 11px 11px 0;
+        border: 1.5px solid #4a2814;
+        border-left: none;
+        background: linear-gradient(135deg, #98623d 0%, #754627 100%);
+        color: #f8e9d2;
+        font-family: 'Gowun Batang', serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-align: left;
+        cursor: pointer;
+        box-shadow: 3px 3px 8px rgba(20, 10, 4, 0.36), inset 0 1px 0 rgba(255, 224, 182, 0.28);
+        transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .wc-jtab:hover {
+        transform: translateX(4px);
+        background: linear-gradient(135deg, #ab7148 0%, #86512e 100%);
+        color: #fffaf0;
+      }
+      .wc-jtab.active {
+        transform: translateX(6px);
+        background: linear-gradient(135deg, #d8ab5b 0%, #b37e34 100%);
+        color: #2b180a;
+        border-color: #6b4616;
+        box-shadow: 4px 4px 12px rgba(20, 10, 4, 0.44), inset 0 1px 0 rgba(255, 248, 222, 0.65);
+      }
+      .wc-jtab .jt-ico { font-size: 13px; opacity: 0.92; }
+
+      @media (max-width: 820px) {
+        .wc-binder-body { flex-direction: column; }
+        .wc-journal-spread { grid-template-columns: 1fr; }
+        .wc-j-spine, .wc-j-scrapbook { display: none; }
+        .wc-jpage-left { border-right: none; border-bottom: 1px dashed rgba(154, 118, 84, 0.35); padding: 14px 16px; }
+        .wc-jpage-right { border-left: none; padding: 14px 16px; }
+        .wc-journal-index {
+          flex-direction: row;
+          flex-wrap: wrap;
+          margin-left: 0;
+          padding: 8px 0 0;
+          justify-content: flex-start;
+        }
+        .wc-jtab {
+          min-width: 0;
+          border-left: 1.5px solid #4a2814;
+          border-radius: 8px;
+          padding: 6px 10px;
+          font-size: 11.5px;
+        }
+        .wc-jtab:hover, .wc-jtab.active { transform: none; }
       }
 
       /* 여행자 안내서 모달 */
@@ -1055,7 +1377,7 @@
     return modal;
   }
 
-  // ── 4. 진짜 펼쳐진 가죽 수첩 UI + 수첩 내부 세부 메뉴 탭 구현 ──
+  // ── 4. 디자인 5번: 빈티지 트래블러 가죽 바인더 & 바이닐 스크랩북 수첩 UI ──
   function installRealJournalUI(game) {
     const nbModal = document.getElementById('notebook-modal');
     if (!nbModal || nbModal.dataset.wcJournalReady) return;
@@ -1066,20 +1388,106 @@
     const list = nbModal.querySelector('#notebook-list');
     if (!card || !header || !list) return;
 
-    const h2 = header.querySelector('h2');
-    if (h2) h2.innerHTML = '여정의 수첩 <span class="wc-journal-sub">Traveler\u2019s Journal</span>';
+    ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
+      const c = document.createElement('span');
+      c.className = `wc-jb-corner ${pos}`;
+      c.setAttribute('aria-hidden', 'true');
+      card.appendChild(c);
+    });
 
-    const paper = document.createElement('div');
-    paper.className = 'wc-journal-paper';
+    const h2 = header.querySelector('h2');
+    if (h2) {
+      h2.innerHTML = '<span class="wc-journal-kicker" id="wc-j-kicker">JOURNEY LOG</span><span>여정의 수첩</span><span class="wc-journal-sub">Traveler\u2019s Vinyl Scrapbook</span>';
+    }
+
+    const btnRow = document.createElement('div');
+    btnRow.className = 'wc-j-header-btns';
+    Array.from(header.querySelectorAll('button')).forEach((b) => btnRow.appendChild(b));
+    header.appendChild(btnRow);
+
+    const binderBody = document.createElement('div');
+    binderBody.className = 'wc-binder-body';
+
+    const spread = document.createElement('div');
+    spread.className = 'wc-journal-spread';
+
+    const leftPage = document.createElement('div');
+    leftPage.className = 'wc-jpage-left';
+    leftPage.appendChild(header);
+
+    const questCard = document.createElement('div');
+    questCard.className = 'wc-j-quest-card';
+    questCard.innerHTML = '<div class="wc-j-quest-lbl">✦ 지금 향할 곳</div><div class="wc-j-quest-txt" id="wc-j-quest-txt">세리와 함께 음악의 시대를 여행하는 중</div>';
+    leftPage.appendChild(questCard);
+
+    const scrap = document.createElement('div');
+    scrap.className = 'wc-j-scrapbook';
+    scrap.innerHTML = `
+      <div class="wc-j-vinyl-env" aria-hidden="true">
+        <div class="wc-j-vinyl-disc"></div>
+        <div class="wc-j-vinyl-sleeve">
+          <span>《안녕, 파랑》</span>
+          <small>Debut LP</small>
+        </div>
+      </div>
+      <div class="wc-j-ticket">
+        <div class="wc-j-ticket-head">MUSIC TRAVEL PASS</div>
+        <div class="wc-j-ticket-body" id="wc-j-ticket-body">오늘의 선율 기록 중 ♪</div>
+      </div>
+    `;
+    leftPage.appendChild(scrap);
+
+    const spine = document.createElement('div');
+    spine.className = 'wc-j-spine';
+    spine.setAttribute('aria-hidden', 'true');
+    spine.innerHTML = '<span class="wc-j-ribbon"></span>' + '<span class="wc-j-ring"></span>'.repeat(6);
+
+    const rightPage = document.createElement('div');
+    rightPage.className = 'wc-jpage-right';
+    const rightHead = document.createElement('div');
+    rightHead.className = 'wc-j-right-head';
+    rightHead.innerHTML = '<div class="wc-j-right-title" id="wc-j-right-title">♫ 여정 일기</div><div class="wc-j-right-note" id="wc-j-right-note">Scrapbook Notes</div>';
+    rightPage.appendChild(rightHead);
+    rightPage.appendChild(list);
+
+    spread.appendChild(leftPage);
+    spread.appendChild(spine);
+    spread.appendChild(rightPage);
+
     const idxBar = document.createElement('div');
     idxBar.className = 'wc-journal-index';
     idxBar.id = 'wc-journal-index';
-    paper.appendChild(header);
-    paper.appendChild(idxBar);
-    paper.appendChild(list);
-    card.appendChild(paper);
+
+    binderBody.appendChild(spread);
+    binderBody.appendChild(idxBar);
+    card.appendChild(binderBody);
 
     let curJTab = 'story';
+
+    function syncLeftScrapbook() {
+      const sc = game && game.currentScene;
+      const kicker = document.getElementById('wc-j-kicker');
+      if (kicker) kicker.textContent = sc && sc.title ? `JOURNEY LOG · ${sc.title}` : 'JOURNEY LOG';
+      const qHud = document.getElementById('hud-quest-text');
+      const qTxt = document.getElementById('wc-j-quest-txt');
+      if (qTxt) qTxt.textContent = (qHud && qHud.textContent && qHud.textContent.trim()) || '세리와 함께 새로운 음악의 시대를 여행해 보자.';
+      const tBody = document.getElementById('wc-j-ticket-body');
+      if (tBody) {
+        const notesLen = (game && Array.isArray(game.notes)) ? game.notes.length : 0;
+        const name = (game && game.playerName) || '다현';
+        tBody.textContent = `${name} & 세리 · 모은 기록 ♪ ${notesLen}`;
+      }
+      const rTitle = document.getElementById('wc-j-right-title');
+      const rNote = document.getElementById('wc-j-right-note');
+      const titleMap = {
+        story: ['♫ 여정 일기', '지금까지의 발자취'],
+        study: ['♫ 음악사 노트', '시대별 사운드 메모'],
+        jokes: ['♫ 숨은 한마디', '이큐현 대표님 어록']
+      };
+      const pair = titleMap[curJTab] || titleMap.story;
+      if (rTitle) rTitle.textContent = pair[0];
+      if (rNote) rNote.textContent = pair[1];
+    }
 
     function renderJournalTabs() {
       const jokes = Array.isArray(window.EQHYUN_JOKES) ? window.EQHYUN_JOKES : [];
@@ -1087,18 +1495,18 @@
       const foundJokes = jokes.filter((j) => foundSet.has(j.id)).length;
 
       const tabs = [
-        { id: 'story', label: '여정 일기' },
-        { id: 'study', label: '음악사 노트' },
-        { id: 'bars',  label: '작곡 수첩' },
-        { id: 'codex', label: '만난 인연' },
-        { id: 'vault', label: '의뢰와 유물' }
+        { id: 'story', ico: '✒', label: '여정 일기' },
+        { id: 'study', ico: '♪', label: '음악사 노트' },
+        { id: 'bars',  ico: '𝄞', label: '작곡 수첩' },
+        { id: 'codex', ico: '★', label: '만난 인연' },
+        { id: 'vault', ico: '◈', label: '의뢰와 유물' }
       ];
       if (foundJokes > 0) {
-        tabs.push({ id: 'jokes', label: `숨은 한마디 (${foundJokes})` });
+        tabs.push({ id: 'jokes', ico: '✦', label: `숨은 말 (${foundJokes})` });
       }
 
       idxBar.innerHTML = tabs.map((t) =>
-        `<button type="button" class="wc-jtab ${curJTab === t.id ? 'active' : ''}" data-jtab="${t.id}">${t.label}</button>`
+        `<button type="button" class="wc-jtab ${curJTab === t.id ? 'active' : ''}" data-jtab="${t.id}"><span class="jt-ico">${t.ico}</span><span>${t.label}</span></button>`
       ).join('');
 
       idxBar.querySelectorAll('[data-jtab]').forEach((btn) => {
@@ -1107,6 +1515,7 @@
           if (id === 'story' || id === 'study' || id === 'jokes') {
             curJTab = id;
             renderJournalTabs();
+            syncLeftScrapbook();
             if (typeof game._wcOrigOpenNotebook === 'function') game._wcOrigOpenNotebook(id);
           } else if (id === 'bars') {
             nbModal.classList.remove('open');
@@ -1129,6 +1538,7 @@
       game.openNotebookModal = function (tab) {
         curJTab = (tab === 'study' || tab === 'jokes') ? tab : 'story';
         renderJournalTabs();
+        syncLeftScrapbook();
         return game._wcOrigOpenNotebook(curJTab);
       };
     }
