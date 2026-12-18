@@ -209,7 +209,7 @@
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
         padding: 5px 18px 5px 11px !important;
@@ -279,7 +279,7 @@
         gap: 6px;
         padding: 3px 5px;
         border-radius: 5px;
-        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12.6px;
         line-height: 1.48;
         word-break: keep-all;
@@ -354,7 +354,7 @@
       .wc-qs-open-nb {
         display: inline-block;
         margin-top: 5px;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 11px;
         font-weight: 700;
         color: #8a6434;
@@ -366,7 +366,7 @@
         color: #5f421d;
       }
       #nav-landmark-box .nav-hdr {
-        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 12px !important;
         color: #f6dc9c !important;
       }
@@ -381,7 +381,7 @@
         border-left: 1.5px solid rgba(232, 224, 255, 0.24) !important;
         border-radius: 0 !important;
         color: #f5f2ff !important;
-        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
       }
       #nav-landmark-box .nav-item:hover {
         background: linear-gradient(90deg, rgba(164, 146, 240, 0.32), rgba(164, 146, 240, 0)) !important;
@@ -454,7 +454,7 @@
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 12.5px !important;
         font-weight: 600 !important;
         color: #fffdf8 !important;
@@ -524,8 +524,8 @@
         border-radius: 6px;
         background: rgba(16, 13, 30, 0.92);
         border: 1px solid rgba(246, 220, 156, 0.34);
-        color: #fff9ec;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        color: #fff9ec !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 11.5px;
         font-weight: 700;
         white-space: nowrap;
@@ -624,8 +624,8 @@
         border-radius: 6px;
         background: rgba(20, 15, 32, 0.92);
         border: 1px solid rgba(255, 236, 194, 0.36);
-        color: #fff9ec;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        color: #fff9ec !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 11.5px;
         font-weight: 700;
         letter-spacing: 0.01em;
@@ -658,7 +658,7 @@
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         color: #fffdf6 !important;
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         text-shadow:
@@ -811,7 +811,7 @@
         background: transparent !important;
         box-shadow: none !important;
         color: #fffcf4 !important;
-        font-family: 'HeirofLight', 'Gowun Batang', var(--title-font), serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 13.5px !important;
         font-weight: 700 !important;
         letter-spacing: 0.02em !important;
@@ -1048,7 +1048,7 @@
       }
       .menu-sec-group:last-child { margin-bottom: 0; }
       .menu-sec-label {
-        font-family: 'HeirofLight', 'Gowun Batang', var(--title-font), serif;
+        font-family: 'Netmarble', 'NEXON Lv2 Gothic', sans-serif !important;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.1em;
@@ -1059,7 +1059,7 @@
       }
       #rpg-menu-drawer .drawer-item {
         padding: 8px 10px !important;
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'Netmarble', 'NEXON Lv2 Gothic', sans-serif !important;
         font-size: 13.5px !important;
         font-weight: 700 !important;
         border-radius: 6px !important;
@@ -1102,7 +1102,7 @@
         margin-bottom: 6px !important;
       }
       #rpg-menu-drawer .drawer-sound-row {
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'Netmarble', 'NEXON Lv2 Gothic', sans-serif !important;
         font-size: 12.5px !important;
         font-weight: 700 !important;
         color: #362c4e !important;
@@ -1113,7 +1113,7 @@
       #rpg-menu-drawer .drawer-sound-toggle {
         border-radius: 4px !important;
         padding: 3px 10px !important;
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'Netmarble', 'NEXON Lv2 Gothic', sans-serif !important;
         font-size: 11px !important;
         font-weight: 700 !important;
         background: rgba(238, 232, 248, 0.85) !important;
@@ -1126,15 +1126,48 @@
         border-color: rgba(182, 146, 94, 0.55) !important;
         color: #fffdf8 !important;
       }
-      #rpg-menu-drawer .bgm-bar { padding: 2px 2px 6px !important; gap: 6px !important; }
+      #rpg-menu-drawer .bgm-bar {
+        display: flex !important;
+        align-items: center !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 2px 2px 6px !important;
+        gap: 6px !important;
+      }
+      #rpg-menu-drawer .bgm-bar select {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 5px 8px !important;
+        text-overflow: ellipsis !important;
+      }
+      #rpg-menu-drawer .bgm-small-btn {
+        flex: 0 0 auto !important;
+        min-width: 30px !important;
+        height: 30px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 8px !important;
+        box-sizing: border-box !important;
+      }
       #rpg-menu-drawer .bgm-bar select,
       #rpg-menu-drawer .bgm-small-btn {
         border-radius: 6px !important;
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'Netmarble', 'NEXON Lv2 Gothic', sans-serif !important;
         font-size: 11.5px !important;
         background: rgba(255, 254, 252, 0.90) !important;
         border: 1px solid rgba(176, 158, 208, 0.42) !important;
         color: #2f2646 !important;
+      }
+      #rpg-menu-drawer .drawer-sound-sub {
+        font-family: 'Netmarble', 'NEXON Lv2 Gothic', sans-serif !important;
+      }
+      body:has(#rpg-menu-drawer.open) .rpg-medal-btn[data-tooltip]::after,
+      body:has(#rpg-menu-drawer.open) .rpg-counter-pill[data-tooltip]::after {
+        opacity: 0 !important;
+        pointer-events: none !important;
       }
       #rpg-menu-drawer #btn-save-reset { color: #a6465c !important; }
       #rpg-menu-drawer #btn-save-reset .wc-drawer-ico { color: #a6465c !important; }
@@ -1157,7 +1190,7 @@
         align-items: center !important;
         justify-content: center !important;
         color: #2b2340 !important;
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
       }
       #notebook-modal .modal-card::before {
         display: none !important;
@@ -1272,7 +1305,7 @@
         background: rgba(42, 33, 64, 0.94);
         border: 1px solid rgba(226, 204, 158, 0.55);
         color: #fffbf2;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
@@ -1420,8 +1453,8 @@
         padding: 0 3px;
         border-radius: 99px;
         background: #8a6434;
-        color: #fffdf8;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        color: #fffdf8 !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 9.5px;
         font-weight: 700;
         display: inline-flex;
@@ -1439,7 +1472,7 @@
         background: rgba(42, 33, 64, 0.94);
         border: 1px solid rgba(226, 204, 158, 0.55);
         color: #fffbf2;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12px;
         font-weight: 700;
         white-space: nowrap;
@@ -1460,7 +1493,7 @@
       }
       #notebook-modal #notebook-list .nb-section-ttl,
       #notebook-modal #notebook-list .nb-study-group-ttl {
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
         letter-spacing: 0.08em !important;
@@ -1634,7 +1667,7 @@
         background: rgba(244, 234, 214, 0.85) !important;
         border: 1px solid rgba(182, 144, 88, 0.60) !important;
         color: #463218 !important;
-        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
         cursor: pointer;
@@ -1792,7 +1825,7 @@
       }
       .wc-jb-select,
       .wc-jb-input {
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12px;
         color: #2b2340;
         background: rgba(255, 253, 248, 0.88);
@@ -1810,7 +1843,7 @@
         margin-bottom: 10px;
       }
       .wc-jb-pill {
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 11.5px;
         font-weight: 700;
         padding: 4px 10px;
@@ -1839,7 +1872,7 @@
         border: none;
         text-align: left;
         cursor: pointer;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         color: #271f3b;
       }
       .wc-jb-artist-head:hover { background: rgba(182, 160, 218, 0.12); }
@@ -1877,7 +1910,7 @@
         border: 1px solid rgba(182, 144, 88, 0.62);
         background: rgba(244, 234, 214, 0.88);
         color: #3d2a14;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 11.5px;
         font-weight: 700;
         cursor: pointer;
@@ -1960,7 +1993,7 @@
         background: rgba(251, 245, 232, 0.92);
         border: 1px solid rgba(128, 92, 56, 0.54);
         box-shadow: 0 4px 12px rgba(34, 21, 10, 0.22);
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12px;
         font-weight: 700;
         color: #3a2617;
@@ -2011,14 +2044,14 @@
         text-align: center;
       }
       .wc-dr-plaque-title {
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 14.5px;
         font-weight: 700;
         color: #352315;
         margin-bottom: 2px;
       }
       .wc-dr-plaque-sub {
-        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 11.5px;
         color: #7c5632;
         word-break: keep-all;
@@ -2057,7 +2090,7 @@
         border: 1px solid rgba(128, 92, 56, 0.55);
         background: rgba(255, 251, 242, 0.92);
         color: #4a311d;
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
@@ -2077,7 +2110,7 @@
         padding-right: 4px;
       }
       .wc-dr-sec-title {
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 13px;
         font-weight: 700;
         color: #7c5229;
@@ -2096,7 +2129,7 @@
         border: 1px solid rgba(142, 104, 66, 0.38);
         background: rgba(255, 252, 246, 0.88);
         color: #3a2617;
-        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12px;
         font-weight: 700;
         text-align: center;
@@ -2154,7 +2187,7 @@
         flex: 1;
       }
       .wc-dr-outfit-name {
-        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12.5px;
         font-weight: 700;
         color: #352315;
@@ -3797,7 +3830,7 @@
           flex-direction: column;
           gap: 14px;
           color: #2e2544 !important;
-          font-family: 'HeirofLight', 'Gowun Batang', serif !important;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
           overflow: hidden;
         }
         #citymap-modal .modal-card::before {
@@ -3840,7 +3873,7 @@
           padding: 6px 14px;
           font-size: 12.5px;
           font-weight: 700;
-          font-family: 'HeirofLight', 'Gowun Batang', serif;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
           cursor: pointer;
           transition: background .16s, border-color .16s, transform .14s;
         }
@@ -3881,7 +3914,7 @@
           background: rgba(42, 33, 64, 0.94);
           border: 1px solid rgba(226, 204, 158, 0.55);
           color: #fffbf2;
-          font-family: 'HeirofLight', 'Gowun Batang', serif;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
           font-size: 11px;
           font-weight: 700;
           white-space: nowrap;
@@ -3977,10 +4010,10 @@
           border-radius: 6px;
           background: rgba(42, 33, 64, 0.94);
           border: 1px solid rgba(226, 204, 158, 0.58);
-          color: #fffbf2;
+          color: #fffbf2 !important;
           font-size: 11.5px;
           font-weight: 700;
-          font-family: 'HeirofLight', 'Gowun Batang', serif;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
           box-shadow: 0 6px 16px rgba(18, 12, 36, 0.36);
           transition: opacity .15s ease, transform .15s ease;
         }
@@ -4029,7 +4062,7 @@
           align-items: center;
           gap: 11px;
           color: #2b2340;
-          font-family: 'HeirofLight', 'Gowun Batang', serif;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
           transition: background .16s, border-color .16s, transform .14s;
         }
         .wc-cm-item:hover,
