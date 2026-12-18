@@ -74,85 +74,82 @@
     const style = document.createElement('style');
     style.id = 'wc-minimal-ui-style';
     style.textContent = `
-      /* ════════════════ 1. 좌측 상단: 달빛 구슬 스타일 (반투명 유리 · 은은한 달빛 그라데이션) ════════════════ */
+      /* ════════════════ 1. 좌측 상단: 무테두리 달빛 그라데이션 HUD (판타지 JRPG 스타일) ════════════════ */
       #hud-top-left {
         top: 16px !important;
-        left: 18px !important;
-        gap: 9px !important;
+        left: 16px !important;
+        gap: 8px !important;
       }
       #hud-top-left .region-header {
         position: relative;
         display: inline-flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 7px 18px 7px 14px !important;
-        border-radius: 14px !important;
-        background: linear-gradient(135deg, rgba(22, 20, 42, 0.62) 0%, rgba(48, 40, 78, 0.44) 60%, rgba(28, 25, 52, 0.56) 100%) !important;
-        border: 1px solid rgba(235, 228, 255, 0.28) !important;
-        box-shadow:
-          0 8px 24px rgba(14, 12, 30, 0.34),
-          inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
-        backdrop-filter: blur(14px) saturate(1.35) !important;
-        -webkit-backdrop-filter: blur(14px) saturate(1.35) !important;
+        padding: 7px 38px 7px 14px !important;
+        border-radius: 0 !important;
+        border: none !important;
+        background: linear-gradient(90deg, rgba(16, 13, 30, 0.62) 0%, rgba(28, 22, 52, 0.36) 64%, rgba(28, 22, 52, 0) 100%) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
       }
       #game-container .region-title {
         display: inline-flex !important;
         align-items: center !important;
-        gap: 7px !important;
+        gap: 8px !important;
         font-family: 'Gowun Batang', var(--title-font), serif !important;
-        font-size: clamp(17px, 1.55vw, 21px) !important;
+        font-size: clamp(18px, 1.6vw, 22px) !important;
         font-weight: 700 !important;
-        letter-spacing: 0.04em !important;
-        color: #fbf9ff !important;
-        text-shadow: 0 2px 10px rgba(16, 12, 36, 0.65) !important;
+        letter-spacing: 0.05em !important;
+        color: #fffdf8 !important;
+        text-shadow: 0 2px 12px rgba(12, 8, 28, 0.88), 0 0 18px rgba(246, 220, 156, 0.22) !important;
         animation: none !important;
       }
       #game-container .region-title::before {
         content: '✦';
-        font-size: 0.68em;
+        font-size: 0.65em;
         color: #f6dc9c;
-        text-shadow: 0 0 10px rgba(246, 220, 156, 0.75);
+        text-shadow: 0 0 10px rgba(246, 220, 156, 0.85);
         animation: none;
       }
       .region-underline {
         width: 100% !important;
-        min-width: 112px !important;
+        min-width: 128px !important;
         margin-top: 4px !important;
         opacity: 0.92;
       }
       .ornament-line {
         height: 1px !important;
-        background: linear-gradient(90deg, rgba(246, 220, 156, 0.85) 0%, rgba(206, 192, 255, 0.45) 62%, rgba(206, 192, 255, 0) 100%) !important;
-        box-shadow: 0 0 6px rgba(206, 192, 255, 0.35) !important;
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.82) 0%, rgba(214, 200, 255, 0.38) 58%, rgba(214, 200, 255, 0) 100%) !important;
+        box-shadow: 0 0 8px rgba(246, 220, 156, 0.32) !important;
       }
       .ornament-curl, .ornament-dot {
-        width: 4px !important;
-        height: 4px !important;
+        width: 3.5px !important;
+        height: 3.5px !important;
         background: #f6dc9c !important;
-        box-shadow: 0 0 6px rgba(246, 220, 156, 0.8) !important;
+        box-shadow: 0 0 6px rgba(246, 220, 156, 0.85) !important;
       }
 
-      /* 달빛 구슬 미니맵 (클릭 시 현재 도시 전체 지도) */
+      /* 달빛 구슬 미니맵 (테두리 없이 은은한 달빛 광채만 · 클릭 시 현재 도시 전체 지도) */
       .rpg-minimap-block {
         width: auto !important;
         gap: 8px !important;
       }
       .minimap-row {
         align-items: flex-end !important;
-        gap: 9px !important;
+        gap: 8px !important;
       }
       .minimap-frame {
         position: relative !important;
-        width: 122px !important;
-        height: 122px !important;
+        width: 118px !important;
+        height: 118px !important;
         border-radius: 50% !important;
-        overflow: hidden !important;
-        border: 1.5px solid rgba(238, 232, 255, 0.68) !important;
+        overflow: visible !important;
+        border: none !important;
         box-shadow:
-          0 0 0 3px rgba(176, 162, 245, 0.18),
-          0 0 24px rgba(176, 162, 245, 0.34),
-          0 10px 26px rgba(14, 10, 30, 0.48) !important;
-        background: radial-gradient(circle at 30% 25%, rgba(44, 38, 72, 0.9), rgba(18, 16, 34, 0.95)) !important;
+          0 0 26px rgba(188, 172, 255, 0.34),
+          0 10px 26px rgba(12, 8, 28, 0.52) !important;
+        background: radial-gradient(circle at 30% 25%, rgba(44, 38, 72, 0.92), rgba(16, 14, 30, 0.96)) !important;
         filter: none !important;
         cursor: pointer;
         transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
@@ -163,19 +160,18 @@
         inset: 0;
         border-radius: 50%;
         pointer-events: none;
-        background: radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(20, 16, 42, 0.22) 100%);
-        box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.42), inset 0 -6px 14px rgba(18, 14, 40, 0.42);
+        background: radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 34%, rgba(16, 12, 34, 0.28) 100%);
+        box-shadow: inset 0 1px 6px rgba(255, 252, 240, 0.42), inset 0 -6px 14px rgba(14, 10, 32, 0.48);
       }
       .minimap-frame:hover {
         transform: scale(1.045);
         box-shadow:
-          0 0 0 3.5px rgba(214, 198, 255, 0.34),
-          0 0 30px rgba(196, 180, 255, 0.52),
-          0 12px 28px rgba(14, 10, 30, 0.56) !important;
+          0 0 32px rgba(214, 198, 255, 0.56),
+          0 12px 28px rgba(12, 8, 28, 0.58) !important;
       }
       #minimap-canvas {
-        width: 122px !important;
-        height: 122px !important;
+        width: 118px !important;
+        height: 118px !important;
         object-fit: cover !important;
         border-radius: 50% !important;
         -webkit-mask-image: none !important;
@@ -185,39 +181,43 @@
         display: none !important;
       }
 
-      /* 달빛 구슬 반투명 퀘스트 카드 */
+      /* 무테두리 그라데이션 퀘스트 리본 */
       .quest-status-bar {
         position: relative !important;
-        width: 288px !important;
-        max-width: 288px !important;
-        padding: 10px 14px 10px 13px !important;
-        border: 1px solid rgba(232, 224, 255, 0.26) !important;
-        border-left: 2.5px solid rgba(246, 220, 156, 0.85) !important;
-        border-radius: 14px !important;
-        background: linear-gradient(135deg, rgba(22, 20, 42, 0.66) 0%, rgba(44, 38, 74, 0.50) 58%, rgba(28, 24, 52, 0.62) 100%) !important;
-        box-shadow:
-          0 10px 26px rgba(12, 10, 28, 0.34),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-        backdrop-filter: blur(16px) saturate(1.35) !important;
-        -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
+        width: 300px !important;
+        max-width: 300px !important;
+        padding: 9px 26px 9px 14px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: linear-gradient(90deg, rgba(16, 13, 30, 0.66) 0%, rgba(28, 23, 52, 0.44) 72%, rgba(28, 23, 52, 0) 100%) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         text-align: left !important;
         align-items: flex-start !important;
-        gap: 8px !important;
-        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        gap: 9px !important;
+        transition: background 0.18s ease, transform 0.16s ease;
+      }
+      .quest-status-bar::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(246, 220, 156, 0) 0%, rgba(246, 220, 156, 0.92) 50%, rgba(246, 220, 156, 0) 100%);
+        box-shadow: 0 0 8px rgba(246, 220, 156, 0.55);
       }
       .quest-status-bar:hover {
-        transform: translateY(-1px);
-        border-color: rgba(240, 232, 255, 0.44) !important;
-        box-shadow:
-          0 12px 30px rgba(12, 10, 28, 0.42),
-          inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
+        transform: translateX(2px);
+        background: linear-gradient(90deg, rgba(20, 16, 38, 0.78) 0%, rgba(36, 30, 66, 0.52) 76%, rgba(36, 30, 66, 0) 100%) !important;
       }
       .quest-diamond {
         color: #f6dc9c !important;
-        font-size: 10px !important;
-        margin-top: 4px;
+        font-size: 9px !important;
+        margin-top: 5px;
         flex-shrink: 0;
-        text-shadow: 0 0 8px rgba(246, 220, 156, 0.7) !important;
+        text-shadow: 0 0 8px rgba(246, 220, 156, 0.8) !important;
       }
       #game-container .quest-bar-text {
         white-space: normal !important;
@@ -226,44 +226,42 @@
         overflow: visible !important;
         text-overflow: clip !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
-        font-size: 12.8px !important;
+        font-size: 13px !important;
         font-weight: 600 !important;
-        color: #f8f6ff !important;
-        text-shadow: 0 1px 6px rgba(12, 10, 28, 0.65) !important;
-        line-height: 1.54 !important;
+        color: #fffdf8 !important;
+        text-shadow: 0 1px 7px rgba(10, 7, 24, 0.92) !important;
+        line-height: 1.56 !important;
       }
       .quest-qmark {
         display: none !important;
       }
 
-      /* 달빛 구슬 반투명 길안내 스트립 (#nav-landmark-box) */
+      /* 무테두리 그라데이션 길안내 스트립 (#nav-landmark-box) */
       #nav-landmark-box,
       #nav-landmark-box * {
-        color: #f2eefc !important;
-        text-shadow: 0 1px 4px rgba(12, 10, 28, 0.55) !important;
+        color: #f6f2ff !important;
+        text-shadow: 0 1px 5px rgba(10, 7, 24, 0.88) !important;
       }
       #nav-landmark-box {
         margin-top: 0 !important;
-        width: 288px !important;
-        max-width: 288px !important;
-        background: linear-gradient(135deg, rgba(22, 20, 42, 0.60) 0%, rgba(46, 40, 76, 0.44) 100%) !important;
-        border: 1px solid rgba(232, 224, 255, 0.24) !important;
-        border-radius: 12px !important;
-        box-shadow:
-          0 8px 22px rgba(12, 10, 28, 0.28),
-          inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
-        backdrop-filter: blur(14px) saturate(1.3) !important;
-        -webkit-backdrop-filter: blur(14px) saturate(1.3) !important;
+        width: 300px !important;
+        max-width: 300px !important;
+        background: linear-gradient(90deg, rgba(16, 13, 30, 0.58) 0%, rgba(28, 23, 52, 0.34) 74%, rgba(28, 23, 52, 0) 100%) !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
         font-weight: 600 !important;
-        padding: 7px 12px !important;
+        padding: 6px 24px 6px 14px !important;
         white-space: normal !important;
       }
       #nav-landmark-box .nav-hdr {
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
-        color: #f5f2ff !important;
+        color: #f6dc9c !important;
       }
       #nav-landmark-box .nav-hdr-title {
         white-space: nowrap !important;
@@ -271,19 +269,20 @@
         text-overflow: ellipsis !important;
       }
       #nav-landmark-box .nav-item {
-        background: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(232, 224, 255, 0.16) !important;
-        border-radius: 8px !important;
+        background: linear-gradient(90deg, rgba(18, 15, 34, 0.56), rgba(18, 15, 34, 0.08)) !important;
+        border: none !important;
+        border-left: 1.5px solid rgba(232, 224, 255, 0.24) !important;
+        border-radius: 0 !important;
         color: #f5f2ff !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
       }
       #nav-landmark-box .nav-item:hover {
-        background: rgba(210, 196, 255, 0.20) !important;
-        border-color: rgba(236, 226, 255, 0.42) !important;
+        background: linear-gradient(90deg, rgba(164, 146, 240, 0.32), rgba(164, 146, 240, 0)) !important;
+        border-left-color: #f6dc9c !important;
       }
       #nav-landmark-box .nav-item.active {
-        background: linear-gradient(135deg, rgba(164, 146, 240, 0.34), rgba(246, 220, 156, 0.22)) !important;
-        border-color: rgba(246, 220, 156, 0.62) !important;
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.22), rgba(246, 220, 156, 0)) !important;
+        border-left-color: #f6dc9c !important;
         color: #ffffff !important;
       }
       #nav-landmark-box .nav-item .nav-dist {
@@ -338,58 +337,85 @@
         .wc-vn-char { height: min(46vh, 320px); bottom: 118px; }
       }
 
-      /* 상단 중앙 부탁 배너: 달빛 구슬 반투명 리본 (퀘스트 숨김 시 함께 토글) */
+      /* 상단 중앙 부탁 배너: 무테두리 양쪽 페이드 그라데이션 리본 */
       #ha-surprise-banner {
-        top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
-        border-radius: 999px !important;
-        border: 1px solid rgba(236, 228, 255, 0.30) !important;
-        padding: 7px 18px !important;
-        background: linear-gradient(135deg, rgba(24, 21, 46, 0.68) 0%, rgba(52, 42, 86, 0.52) 100%) !important;
-        box-shadow: 0 8px 24px rgba(12, 10, 28, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
-        backdrop-filter: blur(16px) saturate(1.35) !important;
-        -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
+        top: calc(env(safe-area-inset-top, 0px) + 14px) !important;
+        border-radius: 0 !important;
+        border: none !important;
+        padding: 7px 34px !important;
+        background: linear-gradient(90deg, rgba(16, 13, 30, 0) 0%, rgba(18, 15, 34, 0.66) 20%, rgba(26, 21, 48, 0.68) 50%, rgba(18, 15, 34, 0.66) 80%, rgba(16, 13, 30, 0) 100%) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12.5px !important;
         font-weight: 600 !important;
-        color: #fbf9ff !important;
-        text-shadow: 0 1px 6px rgba(12, 10, 28, 0.65) !important;
+        color: #fffdf8 !important;
+        text-shadow: 0 1px 6px rgba(10, 7, 24, 0.92) !important;
         cursor: pointer;
       }
 
-      /* 퀘스트·목표 안내 ON/OFF 달빛 구슬 캡슐 버튼 */
+      /* 퀘스트·목표 안내 ON/OFF: 글자 없이 아이콘만 + 호버 툴팁 */
       #wc-quest-toggle {
+        position: relative;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        padding: 5px 12px;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
         margin-bottom: 4px;
-        border-radius: 999px;
-        border: 1px solid rgba(236, 228, 255, 0.30);
-        background: linear-gradient(135deg, rgba(24, 21, 46, 0.62) 0%, rgba(50, 42, 84, 0.46) 100%);
-        box-shadow: 0 6px 16px rgba(12, 10, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-        backdrop-filter: blur(14px) saturate(1.3);
-        -webkit-backdrop-filter: blur(14px) saturate(1.3);
-        color: #f6f3ff;
-        font-family: 'Gowun Batang', var(--title-font), serif;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.02em;
-        text-shadow: 0 1px 4px rgba(12, 10, 28, 0.55);
+        border-radius: 50%;
+        border: none;
+        background: radial-gradient(circle, rgba(18, 15, 34, 0.56) 0%, rgba(18, 15, 34, 0.16) 72%, rgba(18, 15, 34, 0) 100%);
+        box-shadow: none;
+        color: #fffcf2;
+        filter: drop-shadow(0 1px 5px rgba(10, 7, 24, 0.92));
         cursor: pointer;
         pointer-events: auto;
         align-self: flex-end;
-        transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+        transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease;
+      }
+      #wc-quest-toggle svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
       }
       #wc-quest-toggle:hover {
-        transform: translateY(-1px);
-        background: linear-gradient(135deg, rgba(36, 30, 68, 0.76) 0%, rgba(68, 56, 112, 0.60) 100%);
-        border-color: rgba(246, 220, 156, 0.62);
-        box-shadow: 0 8px 20px rgba(12, 10, 28, 0.38);
-      }
-      #wc-quest-toggle .qt-gem {
+        transform: translateY(-1px) scale(1.06);
         color: #f6dc9c;
-        font-size: 10px;
-        text-shadow: 0 0 8px rgba(246, 220, 156, 0.75);
+        filter: drop-shadow(0 0 9px rgba(246, 220, 156, 0.78));
+      }
+      #wc-quest-toggle[data-tooltip]::after,
+      .minimap-frame[data-tooltip]::before {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 8px);
+        transform: translateX(-50%) translateY(3px);
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: rgba(16, 13, 30, 0.92);
+        border: 1px solid rgba(246, 220, 156, 0.32);
+        color: #fff9ec;
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.16s ease, transform 0.16s ease;
+        box-shadow: 0 8px 20px rgba(8, 6, 20, 0.5);
+        z-index: 95;
+      }
+      #wc-quest-toggle[data-tooltip]:hover::after,
+      .minimap-frame[data-tooltip]:hover::before {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
       }
       body.wc-quest-hidden .quest-status-bar,
       body.wc-quest-hidden #nav-landmark-box,
@@ -397,7 +423,7 @@
         display: none !important;
       }
       body.wc-quest-hidden #wc-quest-toggle {
-        opacity: 0.90;
+        color: rgba(246, 220, 156, 0.78);
       }
 
       /* ════════════════ 2. 우측 상단: 캐릭터보다 작고 섬세한 무블록 얇은 선 아이콘 + 부드러운 페이드 배경 ════════════════ */
@@ -742,47 +768,67 @@
         background: rgba(255, 248, 232, 0.7);
       }
 
-      /* ════════════════ 6. MENU 드로어: 게임다운 판타지 RPG 메뉴 ════════════════ */
+      /* ════════════════ 6. MENU 드로어: 달빛 유리 왼쪽 정렬 RPG 메뉴 ════════════════ */
       #rpg-menu-drawer {
-        width: 242px !important;
-        padding: 10px 10px 12px !important;
-        border-radius: 12px !important;
-        background: rgba(255, 251, 246, 0.94) !important;
-        border: 1px solid rgba(186, 166, 148, 0.42) !important;
-        box-shadow: 0 18px 46px rgba(28, 20, 52, 0.28) !important;
-        max-height: 80vh;
+        width: 244px !important;
+        padding: 12px 12px 14px !important;
+        border-radius: 16px !important;
+        background: linear-gradient(155deg, rgba(18, 15, 36, 0.90) 0%, rgba(34, 28, 60, 0.86) 55%, rgba(20, 17, 40, 0.92) 100%) !important;
+        backdrop-filter: blur(22px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
+        border: 1px solid rgba(232, 224, 255, 0.20) !important;
+        box-shadow:
+          0 20px 52px rgba(8, 6, 22, 0.62),
+          inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+        color: #f4f0ff !important;
+        max-height: 82vh;
         overflow-y: auto;
       }
       .menu-sec-group {
         display: flex;
         flex-direction: column;
         gap: 2px;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
       }
       .menu-sec-group:last-child { margin-bottom: 0; }
       .menu-sec-label {
-        font-family: var(--title-font), serif;
+        font-family: 'Gowun Batang', var(--title-font), serif;
         font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.08em;
-        color: #866f98;
-        padding: 4px 8px 3px;
-        border-bottom: 1px solid rgba(167, 150, 221, 0.22);
-        margin-bottom: 3px;
+        letter-spacing: 0.1em;
+        color: rgba(246, 220, 156, 0.84);
+        padding: 4px 8px 5px;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.12);
+        margin-bottom: 4px;
       }
       #rpg-menu-drawer .drawer-item {
-        padding: 7px 9px !important;
-        font-size: 12.5px !important;
-        font-weight: 500 !important;
-        border-radius: 6px !important;
-        color: #362d48 !important;
+        padding: 8px 10px !important;
+        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        color: #f3effe !important;
         text-align: left !important;
-        display: flex;
+        display: flex !important;
         align-items: center !important;
-        justify-content: space-between !important;
+        justify-content: flex-start !important;
+        gap: 10px !important;
+        background: transparent !important;
+        border: none !important;
+        transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease !important;
+      }
+      #rpg-menu-drawer .drawer-item .wc-drawer-ico {
+        color: rgba(214, 200, 255, 0.78);
+        opacity: 0.95;
+        transition: color 0.16s ease;
       }
       #rpg-menu-drawer .drawer-item:hover {
-        background: rgba(154, 134, 212, 0.13) !important;
+        background: linear-gradient(90deg, rgba(164, 146, 240, 0.24) 0%, rgba(164, 146, 240, 0.04) 100%) !important;
+        color: #fffdf8 !important;
+        transform: translateX(2px);
+      }
+      #rpg-menu-drawer .drawer-item:hover .wc-drawer-ico {
+        color: #f6dc9c;
       }
       #rpg-menu-drawer .drawer-item.mobile-only-drawer-item,
       #rpg-menu-drawer .drawer-item.wc-hidden-item {
@@ -791,284 +837,642 @@
       #rpg-menu-drawer .drawer-divider {
         display: none !important;
       }
-      #rpg-menu-drawer .drawer-sound-box { padding: 4px 8px 6px !important; gap: 6px !important; }
-      #rpg-menu-drawer .drawer-sound-row { font-size: 12px !important; font-weight: 500 !important; }
-      #rpg-menu-drawer .drawer-sound-toggle { border-radius: 5px !important; padding: 3px 9px !important; font-size: 11px !important; }
-      #rpg-menu-drawer .bgm-bar { padding: 2px 6px 4px !important; }
+      #rpg-menu-drawer .drawer-sound-box {
+        padding: 6px 8px 8px !important;
+        gap: 7px !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(232, 224, 255, 0.10) !important;
+        border-radius: 10px !important;
+        margin-bottom: 6px !important;
+      }
+      #rpg-menu-drawer .drawer-sound-row {
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        color: #ebe4fc !important;
+      }
+      #rpg-menu-drawer .drawer-sound-sub {
+        color: #bfb4df !important;
+      }
+      #rpg-menu-drawer .drawer-sound-toggle {
+        border-radius: 999px !important;
+        padding: 3px 11px !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        background: rgba(255, 255, 255, 0.10) !important;
+        border: 1px solid rgba(232, 224, 255, 0.24) !important;
+        color: #f4f0ff !important;
+      }
+      #rpg-menu-drawer .drawer-sound-toggle.on,
+      #rpg-menu-drawer .drawer-sound-toggle[aria-pressed="true"] {
+        background: linear-gradient(135deg, rgba(164, 146, 240, 0.55), rgba(124, 102, 206, 0.65)) !important;
+        border-color: rgba(246, 220, 156, 0.50) !important;
+        color: #ffffff !important;
+      }
+      #rpg-menu-drawer .bgm-bar { padding: 2px 2px 6px !important; gap: 6px !important; }
       #rpg-menu-drawer .bgm-bar select,
-      #rpg-menu-drawer .bgm-small-btn { border-radius: 6px !important; font-size: 11.5px !important; }
-      #rpg-menu-drawer #btn-save-reset { color: #9c5264 !important; }
+      #rpg-menu-drawer .bgm-small-btn {
+        border-radius: 8px !important;
+        font-size: 11.5px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(232, 224, 255, 0.20) !important;
+        color: #f6f2ff !important;
+      }
+      #rpg-menu-drawer #btn-save-reset { color: #f0a8b8 !important; }
+      #rpg-menu-drawer #btn-save-reset .wc-drawer-ico { color: #f0a8b8 !important; }
 
-      /* ════════════════ 7. 달빛 구슬 스타일: 깔끔한 반투명 유리 여정의 수첩 (#notebook-modal) ════════════════ */
+      /* ════════════════ 7. 달빛 성좌 연대기 스타일 여정의 수첩 (#notebook-modal) ════════════════ */
       #notebook-modal .modal-card {
-        width: min(980px, 95vw) !important;
+        width: min(980px, 94vw) !important;
+        height: min(680px, 86vh) !important;
         max-height: 88vh !important;
-        padding: 20px 22px !important;
-        border-radius: 22px !important;
-        background: linear-gradient(148deg, rgba(22, 20, 42, 0.86) 0%, rgba(40, 34, 68, 0.78) 54%, rgba(24, 21, 46, 0.88) 100%) !important;
-        backdrop-filter: blur(22px) saturate(1.35) !important;
-        -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
-        border: 1px solid rgba(232, 224, 255, 0.28) !important;
+        padding: 0 !important;
+        border-radius: 18px !important;
+        background:
+          radial-gradient(circle at 14% 8%, rgba(164, 146, 240, 0.18) 0%, rgba(164, 146, 240, 0) 42%),
+          radial-gradient(circle at 88% 92%, rgba(246, 220, 156, 0.10) 0%, rgba(246, 220, 156, 0) 40%),
+          linear-gradient(150deg, rgba(16, 14, 32, 0.90) 0%, rgba(28, 24, 52, 0.86) 52%, rgba(18, 15, 36, 0.92) 100%) !important;
+        backdrop-filter: blur(24px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(24px) saturate(1.35) !important;
+        border: 1px solid rgba(232, 224, 255, 0.22) !important;
         box-shadow:
-          0 24px 64px rgba(8, 6, 22, 0.62),
-          inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+          0 28px 72px rgba(6, 4, 18, 0.72),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
         position: relative;
         overflow: hidden !important;
-        color: #f7f4ff !important;
+        display: flex !important;
+        flex-direction: column !important;
+        color: #f6f2ff !important;
         font-family: 'Gowun Batang', serif !important;
       }
-      #notebook-modal .modal-card::before,
-      .wc-jb-corner,
-      .wc-j-spine,
-      .wc-j-ribbon,
-      .wc-j-ring,
-      .wc-j-vinyl-env {
-        display: none !important;
+      /* 1px 골드 필리그리 내부 프레임 */
+      #notebook-modal .modal-card::before {
+        content: '' !important;
+        display: block !important;
+        position: absolute;
+        inset: 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(246, 220, 156, 0.20);
+        pointer-events: none;
+        z-index: 2;
       }
-      .wc-binder-body {
+      /* 네 모서리 작은 금빛 다이아몬드 장식 */
+      .wc-jb-corner {
+        display: block !important;
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #f6dc9c;
+        transform: rotate(45deg);
+        box-shadow: 0 0 8px rgba(246, 220, 156, 0.75);
+        pointer-events: none;
+        z-index: 4;
+      }
+      .wc-jb-corner.tl { top: 8px; left: 8px; }
+      .wc-jb-corner.tr { top: 8px; right: 8px; }
+      .wc-jb-corner.bl { bottom: 8px; left: 8px; }
+      .wc-jb-corner.br { bottom: 8px; right: 8px; }
+
+      /* 상단 연대기 바 */
+      #notebook-modal .wc-chronicle-top {
+        position: relative;
+        z-index: 5;
+        margin: 0 !important;
+        padding: 18px 26px 14px !important;
+        border-bottom: 1px solid rgba(246, 220, 156, 0.18) !important;
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
+      }
+      .wc-chronicle-brand {
         display: flex;
-        align-items: stretch;
-        gap: 14px;
-        height: min(72vh, 640px);
+        align-items: baseline;
+        gap: 10px;
+        min-width: 0;
+      }
+      .wc-chronicle-star {
+        color: #f6dc9c;
+        font-size: 13px;
+        text-shadow: 0 0 10px rgba(246, 220, 156, 0.85);
+      }
+      #notebook-modal .wc-chronicle-top h2 {
+        margin: 0 !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 20px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.04em;
+        color: #fffdf8 !important;
+        text-shadow: 0 2px 10px rgba(8, 6, 22, 0.6);
+      }
+      .wc-chronicle-loc {
+        font-size: 12px;
+        color: rgba(246, 220, 156, 0.82);
+        letter-spacing: 0.04em;
+        padding-left: 10px;
+        border-left: 1px solid rgba(232, 224, 255, 0.22);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .wc-j-header-btns {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      #notebook-modal .wc-j-icon-btn {
+        position: relative !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 32px !important;
+        height: 32px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: 50% !important;
+        border: none !important;
+        background: transparent !important;
+        color: rgba(240, 234, 255, 0.84) !important;
+        box-shadow: none !important;
+        cursor: pointer;
+        transition: color 0.16s ease, background 0.16s ease, transform 0.14s ease !important;
+      }
+      #notebook-modal .wc-j-icon-btn svg {
+        width: 17px;
+        height: 17px;
+        stroke: currentColor;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      #notebook-modal .wc-j-icon-btn:hover {
+        color: #f6dc9c !important;
+        background: rgba(246, 220, 156, 0.12) !important;
+        transform: scale(1.06);
+      }
+      #notebook-modal .wc-j-icon-btn[data-tooltip]::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 0;
+        padding: 5px 10px;
+        border-radius: 7px;
+        background: rgba(14, 11, 28, 0.94);
+        border: 1px solid rgba(246, 220, 156, 0.34);
+        color: #fff9ec;
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(-3px);
+        transition: opacity 0.15s ease, transform 0.15s ease;
+        box-shadow: 0 8px 18px rgba(6, 4, 16, 0.55);
+        z-index: 30;
+      }
+      #notebook-modal .wc-j-icon-btn[data-tooltip]:hover::after {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* 본문 2단 레이아웃 */
+      .wc-chronicle-body {
         position: relative;
         z-index: 3;
-      }
-      .wc-journal-spread {
         flex: 1;
-        min-width: 0;
+        min-height: 0;
         display: grid;
-        grid-template-columns: 268px minmax(0, 1fr);
-        gap: 18px;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        overflow: hidden;
+        grid-template-columns: 186px minmax(0, 1fr);
       }
-      .wc-jpage-left {
+      .wc-chronicle-nav {
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        padding: 16px;
-        border-radius: 16px;
-        background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(196, 182, 255, 0.04) 100%);
-        border: 1px solid rgba(232, 224, 255, 0.16);
+        justify-content: space-between;
+        padding: 18px 14px 20px 22px;
+        border-right: 1px solid rgba(232, 224, 255, 0.12);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%);
         overflow-y: auto;
       }
+      .wc-journal-index {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+      }
+      .wc-jtab {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        width: 100%;
+        padding: 9px 10px 9px 12px;
+        border-radius: 6px;
+        border: none;
+        background: transparent;
+        color: rgba(226, 218, 248, 0.74);
+        font-family: 'Gowun Batang', serif;
+        font-size: 13.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        transition: color 0.16s ease, background 0.16s ease, padding-left 0.16s ease;
+      }
+      .wc-jtab:hover {
+        color: #fffdf8;
+        background: linear-gradient(90deg, rgba(232, 224, 255, 0.10) 0%, rgba(232, 224, 255, 0) 100%);
+      }
+      .wc-jtab.active {
+        color: #fffdf8;
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.16) 0%, rgba(164, 146, 240, 0.06) 65%, rgba(164, 146, 240, 0) 100%);
+        padding-left: 15px;
+      }
+      .wc-jtab.active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: linear-gradient(180deg, rgba(246, 220, 156, 0) 0%, #f6dc9c 50%, rgba(246, 220, 156, 0) 100%);
+        box-shadow: 0 0 8px rgba(246, 220, 156, 0.8);
+      }
+      .wc-jtab .jt-ico {
+        font-size: 11px;
+        color: rgba(246, 220, 156, 0.72);
+        width: 14px;
+        text-align: center;
+      }
+      .wc-jtab.active .jt-ico {
+        color: #f6dc9c;
+        text-shadow: 0 0 8px rgba(246, 220, 156, 0.85);
+      }
+      .wc-j-nav-foot {
+        margin-top: 16px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(232, 224, 255, 0.12);
+      }
+      .wc-j-nav-foot-lbl {
+        font-family: 'Cormorant Garamond', var(--en-font), serif;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        color: rgba(196, 184, 232, 0.66);
+        margin-bottom: 4px;
+      }
+      .wc-j-nav-foot-val {
+        font-size: 12px;
+        color: rgba(246, 220, 156, 0.88);
+        font-weight: 600;
+      }
+
+      /* 오른쪽 무카드 연대기 본문 */
       .wc-jpage-right {
         display: flex;
         flex-direction: column;
         min-width: 0;
-        padding: 4px 4px 4px 2px;
+        min-height: 0;
+        padding: 18px 28px 22px 26px;
         background: transparent;
         overflow: hidden;
-      }
-      #notebook-modal .modal-header {
-        margin-bottom: 0 !important;
-        padding-bottom: 12px !important;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.16) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-      }
-      #notebook-modal .modal-header h2 {
-        font-family: 'Gowun Batang', serif !important;
-        font-size: 21px !important;
-        font-weight: 700 !important;
-        color: #ffffff !important;
-        letter-spacing: 0.03em;
-        margin: 0 !important;
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        text-shadow: 0 2px 10px rgba(10, 8, 26, 0.5);
-      }
-      .wc-journal-kicker {
-        font-family: 'Cormorant Garamond', var(--en-font), serif;
-        font-size: 10.5px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #cbbef2;
-        font-weight: 600;
-      }
-      .wc-journal-sub {
-        font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
-        font-size: 13px;
-        font-style: italic;
-        color: #bdb1e0;
-        font-weight: 500;
-      }
-      .wc-j-header-btns {
-        display: flex;
-        gap: 7px;
-        align-items: center;
-        flex-wrap: wrap;
-        width: 100%;
-      }
-      #notebook-modal .modal-header .hud-btn {
-        background: rgba(255, 255, 255, 0.10) !important;
-        border: 1px solid rgba(232, 224, 255, 0.28) !important;
-        color: #f6f3ff !important;
-        border-radius: 999px !important;
-        padding: 5px 13px !important;
-        font-size: 12px !important;
-        font-weight: 600 !important;
-        box-shadow: none !important;
-        margin: 0 !important;
-        cursor: pointer;
-        transition: background .15s, border-color .15s;
-      }
-      #notebook-modal .modal-header .hud-btn:hover {
-        background: rgba(214, 200, 255, 0.22) !important;
-        border-color: rgba(246, 220, 156, 0.55) !important;
-      }
-      .wc-j-quest-card {
-        padding: 12px 13px;
-        border-radius: 13px;
-        background: linear-gradient(135deg, rgba(164, 146, 240, 0.18), rgba(246, 220, 156, 0.08));
-        border: 1px solid rgba(246, 220, 156, 0.34);
-        box-shadow: none;
-      }
-      .wc-j-quest-card::before { display: none !important; }
-      .wc-j-quest-lbl {
-        font-size: 11px;
-        font-weight: 700;
-        color: #f6dc9c;
-        letter-spacing: 0.04em;
-        margin-bottom: 5px;
-      }
-      .wc-j-quest-txt {
-        font-size: 12.8px;
-        line-height: 1.56;
-        color: #f7f5ff;
-        word-break: keep-all;
-      }
-      .wc-j-scrapbook {
-        margin-top: auto;
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      .wc-j-ticket {
-        padding: 10px 12px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(232, 224, 255, 0.16);
-      }
-      .wc-j-ticket-head {
-        font-size: 10px;
-        letter-spacing: 0.14em;
-        color: #bdb1e0;
-        margin-bottom: 3px;
-      }
-      .wc-j-ticket-body {
-        font-size: 12.5px;
-        color: #f6dc9c;
-        font-weight: 600;
       }
       .wc-j-right-head {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
         gap: 10px;
-        padding: 2px 4px 10px;
-        margin-bottom: 10px;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.16);
+        padding: 0 0 11px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid rgba(246, 220, 156, 0.18);
       }
       .wc-j-right-title {
         font-size: 18px;
         font-weight: 700;
-        color: #ffffff;
+        color: #fffdf8;
+        letter-spacing: 0.03em;
       }
       .wc-j-right-note {
         font-size: 12px;
-        color: #c7bce8;
-      }
-      #notebook-modal #notebook-list {
-        flex: 1;
-        overflow-y: auto;
-        padding-right: 6px;
-        display: flex;
-        flex-direction: column;
-        gap: 9px;
-        background: transparent !important;
-      }
-      #notebook-modal #notebook-list .note-item,
-      #notebook-modal #notebook-list .nb-card,
-      #notebook-modal #notebook-list .nb-quest-box {
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(206, 192, 255, 0.05) 100%) !important;
-        border: 1px solid rgba(232, 224, 255, 0.18) !important;
-        border-radius: 13px !important;
-        padding: 12px 14px !important;
-        color: #f6f4ff !important;
-        box-shadow: none !important;
-      }
-      #notebook-modal #notebook-list * {
-        color: #f3effe !important;
-      }
-      #notebook-modal #notebook-list .nb-tag,
-      #notebook-modal #notebook-list .note-badge,
-      #notebook-modal #notebook-list b,
-      #notebook-modal #notebook-list strong {
-        color: #f6dc9c !important;
-      }
-      #notebook-modal #notebook-list .nb-tag,
-      #notebook-modal #notebook-list .note-badge {
-        background: rgba(246, 220, 156, 0.14) !important;
-        border: 1px solid rgba(246, 220, 156, 0.34) !important;
-        border-radius: 999px !important;
+        color: rgba(206, 196, 238, 0.78);
       }
       #notebook-modal .nb-tabs {
         display: none !important;
       }
-      /* 오른쪽 세로 인덱스 탭: 깔끔한 달빛 유리 알약 탭 */
-      .wc-journal-index {
+      #notebook-modal #notebook-list {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 8px;
         display: flex;
         flex-direction: column;
-        gap: 7px;
-        width: 128px;
-        flex-shrink: 0;
-        padding-top: 2px;
+        gap: 0;
+        background: transparent !important;
       }
-      .wc-jtab {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        width: 100%;
-        padding: 9px 11px;
-        border-radius: 12px;
-        border: 1px solid rgba(232, 224, 255, 0.18);
-        background: rgba(255, 255, 255, 0.07);
-        color: #ded6f7;
-        font-family: 'Gowun Batang', serif;
-        font-size: 12.5px;
-        font-weight: 600;
+
+      /* ── 내부 수첩 요소: AI HTML 카드·알약·라이트모드 완전 제거 → 달빛 에디토리얼 연대기 ── */
+      #notebook-modal #notebook-list .nb-goal-card {
+        position: relative !important;
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.11) 0%, rgba(164, 146, 240, 0.04) 68%, rgba(164, 146, 240, 0) 100%) !important;
+        border: none !important;
+        border-left: 2px solid rgba(246, 220, 156, 0.85) !important;
+        border-radius: 0 !important;
+        padding: 10px 16px !important;
+        margin: 0 0 18px !important;
+        box-shadow: none !important;
+      }
+      #notebook-modal #notebook-list .nb-goal-kicker {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.08em !important;
+        color: #f6dc9c !important;
+        margin-bottom: 4px !important;
+      }
+      #notebook-modal #notebook-list .nb-goal-text {
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        color: #fffdf8 !important;
+        font-weight: 600 !important;
+      }
+      #notebook-modal #notebook-list .nb-section-ttl,
+      #notebook-modal #notebook-list .nb-study-group-ttl {
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.1em !important;
+        color: rgba(246, 220, 156, 0.86) !important;
+        margin: 14px 0 8px !important;
+        padding: 0 0 6px !important;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.14) !important;
+        background: transparent !important;
+      }
+      #notebook-modal #notebook-list .nb-section-ttl:first-child,
+      #notebook-modal #notebook-list .nb-study-group-ttl:first-child {
+        margin-top: 0 !important;
+      }
+
+      /* 여정 일기: 수직 달빛 타임라인 */
+      #notebook-modal #notebook-list .nb-timeline {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+        padding-left: 18px !important;
+        border-left: 1px solid rgba(246, 220, 156, 0.24) !important;
+        margin-left: 6px !important;
+      }
+      #notebook-modal #notebook-list .nb-clean-item {
+        position: relative !important;
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.10) !important;
+        border-radius: 0 !important;
+        padding: 11px 4px 12px !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        color: #f3effe !important;
+      }
+      #notebook-modal #notebook-list .nb-clean-item:last-child {
+        border-bottom: none !important;
+      }
+      #notebook-modal #notebook-list .nb-timeline-dot {
+        position: absolute !important;
+        left: -22px !important;
+        top: 17px !important;
+        width: 7px !important;
+        height: 7px !important;
+        border-radius: 50% !important;
+        background: #f6dc9c !important;
+        box-shadow: 0 0 8px rgba(246, 220, 156, 0.85) !important;
+      }
+      #notebook-modal #notebook-list .nb-entry-meta {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        margin-bottom: 4px !important;
+      }
+      #notebook-modal #notebook-list .nb-tag {
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.06em !important;
+        color: #f6dc9c !important;
+      }
+      #notebook-modal #notebook-list .nb-tag.bar { color: #d6c4ff !important; }
+      #notebook-modal #notebook-list .nb-tag.cameo { color: #f6dc9c !important; }
+      #notebook-modal #notebook-list .nb-entry-text {
+        font-size: 13.5px !important;
+        line-height: 1.65 !important;
+        color: #f2eefc !important;
+        word-break: keep-all;
+      }
+
+      /* 음악사 노트: 무카드 헤어라인 아코디언 */
+      #notebook-modal #notebook-list .nb-study-card {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.14) !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      #notebook-modal #notebook-list .nb-study-card.locked {
+        opacity: 0.56 !important;
+      }
+      #notebook-modal #notebook-list .nb-study-head {
+        width: 100% !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+        padding: 12px 4px !important;
+        background: transparent !important;
+        border: none !important;
         cursor: pointer;
-        text-align: left;
-        transition: background .15s, border-color .15s, color .15s, transform .14s;
+        text-align: left !important;
+        color: #fffdf8 !important;
+        transition: color 0.15s ease, background 0.15s ease;
       }
-      .wc-jtab:hover {
-        background: rgba(206, 192, 255, 0.18);
-        border-color: rgba(236, 228, 255, 0.38);
-        color: #ffffff;
-        transform: translateX(-2px);
+      #notebook-modal #notebook-list .nb-study-head:hover {
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.08) 0%, rgba(246, 220, 156, 0) 100%) !important;
       }
-      .wc-jtab.active {
-        background: linear-gradient(135deg, rgba(164, 146, 240, 0.42), rgba(246, 220, 156, 0.20));
-        border-color: rgba(246, 220, 156, 0.65);
-        color: #ffffff;
-        box-shadow: 0 4px 14px rgba(12, 8, 30, 0.35);
+      #notebook-modal #notebook-list .nb-study-lead {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        min-width: 0;
       }
-      .wc-jtab .jt-ico {
-        font-size: 12px;
-        color: #f6dc9c;
-        opacity: 0.92;
+      #notebook-modal #notebook-list .nb-node {
+        color: #f6dc9c !important;
+        font-size: 10px !important;
+      }
+      #notebook-modal #notebook-list .nb-study-title {
+        font-size: 14.5px !important;
+        font-weight: 700 !important;
+        color: #fffdf8 !important;
+      }
+      #notebook-modal #notebook-list .nb-study-sub {
+        font-size: 12px !important;
+        color: rgba(206, 196, 238, 0.78) !important;
+        margin-top: 2px !important;
+      }
+      #notebook-modal #notebook-list .nb-study-body {
+        padding: 4px 8px 16px 20px !important;
+        border-left: 1px solid rgba(246, 220, 156, 0.28) !important;
+        margin: 0 0 10px 6px !important;
+        background: transparent !important;
+      }
+      #notebook-modal #notebook-list .nb-study-sec {
+        margin-bottom: 10px !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+      #notebook-modal #notebook-list .nb-study-sec-q {
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        color: #f6dc9c !important;
+        margin-bottom: 3px !important;
+      }
+      #notebook-modal #notebook-list .nb-study-sec-a {
+        font-size: 13px !important;
+        line-height: 1.65 !important;
+        color: #ece6fc !important;
+      }
+      #notebook-modal #notebook-list .nb-study-terms {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 12px;
+        margin: 8px 0 !important;
+      }
+      #notebook-modal #notebook-list .nb-study-term {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px dotted rgba(246, 220, 156, 0.45) !important;
+        border-radius: 0 !important;
+        padding: 1px 0 !important;
+        font-size: 12px !important;
+        color: #e4d8ff !important;
+      }
+      #notebook-modal #notebook-list .nb-study-next {
+        font-size: 12.5px !important;
+        color: rgba(246, 220, 156, 0.88) !important;
+        margin-top: 8px !important;
+        padding-top: 8px !important;
+        border-top: 1px dashed rgba(232, 224, 255, 0.16) !important;
+      }
+      #notebook-modal #notebook-list .nb-study-play {
+        margin-top: 10px !important;
+        padding: 5px 14px !important;
+        border-radius: 999px !important;
+        background: rgba(246, 220, 156, 0.12) !important;
+        border: 1px solid rgba(246, 220, 156, 0.46) !important;
+        color: #fff6dc !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        cursor: pointer;
+      }
+      #notebook-modal #notebook-list .nb-study-play:hover {
+        background: rgba(246, 220, 156, 0.24) !important;
+      }
+
+      /* 숨은 한마디: 문학적 인용 연대기 */
+      #notebook-modal #notebook-list .nb-joke-summary {
+        font-size: 12.5px !important;
+        color: rgba(214, 204, 242, 0.84) !important;
+        padding: 0 0 10px !important;
+        margin-bottom: 8px !important;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.14) !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+      }
+      #notebook-modal #notebook-list .nb-joke-card {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.12) !important;
+        border-radius: 0 !important;
+        padding: 12px 4px !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+      }
+      #notebook-modal #notebook-list .nb-joke-card.locked {
+        opacity: 0.5 !important;
+      }
+      #notebook-modal #notebook-list .nb-joke-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        cursor: pointer;
+      }
+      #notebook-modal #notebook-list .nb-joke-quote {
+        font-size: 14px !important;
+        line-height: 1.62 !important;
+        color: #fffdf8 !important;
+        font-style: italic;
+      }
+      #notebook-modal #notebook-list .nb-qmark {
+        color: #f6dc9c !important;
+        margin-right: 4px;
+      }
+      #notebook-modal #notebook-list .nb-joke-toggle {
+        font-size: 11.5px !important;
+        color: rgba(246, 220, 156, 0.82) !important;
+        flex-shrink: 0;
+      }
+      #notebook-modal #notebook-list .nb-joke-detail {
+        margin-top: 8px !important;
+        padding: 6px 0 4px 14px !important;
+        border-left: 1.5px solid rgba(246, 220, 156, 0.42) !important;
+        background: transparent !important;
+      }
+      #notebook-modal #notebook-list .nb-joke-meta {
+        font-size: 12px !important;
+        color: #f6dc9c !important;
+        margin-bottom: 4px !important;
+      }
+      #notebook-modal #notebook-list .nb-joke-overlap {
+        font-size: 12.8px !important;
+        line-height: 1.6 !important;
+        color: #e6dff8 !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
+      }
+
+      /* 기타 레거시 항목 안전 오버라이드 */
+      #notebook-modal #notebook-list .note-item,
+      #notebook-modal #notebook-list .nb-card,
+      #notebook-modal #notebook-list .nb-quest-box {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.12) !important;
+        border-radius: 0 !important;
+        padding: 10px 4px !important;
+        color: #f3effe !important;
+        box-shadow: none !important;
       }
       @media (max-width: 820px) {
-        .wc-binder-body { flex-direction: column; height: auto; max-height: 76vh; }
-        .wc-journal-spread { grid-template-columns: 1fr; }
-        .wc-journal-index { flex-direction: row; width: 100%; overflow-x: auto; }
-        .wc-jtab { width: auto; white-space: nowrap; }
+        #notebook-modal .modal-card { height: 88vh !important; }
+        .wc-chronicle-body { grid-template-columns: 1fr; }
+        .wc-chronicle-nav {
+          flex-direction: row;
+          align-items: center;
+          padding: 10px 14px;
+          border-right: none;
+          border-bottom: 1px solid rgba(232, 224, 255, 0.12);
+          overflow-x: auto;
+        }
+        .wc-journal-index { flex-direction: row; gap: 4px; }
+        .wc-jtab { width: auto; white-space: nowrap; padding: 7px 11px; }
+        .wc-j-nav-foot { display: none; }
+        .wc-jpage-right { padding: 14px 16px 18px; }
       }
 
       /* ════════════════ 8. 실제 드레스룸 옷장 (#wardrobe-modal) ════════════════ */
@@ -1360,7 +1764,9 @@
     const mmFrame = document.querySelector('.minimap-frame');
     if (mmFrame && !mmFrame.dataset.wcMapBound) {
       mmFrame.dataset.wcMapBound = '1';
-      mmFrame.title = '클릭해서 현재 도시 전체 지도 보기';
+      mmFrame.removeAttribute('title');
+      mmFrame.setAttribute('data-tooltip', '현재 도시 전체 지도');
+      mmFrame.setAttribute('aria-label', '현재 도시 전체 지도');
       mmFrame.addEventListener('click', () => {
         if (game && typeof game.openCityMapModal === 'function') game.openCityMapModal();
         else if (game && typeof game.openTownMapModal === 'function') game.openTownMapModal();
@@ -1527,7 +1933,7 @@
     return modal;
   }
 
-  // ── 4. 디자인 5번: 빈티지 트래블러 가죽 바인더 & 바이닐 스크랩북 수첩 UI ──
+  // ── 4. 달빛 성좌 연대기 스타일 여정의 수첩 (#notebook-modal) ──
   function installRealJournalUI(game) {
     const nbModal = document.getElementById('notebook-modal');
     if (!nbModal || nbModal.dataset.wcJournalReady) return;
@@ -1545,31 +1951,55 @@
       card.appendChild(c);
     });
 
-    const h2 = header.querySelector('h2');
-    if (h2) {
-      h2.innerHTML = '<span class="wc-journal-kicker" id="wc-j-kicker">JOURNEY LOG</span><span>여정의 수첩</span><span class="wc-journal-sub">Traveler\u2019s Vinyl Scrapbook</span>';
-    }
+    // 기존 헤더 버튼들을 아이콘 + 호버 툴팁으로 정돈
+    const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    const RESET_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
+    const EXPORT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+    const UTIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>';
 
+    const existingBtns = Array.from(header.querySelectorAll('button'));
     const btnRow = document.createElement('div');
     btnRow.className = 'wc-j-header-btns';
-    Array.from(header.querySelectorAll('button')).forEach((b) => btnRow.appendChild(b));
-    header.appendChild(btnRow);
 
-    // 수첩 닫기 오류 방지: 닫기 버튼 직접 바인딩 + 바깥 배경 클릭 닫기
     const closeNotebookSafely = () => {
       nbModal.classList.remove('open');
       if (window.gameTurntable) try { window.gameTurntable.stop(); } catch (_) {}
     };
-    const nbCloseBtn = header.querySelector('.close-modal-btn');
-    if (nbCloseBtn && !nbCloseBtn.dataset.wcCloseBound) {
-      nbCloseBtn.dataset.wcCloseBound = '1';
-      nbCloseBtn.type = 'button';
-      nbCloseBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        closeNotebookSafely();
-      });
-    }
+
+    existingBtns.forEach((b) => {
+      const txt = (b.textContent || '').trim();
+      b.type = 'button';
+      b.classList.add('wc-j-icon-btn');
+      b.removeAttribute('title');
+      if (b.classList.contains('close-modal-btn') || txt.includes('닫기')) {
+        b.classList.add('close-modal-btn');
+        b.innerHTML = CLOSE_SVG;
+        b.setAttribute('data-tooltip', '닫기 (ESC)');
+        b.setAttribute('aria-label', '닫기');
+        if (!b.dataset.wcCloseBound) {
+          b.dataset.wcCloseBound = '1';
+          b.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            closeNotebookSafely();
+          });
+        }
+      } else if (txt.includes('초기화') || txt.includes('다시')) {
+        b.innerHTML = RESET_SVG;
+        b.setAttribute('data-tooltip', txt || '초기화');
+        b.setAttribute('aria-label', txt || '초기화');
+      } else if (txt.includes('저장') || txt.includes('내보내기') || txt.includes('복사')) {
+        b.innerHTML = EXPORT_SVG;
+        b.setAttribute('data-tooltip', txt);
+        b.setAttribute('aria-label', txt);
+      } else {
+        b.innerHTML = UTIL_SVG;
+        b.setAttribute('data-tooltip', txt || '기능');
+        b.setAttribute('aria-label', txt || '기능');
+      }
+      btnRow.appendChild(b);
+    });
+
     if (!nbModal.dataset.wcBackdropClose) {
       nbModal.dataset.wcBackdropClose = '1';
       nbModal.addEventListener('click', (e) => {
@@ -1577,84 +2007,66 @@
       });
     }
 
-    const binderBody = document.createElement('div');
-    binderBody.className = 'wc-binder-body';
-
-    const spread = document.createElement('div');
-    spread.className = 'wc-journal-spread';
-
-    const leftPage = document.createElement('div');
-    leftPage.className = 'wc-jpage-left';
-    leftPage.appendChild(header);
-
-    const questCard = document.createElement('div');
-    questCard.className = 'wc-j-quest-card';
-    questCard.innerHTML = '<div class="wc-j-quest-lbl">✦ 지금 향할 곳</div><div class="wc-j-quest-txt" id="wc-j-quest-txt">세리와 함께 음악의 시대를 여행하는 중</div>';
-    leftPage.appendChild(questCard);
-
-    const scrap = document.createElement('div');
-    scrap.className = 'wc-j-scrapbook';
-    scrap.innerHTML = `
-      <div class="wc-j-vinyl-env" aria-hidden="true">
-        <div class="wc-j-vinyl-disc"></div>
-        <div class="wc-j-vinyl-sleeve">
-          <span>《안녕, 파랑》</span>
-          <small>Debut LP</small>
-        </div>
-      </div>
-      <div class="wc-j-ticket">
-        <div class="wc-j-ticket-head">MUSIC TRAVEL PASS</div>
-        <div class="wc-j-ticket-body" id="wc-j-ticket-body">오늘의 선율 기록 중 ♪</div>
+    // 상단 연대기 헤더 바
+    header.className = 'modal-header wc-chronicle-top';
+    header.innerHTML = `
+      <div class="wc-chronicle-brand">
+        <span class="wc-chronicle-star" aria-hidden="true">✦</span>
+        <h2>여정의 수첩</h2>
+        <span class="wc-chronicle-loc" id="wc-j-kicker">소리의 대륙</span>
       </div>
     `;
-    leftPage.appendChild(scrap);
+    header.appendChild(btnRow);
 
-    const spine = document.createElement('div');
-    spine.className = 'wc-j-spine';
-    spine.setAttribute('aria-hidden', 'true');
-    spine.innerHTML = '<span class="wc-j-ribbon"></span>' + '<span class="wc-j-ring"></span>'.repeat(6);
+    // 본문 2단: 왼쪽 장(章) 네비게이션 + 오른쪽 무카드 연대기 본문
+    const bodyWrap = document.createElement('div');
+    bodyWrap.className = 'wc-chronicle-body';
 
-    const rightPage = document.createElement('div');
-    rightPage.className = 'wc-jpage-right';
-    const rightHead = document.createElement('div');
-    rightHead.className = 'wc-j-right-head';
-    rightHead.innerHTML = '<div class="wc-j-right-title" id="wc-j-right-title">♫ 여정 일기</div><div class="wc-j-right-note" id="wc-j-right-note">Scrapbook Notes</div>';
-    rightPage.appendChild(rightHead);
-    rightPage.appendChild(list);
-
-    spread.appendChild(leftPage);
-    spread.appendChild(spine);
-    spread.appendChild(rightPage);
+    const navRail = document.createElement('aside');
+    navRail.className = 'wc-chronicle-nav';
 
     const idxBar = document.createElement('div');
     idxBar.className = 'wc-journal-index';
     idxBar.id = 'wc-journal-index';
+    navRail.appendChild(idxBar);
 
-    binderBody.appendChild(spread);
-    binderBody.appendChild(idxBar);
-    card.appendChild(binderBody);
+    const navFoot = document.createElement('div');
+    navFoot.className = 'wc-j-nav-foot';
+    navFoot.innerHTML = '<div class="wc-j-nav-foot-lbl">TRAVELER</div><div class="wc-j-nav-foot-val" id="wc-j-ticket-body">여정 기록 중 ♪</div>';
+    navRail.appendChild(navFoot);
+
+    const rightPage = document.createElement('section');
+    rightPage.className = 'wc-jpage-right';
+    const rightHead = document.createElement('div');
+    rightHead.className = 'wc-j-right-head';
+    rightHead.innerHTML = '<div class="wc-j-right-title" id="wc-j-right-title">여정 일기</div><div class="wc-j-right-note" id="wc-j-right-note">지금까지의 발자취</div>';
+    rightPage.appendChild(rightHead);
+    rightPage.appendChild(list);
+
+    bodyWrap.appendChild(navRail);
+    bodyWrap.appendChild(rightPage);
+
+    card.appendChild(header);
+    card.appendChild(bodyWrap);
 
     let curJTab = 'story';
 
-    function syncLeftScrapbook() {
+    function syncChronicleMeta() {
       const sc = game && game.currentScene;
       const kicker = document.getElementById('wc-j-kicker');
-      if (kicker) kicker.textContent = sc && sc.title ? `JOURNEY LOG · ${sc.title}` : 'JOURNEY LOG';
-      const qHud = document.getElementById('hud-quest-text');
-      const qTxt = document.getElementById('wc-j-quest-txt');
-      if (qTxt) qTxt.textContent = (qHud && qHud.textContent && qHud.textContent.trim()) || '세리와 함께 새로운 음악의 시대를 여행해 보자.';
+      if (kicker) kicker.textContent = (sc && sc.title) ? sc.title : '소리의 대륙';
       const tBody = document.getElementById('wc-j-ticket-body');
       if (tBody) {
         const notesLen = (game && Array.isArray(game.notes)) ? game.notes.length : 0;
         const name = (game && game.playerName) || '다현';
-        tBody.textContent = `${name} & 세리 · 모은 기록 ♪ ${notesLen}`;
+        tBody.textContent = `${name} & 세리 · ♪ ${notesLen}`;
       }
       const rTitle = document.getElementById('wc-j-right-title');
       const rNote = document.getElementById('wc-j-right-note');
       const titleMap = {
-        story: ['♫ 여정 일기', '지금까지의 발자취'],
-        study: ['♫ 음악사 노트', '시대별 사운드 메모'],
-        jokes: ['♫ 숨은 한마디', '이큐현 대표님 어록']
+        story: ['여정 일기', '지금까지의 발자취'],
+        study: ['음악사 노트', '시대별 사운드 메모'],
+        jokes: ['숨은 한마디', '이큐현 대표님 어록']
       };
       const pair = titleMap[curJTab] || titleMap.story;
       if (rTitle) rTitle.textContent = pair[0];
@@ -1667,18 +2079,18 @@
       const foundJokes = jokes.filter((j) => foundSet.has(j.id)).length;
 
       const tabs = [
-        { id: 'story', ico: '✒', label: '여정 일기' },
+        { id: 'story', ico: '✦', label: '여정 일기' },
         { id: 'study', ico: '♪', label: '음악사 노트' },
         { id: 'bars',  ico: '𝄞', label: '작곡 수첩' },
-        { id: 'codex', ico: '★', label: '만난 인연' },
+        { id: 'codex', ico: '✧', label: '만난 인연' },
         { id: 'vault', ico: '◈', label: '의뢰와 유물' }
       ];
       if (foundJokes > 0) {
-        tabs.push({ id: 'jokes', ico: '✦', label: `숨은 말 (${foundJokes})` });
+        tabs.push({ id: 'jokes', ico: '❖', label: `숨은 한마디 (${foundJokes})` });
       }
 
       idxBar.innerHTML = tabs.map((t) =>
-        `<button type="button" class="wc-jtab ${curJTab === t.id ? 'active' : ''}" data-jtab="${t.id}"><span class="jt-ico">${t.ico}</span><span>${t.label}</span></button>`
+        `<button type="button" class="wc-jtab ${curJTab === t.id ? 'active' : ''}" data-jtab="${t.id}"><span class="jt-ico" aria-hidden="true">${t.ico}</span><span>${t.label}</span></button>`
       ).join('');
 
       idxBar.querySelectorAll('[data-jtab]').forEach((btn) => {
@@ -1687,7 +2099,7 @@
           if (id === 'story' || id === 'study' || id === 'jokes') {
             curJTab = id;
             renderJournalTabs();
-            syncLeftScrapbook();
+            syncChronicleMeta();
             if (typeof game._wcOrigOpenNotebook === 'function') game._wcOrigOpenNotebook(id);
           } else if (id === 'bars') {
             nbModal.classList.remove('open');
@@ -1710,7 +2122,7 @@
       game.openNotebookModal = function (tab) {
         curJTab = (tab === 'study' || tab === 'jokes') ? tab : 'story';
         renderJournalTabs();
-        syncLeftScrapbook();
+        syncChronicleMeta();
         return game._wcOrigOpenNotebook(curJTab);
       };
     }
@@ -2012,12 +2424,16 @@
     let hidden = false;
     try { hidden = localStorage.getItem(STORE_KEY) === '1'; } catch (_) {}
 
+    const EYE_OPEN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>';
+    const EYE_OFF_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6a2.8 2.8 0 0 0 3.8 3.8"/><path d="M9.9 5.3A10.7 10.7 0 0 1 12 5.1c6.2 0 10 6.9 10 6.9a17.5 17.5 0 0 1-3.2 4.1"/><path d="M6.6 6.6C4 8.3 2 12 2 12s3.8 6.9 10 6.9a10.4 10.4 0 0 0 3.7-.7"/></svg>';
+
     const sync = () => {
       document.body.classList.toggle('wc-quest-hidden', hidden);
-      btn.innerHTML = hidden
-        ? '<span class="qt-gem">✦</span><span>목표 보기</span>'
-        : '<span class="qt-gem">✦</span><span>목표 숨기기</span>';
-      btn.title = hidden ? '퀘스트·부탁 안내 켜기 (Q)' : '퀘스트·부탁 안내 숨기기 (Q)';
+      const tip = hidden ? '목표 안내 펼치기 (Q)' : '목표 안내 숨기기 (Q)';
+      btn.innerHTML = hidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+      btn.removeAttribute('title');
+      btn.setAttribute('data-tooltip', tip);
+      btn.setAttribute('aria-label', tip);
     };
     const toggle = () => {
       hidden = !hidden;

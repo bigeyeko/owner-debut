@@ -444,23 +444,25 @@
 
   function cleanNoteItem(raw) {
     let text = String(raw || '').trim();
-    let tag = '여정';
-    let cls = '';
-    if (text.includes('「안녕, 파랑」 소절')) { tag = '🎵 소절'; cls = 'bar'; }
-    else if (text.startsWith('[세리 일기]')) { tag = '🐾 세리 일기'; cls = 'diary'; text = text.replace(/^\[세리 일기\]\s*/, ''); }
-    else if (text.startsWith('[숨은 만남')) { tag = '🚗 숨은 만남'; cls = 'cameo'; text = text.replace(/^\[숨은 만남[^\]]*\]\s*/, ''); }
-    else if (text.startsWith('[단서]')) { tag = '🔍 단서'; text = text.replace(/^\[단서\]\s*/, ''); }
+    let tag = '여정 기록';
+    let cls = 'journey';
+    if (text.includes('「안녕, 파랑」 소절')) { tag = '선율 소절'; cls = 'bar'; }
+    else if (text.startsWith('[세리 일기]')) { tag = '세리의 일기'; cls = 'diary'; text = text.replace(/^\[세리 일기\]\s*/, ''); }
+    else if (text.startsWith('[숨은 만남')) { tag = '숨은 만남'; cls = 'cameo'; text = text.replace(/^\[숨은 만남[^\]]*\]\s*/, ''); }
+    else if (text.startsWith('[단서]')) { tag = '발견한 단서'; cls = 'clue'; text = text.replace(/^\[단서\]\s*/, ''); }
 
     text = text
       .replace(/^D\d+\s*:\s*/i, '')
       .replace(/^P\d+\s+[^:]+:\s*/i, '')
       .replace(/^프롤로그(\s*끝)?\s*:\s*/i, '')
       .replace(/^\d+장\s*[^:]*:\s*/i, '')
+      .replace(/\[\s*🎺\s*역사\s*사료\s*\]\s*/g, '역사 사료 · ')
+      .replace(/\[\s*🏛️?\s*역사\s*사료\s*\]\s*/g, '역사 사료 · ')
       .replace(/\(\s*실제\s*기록[^)]*\)\.?/g, '')
       .replace(/대화\s*장면은\s*✎?\s*창작\.?/g, '')
       .replace(/장면은\s*✎?\s*창작\.?/g, '')
       .replace(/\(\s*✎\s*([^)]+)\)/g, '($1)')
-      .replace(/✎/g, '')
+      .replace(/[✎🎺🏛️🎯📖📘🔒🔗🎧✨🎄🔍🎵🐾🚗]/g, '')
       .replace(/\s{2,}/g, ' ')
       .trim();
 
@@ -590,9 +592,9 @@
 
       const tabsHtml = `
         <div class="nb-tabs">
-          <button type="button" class="nb-tab-btn ${activeNbTab === 'story' ? 'on' : ''}" data-nb-tab="story">📖 이야기 기록</button>
-          <button type="button" class="nb-tab-btn ${activeNbTab === 'study' ? 'on' : ''}" data-nb-tab="study">🎓 음악사 공부 (${unlockedStudyCount}/${studyCards.length})</button>
-          ${collectedCount > 0 ? `<button type="button" class="nb-tab-btn ${activeNbTab === 'jokes' ? 'on' : ''}" data-nb-tab="jokes">✨ 숨은 한마디 (${collectedCount}/${jokes.length || 12})</button>` : ''}
+          <button type="button" class="nb-tab-btn ${activeNbTab === 'story' ? 'on' : ''}" data-nb-tab="story">여정 일기</button>
+          <button type="button" class="nb-tab-btn ${activeNbTab === 'study' ? 'on' : ''}" data-nb-tab="study">음악사 노트 (${unlockedStudyCount}/${studyCards.length})</button>
+          ${collectedCount > 0 ? `<button type="button" class="nb-tab-btn ${activeNbTab === 'jokes' ? 'on' : ''}" data-nb-tab="jokes">숨은 말 (${collectedCount}/${jokes.length || 12})</button>` : ''}
         </div>
       `;
 
@@ -612,11 +614,14 @@
               return `
                 <div class="nb-study-card locked">
                   <div class="nb-study-head">
-                    <div>
-                      <div class="nb-study-title">🔒 ${escNb(c.title)}</div>
-                      <div class="nb-study-sub">${escNb(c.era)} · 해당 아티스트 퀘스트를 완료하면 공부 노트가 열려요.</div>
+                    <div class="nb-study-lead">
+                      <span class="nb-node hollow" aria-hidden="true">◇</span>
+                      <div>
+                        <div class="nb-study-title">${escNb(c.title)}</div>
+                        <div class="nb-study-sub">${escNb(c.era)} · 해당 아티스트와의 인연을 마치면 기록이 열립니다</div>
+                      </div>
                     </div>
-                    <span class="nb-joke-toggle">잠김</span>
+                    <span class="nb-joke-toggle">미해금</span>
                   </div>
                 </div>
               `;
@@ -627,16 +632,19 @@
                 <div class="nb-study-sec-a">${escNb(s.a)}</div>
               </div>
             `).join('');
-            const termsHtml = (c.terms || []).length ? `<div class="nb-study-terms">${c.terms.map((t) => `<span class="nb-study-term"><b>${escNb(t.term)}</b> — ${escNb(t.plain)}</span>`).join('')}</div>` : '';
-            const nextHtml = c.nextLink ? `<div class="nb-study-next">🔗 <b>다음 시대로의 연결:</b> ${escNb(c.nextLink)}</div>` : '';
+            const termsHtml = (c.terms || []).length ? `<div class="nb-study-terms">${c.terms.map((t) => `<span class="nb-study-term"><b>${escNb(t.term)}</b> · ${escNb(t.plain)}</span>`).join('')}</div>` : '';
+            const nextHtml = c.nextLink ? `<div class="nb-study-next"><b>다음 시대로의 연결</b> — ${escNb(c.nextLink)}</div>` : '';
             const rec = c.recordId && Array.isArray(window.GAME_RECORDS) ? window.GAME_RECORDS.find((r) => r.id === c.recordId) : null;
-            const playHtml = rec ? `<button type="button" class="nb-study-play" data-study-play="${escNb(rec.id)}">🎧 원곡 바로 듣기 · ${escNb(rec.title)}</button>` : '';
+            const playHtml = rec ? `<button type="button" class="nb-study-play" data-study-play="${escNb(rec.id)}">▶ 원곡 감상 · ${escNb(rec.title)}</button>` : '';
             return `
               <div class="nb-study-card" data-study-card="${escNb(c.id)}">
                 <div class="nb-study-head">
-                  <div>
-                    <div class="nb-study-title">📘 ${escNb(c.title)}</div>
-                    <div class="nb-study-sub">${escNb(c.era)} · ${escNb(c.summary)}</div>
+                  <div class="nb-study-lead">
+                    <span class="nb-node" aria-hidden="true">✦</span>
+                    <div>
+                      <div class="nb-study-title">${escNb(c.title)}</div>
+                      <div class="nb-study-sub">${escNb(c.era)} · ${escNb(c.summary)}</div>
+                    </div>
                   </div>
                   <span class="nb-joke-toggle">펼치기 ▾</span>
                 </div>
@@ -649,15 +657,15 @@
               </div>
             `;
           }).join('');
-          return `<div class="nb-study-group-ttl">${escNb(grpTitle)}</div>${items}`;
+          return `<div class="nb-study-group-ttl">✦ ${escNb(grpTitle)}</div>${items}`;
         }).join('');
 
         bodyHtml = `
           <div class="nb-joke-summary">
-            <span>퀘스트를 완료할 때마다 초보자 눈높이의 대중음악사 복습 카드가 차곡차곡 쌓입니다.</span>
+            <span>시대의 거장들과 나눈 이야기를 통해 대중음악사의 흐름이 기록됩니다.</span>
             <b>${unlockedStudyCount} / ${studyCards.length}</b>
           </div>
-          ${groupsHtml || '<div class="nb-clean-item">아직 공부 카드가 없어요.</div>'}
+          ${groupsHtml || '<div class="nb-empty-line">아직 기록된 음악사 노트가 없습니다.</div>'}
         `;
       } else if (activeNbTab === 'jokes') {
         const cardsHtml = jokes.map((j, idx) => {
@@ -667,17 +675,16 @@
             return `
               <div class="nb-joke-card locked">
                 <div class="nb-joke-head">
-                  <div class="nb-joke-quote">#${num} · ???</div>
+                  <div class="nb-joke-quote"><span class="nb-node hollow" aria-hidden="true">◇</span> #${num} · 아직 스치지 못한 말</div>
                   <span class="nb-joke-toggle">미수집</span>
                 </div>
-                <div style="font-size:12px;color:#7f7496;margin-top:4px;">아직 길에서 못 들은 한마디예요.</div>
               </div>
             `;
           }
           return `
             <div class="nb-joke-card" data-joke-card="${escNb(j.id)}">
               <div class="nb-joke-head">
-                <div class="nb-joke-quote">“${escNb(j.line)}”</div>
+                <div class="nb-joke-quote"><span class="nb-qmark">“</span>${escNb(j.line)}<span class="nb-qmark">”</span></div>
                 <span class="nb-joke-toggle">펼치기 ▾</span>
               </div>
               <div class="nb-joke-detail">
@@ -691,17 +698,13 @@
 
         const aff = typeof window.getEqhyunAffinity === 'function'
           ? window.getEqhyunAffinity()
-          : { count: collectedCount, required: 5, total: jokes.length || 12, unlocked: collectedCount >= 5, remaining: Math.max(0, 5 - collectedCount), levelTitle: collectedCount >= 5 ? '크리스마스 합주 메이트 🎄' : '스쳐 지나가는 안면' };
-        const affPct = Math.min(100, Math.round((aff.count / aff.required) * 100));
+          : { count: collectedCount, required: 5, total: jokes.length || 12, unlocked: collectedCount >= 5, remaining: Math.max(0, 5 - collectedCount), levelTitle: collectedCount >= 5 ? '겨울밤 합주 메이트' : '스쳐 지나가는 안면' };
         const affCardHtml = aff.unlocked ? `
-          <div class="nb-goal-card" style="margin-bottom:12px;">
-            <div class="nb-goal-kicker">✨ 히든 초대장 · 겨울밤의 비밀 악보</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#4a3c68;margin:4px 0 8px;">
-              <span>이큐현 대표님과의 특별한 합주 초대장 《The Christmas Song》이 열렸어요!</span>
-              <b>${aff.count} / ${aff.total}</b>
-            </div>
-            <div>
-              <button type="button" class="nb-study-play" id="nb-open-xmas-btn">🎄 겨울밤의 비밀 악보 열기</button>
+          <div class="nb-goal-card">
+            <div class="nb-goal-kicker">✦ HIDDEN INVITATION · 겨울밤의 비밀 악보</div>
+            <div class="nb-goal-text">이큐현 대표님과의 특별한 합주 초대장 《The Christmas Song》이 열렸습니다. (${aff.count} / ${aff.total})</div>
+            <div style="margin-top:8px;">
+              <button type="button" class="nb-study-play" id="nb-open-xmas-btn">▶ 겨울밤의 비밀 악보 열기</button>
             </div>
           </div>
         ` : '';
@@ -709,27 +712,32 @@
         bodyHtml = `
           ${affCardHtml}
           <div class="nb-joke-summary">
-            <span>길에서 스치듯 들은 대표님의 한마디가 자동으로 모입니다.</span>
+            <span>길에서 스치듯 들은 대표님의 한마디가 별자리처럼 모입니다.</span>
             <b>${collectedCount} / ${jokes.length || 12}</b>
           </div>
-          ${cardsHtml || '<div class="nb-clean-item">아직 수집된 한마디가 없어요.</div>'}
+          ${cardsHtml || '<div class="nb-empty-line">아직 수집된 한마디가 없습니다.</div>'}
         `;
       } else {
         const goal = getCurrentObjective(g.currentScene, g.flags || {});
         const cleaned = (g.notes || []).map(cleanNoteItem).filter((x) => x.text);
         const itemsHtml = cleaned.map((item) => `
-          <div class="nb-clean-item">
-            <span class="nb-tag ${item.cls}">${item.tag}</span>
-            <span>${item.text}</span>
+          <div class="nb-clean-item kind-${item.cls}">
+            <span class="nb-timeline-dot" aria-hidden="true"></span>
+            <div class="nb-entry-body">
+              <div class="nb-entry-meta">${escNb(item.tag)}</div>
+              <div class="nb-entry-text">${escNb(item.text)}</div>
+            </div>
           </div>
         `).join('');
         bodyHtml = `
           <div class="nb-goal-card">
-            <div class="nb-goal-kicker">🎯 지금 할 일</div>
-            <div class="nb-goal-text">${goal}</div>
+            <div class="nb-goal-kicker">✦ CURRENT OBJECTIVE</div>
+            <div class="nb-goal-text">${escNb(goal)}</div>
           </div>
-          <div class="nb-section-ttl">📖 지금까지의 이야기 기록</div>
-          ${itemsHtml || '<div class="nb-clean-item">아직 기록된 이야기가 없어요.</div>'}
+          <div class="nb-section-ttl">CHRONICLE · 지금까지의 발자취</div>
+          <div class="nb-timeline">
+            ${itemsHtml || '<div class="nb-empty-line">아직 기록된 발자취가 없습니다.</div>'}
+          </div>
         `;
       }
 

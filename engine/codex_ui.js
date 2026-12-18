@@ -141,169 +141,239 @@
       return { code: t.code, name: t.name, theme: t.theme, sceneId: t.sceneId, cameo: sc.cameo, hint };
     }).filter(Boolean);
 
-    // ── 스타일 ─────────────────────────────────────────────────
+    // ── 스타일 (styles_v2.css !important 라이트 규칙 완전 덮어쓰기 · 달빛 천체 연대기 통일) ──
     const style = document.createElement('style');
     style.textContent = `
       #codex-modal .modal-card {
+        position: relative !important;
         width: min(1020px, 95vw) !important;
         max-height: 88vh !important;
-        padding: 20px 24px 22px !important;
-        border-radius: 22px !important;
-        background: linear-gradient(148deg, rgba(22, 20, 42, 0.86) 0%, rgba(40, 34, 68, 0.78) 54%, rgba(24, 21, 46, 0.88) 100%) !important;
-        backdrop-filter: blur(22px) saturate(1.35) !important;
-        -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
-        border: 1px solid rgba(232, 224, 255, 0.28) !important;
-        box-shadow: 0 24px 64px rgba(8, 6, 22, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-        color: #f7f4ff !important;
+        padding: 24px 28px 22px !important;
+        border-radius: 18px !important;
+        background: linear-gradient(152deg, rgba(14, 12, 28, 0.92) 0%, rgba(26, 22, 48, 0.88) 52%, rgba(16, 13, 32, 0.94) 100%) !important;
+        backdrop-filter: blur(26px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(26px) saturate(1.35) !important;
+        border: 1px solid rgba(246, 220, 156, 0.24) !important;
+        box-shadow: 0 28px 72px rgba(4, 3, 14, 0.72), 0 0 42px rgba(154, 134, 236, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        color: #f5f1ff !important;
         font-family: 'Gowun Batang', serif !important;
       }
+      #codex-modal .modal-card::before {
+        content: '' !important;
+        position: absolute !important;
+        inset: 9px !important;
+        border-radius: 12px !important;
+        border: 1px solid rgba(246, 220, 156, 0.15) !important;
+        pointer-events: none !important;
+      }
       #codex-modal .modal-header {
-        border-bottom: 1px solid rgba(232, 224, 255, 0.16) !important;
-        padding-bottom: 12px !important;
-        margin-bottom: 14px !important;
+        border-bottom: none !important;
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.42), rgba(214, 200, 255, 0.18) 65%, transparent) left bottom / 100% 1px no-repeat !important;
+        padding-bottom: 14px !important;
+        margin-bottom: 16px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
       }
       #codex-modal .modal-header h2 {
-        color: #ffffff !important;
-        font-size: 21px !important;
+        color: #fffdf8 !important;
+        font-size: 22px !important;
         font-weight: 700 !important;
-        letter-spacing: 0.03em;
-        text-shadow: 0 2px 10px rgba(10, 8, 26, 0.5);
+        letter-spacing: 0.04em;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 10px;
+        text-shadow: 0 2px 12px rgba(8, 6, 22, 0.65);
+      }
+      #codex-modal .modal-header h2 .cx-sub {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 13px;
+        font-style: italic;
+        font-weight: 500;
+        color: rgba(214, 202, 245, 0.72);
+        letter-spacing: 0.06em;
       }
       #codex-modal #btn-close-codex {
-        background: rgba(255, 255, 255, 0.10) !important;
-        border: 1px solid rgba(232, 224, 255, 0.28) !important;
-        color: #f6f3ff !important;
-        border-radius: 999px !important;
-        padding: 6px 15px !important;
-        font-size: 13px !important;
+        position: relative !important;
+        width: 34px !important;
+        height: 34px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        border: none !important;
+        background: transparent !important;
+        color: rgba(245, 240, 255, 0.86) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer;
+        transition: background 0.16s ease, color 0.16s ease;
+      }
+      #codex-modal #btn-close-codex svg {
+        width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; fill: none;
       }
       #codex-modal #btn-close-codex:hover {
-        background: rgba(214, 200, 255, 0.22) !important;
-        border-color: rgba(246, 220, 156, 0.55) !important;
+        background: radial-gradient(circle, rgba(246, 220, 156, 0.22) 0%, rgba(246, 220, 156, 0) 74%) !important;
+        color: #f6dc9c !important;
       }
-      .codex-tabs { display: flex; gap: 8px; margin: 0 0 14px; }
-      .codex-tab {
-        padding: 7px 16px;
-        border-radius: 999px;
-        border: 1px solid rgba(232, 224, 255, 0.22);
-        background: rgba(255, 255, 255, 0.07);
-        color: #d8d0f2;
+      #codex-modal #btn-close-codex[data-tooltip]::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 0;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: rgba(12, 10, 24, 0.94);
+        border: 1px solid rgba(246, 220, 156, 0.34);
+        color: #fff9ec;
+        font-family: 'Pretendard', -apple-system, sans-serif;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+      #codex-modal #btn-close-codex[data-tooltip]:hover::after { opacity: 1; }
+      #codex-modal .codex-tabs {
+        display: flex !important;
+        gap: 20px !important;
+        margin: 0 0 16px !important;
+        padding-bottom: 2px !important;
+        background: linear-gradient(90deg, rgba(232, 224, 255, 0.18), transparent 72%) left bottom / 100% 1px no-repeat !important;
+      }
+      #codex-modal .codex-tab {
+        position: relative !important;
+        padding: 6px 2px 9px !important;
+        border-radius: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        color: rgba(212, 202, 242, 0.72) !important;
+        box-shadow: none !important;
         cursor: pointer;
         font: inherit;
-        font-size: 13px;
-        font-weight: 600;
-        transition: background .15s, border-color .15s, color .15s;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        transition: color .15s;
       }
-      .codex-tab:hover { background: rgba(206, 192, 255, 0.18); color: #ffffff; }
-      .codex-tab.on {
-        background: linear-gradient(135deg, rgba(154, 134, 236, 0.52), rgba(246, 220, 156, 0.24));
-        border-color: rgba(246, 220, 156, 0.65);
-        color: #ffffff;
+      #codex-modal .codex-tab:hover { color: #ffffff !important; }
+      #codex-modal .codex-tab.on {
+        color: #fffdf8 !important;
+        background: transparent !important;
       }
-      .codex-total { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 13px; color: #d7cdf5; flex-wrap: wrap; }
-      .codex-total b { color: #f6dc9c; font-size: 19px; letter-spacing: .5px; }
-      .codex-bar { height: 7px; border-radius: 99px; background: rgba(255,255,255,.10); overflow: hidden; flex: 1; min-width: 120px; }
-      .codex-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #b8a4f6, #f6dc9c); transition: width .5s ease; }
-      .codex-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 7px; margin-bottom: 14px; }
-      .codex-city {
-        text-align: left;
-        padding: 8px 11px;
-        border-radius: 12px;
-        border: 1px solid rgba(232, 224, 255, 0.16);
-        background: rgba(255, 255, 255, 0.06);
-        color: #cbc1eb;
+      #codex-modal .codex-tab.on::after {
+        content: '';
+        position: absolute;
+        left: 0; right: 0; bottom: -2px;
+        height: 2px;
+        background: linear-gradient(90deg, #f6dc9c, rgba(214, 200, 255, 0.55));
+        box-shadow: 0 0 8px rgba(246, 220, 156, 0.65);
+      }
+      #codex-modal .codex-total { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 13px; color: #d7cdf5 !important; flex-wrap: wrap; }
+      #codex-modal .codex-total b { color: #f6dc9c !important; font-size: 18px; letter-spacing: .5px; }
+      #codex-modal .codex-bar { height: 4px !important; border-radius: 99px; background: rgba(255,255,255,.10) !important; overflow: hidden; flex: 1; min-width: 120px; }
+      #codex-modal .codex-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #b8a4f6, #f6dc9c) !important; transition: width .5s ease; }
+      #codex-modal .codex-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 7px; margin-bottom: 14px; }
+      #codex-modal .codex-city {
+        text-align: left !important;
+        padding: 8px 11px !important;
+        border-radius: 8px !important;
+        border: 1px solid rgba(232, 224, 255, 0.12) !important;
+        background: rgba(255, 255, 255, 0.04) !important;
+        color: #cbc1eb !important;
         cursor: pointer;
         font: inherit;
         font-size: 11.5px;
         transition: background .15s, border-color .15s;
       }
-      .codex-city:hover { background: rgba(206, 192, 255, 0.14); border-color: rgba(232, 224, 255, 0.34); }
-      .codex-city.on {
-        border-color: rgba(246, 220, 156, 0.65);
-        background: linear-gradient(135deg, rgba(164, 146, 240, 0.28), rgba(246, 220, 156, 0.12));
-        color: #ffffff;
+      #codex-modal .codex-city:hover { background: rgba(206, 192, 255, 0.12) !important; border-color: rgba(232, 224, 255, 0.28) !important; }
+      #codex-modal .codex-city.on {
+        border-color: rgba(246, 220, 156, 0.56) !important;
+        background: linear-gradient(135deg, rgba(164, 146, 240, 0.24), rgba(246, 220, 156, 0.10)) !important;
+        color: #ffffff !important;
       }
-      .codex-city .nm { display: block; color: #ffffff; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
-      .codex-city .codex-bar { height: 3.5px; margin-top: 5px; }
-      .codex-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+      #codex-modal .codex-city .nm { display: block; color: #fffdf8 !important; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
+      #codex-modal .codex-city .codex-bar { height: 2.5px !important; margin-top: 5px; }
+      #codex-modal .codex-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
       #codex-modal #codex-filter,
       #codex-modal #codex-search {
-        background: rgba(255, 255, 255, 0.09) !important;
-        border: 1px solid rgba(232, 224, 255, 0.24) !important;
+        background: rgba(255, 255, 255, 0.06) !important;
+        border: 1px solid rgba(232, 224, 255, 0.20) !important;
         color: #ffffff !important;
-        border-radius: 10px !important;
+        border-radius: 8px !important;
         font-family: inherit !important;
       }
+      #codex-modal #codex-filter option { background: #191530; color: #f6f2ff; }
       #codex-modal #codex-search::placeholder { color: #b8aed8; }
-      .codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 9px; }
-      .codex-card {
-        position: relative;
-        padding: 9px 7px 8px;
-        border-radius: 13px;
-        border: 1px solid rgba(232, 224, 255, 0.16);
-        background: rgba(255, 255, 255, 0.06);
+      #codex-modal .codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 9px; }
+      #codex-modal .codex-card {
+        position: relative !important;
+        padding: 9px 7px 8px !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(232, 224, 255, 0.11) !important;
+        background: rgba(255, 255, 255, 0.035) !important;
+        box-shadow: none !important;
         cursor: pointer;
         text-align: center;
         transition: transform .15s ease, border-color .15s ease, background .15s ease;
       }
-      .codex-card:hover { transform: translateY(-2px); border-color: rgba(246, 220, 156, 0.55); background: rgba(206, 192, 255, 0.14); }
-      .codex-card.met {
-        border-color: rgba(246, 220, 156, 0.55);
-        background: linear-gradient(160deg, rgba(168, 150, 242, 0.20), rgba(246, 220, 156, 0.09));
+      #codex-modal .codex-card:hover { transform: translateY(-2px); border-color: rgba(246, 220, 156, 0.48) !important; background: rgba(206, 192, 255, 0.12) !important; }
+      #codex-modal .codex-card.met {
+        border-color: rgba(246, 220, 156, 0.44) !important;
+        background: linear-gradient(160deg, rgba(168, 150, 242, 0.18), rgba(246, 220, 156, 0.07)) !important;
       }
-      .codex-card .pic { height: 92px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 6px; }
-      .codex-card .pic img { max-height: 92px; max-width: 100%; object-fit: contain; }
-      .codex-card:not(.met) .pic img { filter: brightness(0) invert(0.75) opacity(0.32); }
-      .codex-card .ph { font-size: 32px; opacity: .35; line-height: 92px; color: #dcd4f6; }
-      .codex-card .nm { font-size: 12px; color: #ffffff; font-weight: 600; line-height: 1.3; word-break: keep-all; }
-      .codex-card:not(.met) .nm { color: #c4badf; }
-      .codex-card .cd { font-size: 10px; color: #a79cc8; margin-top: 2px; }
-      .codex-card .ok { position: absolute; top: 6px; right: 8px; font-size: 11px; color: #f6dc9c; }
-      .codex-detail {
-        margin-top: 14px;
-        padding: 15px 18px;
-        border-radius: 15px;
-        border: 1px solid rgba(232, 224, 255, 0.24);
-        background: rgba(16, 14, 34, 0.62);
+      #codex-modal .codex-card .pic { height: 92px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 6px; }
+      #codex-modal .codex-card .pic img { max-height: 92px; max-width: 100%; object-fit: contain; }
+      #codex-modal .codex-card:not(.met) .pic img { filter: brightness(0) invert(0.75) opacity(0.32); }
+      #codex-modal .codex-card .ph { font-size: 28px; opacity: .38; line-height: 92px; color: #dcd4f6 !important; }
+      #codex-modal .codex-card .nm { font-size: 12px; color: #ffffff !important; font-weight: 600; line-height: 1.3; word-break: keep-all; }
+      #codex-modal .codex-card:not(.met) .nm { color: #beb4dc !important; }
+      #codex-modal .codex-card .cd { font-size: 10px; color: #a79cc8 !important; margin-top: 2px; }
+      #codex-modal .codex-card .ok { position: absolute; top: 6px; right: 8px; font-size: 11px; color: #f6dc9c !important; }
+      #codex-modal .codex-detail {
+        margin-top: 14px !important;
+        padding: 16px 20px !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(246, 220, 156, 0.24) !important;
+        background: rgba(12, 10, 26, 0.76) !important;
         display: none;
         gap: 16px;
         align-items: center;
       }
-      .codex-detail.show { display: flex; }
-      .codex-detail img { max-height: 170px; max-width: 150px; object-fit: contain; }
-      .codex-detail h3 { color: #ffffff; font-size: 17px; margin-bottom: 6px; }
-      .codex-detail p { font-size: 12.8px; color: #eae4fc; line-height: 1.62; margin-bottom: 4px; }
-      .codex-detail .k { color: #f6dc9c; margin-right: 6px; font-weight: 600; }
-      .cameo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 10px; }
-      .cameo-item {
-        padding: 13px 14px;
-        border-radius: 14px;
-        border: 1px solid rgba(232, 224, 255, 0.16);
-        background: rgba(255, 255, 255, 0.06);
+      #codex-modal .codex-detail.show { display: flex !important; }
+      #codex-modal .codex-detail img { max-height: 170px; max-width: 150px; object-fit: contain; }
+      #codex-modal .codex-detail h3 { color: #fffdf8 !important; font-size: 17px; margin-bottom: 6px; }
+      #codex-modal .codex-detail p { font-size: 12.8px; color: #eae4fc !important; line-height: 1.62; margin-bottom: 4px; }
+      #codex-modal .codex-detail .k { color: #f6dc9c !important; margin-right: 6px; font-weight: 600; }
+      #codex-modal .cameo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 12px; }
+      #codex-modal .cameo-item {
+        padding: 14px 15px !important;
+        border-radius: 10px !important;
+        border: 1px solid rgba(232, 224, 255, 0.12) !important;
+        background: rgba(255, 255, 255, 0.04) !important;
         font-size: 12.5px;
-        color: #dfd8f5;
-        line-height: 1.56;
+        color: #dfd8f5 !important;
+        line-height: 1.6;
       }
-      .cameo-item.found {
-        border-color: rgba(246, 220, 156, 0.52);
-        background: linear-gradient(145deg, rgba(164, 146, 240, 0.20), rgba(246, 220, 156, 0.09));
+      #codex-modal .cameo-item.found {
+        border-color: rgba(246, 220, 156, 0.44) !important;
+        background: linear-gradient(145deg, rgba(164, 146, 240, 0.18), rgba(246, 220, 156, 0.08)) !important;
       }
-      .cameo-item .hd { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-      .cameo-item .bx {
-        width: 20px; height: 20px; border-radius: 6px;
-        border: 1.5px solid rgba(246, 220, 156, 0.55);
+      #codex-modal .cameo-item .hd { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+      #codex-modal .cameo-item .bx {
+        width: 18px; height: 18px; border-radius: 4px;
+        border: 1px solid rgba(246, 220, 156, 0.55) !important;
         display: inline-flex; align-items: center; justify-content: center;
-        font-size: 12px; color: #f6dc9c; flex: none;
+        font-size: 11px; color: #f6dc9c !important; flex: none;
       }
-      .cameo-item .tt { color: #ffffff; font-size: 13.5px; font-weight: 700; }
-      .cameo-item .hint-btn {
-        margin-top: 6px; padding: 4px 11px; border-radius: 99px;
-        border: 1px dashed rgba(232, 224, 255, 0.36);
-        background: rgba(255, 255, 255, 0.06);
-        color: #dcd4f6; cursor: pointer; font: inherit; font-size: 11px;
+      #codex-modal .cameo-item .tt { color: #fffdf8 !important; font-size: 13.5px; font-weight: 700; }
+      #codex-modal .cameo-item .hint-btn {
+        margin-top: 7px; padding: 4px 11px; border-radius: 99px;
+        border: 1px dashed rgba(232, 224, 255, 0.34) !important;
+        background: rgba(255, 255, 255, 0.05) !important;
+        color: #dcd4f6 !important; cursor: pointer; font: inherit; font-size: 11px;
       }
-      .cameo-item .hint { color: #f6dc9c; }
-      .codex-note { margin-top: 14px; font-size: 11.5px; color: #b1a7d2; }
+      #codex-modal .cameo-item .hint { color: #f6dc9c !important; }
+      #codex-modal .codex-note { margin-top: 16px; font-size: 11.5px; color: rgba(196, 186, 226, 0.72) !important; }
     `;
     document.head.appendChild(style);
 
@@ -314,8 +384,10 @@
     modal.innerHTML = `
       <div class="modal-card">
         <div class="modal-header">
-          <h2>✦ 음악 세계 도감</h2>
-          <button class="hud-btn" id="btn-close-codex">닫기</button>
+          <h2><span style="color:#f6dc9c">✦</span><span>음악 세계 도감</span><span class="cx-sub">Astral Codex</span></h2>
+          <button type="button" class="hud-btn" id="btn-close-codex" data-tooltip="닫기 (ESC)" aria-label="닫기">
+            <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
         </div>
         <div class="codex-tabs">
           <button class="codex-tab on" data-tab="artists">아티스트 도감</button>
@@ -323,7 +395,7 @@
         </div>
         <div id="codex-artists"></div>
         <div id="codex-cameo" style="display:none"></div>
-        <p class="codex-note">✎ 표시는 게임 창작 대사입니다. 아티스트는 각 도시의 '아티스트 레코드문'에서 만날 수 있어요.</p>
+        <p class="codex-note">✦ 표시는 게임 창작 대사입니다. 아티스트는 각 도시의 '아티스트 레코드문'에서 만날 수 있어요.</p>
       </div>`;
     document.getElementById('game-container').appendChild(modal);
 
@@ -372,7 +444,7 @@
             const src = artSrc(a.id); const m = game.artistMet[a.id];
             return `<div class="codex-card ${m ? 'met' : ''}" data-id="${a.id}" title="${esc(a.name)}">
               ${m ? '<span class="ok">✓</span>' : ''}
-              <div class="pic">${src ? `<img loading="lazy" src="${esc(src)}" alt="">` : `<span class="ph">${a.kind === '팀' ? '👥' : '♪'}</span>`}</div>
+              <div class="pic">${src ? `<img loading="lazy" src="${esc(src)}" alt="">` : `<span class="ph">${a.kind === '팀' ? '♫' : '♪'}</span>`}</div>
               <div class="nm">${esc(a.name)}</div>
               <div class="cd">${esc(window.PlayerText ? window.PlayerText.chapter(a.chapter) : a.chapter)}</div>
             </div>`;
