@@ -144,47 +144,166 @@
     // ── 스타일 ─────────────────────────────────────────────────
     const style = document.createElement('style');
     style.textContent = `
-      #codex-modal .modal-card { width: min(1000px, 96vw); max-height: 88vh; }
-      .codex-tabs { display: flex; gap: 6px; margin: 2px 0 14px; }
-      .codex-tab { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--gold-border); background: transparent; color: #d7cfbe; cursor: pointer; font: inherit; font-size: 13px; }
-      .codex-tab.on { background: rgba(236,214,174,.16); color: var(--gold-light); }
-      .codex-total { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; font-size: 13px; color: #d7cfbe; flex-wrap: wrap; }
-      .codex-total b { color: var(--gold-light); font-size: 20px; letter-spacing: .5px; }
-      .codex-bar { height: 7px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; flex: 1; min-width: 120px; }
-      .codex-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #e6c78d, #fff3d6); transition: width .5s ease; }
-      .codex-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 7px; margin-bottom: 14px; }
-      .codex-city { text-align: left; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(236,214,174,.22); background: rgba(255,248,232,.04); color: #d7cfbe; cursor: pointer; font: inherit; font-size: 12px; }
-      .codex-city.on { border-color: var(--gold-light); background: rgba(236,214,174,.13); }
-      .codex-city .nm { display: block; color: var(--gold-light); font-size: 13px; margin-bottom: 3px; }
-      .codex-city .codex-bar { height: 4px; margin-top: 5px; }
-      .codex-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-      .codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
-      .codex-card { position: relative; padding: 8px 6px 7px; border-radius: 10px; border: 1px solid rgba(236,214,174,.18); background: rgba(255,248,232,.035); cursor: pointer; text-align: center; transition: transform .15s ease, border-color .15s ease; }
-      .codex-card:hover { transform: translateY(-2px); border-color: var(--gold-mid); }
-      .codex-card.met { border-color: rgba(236,214,174,.55); background: rgba(236,214,174,.08); }
-      .codex-card .pic { height: 92px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 5px; }
+      #codex-modal .modal-card {
+        width: min(1020px, 95vw) !important;
+        max-height: 88vh !important;
+        padding: 20px 24px 22px !important;
+        border-radius: 22px !important;
+        background: linear-gradient(148deg, rgba(22, 20, 42, 0.86) 0%, rgba(40, 34, 68, 0.78) 54%, rgba(24, 21, 46, 0.88) 100%) !important;
+        backdrop-filter: blur(22px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
+        border: 1px solid rgba(232, 224, 255, 0.28) !important;
+        box-shadow: 0 24px 64px rgba(8, 6, 22, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+        color: #f7f4ff !important;
+        font-family: 'Gowun Batang', serif !important;
+      }
+      #codex-modal .modal-header {
+        border-bottom: 1px solid rgba(232, 224, 255, 0.16) !important;
+        padding-bottom: 12px !important;
+        margin-bottom: 14px !important;
+      }
+      #codex-modal .modal-header h2 {
+        color: #ffffff !important;
+        font-size: 21px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.03em;
+        text-shadow: 0 2px 10px rgba(10, 8, 26, 0.5);
+      }
+      #codex-modal #btn-close-codex {
+        background: rgba(255, 255, 255, 0.10) !important;
+        border: 1px solid rgba(232, 224, 255, 0.28) !important;
+        color: #f6f3ff !important;
+        border-radius: 999px !important;
+        padding: 6px 15px !important;
+        font-size: 13px !important;
+      }
+      #codex-modal #btn-close-codex:hover {
+        background: rgba(214, 200, 255, 0.22) !important;
+        border-color: rgba(246, 220, 156, 0.55) !important;
+      }
+      .codex-tabs { display: flex; gap: 8px; margin: 0 0 14px; }
+      .codex-tab {
+        padding: 7px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(232, 224, 255, 0.22);
+        background: rgba(255, 255, 255, 0.07);
+        color: #d8d0f2;
+        cursor: pointer;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        transition: background .15s, border-color .15s, color .15s;
+      }
+      .codex-tab:hover { background: rgba(206, 192, 255, 0.18); color: #ffffff; }
+      .codex-tab.on {
+        background: linear-gradient(135deg, rgba(154, 134, 236, 0.52), rgba(246, 220, 156, 0.24));
+        border-color: rgba(246, 220, 156, 0.65);
+        color: #ffffff;
+      }
+      .codex-total { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 13px; color: #d7cdf5; flex-wrap: wrap; }
+      .codex-total b { color: #f6dc9c; font-size: 19px; letter-spacing: .5px; }
+      .codex-bar { height: 7px; border-radius: 99px; background: rgba(255,255,255,.10); overflow: hidden; flex: 1; min-width: 120px; }
+      .codex-bar > i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #b8a4f6, #f6dc9c); transition: width .5s ease; }
+      .codex-cities { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 7px; margin-bottom: 14px; }
+      .codex-city {
+        text-align: left;
+        padding: 8px 11px;
+        border-radius: 12px;
+        border: 1px solid rgba(232, 224, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: #cbc1eb;
+        cursor: pointer;
+        font: inherit;
+        font-size: 11.5px;
+        transition: background .15s, border-color .15s;
+      }
+      .codex-city:hover { background: rgba(206, 192, 255, 0.14); border-color: rgba(232, 224, 255, 0.34); }
+      .codex-city.on {
+        border-color: rgba(246, 220, 156, 0.65);
+        background: linear-gradient(135deg, rgba(164, 146, 240, 0.28), rgba(246, 220, 156, 0.12));
+        color: #ffffff;
+      }
+      .codex-city .nm { display: block; color: #ffffff; font-size: 12.5px; font-weight: 600; margin-bottom: 3px; }
+      .codex-city .codex-bar { height: 3.5px; margin-top: 5px; }
+      .codex-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+      #codex-modal #codex-filter,
+      #codex-modal #codex-search {
+        background: rgba(255, 255, 255, 0.09) !important;
+        border: 1px solid rgba(232, 224, 255, 0.24) !important;
+        color: #ffffff !important;
+        border-radius: 10px !important;
+        font-family: inherit !important;
+      }
+      #codex-modal #codex-search::placeholder { color: #b8aed8; }
+      .codex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 9px; }
+      .codex-card {
+        position: relative;
+        padding: 9px 7px 8px;
+        border-radius: 13px;
+        border: 1px solid rgba(232, 224, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        cursor: pointer;
+        text-align: center;
+        transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      }
+      .codex-card:hover { transform: translateY(-2px); border-color: rgba(246, 220, 156, 0.55); background: rgba(206, 192, 255, 0.14); }
+      .codex-card.met {
+        border-color: rgba(246, 220, 156, 0.55);
+        background: linear-gradient(160deg, rgba(168, 150, 242, 0.20), rgba(246, 220, 156, 0.09));
+      }
+      .codex-card .pic { height: 92px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 6px; }
       .codex-card .pic img { max-height: 92px; max-width: 100%; object-fit: contain; }
-      .codex-card:not(.met) .pic img { filter: brightness(0) opacity(.45); }
-      .codex-card .ph { font-size: 34px; opacity: .35; line-height: 92px; }
-      .codex-card .nm { font-size: 12px; color: var(--gold-light); line-height: 1.3; word-break: keep-all; }
-      .codex-card:not(.met) .nm { color: #9d968a; }
-      .codex-card .cd { font-size: 10px; color: #a9a294; margin-top: 2px; }
-      .codex-card .ok { position: absolute; top: 5px; right: 7px; font-size: 11px; color: #ffd98e; }
-      .codex-detail { margin-top: 12px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--gold-border); background: rgba(10,16,28,.6); display: none; gap: 16px; }
+      .codex-card:not(.met) .pic img { filter: brightness(0) invert(0.75) opacity(0.32); }
+      .codex-card .ph { font-size: 32px; opacity: .35; line-height: 92px; color: #dcd4f6; }
+      .codex-card .nm { font-size: 12px; color: #ffffff; font-weight: 600; line-height: 1.3; word-break: keep-all; }
+      .codex-card:not(.met) .nm { color: #c4badf; }
+      .codex-card .cd { font-size: 10px; color: #a79cc8; margin-top: 2px; }
+      .codex-card .ok { position: absolute; top: 6px; right: 8px; font-size: 11px; color: #f6dc9c; }
+      .codex-detail {
+        margin-top: 14px;
+        padding: 15px 18px;
+        border-radius: 15px;
+        border: 1px solid rgba(232, 224, 255, 0.24);
+        background: rgba(16, 14, 34, 0.62);
+        display: none;
+        gap: 16px;
+        align-items: center;
+      }
       .codex-detail.show { display: flex; }
       .codex-detail img { max-height: 170px; max-width: 150px; object-fit: contain; }
-      .codex-detail h3 { color: var(--gold-light); font-size: 17px; margin-bottom: 6px; }
-      .codex-detail p { font-size: 12.5px; color: #d7cfbe; line-height: 1.6; margin-bottom: 3px; }
-      .codex-detail .k { color: #e6c78d; margin-right: 6px; }
-      .cameo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px; }
-      .cameo-item { padding: 12px 13px; border-radius: 10px; border: 1px solid rgba(236,214,174,.2); background: rgba(255,248,232,.035); font-size: 12px; color: #d7cfbe; line-height: 1.5; }
-      .cameo-item.found { border-color: rgba(236,214,174,.6); background: rgba(236,214,174,.09); }
-      .cameo-item .hd { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
-      .cameo-item .bx { width: 20px; height: 20px; border-radius: 6px; border: 1.5px solid var(--gold-border); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; color: #ffd98e; flex: none; }
-      .cameo-item .tt { color: var(--gold-light); font-size: 13.5px; }
-      .cameo-item .hint-btn { margin-top: 4px; padding: 3px 10px; border-radius: 99px; border: 1px dashed rgba(236,214,174,.4); background: transparent; color: #cfc6b4; cursor: pointer; font: inherit; font-size: 11px; }
-      .cameo-item .hint { color: #e6c78d; }
-      .codex-note { margin-top: 14px; font-size: 11px; color: #a9a294; }
+      .codex-detail h3 { color: #ffffff; font-size: 17px; margin-bottom: 6px; }
+      .codex-detail p { font-size: 12.8px; color: #eae4fc; line-height: 1.62; margin-bottom: 4px; }
+      .codex-detail .k { color: #f6dc9c; margin-right: 6px; font-weight: 600; }
+      .cameo-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(226px, 1fr)); gap: 10px; }
+      .cameo-item {
+        padding: 13px 14px;
+        border-radius: 14px;
+        border: 1px solid rgba(232, 224, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        font-size: 12.5px;
+        color: #dfd8f5;
+        line-height: 1.56;
+      }
+      .cameo-item.found {
+        border-color: rgba(246, 220, 156, 0.52);
+        background: linear-gradient(145deg, rgba(164, 146, 240, 0.20), rgba(246, 220, 156, 0.09));
+      }
+      .cameo-item .hd { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+      .cameo-item .bx {
+        width: 20px; height: 20px; border-radius: 6px;
+        border: 1.5px solid rgba(246, 220, 156, 0.55);
+        display: inline-flex; align-items: center; justify-content: center;
+        font-size: 12px; color: #f6dc9c; flex: none;
+      }
+      .cameo-item .tt { color: #ffffff; font-size: 13.5px; font-weight: 700; }
+      .cameo-item .hint-btn {
+        margin-top: 6px; padding: 4px 11px; border-radius: 99px;
+        border: 1px dashed rgba(232, 224, 255, 0.36);
+        background: rgba(255, 255, 255, 0.06);
+        color: #dcd4f6; cursor: pointer; font: inherit; font-size: 11px;
+      }
+      .cameo-item .hint { color: #f6dc9c; }
+      .codex-note { margin-top: 14px; font-size: 11.5px; color: #b1a7d2; }
     `;
     document.head.appendChild(style);
 
@@ -195,12 +314,12 @@
     modal.innerHTML = `
       <div class="modal-card">
         <div class="modal-header">
-          <h2>📖 음악 세계 도감</h2>
+          <h2>✦ 음악 세계 도감</h2>
           <button class="hud-btn" id="btn-close-codex">닫기</button>
         </div>
         <div class="codex-tabs">
-          <button class="codex-tab on" data-tab="artists">🎙 아티스트 도감</button>
-          <button class="codex-tab" data-tab="cameo" id="codex-tab-cameo" style="display:none">✨ 숨은 인연</button>
+          <button class="codex-tab on" data-tab="artists">아티스트 도감</button>
+          <button class="codex-tab" data-tab="cameo" id="codex-tab-cameo" style="display:none">숨은 인연</button>
         </div>
         <div id="codex-artists"></div>
         <div id="codex-cameo" style="display:none"></div>
@@ -315,17 +434,17 @@
             if (!ok) {
               return `<div class="cameo-item">
                 <div class="hd"><span class="bx"></span><span class="tt">#${String(i + 1).padStart(2, '0')} · ???</span></div>
-                <div style="color:#6c5642">아직 길에서 못 들은 한마디예요.</div>
-                ${c.hint ? `<button class="hint-btn" style="color:#6c4e32;border-color:rgba(128,92,56,.45)" data-i="${i}">장소 힌트</button><div class="hint" data-hint="${i}" style="display:none;color:#7a4e24;margin-top:5px">${esc(c.name)} · ${esc(c.hint)}</div>` : ''}
+                <div style="color:#bdb3dc">아직 길에서 못 들은 한마디예요.</div>
+                ${c.hint ? `<button class="hint-btn" data-i="${i}">장소 힌트</button><div class="hint" data-hint="${i}" style="display:none;margin-top:6px">${esc(c.name)} · ${esc(c.hint)}</div>` : ''}
               </div>`;
             }
             return `<div class="cameo-item found" data-cameo-card="${i}" style="cursor:pointer">
-              <div class="hd"><span class="bx">✓</span><span class="tt">${esc(c.name)}</span><span style="margin-left:auto;font-size:11px;color:#8a6234;font-weight:600" data-toggle-lbl="${i}">펼치기 ▾</span></div>
-              <div style="margin-top:5px;color:#352315;font-weight:600;line-height:1.58">“${esc(j ? j.line : (c.cameo.note || ''))}”</div>
-              ${j ? `<div data-cameo-detail="${i}" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(138,100,60,.36);font-size:12.5px;line-height:1.65;color:#4a3524">
-                <div><b style="color:#8b5a2b">들은 곳</b> · ${esc(j.city)} (${esc(j.spot)})</div>
-                <div><b style="color:#8b5a2b">연결된 곡</b> · 〈${esc(j.songTitle)}〉 — ${esc(j.artist)}</div>
-                <div style="margin-top:6px;padding:8px 10px;border-radius:6px;background:rgba(159,111,54,.10);border:1px solid rgba(159,111,54,.24);color:#3a2719"><b style="color:#8b5a2b">겹치는 포인트</b><br/>${esc(j.overlap)}</div>
+              <div class="hd"><span class="bx">✓</span><span class="tt">${esc(c.name)}</span><span style="margin-left:auto;font-size:11px;color:#f6dc9c;font-weight:600" data-toggle-lbl="${i}">펼치기 ▾</span></div>
+              <div style="margin-top:5px;color:#ffffff;font-weight:600;line-height:1.6">“${esc(j ? j.line : (c.cameo.note || ''))}”</div>
+              ${j ? `<div data-cameo-detail="${i}" style="display:none;margin-top:9px;padding-top:9px;border-top:1px dashed rgba(232,224,255,.24);font-size:12.5px;line-height:1.65;color:#eae4fc">
+                <div><b style="color:#f6dc9c">들은 곳</b> · ${esc(j.city)} (${esc(j.spot)})</div>
+                <div><b style="color:#f6dc9c">연결된 곡</b> · 〈${esc(j.songTitle)}〉 — ${esc(j.artist)}</div>
+                <div style="margin-top:7px;padding:9px 11px;border-radius:10px;background:rgba(16,14,34,.45);border:1px solid rgba(232,224,255,.18);color:#f3effe"><b style="color:#f6dc9c">겹치는 포인트</b><br/>${esc(j.overlap)}</div>
               </div>` : ''}
             </div>`;
           }).join('')}

@@ -799,448 +799,277 @@
       #rpg-menu-drawer .bgm-small-btn { border-radius: 6px !important; font-size: 11.5px !important; }
       #rpg-menu-drawer #btn-save-reset { color: #9c5264 !important; }
 
-      /* ════════════════ 7. 디자인 5번: 빈티지 트래블러 가죽 바인더 & 바이닐 스크랩북 수첩 (#notebook-modal) ════════════════ */
+      /* ════════════════ 7. 달빛 구슬 스타일: 깔끔한 반투명 유리 여정의 수첩 (#notebook-modal) ════════════════ */
       #notebook-modal .modal-card {
-        width: min(1020px, 95vw) !important;
+        width: min(980px, 95vw) !important;
         max-height: 88vh !important;
-        padding: 18px 20px !important;
-        border-radius: 20px !important;
-        background:
-          radial-gradient(circle at 22% 18%, rgba(255, 220, 172, 0.14), transparent 52%),
-          radial-gradient(circle at 82% 84%, rgba(44, 20, 8, 0.34), transparent 58%),
-          linear-gradient(135deg, #865536 0%, #6b3f24 46%, #59321c 100%) !important;
-        border: 2.5px solid #4a2814 !important;
+        padding: 20px 22px !important;
+        border-radius: 22px !important;
+        background: linear-gradient(148deg, rgba(22, 20, 42, 0.86) 0%, rgba(40, 34, 68, 0.78) 54%, rgba(24, 21, 46, 0.88) 100%) !important;
+        backdrop-filter: blur(22px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
+        border: 1px solid rgba(232, 224, 255, 0.28) !important;
         box-shadow:
-          0 28px 72px rgba(14, 9, 18, 0.68),
-          inset 0 1px 0 rgba(255, 224, 182, 0.32),
-          inset 0 0 0 6px rgba(84, 48, 26, 0.72),
-          inset 0 0 0 8px rgba(238, 206, 162, 0.26) !important;
+          0 24px 64px rgba(8, 6, 22, 0.62),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
         position: relative;
-        overflow: visible !important;
-        display: flex !important;
-        flex-direction: column !important;
+        overflow: hidden !important;
+        color: #f7f4ff !important;
+        font-family: 'Gowun Batang', serif !important;
       }
-      #notebook-modal .modal-card::before {
-        content: '';
-        position: absolute;
-        inset: 8px;
-        border-radius: 13px;
-        border: 1.5px dashed rgba(242, 212, 168, 0.34);
-        pointer-events: none;
-        z-index: 2;
+      #notebook-modal .modal-card::before,
+      .wc-jb-corner,
+      .wc-j-spine,
+      .wc-j-ribbon,
+      .wc-j-ring,
+      .wc-j-vinyl-env {
+        display: none !important;
       }
-      .wc-jb-corner {
-        position: absolute;
-        width: 24px;
-        height: 24px;
-        z-index: 6;
-        pointer-events: none;
-        border: 3.5px solid #d4af64;
-        box-shadow: 0 2px 6px rgba(20, 10, 4, 0.45);
-      }
-      .wc-jb-corner.tl { top: -2px; left: -2px; border-right: none; border-bottom: none; border-radius: 18px 0 0 0; }
-      .wc-jb-corner.tr { top: -2px; right: -2px; border-left: none; border-bottom: none; border-radius: 0 18px 0 0; }
-      .wc-jb-corner.bl { bottom: -2px; left: -2px; border-right: none; border-top: none; border-radius: 0 0 0 18px; }
-      .wc-jb-corner.br { bottom: -2px; right: -2px; border-left: none; border-top: none; border-radius: 0 0 18px 0; }
-
       .wc-binder-body {
         display: flex;
         align-items: stretch;
-        flex: 1;
-        min-height: 0;
+        gap: 14px;
+        height: min(72vh, 640px);
         position: relative;
         z-index: 3;
       }
       .wc-journal-spread {
         flex: 1;
         min-width: 0;
-        min-height: 0;
         display: grid;
-        grid-template-columns: minmax(250px, 0.86fr) 34px minmax(0, 1.38fr);
-        border-radius: 10px;
+        grid-template-columns: 268px minmax(0, 1fr);
+        gap: 18px;
+        background: transparent;
+        border: none;
+        box-shadow: none;
         overflow: hidden;
-        box-shadow: 0 10px 26px rgba(24, 12, 6, 0.42);
-      }
-      .wc-jpage-left,
-      .wc-jpage-right {
-        position: relative;
-        display: flex;
-        flex-direction: column;
-        min-height: 0;
-        padding: 18px 20px 18px;
-        background:
-          radial-gradient(circle at 18% 14%, rgba(255, 250, 238, 0.72), transparent 55%),
-          radial-gradient(circle at 86% 88%, rgba(214, 186, 146, 0.28), transparent 58%),
-          repeating-linear-gradient(180deg, transparent 0px, transparent 27px, rgba(164, 134, 102, 0.13) 28px),
-          #f7eedc;
-        color: #3a291d;
       }
       .wc-jpage-left {
-        border-right: 1px solid rgba(138, 102, 68, 0.28);
-        box-shadow: inset -14px 0 22px -12px rgba(96, 62, 34, 0.28), inset 3px 0 0 rgba(216, 194, 162, 0.65);
-        justify-content: space-between;
-        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px;
+        border-radius: 16px;
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(196, 182, 255, 0.04) 100%);
+        border: 1px solid rgba(232, 224, 255, 0.16);
         overflow-y: auto;
       }
       .wc-jpage-right {
-        border-left: 1px solid rgba(138, 102, 68, 0.24);
-        box-shadow: inset 14px 0 22px -12px rgba(96, 62, 34, 0.28), inset -3px 0 0 rgba(216, 194, 162, 0.65);
-        overflow: hidden;
-      }
-
-      .wc-j-spine {
-        position: relative;
-        background: linear-gradient(90deg, #4b2b18 0%, #6b4127 50%, #4b2b18 100%);
         display: flex;
         flex-direction: column;
-        justify-content: space-evenly;
-        align-items: center;
-        padding: 26px 0;
-        box-shadow: inset 0 0 12px rgba(16, 8, 4, 0.62);
+        min-width: 0;
+        padding: 4px 4px 4px 2px;
+        background: transparent;
+        overflow: hidden;
       }
-      .wc-j-ring {
-        width: 44px;
-        height: 11px;
-        border-radius: 999px;
-        background: linear-gradient(180deg, #f3dc9e 0%, #c89f52 46%, #7d5b24 100%);
-        border: 1px solid rgba(72, 46, 14, 0.72);
-        box-shadow: 0 3px 6px rgba(18, 10, 4, 0.48), inset 0 1px 1px rgba(255, 250, 224, 0.85);
-        position: relative;
-        z-index: 4;
-      }
-      .wc-j-ring::before,
-      .wc-j-ring::after {
-        content: '';
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #3d2415;
-        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
-      }
-      .wc-j-ring::before { left: -6px; }
-      .wc-j-ring::after { right: -6px; }
-      .wc-j-ribbon {
-        position: absolute;
-        top: 0;
-        right: 4px;
-        width: 10px;
-        height: 54%;
-        background: linear-gradient(180deg, #9c5338 0%, #7d3c25 100%);
-        border-radius: 0 0 5px 5px;
-        box-shadow: 2px 4px 8px rgba(20, 10, 4, 0.35);
-        z-index: 3;
-        pointer-events: none;
-      }
-      .wc-j-ribbon::after {
-        content: '☀';
-        position: absolute;
-        bottom: -14px;
-        left: 50%;
-        transform: translateX(-50%);
-        font-size: 15px;
-        color: #dfb462;
-        text-shadow: 0 2px 4px rgba(32, 18, 8, 0.55);
-      }
-
       #notebook-modal .modal-header {
-        margin-bottom: 6px !important;
-        padding-bottom: 10px !important;
-        border-bottom: 1.5px solid rgba(154, 118, 84, 0.32) !important;
+        margin-bottom: 0 !important;
+        padding-bottom: 12px !important;
+        border-bottom: 1px solid rgba(232, 224, 255, 0.16) !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: flex-start !important;
-        gap: 8px !important;
+        gap: 10px !important;
       }
       #notebook-modal .modal-header h2 {
         font-family: 'Gowun Batang', serif !important;
-        font-size: 22px !important;
+        font-size: 21px !important;
         font-weight: 700 !important;
-        color: #362316 !important;
+        color: #ffffff !important;
         letter-spacing: 0.03em;
         margin: 0 !important;
         display: flex;
         flex-direction: column;
         gap: 2px;
+        text-shadow: 0 2px 10px rgba(10, 8, 26, 0.5);
       }
       .wc-journal-kicker {
         font-family: 'Cormorant Garamond', var(--en-font), serif;
-        font-size: 11px;
-        letter-spacing: 0.14em;
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
-        color: #8c6848;
+        color: #cbbef2;
         font-weight: 600;
       }
       .wc-journal-sub {
         font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
-        font-size: 14.5px;
+        font-size: 13px;
         font-style: italic;
-        color: #8b5f3d;
+        color: #bdb1e0;
         font-weight: 500;
       }
       .wc-j-header-btns {
         display: flex;
-        gap: 6px;
+        gap: 7px;
         align-items: center;
+        flex-wrap: wrap;
         width: 100%;
       }
       #notebook-modal .modal-header .hud-btn {
-        background: rgba(255, 250, 240, 0.88) !important;
-        border: 1px solid rgba(152, 114, 78, 0.45) !important;
-        color: #4d3422 !important;
-        font-family: 'Gowun Batang', serif !important;
-        font-size: 12px !important;
-        padding: 4px 11px !important;
+        background: rgba(255, 255, 255, 0.10) !important;
+        border: 1px solid rgba(232, 224, 255, 0.28) !important;
+        color: #f6f3ff !important;
         border-radius: 999px !important;
+        padding: 5px 13px !important;
+        font-size: 12px !important;
+        font-weight: 600 !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        cursor: pointer;
+        transition: background .15s, border-color .15s;
       }
       #notebook-modal .modal-header .hud-btn:hover {
-        background: #fff9ee !important;
-        border-color: #9e6c3e !important;
+        background: rgba(214, 200, 255, 0.22) !important;
+        border-color: rgba(246, 220, 156, 0.55) !important;
       }
-
       .wc-j-quest-card {
-        position: relative;
-        background: linear-gradient(180deg, #fffaf0 0%, #f5e6cc 100%);
-        border: 1px solid rgba(168, 126, 82, 0.48);
-        border-radius: 10px;
-        padding: 12px 14px 12px;
-        box-shadow: 0 4px 12px rgba(72, 46, 22, 0.10);
+        padding: 12px 13px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, rgba(164, 146, 240, 0.18), rgba(246, 220, 156, 0.08));
+        border: 1px solid rgba(246, 220, 156, 0.34);
+        box-shadow: none;
       }
-      .wc-j-quest-card::before {
-        content: '📎';
-        position: absolute;
-        top: -10px;
-        right: 12px;
-        font-size: 16px;
-        filter: sepia(0.6) brightness(0.9);
-      }
+      .wc-j-quest-card::before { display: none !important; }
       .wc-j-quest-lbl {
-        font-family: 'Gowun Batang', serif;
-        font-size: 12.5px;
+        font-size: 11px;
         font-weight: 700;
-        color: #8b5832;
-        margin-bottom: 5px;
+        color: #f6dc9c;
         letter-spacing: 0.04em;
+        margin-bottom: 5px;
       }
       .wc-j-quest-txt {
-        font-family: 'Gowun Batang', serif;
-        font-size: 13px;
-        line-height: 1.65;
-        color: #362418;
+        font-size: 12.8px;
+        line-height: 1.56;
+        color: #f7f5ff;
+        word-break: keep-all;
       }
-
       .wc-j-scrapbook {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 10px;
-        padding-top: 8px;
         margin-top: auto;
-      }
-      .wc-j-vinyl-env {
-        position: relative;
-        width: 112px;
-        height: 82px;
-        flex-shrink: 0;
-      }
-      .wc-j-vinyl-disc {
-        position: absolute;
-        top: 2px;
-        right: 2px;
-        width: 68px;
-        height: 68px;
-        border-radius: 50%;
-        background:
-          radial-gradient(circle at 50% 50%, #e5b869 0 11px, #231d19 12px 15px, #2f2722 16px 22px, #1e1916 23px 29px, #2b2420 30px 100%);
-        box-shadow: 0 4px 10px rgba(24, 14, 8, 0.35);
-      }
-      .wc-j-vinyl-sleeve {
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 82px;
-        height: 66px;
-        border-radius: 4px;
-        background: linear-gradient(145deg, #d8b589 0%, #c19766 100%);
-        border: 1px solid #9d7346;
-        box-shadow: 0 5px 12px rgba(48, 28, 12, 0.24);
-        padding: 7px 6px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        text-align: center;
-      }
-      .wc-j-vinyl-sleeve span {
-        font-family: 'Gowun Batang', serif;
-        font-size: 10px;
-        font-weight: 700;
-        color: #422814;
-        line-height: 1.3;
-      }
-      .wc-j-vinyl-sleeve small {
-        font-family: 'Cormorant Garamond', serif;
-        font-style: italic;
-        font-size: 11px;
-        color: #6b4222;
-        margin-top: 2px;
+        gap: 8px;
       }
       .wc-j-ticket {
-        flex: 1;
-        background: #fdf6e6;
-        border: 1.2px dashed rgba(154, 112, 72, 0.62);
-        border-radius: 6px;
-        padding: 8px 10px;
-        transform: rotate(-1.6deg);
-        box-shadow: 0 4px 10px rgba(64, 38, 18, 0.12);
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(232, 224, 255, 0.16);
       }
       .wc-j-ticket-head {
-        font-family: 'Cormorant Garamond', serif;
         font-size: 10px;
-        letter-spacing: 0.11em;
-        color: #966b43;
-        border-bottom: 1px dotted rgba(154, 112, 72, 0.4);
-        padding-bottom: 3px;
-        margin-bottom: 4px;
+        letter-spacing: 0.14em;
+        color: #bdb1e0;
+        margin-bottom: 3px;
       }
       .wc-j-ticket-body {
-        font-family: 'Gowun Batang', serif;
         font-size: 12.5px;
-        font-weight: 700;
-        line-height: 1.45;
-        color: #472e1c;
+        color: #f6dc9c;
+        font-weight: 600;
       }
-
       .wc-j-right-head {
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 8px;
-        padding-bottom: 8px;
+        gap: 10px;
+        padding: 2px 4px 10px;
         margin-bottom: 10px;
-        border-bottom: 1.5px solid rgba(154, 118, 84, 0.28);
+        border-bottom: 1px solid rgba(232, 224, 255, 0.16);
       }
       .wc-j-right-title {
-        font-family: 'Gowun Batang', serif;
-        font-size: 17px;
+        font-size: 18px;
         font-weight: 700;
-        color: #3a2518;
-        letter-spacing: 0.04em;
+        color: #ffffff;
       }
       .wc-j-right-note {
-        font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
-        font-style: italic;
-        font-size: 13px;
-        color: #8c6240;
+        font-size: 12px;
+        color: #c7bce8;
       }
       #notebook-modal #notebook-list {
-        overflow-y: auto;
         flex: 1;
+        overflow-y: auto;
         padding-right: 6px;
         display: flex;
         flex-direction: column;
         gap: 9px;
+        background: transparent !important;
       }
       #notebook-modal #notebook-list .note-item,
-      #notebook-modal #notebook-list .nb-card {
-        background: rgba(255, 252, 245, 0.88) !important;
-        border: 1px solid rgba(168, 132, 94, 0.36) !important;
-        border-left: 3.5px solid #b8844c !important;
-        border-radius: 9px !important;
-        padding: 10px 13px !important;
-        color: #352317 !important;
-        font-family: 'Gowun Batang', serif !important;
-        font-size: 13.5px !important;
-        line-height: 1.65 !important;
-        box-shadow: 0 3px 10px rgba(72, 46, 22, 0.07) !important;
+      #notebook-modal #notebook-list .nb-card,
+      #notebook-modal #notebook-list .nb-quest-box {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(206, 192, 255, 0.05) 100%) !important;
+        border: 1px solid rgba(232, 224, 255, 0.18) !important;
+        border-radius: 13px !important;
+        padding: 12px 14px !important;
+        color: #f6f4ff !important;
+        box-shadow: none !important;
+      }
+      #notebook-modal #notebook-list * {
+        color: #f3effe !important;
+      }
+      #notebook-modal #notebook-list .nb-tag,
+      #notebook-modal #notebook-list .note-badge,
+      #notebook-modal #notebook-list b,
+      #notebook-modal #notebook-list strong {
+        color: #f6dc9c !important;
+      }
+      #notebook-modal #notebook-list .nb-tag,
+      #notebook-modal #notebook-list .note-badge {
+        background: rgba(246, 220, 156, 0.14) !important;
+        border: 1px solid rgba(246, 220, 156, 0.34) !important;
+        border-radius: 999px !important;
       }
       #notebook-modal .nb-tabs {
         display: none !important;
       }
-
+      /* 오른쪽 세로 인덱스 탭: 깔끔한 달빛 유리 알약 탭 */
       .wc-journal-index {
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        gap: 6px;
-        margin-left: -2px;
-        padding: 14px 0;
-        z-index: 5;
+        gap: 7px;
+        width: 128px;
         flex-shrink: 0;
+        padding-top: 2px;
       }
       .wc-jtab {
-        position: relative;
-        min-width: 92px;
-        padding: 10px 12px 10px 14px;
-        border-radius: 0 11px 11px 0;
-        border: 1.5px solid #4a2814;
-        border-left: none;
-        background: linear-gradient(135deg, #98623d 0%, #754627 100%);
-        color: #f8e9d2;
-        font-family: 'Gowun Batang', serif;
-        font-size: 12.5px;
-        font-weight: 700;
-        text-align: left;
-        cursor: pointer;
-        box-shadow: 3px 3px 8px rgba(20, 10, 4, 0.36), inset 0 1px 0 rgba(255, 224, 182, 0.28);
-        transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease;
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 7px;
+        width: 100%;
+        padding: 9px 11px;
+        border-radius: 12px;
+        border: 1px solid rgba(232, 224, 255, 0.18);
+        background: rgba(255, 255, 255, 0.07);
+        color: #ded6f7;
+        font-family: 'Gowun Batang', serif;
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+        transition: background .15s, border-color .15s, color .15s, transform .14s;
       }
       .wc-jtab:hover {
-        transform: translateX(4px);
-        background: linear-gradient(135deg, #ab7148 0%, #86512e 100%);
-        color: #fffaf0;
+        background: rgba(206, 192, 255, 0.18);
+        border-color: rgba(236, 228, 255, 0.38);
+        color: #ffffff;
+        transform: translateX(-2px);
       }
       .wc-jtab.active {
-        transform: translateX(6px);
-        background: linear-gradient(135deg, #d8ab5b 0%, #b37e34 100%);
-        color: #2b180a;
-        border-color: #6b4616;
-        box-shadow: 4px 4px 12px rgba(20, 10, 4, 0.44), inset 0 1px 0 rgba(255, 248, 222, 0.65);
+        background: linear-gradient(135deg, rgba(164, 146, 240, 0.42), rgba(246, 220, 156, 0.20));
+        border-color: rgba(246, 220, 156, 0.65);
+        color: #ffffff;
+        box-shadow: 0 4px 14px rgba(12, 8, 30, 0.35);
       }
-      .wc-jtab .jt-ico { font-size: 13px; opacity: 0.92; }
-
+      .wc-jtab .jt-ico {
+        font-size: 12px;
+        color: #f6dc9c;
+        opacity: 0.92;
+      }
       @media (max-width: 820px) {
-        .wc-binder-body { flex-direction: column; }
+        .wc-binder-body { flex-direction: column; height: auto; max-height: 76vh; }
         .wc-journal-spread { grid-template-columns: 1fr; }
-        .wc-j-spine, .wc-j-scrapbook { display: none; }
-        .wc-jpage-left { border-right: none; border-bottom: 1px dashed rgba(154, 118, 84, 0.35); padding: 14px 16px; }
-        .wc-jpage-right { border-left: none; padding: 14px 16px; }
-        .wc-journal-index {
-          flex-direction: row;
-          flex-wrap: wrap;
-          margin-left: 0;
-          padding: 8px 0 0;
-          justify-content: flex-start;
-        }
-        .wc-jtab {
-          min-width: 0;
-          border-left: 1.5px solid #4a2814;
-          border-radius: 8px;
-          padding: 6px 10px;
-          font-size: 11.5px;
-        }
-        .wc-jtab:hover, .wc-jtab.active { transform: none; }
+        .wc-journal-index { flex-direction: row; width: 100%; overflow-x: auto; }
+        .wc-jtab { width: auto; white-space: nowrap; }
       }
-
-      /* 여행자 안내서 모달 */
-      #guide-modal .modal-card { width: min(520px, 92vw) !important; }
-      .guide-sec { margin-bottom: 14px; }
-      .guide-sec h3 { font-family: var(--title-font), serif; font-size: 14.5px; color: #5c4c9c; margin: 0 0 6px; }
-      .guide-sec p { font-size: 13px; line-height: 1.65; color: #463c5a; margin: 0 0 6px; }
-      .guide-key-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-      .guide-key-row {
-        display: flex; align-items: center; gap: 8px; padding: 7px 10px;
-        border-radius: 8px; background: rgba(167, 150, 221, 0.09); font-size: 12.5px; color: #362d48;
-      }
-      .guide-key-row b {
-        min-width: 44px; text-align: center; padding: 2px 6px; border-radius: 4px;
-        background: #fff; border: 1px solid rgba(167, 150, 221, 0.35); font-size: 11.5px; color: #5c4c9c;
-      }
-
 
       /* ════════════════ 8. 실제 드레스룸 옷장 (#wardrobe-modal) ════════════════ */
       #wardrobe-modal .modal-card {
