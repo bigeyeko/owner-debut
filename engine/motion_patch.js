@@ -124,12 +124,12 @@
         }
       });
       spec.outfitOptions.forEach((o) => {
-        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=2`);
-        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=2`);
-        // 머리 모양별 그림 (예: onepiece@long_straight.png)
+        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=3`);
+        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=3`);
+        // 머리 모양별 그림 (예: cozy_cardigan@updo.png)
         spec.hairOptions.forEach((h) => {
-          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=2`);
-          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=2`);
+          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=3`);
+          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=3`);
         });
       });
     }

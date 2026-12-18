@@ -15,14 +15,17 @@ window.MOTION_SPRITES = {
   bpm: 92, // NPC 박자 흔들림 기본 빠르기 (도시에 bpm 이 있으면 그걸 따름)
 
   outfits: [
-    // 옷장에 원래 있던 옷 — 그림 이름: <옷 id>@<머리 id>.png (머리: loose_long_wave 웨이브 / long_straight 생머리)
-    { id: 'flowy_white_shirt_jeans' },  // Gemini 그림: 웨이브·생머리 둘 다, 걷기 4칸
-    { id: 'onepiece' },                 // Gemini 크림 원피스(웨이브만 있음 → 생머리 고르면 웨이브로 보여요)
-    { id: 'cozy_cardigan' },            // Gemini 베이지 가디건+스커트(생머리만 있음)
-    // 새로 추가한 옷
-    { id: 'tiered_dress', label: '티어드 원피스', desc: '프릴이 층층이 흐르는 크림색 롱 원피스 (Gemini 그림, 걷기 4칸)' },
-    { id: 'owner1206_shirt', label: '셔츠와 청바지 (12월 6일 그림)', desc: '다현님이 그린 주인 걷기 8칸', walkFrames: 8 },
-    { id: 'owner1206_cardigan', label: '분홍 가디건 (12월 6일 그림)', desc: '다현님이 그린 분홍 가디건 정면 한 장' }
+    // 수채화 리디자인 기본 의상 + 인물 폴더 의상 6종 (총 7종, 헤어 3종 지원)
+    { id: 'flowy_white_shirt_jeans' },
+    { id: 'cozy_cardigan' },
+    { id: 'brown_onepiece' },
+    { id: 'hoodie_jeans' },
+    { id: 'black_stage_dress' },
+    { id: 'artist_style' },
+    { id: 'pajamas' },
+    // 기존 스페셜 의상 유지
+    { id: 'onepiece', label: '크림 원피스 (클래식)', desc: '햇살 아래 산뜻하게 흐르는 기존 크림 원피스' },
+    { id: 'tiered_dress', label: '티어드 원피스', desc: '프릴이 층층이 흐르는 크림색 롱 원피스' }
   ],
 
   // 408명 아티스트 만남 대화창에 띄울 그림: { 'NPC001': 'g493' } 처럼 적으면 assets/npcs/gallery/g493.png 를 써요
