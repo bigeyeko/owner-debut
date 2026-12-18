@@ -18,6 +18,103 @@
     game._codexInstalled = true;
     game.artistMet = game.artistMet || {};
 
+    // 메인 스토리·NPC 대화·저장된 플래그/수첩 기록에서도 만난 아티스트를 도감에 자동 반영
+    const STORY_NAME_ALIASES = {
+      '레지널드 드와이트': '엘튼 존',
+      '레지널드': '엘튼 존',
+      '버니': '버니 토핀',
+      '로제타 사프': '시스터 로제타 사프',
+      '로제타': '시스터 로제타 사프',
+      '빅 마마': '빅 마마 손턴',
+      '베시': '베시 스미스',
+      '엘링턴': '듀크 엘링턴',
+      '빌리': '빌리 홀리데이',
+      '릴 하딘': '릴 하딘 암스트롱',
+      '소니 롤린스': '소니 롤린스',
+      '마일스': '마일스 데이비스',
+      '콜트레인': '존 콜트레인',
+      '주앙': '주앙 지우베르투',
+      '마빈': '마빈 게이',
+      '스티비': '스티비 원더',
+      '캐럴 킹': '캐럴 킹',
+      '비틀스': '비틀스',
+      '킹 터비': '킹 터비',
+      '도나 서머': '도나 서머',
+      '쿨 허크': 'DJ 쿨 허크',
+      '마이클 잭슨': '마이클 잭슨',
+      '라비 샹카르': '라비 샹카르'
+    };
+
+    const nameToArtist = new Map();
+    artists.forEach((a) => {
+      if (a && a.name) nameToArtist.set(a.name.trim(), a);
+    });
+
+    function markArtistMetByName(rawText) {
+      if (!rawText) return false;
+      const s = String(rawText).replace(/[✎♪♫]/g, '').trim();
+      if (!s) return false;
+      let changed = false;
+      // 1) 별칭 매칭
+      Object.entries(STORY_NAME_ALIASES).forEach(([alias, canon]) => {
+        if (s.includes(alias)) {
+          const hit = nameToArtist.get(canon);
+          if (hit && !game.artistMet[hit.id]) {
+            game.artistMet[hit.id] = 'story';
+            changed = true;
+          }
+        }
+      });
+      // 2) 408명 실명 매칭
+      artists.forEach((a) => {
+        if (!a || !a.name || a.name.length < 2 || game.artistMet[a.id]) return;
+        if (s === a.name || s.includes(a.name)) {
+          game.artistMet[a.id] = 'story';
+          changed = true;
+        }
+      });
+      return changed;
+    }
+
+    function syncMetArtistsFromProgress() {
+      let changed = false;
+      const f = game.flags || {};
+      const curId = game.currentScene && game.currentScene.id;
+      const pastPrologue = !!(f.p_doorOpen || f.p_jammed || f.p_toHall || f.p_gotEnvelope || (curId && curId !== 'studio_d00' && curId !== 'p_london_1967'));
+      if (pastPrologue) {
+        artists.filter((a) => a.chapter === 'P0').forEach((a) => {
+          if (!game.artistMet[a.id]) { game.artistMet[a.id] = 'story'; changed = true; }
+        });
+      }
+      if (f.bar_c1) changed = markArtistMetByName('베시 스미스') || changed;
+      if (f.c1_ros_done) changed = markArtistMetByName('시스터 로제타 사프') || changed;
+      if (f.c1_bigmama1) changed = markArtistMetByName('빅 마마 손턴') || changed;
+      if (f.c2_named) changed = markArtistMetByName('듀크 엘링턴') || changed;
+      if (f.c2_listened) changed = markArtistMetByName('빌리 홀리데이') || changed;
+      if (f.c2_memo) changed = markArtistMetByName('릴 하딘 암스트롱') || changed;
+      if (Array.isArray(game.notes)) {
+        game.notes.forEach((nt) => {
+          const txt = typeof nt === 'string' ? nt : (nt && (nt.text || nt.title) || '');
+          if (txt) changed = markArtistMetByName(txt) || changed;
+        });
+      }
+      if (changed && typeof game.requestAutosave === 'function') game.requestAutosave();
+    }
+
+    if (typeof game.renderDialogueLine === 'function' && !game._codexDlgHooked) {
+      game._codexDlgHooked = true;
+      const origDlgRender = game.renderDialogueLine.bind(game);
+      game.renderDialogueLine = function () {
+        origDlgRender();
+        const line = this.dialogueState && this.dialogueState.lines[this.dialogueState.index];
+        if (line && line.speaker) {
+          if (markArtistMetByName(line.speaker) && typeof this.requestAutosave === 'function') {
+            this.requestAutosave();
+          }
+        }
+      };
+    }
+
     const towns = {};
     (window.GAME_TOWNS_CATALOG || []).forEach((t) => { towns[t.code] = t; });
     const byChapter = {};
@@ -194,8 +291,8 @@
           <p><span class="k">만나는 곳</span>${esc(where)}${a.era ? ` · ${esc(a.era)}` : ''}</p>
           <p><span class="k">작품</span>${esc(a.work)}</p>
           <p><span class="k">특징</span>${esc(a.trait)}</p>
-          ${pick ? `<p><span class="k">내 선택</span>${esc(pick === 'A' ? a.choiceA : a.choiceB)} → ${esc(pick === 'A' ? a.resultA : a.resultB)}</p>
-                    <p><span class="k">한마디</span>"${esc(a.line)}"${a.lineAuthored ? ' ✎' : ''}</p>` : ''}
+          ${pick && (pick === 'A' || pick === 'B') ? `<p><span class="k">내 선택</span>${esc(pick === 'A' ? a.choiceA : a.choiceB)} → ${esc(pick === 'A' ? a.resultA : a.resultB)}</p>` : ''}
+          ${pick ? `<p><span class="k">한마디</span>"${esc(a.line)}"${a.lineAuthored ? ' ✎' : ''}</p>` : ''}
         </div>`;
       box.classList.add('show');
     }
@@ -218,17 +315,17 @@
             if (!ok) {
               return `<div class="cameo-item">
                 <div class="hd"><span class="bx"></span><span class="tt">#${String(i + 1).padStart(2, '0')} · ???</span></div>
-                <div style="color:#9d968a">아직 길에서 못 들은 한마디예요.</div>
-                ${c.hint ? `<button class="hint-btn" data-i="${i}">장소 힌트</button><div class="hint" data-hint="${i}" style="display:none">${esc(c.name)} · ${esc(c.hint)}</div>` : ''}
+                <div style="color:#6c5642">아직 길에서 못 들은 한마디예요.</div>
+                ${c.hint ? `<button class="hint-btn" style="color:#6c4e32;border-color:rgba(128,92,56,.45)" data-i="${i}">장소 힌트</button><div class="hint" data-hint="${i}" style="display:none;color:#7a4e24;margin-top:5px">${esc(c.name)} · ${esc(c.hint)}</div>` : ''}
               </div>`;
             }
             return `<div class="cameo-item found" data-cameo-card="${i}" style="cursor:pointer">
-              <div class="hd"><span class="bx">✓</span><span class="tt">${esc(c.name)}</span><span style="margin-left:auto;font-size:11px;color:#d6b87c" data-toggle-lbl="${i}">펼치기 ▾</span></div>
-              <div style="margin-top:4px;color:#f5ecd8;line-height:1.5">“${esc(j ? j.line : (c.cameo.note || ''))}”</div>
-              ${j ? `<div data-cameo-detail="${i}" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(236,214,174,.28);font-size:12.5px;line-height:1.6;color:#d7cfbe">
-                <div><b style="color:#ffd98e">들은 곳</b> · ${esc(j.city)} (${esc(j.spot)})</div>
-                <div><b style="color:#ffd98e">연결된 곡</b> · 〈${esc(j.songTitle)}〉 — ${esc(j.artist)}</div>
-                <div style="margin-top:5px;padding:7px 9px;border-radius:8px;background:rgba(236,214,174,.1);color:#efe6d4"><b style="color:#ffd98e">겹치는 포인트</b><br/>${esc(j.overlap)}</div>
+              <div class="hd"><span class="bx">✓</span><span class="tt">${esc(c.name)}</span><span style="margin-left:auto;font-size:11px;color:#8a6234;font-weight:600" data-toggle-lbl="${i}">펼치기 ▾</span></div>
+              <div style="margin-top:5px;color:#352315;font-weight:600;line-height:1.58">“${esc(j ? j.line : (c.cameo.note || ''))}”</div>
+              ${j ? `<div data-cameo-detail="${i}" style="display:none;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(138,100,60,.36);font-size:12.5px;line-height:1.65;color:#4a3524">
+                <div><b style="color:#8b5a2b">들은 곳</b> · ${esc(j.city)} (${esc(j.spot)})</div>
+                <div><b style="color:#8b5a2b">연결된 곡</b> · 〈${esc(j.songTitle)}〉 — ${esc(j.artist)}</div>
+                <div style="margin-top:6px;padding:8px 10px;border-radius:6px;background:rgba(159,111,54,.10);border:1px solid rgba(159,111,54,.24);color:#3a2719"><b style="color:#8b5a2b">겹치는 포인트</b><br/>${esc(j.overlap)}</div>
               </div>` : ''}
             </div>`;
           }).join('')}
@@ -265,6 +362,7 @@
     modal.addEventListener('keyup', (e) => e.stopPropagation());
 
     game.openCodex = function (tab) {
+      syncMetArtistsFromProgress();
       // 지금 있는 도시를 먼저 보여 줌
       const code = Object.keys(towns).find((c) => towns[c].sceneId === (this.currentScene && this.currentScene.id));
       state.chapter = code && byChapter[code] ? code : '';

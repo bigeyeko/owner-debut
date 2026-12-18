@@ -242,10 +242,35 @@
       img.src = src;
     });
 
+    // 모든 차량 스프라이트는 30° 쿼터뷰(원본 ↙, flip ↘)이므로
+    // 바퀴·차체 정면 방향 그대로 30° 직선 퇴장해야 게처럼 옆으로 미끄러지지 않음
+    const ISO_COS = Math.cos(Math.PI / 6); // ≈ 0.8660
+    const ISO_SIN = Math.sin(Math.PI / 6); // = 0.5000
+
     function computeFastestExit(sc, car) {
       const w = (sc && sc.worldWidth) || 3600;
-      const exitX = car.x < w * 0.5 ? -260 : w + 260;
-      return { x: exitX, y: car.y };
+      const h = (sc && sc.worldHeight) || 2160;
+      const pad = 260;
+
+      // 좌하단(↙) 방향 퇴장 거리
+      const dLeft = (car.x + pad) / ISO_COS;
+      const dBot = (h + pad - car.y) / ISO_SIN;
+      const distSW = Math.min(dLeft, dBot);
+
+      // 우하단(↘) 방향 퇴장 거리
+      const dRight = (w + pad - car.x) / ISO_COS;
+      const distSE = Math.min(dRight, dBot);
+
+      const goRight = distSE < distSW;
+      const dist = (goRight ? distSE : distSW) + 80;
+      const dirX = goRight ? ISO_COS : -ISO_COS;
+      const dirY = ISO_SIN;
+
+      return {
+        x: Math.round(car.x + dirX * dist),
+        y: Math.round(car.y + dirY * dist),
+        flip: goRight
+      };
     }
 
     if (window.GAME_SCENES) {
@@ -256,7 +281,7 @@
         car.spriteKey = cfg.carKey;
         car.scale = cfg.scale;
         const fastExit = computeFastestExit(sc, car);
-        car.flip = fastExit.x > car.x;
+        car.flip = fastExit.flip;
       });
     }
 
@@ -266,12 +291,12 @@
       const car = cs && cs.spec && cs.spec.car;
 
       if (car && !car._route) {
-        // 골목으로 꺾지 않고 가장 가까운 좌/우 화면 끝으로 직진 퇴장
+        // 바퀴 정면(↙ 또는 ↘ 30°) 그대로 가장 가까운 화면 끝으로 직진 퇴장
         const fastExit = computeFastestExit(this.currentScene, car);
-        car._route = [fastExit];
+        car._route = [{ x: fastExit.x, y: fastExit.y }];
         car._exitX0 = fastExit.x;
         car._exitY0 = fastExit.y;
-        car.flip = fastExit.x > car.x;
+        car.flip = fastExit.flip;
       }
 
       if (cs && car && cs.phase === 'patrol') {
@@ -461,7 +486,7 @@
         beam.addColorStop(1, 'rgba(255, 232, 165, 0)');
         ctx.fillStyle = beam;
         ctx.beginPath();
-        ctx.ellipse(hx + dir * w * 0.20, hy + h * 0.10, w * 0.44, h * 0.20, dir * 0.36, 0, Math.PI * 2);
+        ctx.ellipse(hx + dir * w * 0.22, hy + h * 0.13, w * 0.44, h * 0.20, dir * 0.52, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }

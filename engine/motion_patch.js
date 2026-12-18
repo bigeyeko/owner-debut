@@ -286,10 +286,32 @@
       const s = Math.abs(Math.sin(phase));
       const walkAmt = m.moveAmt;
       const stride = Math.sin(phase) * walkAmt;
-      const bounce = (usingFrames ? s * 2.2 : s * 4.8) * cs * walkAmt;
-      const tilt = !usingFrames ? Math.sin(phase) * 0.032 * walkAmt : 0;
+      // 걷기 시트가 없는 의상도 살아있게 걷도록 리듬감 있는 바운스·발걸음 스웨이·전진 기울임·발먼지 적용
+      const bounce = (usingFrames ? s * 2.6 : s * 8.4) * cs * walkAmt;
+      const swayX = !usingFrames ? stride * 2.4 * cs : 0;
+      const dirSign = m.turn >= 0 ? 1 : -1;
+      const tilt = !usingFrames ? (stride * 0.068 + dirSign * 0.024 * walkAmt) : 0;
       const contact = !usingFrames ? (1 - s) * walkAmt : 0;
-      const breath = (1 - walkAmt) * Math.sin(t * 2.4) * 0.011;
+      const breath = (1 - walkAmt) * Math.sin(t * 2.4) * 0.012;
+
+      // 걸을 때 발걸음 박자에 맞춰 발밑에 은은한 모래·먼지 톡톡 연출
+      m.steps = (m.steps || []).filter((p) => t - p.t0 < 0.42);
+      if (walking && s < 0.22 && (!m.lastStepT || t - m.lastStepT > 0.24)) {
+        m.lastStepT = t;
+        m.steps.push({ x: x - dirSign * 6 * cs, y: y + 2, t0: t, vx: -dirSign * (14 + Math.random() * 10), r: (3.2 + Math.random() * 2.2) * cs });
+      }
+      if (m.steps.length) {
+        ctx.save();
+        m.steps.forEach((p) => {
+          const k = (t - p.t0) / 0.42;
+          ctx.globalAlpha = Math.max(0, (1 - k) * 0.42);
+          ctx.fillStyle = '#efe2c6';
+          ctx.beginPath();
+          ctx.arc(p.x + p.vx * k, p.y - k * 7 * cs, p.r * (0.7 + k * 0.8), 0, TAU);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
 
       ctx.save();
       ctx.translate(x, y);
@@ -300,9 +322,9 @@
       ctx.ellipse(0, 5, 27 * cs, 9 * cs, 0, 0, TAU);
       ctx.stroke();
 
-      ctx.translate(0, -bounce);
+      ctx.translate(swayX, -bounce);
       ctx.rotate(tilt);
-      ctx.scale(turnScale(m) * (1 + contact * 0.024 - breath * 0.5), 1 - contact * 0.026 + breath);
+      ctx.scale(turnScale(m) * (1 + contact * 0.042 - breath * 0.5), 1 - contact * 0.045 + breath);
       ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 4, W, H);
       ctx.restore();
     }

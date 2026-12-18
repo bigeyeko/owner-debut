@@ -74,39 +74,25 @@
     const style = document.createElement('style');
     style.id = 'wc-minimal-ui-style';
     style.textContent = `
-      /* ════════════════ 1. 좌측 상단: 판타지 RPG 별빛 네온 현위치 + 실용적인 와이드 미니맵 + 선명한 퀘스트 ════════════════ */
-      @keyframes locFantasyNeon {
-        0%, 100% {
-          text-shadow:
-            0 0 6px rgba(255, 242, 198, 0.85),
-            0 0 16px rgba(255, 212, 138, 0.58),
-            0 0 30px rgba(196, 168, 255, 0.42),
-            0 2px 6px rgba(16, 10, 28, 0.92);
-        }
-        50% {
-          text-shadow:
-            0 0 9px rgba(255, 248, 216, 0.98),
-            0 0 22px rgba(255, 218, 148, 0.78),
-            0 0 40px rgba(214, 184, 255, 0.60),
-            0 2px 7px rgba(16, 10, 28, 0.92);
-        }
-      }
-      @keyframes starTwinkle {
-        0%, 100% { opacity: 0.72; transform: scale(0.92) rotate(0deg); }
-        50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
-      }
-
+      /* ════════════════ 1. 좌측 상단: 빈티지 종이·잉크 스타일 (현위치 명패 + 황동 나침반 미니맵 + 한지 퀘스트 카드) ════════════════ */
       #hud-top-left {
         top: 16px !important;
-        left: 20px !important;
-        gap: 9px !important;
+        left: 18px !important;
+        gap: 8px !important;
       }
       #hud-top-left .region-header {
         position: relative;
-        padding: 2px 14px 2px 2px;
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 6px 16px 6px 13px !important;
+        border-radius: 5px !important;
+        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(242, 231, 209, 0.92) 100%) !important;
+        border: 1px solid rgba(126, 91, 56, 0.56) !important;
+        box-shadow:
+          0 4px 12px rgba(34, 21, 10, 0.22),
+          inset 0 0 0 2px rgba(255, 250, 238, 0.68),
+          inset 0 -1px 0 rgba(168, 128, 82, 0.24) !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
       }
@@ -114,158 +100,195 @@
         display: inline-flex !important;
         align-items: center !important;
         gap: 7px !important;
-        font-family: var(--title-font), serif !important;
-        font-size: clamp(20px, 1.95vw, 26px) !important;
+        font-family: 'Gowun Batang', var(--title-font), serif !important;
+        font-size: clamp(17px, 1.55vw, 21px) !important;
         font-weight: 700 !important;
-        letter-spacing: 0.06em !important;
-        color: #fffdf7 !important;
-        animation: locFantasyNeon 4.2s ease-in-out infinite !important;
+        letter-spacing: 0.04em !important;
+        color: #352315 !important;
+        text-shadow: none !important;
+        animation: none !important;
       }
       #game-container .region-title::before {
         content: '✦';
-        font-size: 0.68em;
-        color: #ffe6a8;
-        text-shadow: 0 0 10px rgba(255, 224, 148, 0.95), 0 0 18px rgba(210, 184, 255, 0.78);
-        animation: starTwinkle 3.4s ease-in-out infinite;
+        font-size: 0.65em;
+        color: #a67437;
+        text-shadow: none;
+        animation: none;
       }
       .region-underline {
-        width: 168px !important;
+        width: 100% !important;
+        min-width: 112px !important;
         margin-top: 3px !important;
-        opacity: 0.92;
+        opacity: 0.85;
       }
       .ornament-line {
-        height: 1.5px !important;
-        background: linear-gradient(90deg, rgba(255, 234, 180, 0.95) 0%, rgba(224, 198, 255, 0.78) 55%, rgba(255, 244, 218, 0) 100%) !important;
-        box-shadow: 0 0 10px rgba(255, 224, 148, 0.68);
+        height: 1px !important;
+        background: linear-gradient(90deg, rgba(154, 112, 62, 0.82) 0%, rgba(154, 112, 62, 0.28) 72%, rgba(154, 112, 62, 0) 100%) !important;
+        box-shadow: none !important;
       }
       .ornament-curl, .ornament-dot {
-        width: 5px !important;
-        height: 5px !important;
-        background: #ffefc2 !important;
-        box-shadow: 0 0 8px rgba(255, 232, 168, 0.95);
+        width: 4px !important;
+        height: 4px !important;
+        background: #9f6f36 !important;
+        box-shadow: none !important;
       }
 
-      /* 동그랗고 영롱한 유리구슬(크리스탈 오브) 미니맵 (클릭 시 World Map) */
+      /* 빈티지 황동 나침반 링 미니맵 (클릭 시 World Map) */
       .rpg-minimap-block {
         width: auto !important;
-        gap: 9px !important;
+        gap: 7px !important;
       }
       .minimap-row {
-        align-items: center !important;
+        align-items: flex-end !important;
+        gap: 8px !important;
       }
       .minimap-frame {
         position: relative !important;
-        width: 132px !important;
-        height: 132px !important;
+        width: 122px !important;
+        height: 122px !important;
         border-radius: 50% !important;
         overflow: hidden !important;
-        border: none !important;
-        box-shadow: none !important;
-        background: transparent !important;
-        filter: drop-shadow(0 6px 18px rgba(18, 12, 34, 0.42)) drop-shadow(0 0 14px rgba(255, 232, 184, 0.24));
+        border: 2px solid #9f7a47 !important;
+        box-shadow:
+          0 0 0 2px rgba(249, 241, 224, 0.86),
+          0 0 0 3px rgba(114, 80, 46, 0.56),
+          0 6px 16px rgba(32, 20, 10, 0.34) !important;
+        background: #2c2218 !important;
+        filter: none !important;
         cursor: pointer;
-        transition: transform 0.2s ease, filter 0.2s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
       .minimap-frame::after {
         content: '';
         position: absolute;
-        inset: 0;
+        inset: 3px;
         border-radius: 50%;
         pointer-events: none;
-        background:
-          radial-gradient(circle at 50% 50%, rgba(255, 252, 244, 0) 56%, rgba(255, 240, 212, 0.22) 82%, rgba(255, 244, 224, 0) 100%);
+        border: 1px solid rgba(246, 232, 202, 0.42);
+        box-shadow: inset 0 0 12px rgba(34, 22, 12, 0.35);
       }
       .minimap-frame:hover {
-        transform: scale(1.05);
-        filter: drop-shadow(0 8px 22px rgba(18, 12, 34, 0.52)) drop-shadow(0 0 20px rgba(255, 232, 174, 0.46));
+        transform: scale(1.04);
+        box-shadow:
+          0 0 0 2px rgba(255, 248, 232, 0.95),
+          0 0 0 3.5px rgba(142, 98, 52, 0.72),
+          0 8px 20px rgba(32, 20, 10, 0.42) !important;
       }
       #minimap-canvas {
-        width: 132px !important;
-        height: 132px !important;
+        width: 122px !important;
+        height: 122px !important;
         object-fit: cover !important;
         border-radius: 50% !important;
-        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 56%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0) 100%);
-        mask-image: radial-gradient(circle at 50% 50%, #000 56%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0) 100%);
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
       }
       .quest-ribbon-btn {
         display: none !important;
       }
 
-      /* 몽환적인 진주빛 유리구슬 감성 퀘스트 캡슐 */
+      /* 빈티지 종이·잉크 퀘스트 메모 카드 */
       .quest-status-bar {
         position: relative !important;
-        width: auto !important;
-        max-width: 316px !important;
-        padding: 9px 15px 9px 13px !important;
-        border: 1px solid rgba(255, 246, 232, 0.46) !important;
-        border-radius: 18px !important;
-        background: linear-gradient(125deg, rgba(255, 250, 245, 0.26) 0%, rgba(196, 176, 236, 0.20) 45%, rgba(34, 26, 56, 0.48) 100%) !important;
+        width: 288px !important;
+        max-width: 288px !important;
+        padding: 9px 13px 9px 12px !important;
+        border: 1px solid rgba(128, 92, 56, 0.54) !important;
+        border-left: 3.5px solid #9f6f36 !important;
+        border-radius: 5px !important;
+        background: linear-gradient(180deg, rgba(251, 245, 232, 0.95) 0%, rgba(242, 231, 209, 0.93) 100%) !important;
         box-shadow:
-          0 8px 24px rgba(20, 14, 38, 0.28),
-          0 0 18px rgba(214, 194, 255, 0.20),
-          inset 0 1px 0 rgba(255, 255, 255, 0.48),
-          inset 0 -1px 10px rgba(208, 186, 255, 0.20) !important;
-        backdrop-filter: blur(14px) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+          0 5px 14px rgba(34, 21, 10, 0.22),
+          inset 0 1px 0 rgba(255, 252, 244, 0.85) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
         text-align: left !important;
         align-items: flex-start !important;
         gap: 8px !important;
-        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
       }
       .quest-status-bar:hover {
         transform: translateY(-1px);
-        border-color: rgba(255, 244, 212, 0.72) !important;
+        border-color: rgba(122, 82, 44, 0.78) !important;
         box-shadow:
-          0 10px 28px rgba(20, 14, 38, 0.34),
-          0 0 24px rgba(226, 206, 255, 0.34),
-          inset 0 1px 0 rgba(255, 255, 255, 0.60) !important;
+          0 7px 18px rgba(34, 21, 10, 0.28),
+          inset 0 1px 0 rgba(255, 252, 244, 0.95) !important;
       }
       .quest-diamond {
-        color: #ffeaad !important;
-        font-size: 11px !important;
-        margin-top: 2px;
+        color: #9f6f36 !important;
+        font-size: 10px !important;
+        margin-top: 4px;
         flex-shrink: 0;
-        text-shadow: 0 0 10px rgba(255, 232, 158, 0.95), 0 0 16px rgba(212, 186, 255, 0.7);
+        text-shadow: none !important;
       }
       #game-container .quest-bar-text {
         white-space: normal !important;
+        word-break: keep-all !important;
+        overflow-wrap: break-word !important;
         overflow: visible !important;
         text-overflow: clip !important;
-        font-size: 13px !important;
-        font-weight: 600 !important;
-        color: #fffef9 !important;
-        text-shadow: 0 1px 6px rgba(16, 10, 30, 0.88), 0 0 12px rgba(255, 244, 224, 0.24) !important;
-        line-height: 1.48 !important;
+        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-size: 12.8px !important;
+        font-weight: 700 !important;
+        color: #362417 !important;
+        text-shadow: none !important;
+        line-height: 1.52 !important;
       }
       .quest-qmark {
         display: none !important;
       }
 
-      /* 길안내 유리구슬 캡슐 (#nav-landmark-box) */
+      /* 빈티지 종이·잉크 길안내 스트립 (#nav-landmark-box) */
       #nav-landmark-box,
       #nav-landmark-box * {
-        color: #fff4d8 !important;
-        text-shadow: 0 1px 5px rgba(16, 10, 30, 0.90) !important;
+        color: #46301d !important;
+        text-shadow: none !important;
       }
       #nav-landmark-box {
-        max-width: 316px !important;
-        background: linear-gradient(125deg, rgba(255, 248, 240, 0.22) 0%, rgba(192, 174, 236, 0.18) 52%, rgba(30, 22, 52, 0.44) 100%) !important;
-        border: 1px solid rgba(255, 242, 218, 0.42) !important;
-        border-radius: 999px !important;
+        margin-top: 0 !important;
+        width: 288px !important;
+        max-width: 288px !important;
+        background: linear-gradient(180deg, rgba(244, 233, 211, 0.94) 0%, rgba(235, 221, 194, 0.92) 100%) !important;
+        border: 1px solid rgba(128, 92, 56, 0.50) !important;
+        border-radius: 5px !important;
         box-shadow:
-          0 6px 18px rgba(18, 12, 34, 0.24),
-          inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
-        backdrop-filter: blur(12px) saturate(130%) !important;
-        -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
-        font-size: 12.5px !important;
-        font-weight: 600 !important;
-        padding: 6px 14px !important;
+          0 4px 12px rgba(34, 21, 10, 0.18),
+          inset 0 1px 0 rgba(255, 250, 238, 0.72) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-size: 12px !important;
+        font-weight: 700 !important;
+        padding: 6px 11px !important;
         white-space: normal !important;
       }
+      #nav-landmark-box .nav-hdr {
+        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-size: 12px !important;
+        color: #4a311d !important;
+      }
       #nav-landmark-box .nav-hdr-title {
-        white-space: normal !important;
-        overflow: visible !important;
-        text-overflow: clip !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      #nav-landmark-box .nav-item {
+        background: rgba(252, 247, 236, 0.86) !important;
+        border: 1px solid rgba(142, 106, 68, 0.34) !important;
+        border-radius: 4px !important;
+        color: #3a2617 !important;
+        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+      }
+      #nav-landmark-box .nav-item:hover {
+        background: #fffaf0 !important;
+        border-color: rgba(142, 98, 52, 0.68) !important;
+      }
+      #nav-landmark-box .nav-item.active {
+        background: #efe0c2 !important;
+        border-color: #9f6f36 !important;
+        color: #2b1a0e !important;
+      }
+      #nav-landmark-box .nav-item .nav-dist {
+        color: #8b5d2c !important;
       }
 
       /* 야외 대화 비주얼노벨 스탠딩 일러스트 무대 */
@@ -316,53 +339,58 @@
         .wc-vn-char { height: min(46vh, 320px); bottom: 118px; }
       }
 
-      /* 상단 중앙 부탁 배너: 유리구슬 감성 반투명 캡슐 (퀘스트 숨김 시 함께 토글) */
+      /* 상단 중앙 부탁 배너: 빈티지 종이·잉크 띠지 (퀘스트 숨김 시 함께 토글) */
       #ha-surprise-banner {
         top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
-        border-radius: 999px !important;
-        border: 1px solid rgba(255, 244, 224, 0.44) !important;
-        padding: 6px 18px !important;
-        background: linear-gradient(125deg, rgba(255, 250, 244, 0.24) 0%, rgba(198, 178, 240, 0.20) 48%, rgba(30, 22, 52, 0.50) 100%) !important;
-        box-shadow: 0 8px 22px rgba(18, 12, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
-        backdrop-filter: blur(14px) saturate(135%) !important;
-        -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
+        border-radius: 5px !important;
+        border: 1px solid rgba(128, 92, 56, 0.52) !important;
+        padding: 6px 16px !important;
+        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(242, 231, 209, 0.92) 100%) !important;
+        box-shadow: 0 5px 14px rgba(34, 21, 10, 0.22), inset 0 1px 0 rgba(255, 252, 244, 0.82) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12.5px !important;
-        color: #fffdf8 !important;
-        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.92);
+        font-weight: 700 !important;
+        color: #362417 !important;
+        text-shadow: none !important;
         cursor: pointer;
       }
 
-      /* 퀘스트·목표 안내 ON/OFF 유리구슬 토글 버튼 */
+      /* 퀘스트·목표 안내 ON/OFF 빈티지 잉크 태그 버튼 */
       #wc-quest-toggle {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 5px 11px;
-        border-radius: 999px;
-        border: 1px solid rgba(255, 245, 226, 0.50);
-        background: linear-gradient(135deg, rgba(255, 250, 244, 0.28) 0%, rgba(198, 178, 242, 0.22) 55%, rgba(32, 24, 56, 0.44) 100%);
-        box-shadow: 0 6px 16px rgba(18, 12, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.52);
-        backdrop-filter: blur(12px) saturate(135%);
-        -webkit-backdrop-filter: blur(12px) saturate(135%);
-        color: #fffaf0;
-        font-family: var(--title-font), serif;
-        font-size: 11.5px;
+        padding: 4px 10px;
+        margin-bottom: 4px;
+        border-radius: 4px;
+        border: 1px solid rgba(128, 92, 56, 0.52);
+        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(240, 228, 204, 0.92) 100%);
+        box-shadow: 0 3px 9px rgba(34, 21, 10, 0.18), inset 0 1px 0 rgba(255, 252, 244, 0.8);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        color: #4a311d;
+        font-family: 'Gowun Batang', var(--title-font), serif;
+        font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.03em;
-        text-shadow: 0 1px 4px rgba(14, 10, 26, 0.9);
+        letter-spacing: 0.02em;
+        text-shadow: none;
         cursor: pointer;
         pointer-events: auto;
-        align-self: flex-start;
-        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+        align-self: flex-end;
+        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       }
       #wc-quest-toggle:hover {
         transform: translateY(-1px);
-        border-color: rgba(255, 242, 208, 0.85);
-        box-shadow: 0 8px 20px rgba(18, 12, 34, 0.32), 0 0 14px rgba(224, 202, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        background: #fffaf0;
+        border-color: rgba(122, 82, 44, 0.82);
+        box-shadow: 0 5px 12px rgba(34, 21, 10, 0.24);
       }
       #wc-quest-toggle .qt-gem {
-        color: #ffeaad;
-        text-shadow: 0 0 8px rgba(255, 228, 152, 0.95);
+        color: #9f6f36;
+        font-size: 10px;
+        text-shadow: none;
       }
       body.wc-quest-hidden .quest-status-bar,
       body.wc-quest-hidden #nav-landmark-box,
@@ -370,7 +398,7 @@
         display: none !important;
       }
       body.wc-quest-hidden #wc-quest-toggle {
-        opacity: 0.82;
+        opacity: 0.90;
       }
 
       /* ════════════════ 2. 우측 상단: 캐릭터보다 작고 섬세한 무블록 얇은 선 아이콘 + 부드러운 페이드 배경 ════════════════ */
@@ -1214,6 +1242,266 @@
         background: #fff; border: 1px solid rgba(167, 150, 221, 0.35); font-size: 11.5px; color: #5c4c9c;
       }
 
+
+      /* ════════════════ 8. 실제 드레스룸 옷장 (#wardrobe-modal) ════════════════ */
+      #wardrobe-modal .modal-card {
+        width: min(1040px, 95vw) !important;
+        height: min(680px, 88vh) !important;
+        max-height: 90vh !important;
+        padding: 0 !important;
+        border-radius: 18px !important;
+        border: 2px solid #5c3a21 !important;
+        background:
+          linear-gradient(90deg, rgba(28, 18, 10, 0.08) 0%, rgba(28, 18, 10, 0.16) 46%, rgba(44, 28, 16, 0.42) 100%),
+          url('assets/wardrobe_bg.png?v=1') center / cover no-repeat !important;
+        box-shadow:
+          0 28px 72px rgba(18, 10, 6, 0.65),
+          inset 0 0 0 4px rgba(242, 214, 168, 0.28) !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .wc-dr-wrap {
+        display: grid;
+        grid-template-columns: minmax(290px, 0.92fr) minmax(340px, 1.18fr);
+        flex: 1;
+        min-height: 0;
+        height: 100%;
+      }
+      .wc-dr-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 20px 18px 20px;
+        overflow: hidden;
+      }
+      .wc-dr-stage-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        padding: 5px 12px;
+        border-radius: 4px;
+        background: rgba(251, 245, 232, 0.92);
+        border: 1px solid rgba(128, 92, 56, 0.54);
+        box-shadow: 0 4px 12px rgba(34, 21, 10, 0.22);
+        font-family: 'Gowun Batang', serif;
+        font-size: 12px;
+        font-weight: 700;
+        color: #3a2617;
+        letter-spacing: 0.04em;
+      }
+      .wc-dr-figure-wrap {
+        position: relative;
+        flex: 1;
+        width: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 10px;
+        min-height: 0;
+      }
+      .wc-dr-shadow {
+        position: absolute;
+        bottom: 6px;
+        width: 150px;
+        height: 26px;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(36, 22, 12, 0.42) 0%, rgba(36, 22, 12, 0) 72%);
+        pointer-events: none;
+      }
+      .wc-dr-hero {
+        position: relative;
+        z-index: 2;
+        max-height: min(470px, 58vh);
+        max-width: 88%;
+        object-fit: contain;
+        object-position: bottom center;
+        filter: drop-shadow(0 12px 22px rgba(26, 16, 8, 0.36));
+        transition: opacity 0.2s ease, transform 0.24s cubic-bezier(.22, 1, .36, 1);
+      }
+      .wc-dr-hero.swap {
+        opacity: 0.25;
+        transform: scale(0.97) translateY(6px);
+      }
+      .wc-dr-plaque {
+        position: relative;
+        z-index: 3;
+        width: min(320px, 92%);
+        padding: 10px 14px;
+        border-radius: 6px;
+        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(242, 231, 209, 0.92) 100%);
+        border: 1px solid rgba(128, 92, 56, 0.56);
+        box-shadow: 0 6px 18px rgba(34, 21, 10, 0.26), inset 0 1px 0 rgba(255, 252, 244, 0.85);
+        text-align: center;
+      }
+      .wc-dr-plaque-title {
+        font-family: 'Gowun Batang', serif;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #352315;
+        margin-bottom: 2px;
+      }
+      .wc-dr-plaque-sub {
+        font-family: 'Gowun Batang', 'Pretendard', serif;
+        font-size: 11.5px;
+        color: #7c5632;
+        word-break: keep-all;
+      }
+
+      .wc-dr-panel {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        margin: 14px 14px 14px 4px;
+        padding: 16px 18px 16px;
+        border-radius: 12px;
+        background: linear-gradient(180deg, rgba(251, 245, 233, 0.95) 0%, rgba(244, 234, 214, 0.94) 100%);
+        border: 1.5px solid rgba(118, 82, 48, 0.62);
+        box-shadow: 0 10px 30px rgba(24, 14, 6, 0.34), inset 0 1px 0 rgba(255, 252, 244, 0.85);
+        color: #352315;
+      }
+      .wc-dr-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(142, 104, 66, 0.32);
+      }
+      .wc-dr-head h2 {
+        margin: 0 !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 19px !important;
+        font-weight: 700 !important;
+        color: #352315 !important;
+      }
+      .wc-dr-close {
+        padding: 5px 13px;
+        border-radius: 5px;
+        border: 1px solid rgba(128, 92, 56, 0.55);
+        background: rgba(255, 251, 242, 0.92);
+        color: #4a311d;
+        font-family: 'Gowun Batang', serif;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .wc-dr-close:hover { background: #efe0c2; }
+      .wc-dr-note {
+        font-size: 11.5px;
+        color: #6e523a;
+        margin: 0 0 12px;
+        line-height: 1.45;
+        word-break: keep-all;
+      }
+      .wc-dr-scroll {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      .wc-dr-sec-title {
+        font-family: 'Gowun Batang', serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: #7c5229;
+        letter-spacing: 0.04em;
+        margin: 0 0 7px;
+      }
+      .wc-dr-hair-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+        margin-bottom: 14px;
+      }
+      .wc-dr-hair-btn {
+        padding: 8px 9px;
+        border-radius: 7px;
+        border: 1px solid rgba(142, 104, 66, 0.38);
+        background: rgba(255, 252, 246, 0.88);
+        color: #3a2617;
+        font-family: 'Gowun Batang', 'Pretendard', serif;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: center;
+        cursor: pointer;
+        word-break: keep-all;
+        transition: all 0.15s ease;
+      }
+      .wc-dr-hair-btn:hover {
+        background: #fffaf0;
+        border-color: #9f6f36;
+      }
+      .wc-dr-hair-btn.active {
+        background: #efe0c2;
+        border: 1.5px solid #9f6f36;
+        color: #2b1a0e;
+        box-shadow: 0 3px 8px rgba(72, 46, 20, 0.14);
+      }
+      .wc-dr-outfit-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .wc-dr-outfit-card {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(142, 104, 66, 0.36);
+        background: rgba(255, 252, 246, 0.88);
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+      .wc-dr-outfit-card:hover {
+        background: #fffaf0;
+        border-color: #9f6f36;
+        transform: translateY(-1px);
+      }
+      .wc-dr-outfit-card.active {
+        background: #efe0c2;
+        border: 1.5px solid #9f6f36;
+        box-shadow: 0 4px 12px rgba(72, 46, 20, 0.16);
+      }
+      .wc-dr-outfit-thumb {
+        width: 46px;
+        height: 68px;
+        object-fit: contain;
+        object-position: bottom center;
+        flex-shrink: 0;
+        filter: drop-shadow(0 3px 6px rgba(34, 21, 10, 0.22));
+      }
+      .wc-dr-outfit-info {
+        min-width: 0;
+        flex: 1;
+      }
+      .wc-dr-outfit-name {
+        font-family: 'Gowun Batang', serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #352315;
+        line-height: 1.35;
+        word-break: keep-all;
+        margin-bottom: 3px;
+      }
+      .wc-dr-outfit-desc {
+        font-size: 11px;
+        color: #6b5038;
+        line-height: 1.4;
+        word-break: keep-all;
+      }
+      @media (max-width: 780px) {
+        .wc-dr-wrap { grid-template-columns: 1fr; }
+        .wc-dr-stage { padding: 12px; min-height: 220px; }
+        .wc-dr-hero { max-height: 190px; }
+        .wc-dr-panel { margin: 0 10px 10px; }
+        .wc-dr-outfit-grid { grid-template-columns: 1fr; }
+      }
+
       @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
         #wc-interact-bar { display: none !important; }
         #rpg-menu-drawer .drawer-item.mobile-only-drawer-item { display: flex !important; }
@@ -1905,6 +2193,7 @@
     installOutdoorVNStage(game);
     installQuestHudToggle();
     installTopHudPolish(game);
+    installDressingRoomUI(game);
 
     // 크리스마스 해금 시 자동으로 히든 메뉴 오픈되도록 후킹
     if (typeof window.syncChristmasHud === 'function' && !window._wcXmasWrapped) {
@@ -1981,6 +2270,140 @@
     applyIcons();
     setTimeout(applyIcons, 450);
     setTimeout(applyIcons, 1300);
+  }
+
+
+  // ── 10. 실제 드레스룸 옷장 UI (왼쪽 전신 거울 실시간 프리뷰 + 오른쪽 옷장 선택) ──
+  function installDressingRoomUI(game) {
+    const modal = document.getElementById('wardrobe-modal');
+    if (!modal || modal.dataset.wcDressingRoomReady) return;
+    modal.dataset.wcDressingRoomReady = '1';
+
+    function resolvePreviewUrls(outfitId, hairId) {
+      let id = outfitId || 'flowy_white_shirt_jeans';
+      if (id === 'owner1206_shirt' || id === 'owner1206_cardigan') id = 'flowy_white_shirt_jeans';
+      const hair = hairId || 'loose_long_wave';
+      return [
+        `assets/outfits/${id}@${hair}.png?v=4`,
+        `assets/outfits/${id}.png?v=4`,
+        'assets/sprite_heroine.png?v=4'
+      ];
+    }
+
+    function setImgWithFallback(imgEl, urls) {
+      let idx = 0;
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < urls.length) imgEl.src = urls[idx];
+      };
+      imgEl.src = urls[0];
+    }
+
+    game.openWardrobeModal = function () {
+      const spec = window.GAME_CHARACTER_SPEC && window.GAME_CHARACTER_SPEC.heroine;
+      if (!spec) return;
+      const card = modal.querySelector('.modal-card');
+      if (!card) return;
+
+      if (!card.querySelector('.wc-dr-wrap')) {
+        card.innerHTML = `
+          <div class="wc-dr-wrap">
+            <div class="wc-dr-stage">
+              <div class="wc-dr-stage-badge">✦ 전신 거울 미리보기</div>
+              <div class="wc-dr-figure-wrap">
+                <div class="wc-dr-shadow"></div>
+                <img id="wc-dr-hero" class="wc-dr-hero" alt="스타일 미리보기" />
+              </div>
+              <div class="wc-dr-plaque">
+                <div class="wc-dr-plaque-title" id="wc-dr-plaque-title"></div>
+                <div class="wc-dr-plaque-sub" id="wc-dr-plaque-sub"></div>
+              </div>
+            </div>
+            <div class="wc-dr-panel">
+              <div class="wc-dr-head">
+                <h2>드레스룸 · 스타일</h2>
+                <button type="button" class="wc-dr-close" id="wc-dr-close">닫기</button>
+              </div>
+              <p class="wc-dr-note">헤어와 의상을 고를 때마다 왼쪽 전신 거울에서 바로 모습을 확인할 수 있어요. (은색 카시오 시계 · 크림 운동화 · 블랙 크로스백은 기본 유지)</p>
+              <div class="wc-dr-scroll">
+                <div class="wc-dr-sec-title">헤어 스타일</div>
+                <div class="wc-dr-hair-row" id="wc-dr-hair-row"></div>
+                <div class="wc-dr-sec-title">의상 스타일</div>
+                <div class="wc-dr-outfit-grid" id="wc-dr-outfit-grid"></div>
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector('#wc-dr-close').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      }
+
+      const heroImg = card.querySelector('#wc-dr-hero');
+      const plaqueTitle = card.querySelector('#wc-dr-plaque-title');
+      const plaqueSub = card.querySelector('#wc-dr-plaque-sub');
+      const hairRow = card.querySelector('#wc-dr-hair-row');
+      const outfitGrid = card.querySelector('#wc-dr-outfit-grid');
+
+      const updateMirror = (animate) => {
+        const curHair = spec.hairOptions.find((h) => h.id === this.selectedHair) || spec.hairOptions[0];
+        const curOutfit = spec.outfitOptions.find((o) => o.id === this.selectedOutfit) || spec.outfitOptions[0];
+        if (plaqueTitle) plaqueTitle.textContent = curOutfit ? curOutfit.label : '';
+        if (plaqueSub) plaqueSub.textContent = curHair ? `헤어 · ${curHair.label}` : '';
+        if (heroImg) {
+          if (animate) {
+            heroImg.classList.add('swap');
+            setTimeout(() => {
+              setImgWithFallback(heroImg, resolvePreviewUrls(this.selectedOutfit, this.selectedHair));
+              heroImg.classList.remove('swap');
+            }, 90);
+          } else {
+            setImgWithFallback(heroImg, resolvePreviewUrls(this.selectedOutfit, this.selectedHair));
+          }
+        }
+      };
+
+      const renderSelectors = () => {
+        hairRow.innerHTML = spec.hairOptions.map((h) => `
+          <button type="button" class="wc-dr-hair-btn ${this.selectedHair === h.id ? 'active' : ''}" data-hair="${h.id}">${h.label}</button>
+        `).join('');
+
+        outfitGrid.innerHTML = spec.outfitOptions.map((o) => `
+          <button type="button" class="wc-dr-outfit-card ${this.selectedOutfit === o.id ? 'active' : ''}" data-outfit="${o.id}">
+            <img class="wc-dr-outfit-thumb" data-thumb-outfit="${o.id}" alt="" />
+            <div class="wc-dr-outfit-info">
+              <div class="wc-dr-outfit-name">${o.label}</div>
+              <div class="wc-dr-outfit-desc">${o.desc || ''}</div>
+            </div>
+          </button>
+        `).join('');
+
+        outfitGrid.querySelectorAll('[data-thumb-outfit]').forEach((im) => {
+          setImgWithFallback(im, resolvePreviewUrls(im.dataset.thumbOutfit, this.selectedHair));
+        });
+
+        hairRow.querySelectorAll('[data-hair]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.selectedHair = btn.dataset.hair;
+            if (typeof this.requestAutosave === 'function') this.requestAutosave();
+            renderSelectors();
+            updateMirror(true);
+          });
+        });
+
+        outfitGrid.querySelectorAll('[data-outfit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.selectedOutfit = btn.dataset.outfit;
+            if (typeof this.requestAutosave === 'function') this.requestAutosave();
+            renderSelectors();
+            updateMirror(true);
+          });
+        });
+      };
+
+      renderSelectors();
+      updateMirror(false);
+      modal.classList.add('open');
+    };
   }
 
   if (document.readyState === 'loading') {

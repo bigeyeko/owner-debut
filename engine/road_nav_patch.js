@@ -992,7 +992,7 @@
       const sumEl = navBox.querySelector('#nav-hdr-summary');
       if (sumEl && target) {
         const dm = Math.max(1, Math.round(Math.hypot(target.x - game.player.x, target.y - game.player.y) / 38));
-        sumEl.textContent = `${getBuildingIcon(target, game.flags)} ${cleanLabel(target)} · ${dm}m`;
+        sumEl.textContent = `◈ ${cleanLabel(target)} · ${dm}m`;
       }
       const sig = sc.id + '|' + (target ? target.id : '') + '|' + list.map((it) => it.id + ':' + cleanLabel(it)).join(',');
       const listEl = navBox.querySelector('#nav-landmark-list');
@@ -1003,10 +1003,10 @@
         listEl.innerHTML = list.map((it) => {
           const isAct = target && target.id === it.id;
           const distM = Math.max(1, Math.round(Math.hypot(it.x - game.player.x, it.y - game.player.y) / 38));
-          const star = isAct ? '★ ' : '';
+          const mark = isAct ? '✦ ' : '· ';
           return `
             <button type="button" class="nav-item ${isAct ? 'active' : ''}" data-nav-id="${it.id}">
-              <span class="nav-name">${star}${iconFor(it)} ${cleanLabel(it)}</span>
+              <span class="nav-name">${mark}${cleanLabel(it)}</span>
               <span class="nav-dist" data-dist-id="${it.id}">${distM}m</span>
             </button>
           `;
