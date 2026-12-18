@@ -60,7 +60,10 @@
         clues,
         hair: game.selectedHair,
         outfit: game.selectedOutfit,
-        artistMet: Object.assign({}, game.artistMet || {})
+        artistMet: Object.assign({}, game.artistMet || {}),
+        activeDialogue: (game.dialogueState && game.dialogueState.id)
+          ? { id: game.dialogueState.id, index: Math.max(0, Number(game.dialogueState.index) || 0) }
+          : null
       };
     }
 
@@ -137,7 +140,23 @@
           game.applySave(data);
           titleEl.style.display = 'none';
           game.loadScene(data.sceneId, data.pos, false);
-          game.showToast(`저장된 여정을 불러왔어요 · ${window.GAME_SCENES[data.sceneId].title}`);
+          if (data.activeDialogue && data.activeDialogue.id && window.GAME_DIALOGUES && window.GAME_DIALOGUES[data.activeDialogue.id]) {
+            const ad = data.activeDialogue;
+            const resumeDlg = () => {
+              game.openDialogue(ad.id);
+              if (game.dialogueState && Array.isArray(game.dialogueState.lines) && game.dialogueState.lines.length) {
+                game.dialogueState.index = Math.max(0, Math.min(Number(ad.index) || 0, game.dialogueState.lines.length - 1));
+                game.renderDialogueLine();
+              }
+            };
+            setTimeout(resumeDlg, 60);
+            setTimeout(() => {
+              if (!game.dialogueState || game.dialogueState.id !== ad.id) resumeDlg();
+            }, 520);
+            game.showToast('이어 보던 대화부터 다시 불러왔어요');
+          } else {
+            game.showToast(`저장된 여정을 불러왔어요 · ${window.GAME_SCENES[data.sceneId].title}`);
+          }
         });
       }
       cont.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="17" height="17"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5z"/></svg> 이어하기<span class="ts-save-meta">${existing.playerName} · ${place}${stamp ? ` · ${stamp}` : ''}</span>`;
@@ -257,7 +276,7 @@
     game.advanceDialogue = function () {
       const wasOpen = !!this.dialogueState;
       origAdvance();
-      if (wasOpen && !this.dialogueState) this.requestAutosave();
+      if (wasOpen) this.requestAutosave();
     };
 
     setInterval(() => game.saveGame(true), AUTOSAVE_MS);

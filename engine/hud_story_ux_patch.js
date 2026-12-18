@@ -693,23 +693,18 @@
           ? window.getEqhyunAffinity()
           : { count: collectedCount, required: 5, total: jokes.length || 12, unlocked: collectedCount >= 5, remaining: Math.max(0, 5 - collectedCount), levelTitle: collectedCount >= 5 ? '크리스마스 합주 메이트 🎄' : '스쳐 지나가는 안면' };
         const affPct = Math.min(100, Math.round((aff.count / aff.required) * 100));
-        const affCardHtml = `
+        const affCardHtml = aff.unlocked ? `
           <div class="nb-goal-card" style="margin-bottom:12px;">
-            <div class="nb-goal-kicker">💛 이큐현 대표님 친밀도 · ${escNb(aff.levelTitle)}</div>
-            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#4a3c68;margin:4px 0 6px;">
-              <span>${aff.unlocked ? '🎄 크리스마스 번외편 《The Christmas Song》 합주 레슨 해금 완료!' : `마을 카메오를 ${aff.remaining}번 더 만나면 크리스마스 번외편이 열려요.`}</span>
-              <b>${aff.count} / ${aff.required}</b>
+            <div class="nb-goal-kicker">✨ 히든 초대장 · 겨울밤의 비밀 악보</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#4a3c68;margin:4px 0 8px;">
+              <span>이큐현 대표님과의 특별한 합주 초대장 《The Christmas Song》이 열렸어요!</span>
+              <b>${aff.count} / ${aff.total}</b>
             </div>
-            <div style="width:100%;height:8px;border-radius:999px;background:rgba(124,103,184,0.18);overflow:hidden;">
-              <div style="width:${affPct}%;height:100%;border-radius:999px;background:linear-gradient(90deg,#f0b248,#d94848);"></div>
-            </div>
-            <div style="margin-top:9px;">
-              <button type="button" class="nb-study-play" id="nb-open-xmas-btn">
-                ${aff.unlocked ? '🎄 크리스마스 번외편 입장하기' : `🔒 크리스마스 번외 조건 보기 (${aff.count}/${aff.required})`}
-              </button>
+            <div>
+              <button type="button" class="nb-study-play" id="nb-open-xmas-btn">🎄 겨울밤의 비밀 악보 열기</button>
             </div>
           </div>
-        `;
+        ` : '';
 
         bodyHtml = `
           ${affCardHtml}

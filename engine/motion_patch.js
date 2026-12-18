@@ -225,7 +225,12 @@
 
     // 지금 옷·머리에 맞는 그림 찾기: 옷@머리 → 옷 → 옷@다른 머리
     function outfitImgs(g) {
-      const id = g.selectedOutfit; const hair = g.selectedHair;
+      let id = g.selectedOutfit;
+      if (id === 'owner1206_shirt' || id === 'owner1206_cardigan') {
+        id = 'flowy_white_shirt_jeans';
+        g.selectedOutfit = id;
+      }
+      const hair = g.selectedHair;
       const hairs = [hair].concat(((spec && spec.hairOptions) || []).map((h) => h.id).filter((h) => h !== hair));
       const keys = [`${id}@${hair}`, id].concat(hairs.slice(1).map((h) => `${id}@${h}`));
       for (const k of keys) {

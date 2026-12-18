@@ -1189,56 +1189,85 @@
       const ax = cx + cos * scale;
       const ay = cy + sin * scale;
       const distM = Math.max(1, Math.round(Math.hypot(target.x - game.player.x, target.y - game.player.y) / 38));
-      const label = `${getBuildingIcon(target, game.flags)} ${cleanLabel(target)} · ${distM}m`;
+      const label = `✦ ${cleanLabel(target)} · ${distM}m`;
 
       ctx.save();
       ctx.setTransform(game.dpr, 0, 0, game.dpr, 0, 0);
 
-      const pulse = 1 + Math.sin(performance.now() * 0.006) * 0.07;
+      // 1) 묵직한 검은 원 대신 은은하게 빛나는 반투명 방향 쉐브론
+      const pulse = 1 + Math.sin(performance.now() * 0.0055) * 0.06;
       ctx.save();
       ctx.translate(ax, ay);
       ctx.scale(pulse, pulse);
 
-      ctx.fillStyle = 'rgba(26, 20, 12, 0.88)';
-      ctx.strokeStyle = '#ffd87a';
-      ctx.lineWidth = 2.2;
+      const glow = ctx.createRadialGradient(0, 0, 2, 0, 0, 24);
+      glow.addColorStop(0, 'rgba(255, 228, 154, 0.34)');
+      glow.addColorStop(0.55, 'rgba(24, 16, 38, 0.30)');
+      glow.addColorStop(1, 'rgba(24, 16, 38, 0)');
+      ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(0, 0, 20, 0, Math.PI * 2);
+      ctx.arc(0, 0, 24, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
 
       ctx.rotate(angle);
-      ctx.fillStyle = '#ffe394';
+      ctx.shadowColor = 'rgba(255, 226, 148, 0.85)';
+      ctx.shadowBlur = 10;
+      ctx.strokeStyle = 'rgba(255, 240, 194, 0.96)';
+      ctx.lineWidth = 2.1;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       ctx.beginPath();
-      ctx.moveTo(11, 0);
-      ctx.lineTo(-7, -7);
-      ctx.lineTo(-4, 0);
-      ctx.lineTo(-7, 7);
-      ctx.closePath();
+      ctx.moveTo(-4, -8);
+      ctx.lineTo(7, 0);
+      ctx.lineTo(-4, 8);
+      ctx.stroke();
+
+      ctx.fillStyle = '#fff3c4';
+      ctx.beginPath();
+      ctx.arc(-7, 0, 2.1, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      ctx.font = '700 12.5px -apple-system, BlinkMacSystemFont, sans-serif';
+      // 2) 투박한 검정 알약 대신 반투명 페이드 그라데이션 + 섬세한 골드 밑줄
+      ctx.font = '600 13px "Gowun Batang", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif';
       const tw = ctx.measureText(label).width;
-      const pw = tw + 18;
-      const ph = 24;
-      let lx = ax - cos * (pw / 2 + 28);
-      let ly = ay - sin * 28;
+      const pw = tw + 40;
+      const ph = 28;
+      let lx = ax - cos * (pw / 2 + 24);
+      let ly = ay - sin * 24;
       lx = Math.max(pw / 2 + 12, Math.min(vw - pw / 2 - 12, lx));
-      ly = Math.max(22, Math.min(vh - 22, ly));
+      ly = Math.max(26, Math.min(vh - 26, ly));
 
-      ctx.fillStyle = 'rgba(24, 19, 12, 0.88)';
-      ctx.strokeStyle = 'rgba(255, 218, 122, 0.88)';
-      ctx.lineWidth = 1.5;
+      const leftX = lx - pw / 2;
+      const rightX = lx + pw / 2;
+      const bgGrad = ctx.createLinearGradient(leftX, ly, rightX, ly);
+      bgGrad.addColorStop(0, 'rgba(18, 13, 28, 0)');
+      bgGrad.addColorStop(0.16, 'rgba(18, 13, 28, 0.62)');
+      bgGrad.addColorStop(0.84, 'rgba(18, 13, 28, 0.62)');
+      bgGrad.addColorStop(1, 'rgba(18, 13, 28, 0)');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(leftX, ly - ph / 2, pw, ph);
+
+      const lineGrad = ctx.createLinearGradient(leftX + 10, ly, rightX - 10, ly);
+      lineGrad.addColorStop(0, 'rgba(255, 226, 150, 0)');
+      lineGrad.addColorStop(0.25, 'rgba(255, 226, 150, 0.78)');
+      lineGrad.addColorStop(0.5, 'rgba(255, 242, 198, 0.96)');
+      lineGrad.addColorStop(0.75, 'rgba(255, 226, 150, 0.78)');
+      lineGrad.addColorStop(1, 'rgba(255, 226, 150, 0)');
+      ctx.strokeStyle = lineGrad;
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
-      ctx.roundRect(lx - pw / 2, ly - ph / 2, pw, ph, 12);
-      ctx.fill();
+      ctx.moveTo(leftX + 10, ly + ph / 2 - 2);
+      ctx.lineTo(rightX - 10, ly + ph / 2 - 2);
       ctx.stroke();
 
-      ctx.fillStyle = '#fff3cf';
+      ctx.shadowColor = 'rgba(10, 6, 20, 0.95)';
+      ctx.shadowBlur = 5;
+      ctx.shadowOffsetY = 1;
+      ctx.fillStyle = '#fff9eb';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, lx, ly + 0.5);
+      ctx.fillText(label, lx, ly - 0.5);
       ctx.restore();
     }
 

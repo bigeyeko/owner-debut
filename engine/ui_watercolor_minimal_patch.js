@@ -1,4 +1,4 @@
-// 《우리 주인 데뷔시키기》 워터컬러 미니멀 (#5) HUD · World Map · 메뉴 분류 패치
+// 《우리 주인 데뷔시키기》 워터컬러 미니멀 HUD · 판타지 RPG 현위치/미니맵 · 진짜 수첩 · World Map · 게임풍 메뉴 패치
 (function attachWatercolorMinimalUI() {
   'use strict';
 
@@ -74,142 +74,187 @@
     const style = document.createElement('style');
     style.id = 'wc-minimal-ui-style';
     style.textContent = `
-      /* ════════════════ 1. 좌측 상단: 신비롭게 은은히 빛나는 현위치 + 원형 수채화 미니맵 + 무블록 퀘스트 ════════════════ */
-      @keyframes locMysticGlow {
+      /* ════════════════ 1. 좌측 상단: 판타지 RPG 별빛 네온 현위치 + 실용적인 와이드 미니맵 + 선명한 퀘스트 ════════════════ */
+      @keyframes locFantasyNeon {
         0%, 100% {
           text-shadow:
-            0 0 8px rgba(255, 244, 214, 0.50),
-            0 0 18px rgba(226, 212, 255, 0.30),
-            0 2px 7px rgba(18, 12, 34, 0.72);
-          filter: brightness(1);
+            0 0 6px rgba(255, 242, 198, 0.85),
+            0 0 16px rgba(255, 212, 138, 0.58),
+            0 0 30px rgba(196, 168, 255, 0.42),
+            0 2px 6px rgba(16, 10, 28, 0.92);
         }
         50% {
           text-shadow:
-            0 0 13px rgba(255, 246, 218, 0.80),
-            0 0 26px rgba(235, 218, 255, 0.48),
-            0 2px 8px rgba(18, 12, 34, 0.68);
-          filter: brightness(1.05);
+            0 0 9px rgba(255, 248, 216, 0.98),
+            0 0 22px rgba(255, 218, 148, 0.78),
+            0 0 40px rgba(214, 184, 255, 0.60),
+            0 2px 7px rgba(16, 10, 28, 0.92);
         }
+      }
+      @keyframes starTwinkle {
+        0%, 100% { opacity: 0.72; transform: scale(0.92) rotate(0deg); }
+        50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
       }
 
       #hud-top-left {
         top: 16px !important;
         left: 20px !important;
-        gap: 8px !important;
+        gap: 9px !important;
+      }
+      #hud-top-left .region-header {
+        position: relative;
+        padding: 4px 22px 4px 2px;
+        background: linear-gradient(90deg, rgba(18, 12, 32, 0.42) 0%, rgba(18, 12, 32, 0.18) 65%, rgba(18, 12, 32, 0) 100%);
+        border-radius: 4px;
       }
       #game-container .region-title {
-        font-family: var(--title-font) !important;
-        font-size: clamp(19px, 1.85vw, 24px) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        font-family: var(--title-font), serif !important;
+        font-size: clamp(20px, 1.95vw, 26px) !important;
         font-weight: 700 !important;
-        letter-spacing: 0.04em !important;
-        color: #fffaf0 !important;
-        animation: locMysticGlow 4.6s ease-in-out infinite !important;
+        letter-spacing: 0.06em !important;
+        color: #fffcf2 !important;
+        animation: locFantasyNeon 4.2s ease-in-out infinite !important;
+      }
+      #game-container .region-title::before {
+        content: '✦';
+        font-size: 0.68em;
+        color: #ffe29a;
+        text-shadow: 0 0 10px rgba(255, 220, 130, 0.95), 0 0 18px rgba(210, 178, 255, 0.7);
+        animation: starTwinkle 3.4s ease-in-out infinite;
       }
       .region-underline {
-        width: 112px !important;
-        margin-top: 3px !important;
-        opacity: 0.72;
+        width: 175px !important;
+        margin-top: 4px !important;
+        opacity: 0.92;
       }
       .ornament-line {
-        height: 1px !important;
-        background: linear-gradient(90deg, rgba(255, 244, 218, 0.85), rgba(255, 244, 218, 0)) !important;
+        height: 1.5px !important;
+        background: linear-gradient(90deg, rgba(255, 228, 156, 0.95) 0%, rgba(224, 198, 255, 0.72) 55%, rgba(255, 244, 218, 0) 100%) !important;
+        box-shadow: 0 0 8px rgba(255, 224, 148, 0.65);
       }
       .ornament-curl, .ornament-dot {
-        width: 4px !important;
-        height: 4px !important;
-        background: rgba(255, 244, 218, 0.9) !important;
-        box-shadow: 0 0 6px rgba(255, 240, 200, 0.75);
+        width: 5px !important;
+        height: 5px !important;
+        background: #ffe9b0 !important;
+        box-shadow: 0 0 8px rgba(255, 226, 148, 0.95);
       }
 
-      /* 원형 수채화 미니맵 (컴팩트 비율, QUEST 깃발 제거) */
+      /* 실용적이고 한눈에 들어오는 와이드 수채화 미니맵 (클릭 시 World Map) */
       .rpg-minimap-block {
         width: auto !important;
-        gap: 7px !important;
+        gap: 8px !important;
       }
       .minimap-row {
         align-items: center !important;
       }
       .minimap-frame {
-        width: 108px !important;
-        height: 108px !important;
-        border-radius: 50% !important;
-        border: 1.5px solid rgba(255, 248, 232, 0.76) !important;
+        width: 196px !important;
+        height: 112px !important;
+        border-radius: 10px !important;
+        border: 1.5px solid rgba(255, 236, 188, 0.76) !important;
         box-shadow:
-          0 0 0 3px rgba(255, 245, 224, 0.14),
-          0 8px 22px rgba(20, 14, 34, 0.38) !important;
-        background: rgba(22, 18, 32, 0.45) !important;
+          0 0 0 1px rgba(255, 232, 174, 0.22),
+          0 0 16px rgba(255, 220, 148, 0.22),
+          0 10px 24px rgba(16, 12, 28, 0.48) !important;
+        background: rgba(18, 14, 28, 0.65) !important;
+        cursor: pointer;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .minimap-frame:hover {
+        border-color: #ffe7a8 !important;
+        box-shadow:
+          0 0 0 1px rgba(255, 232, 174, 0.45),
+          0 0 20px rgba(255, 220, 148, 0.40),
+          0 10px 26px rgba(16, 12, 28, 0.56) !important;
       }
       #minimap-canvas {
-        width: 108px !important;
-        height: 108px !important;
+        width: 196px !important;
+        height: 112px !important;
         object-fit: cover !important;
-        border-radius: 50% !important;
+        border-radius: 8px !important;
       }
       .quest-ribbon-btn {
         display: none !important;
       }
 
-      /* 퀘스트 텍스트: 블록 제거, 좌→우 투명 페이드 워터컬러 워시 */
+      /* 퀘스트 문구: 잘리지 않고 또렷하게 읽히는 무테두리 그라데이션 띠 */
       .quest-status-bar {
         width: auto !important;
-        max-width: 290px !important;
-        padding: 5px 18px 5px 8px !important;
+        max-width: 320px !important;
+        padding: 7px 22px 7px 10px !important;
         border: none !important;
+        border-left: 2px solid rgba(255, 226, 150, 0.85) !important;
         border-radius: 2px !important;
-        background: linear-gradient(90deg, rgba(20, 15, 30, 0.52) 0%, rgba(20, 15, 30, 0.28) 72%, rgba(20, 15, 30, 0) 100%) !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0.76) 0%, rgba(18, 13, 28, 0.54) 76%, rgba(18, 13, 28, 0) 100%) !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         text-align: left !important;
-        gap: 6px !important;
+        align-items: flex-start !important;
+        gap: 7px !important;
         transition: background 0.2s ease;
       }
       .quest-status-bar:hover {
-        background: linear-gradient(90deg, rgba(20, 15, 30, 0.68) 0%, rgba(20, 15, 30, 0.36) 78%, rgba(20, 15, 30, 0) 100%) !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0.88) 0%, rgba(18, 13, 28, 0.64) 80%, rgba(18, 13, 28, 0) 100%) !important;
       }
       .quest-diamond {
-        color: #f4d38b !important;
-        font-size: 10px !important;
-        text-shadow: 0 0 8px rgba(244, 211, 139, 0.65);
+        color: #ffd97d !important;
+        font-size: 11px !important;
+        margin-top: 2px;
+        flex-shrink: 0;
+        text-shadow: 0 0 8px rgba(255, 217, 125, 0.85);
       }
       #game-container .quest-bar-text {
-        font-size: 12.5px !important;
-        font-weight: 500 !important;
-        color: rgba(255, 251, 242, 0.96) !important;
-        text-shadow: 0 1px 6px rgba(14, 10, 24, 0.9) !important;
-        line-height: 1.4 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        color: #fffdf6 !important;
+        text-shadow: 0 1px 6px rgba(10, 6, 20, 0.96), 0 0 2px rgba(10, 6, 20, 0.95) !important;
+        line-height: 1.45 !important;
       }
       .quest-qmark {
         display: none !important;
       }
 
-      /* 길안내 보조 박스도 동일하게 블록 없이 깔끔한 페이드 처리 */
+      /* 아래 길안내 텍스트 (#nav-landmark-box): 어두운 배경에서도 100% 선명한 밝은 크림 골드 */
+      #nav-landmark-box,
+      #nav-landmark-box * {
+        color: #ffe9b8 !important;
+        text-shadow: 0 1px 5px rgba(10, 6, 20, 0.96), 0 0 2px rgba(10, 6, 20, 0.95) !important;
+      }
       #nav-landmark-box {
-        background: linear-gradient(90deg, rgba(20, 15, 30, 0.46) 0%, rgba(20, 15, 30, 0.20) 76%, rgba(20, 15, 30, 0) 100%) !important;
+        max-width: 310px !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0.68) 0%, rgba(18, 13, 28, 0.40) 76%, rgba(18, 13, 28, 0) 100%) !important;
         border: none !important;
         border-radius: 2px !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
-        color: rgba(255, 248, 234, 0.92) !important;
-        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.88) !important;
-        font-size: 12px !important;
-        padding: 4px 16px 4px 8px !important;
+        font-size: 12.5px !important;
+        font-weight: 600 !important;
+        padding: 5px 18px 5px 10px !important;
+        white-space: normal !important;
       }
 
-      /* 상단 중앙 부탁 배너: 둥근 알약 대신 은은한 양쪽 페이드 띠 */
+      /* 상단 중앙 부탁 배너: 은은한 양쪽 페이드 띠 */
       #ha-surprise-banner {
         top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
         border-radius: 2px !important;
         border: none !important;
         padding: 5px 28px !important;
-        background: linear-gradient(90deg, rgba(20, 15, 30, 0) 0%, rgba(20, 15, 30, 0.56) 16%, rgba(20, 15, 30, 0.56) 84%, rgba(20, 15, 30, 0) 100%) !important;
+        background: linear-gradient(90deg, rgba(20, 15, 30, 0) 0%, rgba(20, 15, 30, 0.64) 16%, rgba(20, 15, 30, 0.64) 84%, rgba(20, 15, 30, 0) 100%) !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        font-size: 12px !important;
-        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.9);
+        font-size: 12.5px !important;
+        color: #fffaf0 !important;
+        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.94);
       }
 
-      /* ════════════════ 2. 우측 상단: 캐릭터보다 작고 섬세한 무블록 얇은 선 아이콘 ════════════════ */
+      /* ════════════════ 2. 우측 상단: 캐릭터보다 작고 섬세한 무블록 얇은 선 아이콘 + 부드러운 페이드 배경 ════════════════ */
       #hud-top-right {
         top: 14px !important;
         right: 18px !important;
@@ -218,6 +263,9 @@
       .medal-row {
         gap: 6px !important;
         align-items: center !important;
+        padding: 4px 10px 4px 20px !important;
+        border: none !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.44) 24%, rgba(18, 13, 28, 0.48) 84%, rgba(18, 13, 28, 0) 100%) !important;
       }
       .rpg-medal-btn {
         width: 32px !important;
@@ -229,40 +277,48 @@
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        color: rgba(255, 251, 242, 0.94) !important;
-        filter: drop-shadow(0 1px 4px rgba(16, 12, 28, 0.82)) !important;
+        color: #fffcf2 !important;
+        filter: drop-shadow(0 1px 4px rgba(14, 10, 26, 0.92)) !important;
         transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease !important;
       }
       .rpg-medal-btn svg {
         width: 19px !important;
         height: 19px !important;
-        stroke-width: 1.65 !important;
+        stroke: currentColor !important;
+        stroke-width: 1.7 !important;
+      }
+      .rpg-medal-btn svg path,
+      .rpg-medal-btn svg line,
+      .rpg-medal-btn svg rect,
+      .rpg-medal-btn svg circle,
+      .rpg-medal-btn svg polygon,
+      .rpg-medal-btn svg polyline {
+        stroke: currentColor !important;
       }
       .rpg-medal-btn:hover {
-        background: rgba(255, 250, 240, 0.12) !important;
+        background: radial-gradient(circle, rgba(255, 240, 198, 0.22) 0%, rgba(255, 240, 198, 0) 72%) !important;
         color: #ffe9b8 !important;
         transform: translateY(-1px) !important;
-        filter: drop-shadow(0 0 8px rgba(255, 232, 178, 0.65)) !important;
+        filter: drop-shadow(0 0 8px rgba(255, 232, 178, 0.78)) !important;
       }
       .medal-sub {
         display: none !important;
       }
 
-      /* 우측 상단 음표 카운터: 블록 없이 깔끔한 플로팅 표기 */
       .rpg-counter-pill {
         min-width: 0 !important;
-        padding: 2px 4px !important;
+        padding: 2px 10px 2px 18px !important;
         gap: 5px !important;
         border: none !important;
         border-radius: 0 !important;
-        background: transparent !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.42) 32%, rgba(18, 13, 28, 0.42) 86%, rgba(18, 13, 28, 0) 100%) !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        color: rgba(255, 250, 240, 0.94) !important;
+        color: rgba(255, 250, 240, 0.96) !important;
         font-size: 12.5px !important;
         font-weight: 600 !important;
-        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.88) !important;
+        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.92) !important;
       }
       .gold-coin-icon {
         width: 17px !important;
@@ -270,10 +326,10 @@
         font-size: 12px !important;
         background: transparent !important;
         color: #f6d58e !important;
-        text-shadow: 0 0 6px rgba(246, 213, 142, 0.6);
+        text-shadow: 0 0 6px rgba(246, 213, 142, 0.65);
       }
 
-      /* ════════════════ 3. 하단 중앙 [E] 상호작용 바 (캐릭터 가림 해소) ════════════════ */
+      /* ════════════════ 3. 하단 중앙 [E] 상호작용 바: 무테두리 페이드 그라데이션 + 섬세한 골드 밑줄 ════════════════ */
       #wc-interact-bar {
         position: fixed;
         left: 50%;
@@ -282,25 +338,37 @@
         z-index: 44;
         display: inline-flex;
         align-items: center;
-        gap: 9px;
-        padding: 7px 16px 7px 11px;
-        border-radius: 4px;
-        border: 1px solid rgba(255, 246, 226, 0.34);
-        background: linear-gradient(90deg, rgba(24, 18, 34, 0.62) 0%, rgba(30, 22, 42, 0.72) 50%, rgba(24, 18, 34, 0.62) 100%);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        box-shadow: 0 8px 24px rgba(14, 10, 26, 0.34);
-        color: #fffaf0;
-        font-family: var(--ui-font);
-        font-size: 13px;
-        font-weight: 500;
-        letter-spacing: 0.01em;
+        gap: 10px;
+        padding: 9px 38px 10px;
+        border-radius: 0;
+        border: none;
+        background: linear-gradient(90deg, rgba(20, 14, 30, 0) 0%, rgba(20, 14, 30, 0.70) 18%, rgba(24, 17, 36, 0.74) 50%, rgba(20, 14, 30, 0.70) 82%, rgba(20, 14, 30, 0) 100%);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow: none;
+        color: #fffcf4;
+        font-family: var(--title-font), var(--ui-font), serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-shadow: 0 1px 6px rgba(10, 6, 20, 0.96), 0 0 12px rgba(255, 224, 150, 0.28);
         cursor: pointer;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.16s ease, transform 0.18s ease, border-color 0.16s ease;
+        transition: opacity 0.18s ease, transform 0.2s ease, background 0.18s ease;
         white-space: nowrap;
-        max-width: 88vw;
+        max-width: 90vw;
+      }
+      #wc-interact-bar::after {
+        content: '';
+        position: absolute;
+        left: 14%;
+        right: 14%;
+        bottom: 2px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255, 228, 160, 0) 0%, rgba(255, 228, 160, 0.82) 30%, rgba(255, 240, 198, 0.95) 50%, rgba(255, 228, 160, 0.82) 70%, rgba(255, 228, 160, 0) 100%);
+        box-shadow: 0 0 8px rgba(255, 224, 148, 0.55);
+        pointer-events: none;
       }
       #wc-interact-bar.show {
         opacity: 1;
@@ -308,71 +376,57 @@
         transform: translateX(-50%) translateY(0);
       }
       #wc-interact-bar:hover {
-        border-color: rgba(255, 232, 178, 0.72);
-        background: rgba(34, 24, 48, 0.82);
+        background: linear-gradient(90deg, rgba(24, 16, 38, 0) 0%, rgba(28, 19, 44, 0.84) 18%, rgba(32, 22, 50, 0.88) 50%, rgba(28, 19, 44, 0.84) 82%, rgba(24, 16, 38, 0) 100%);
       }
       #wc-interact-bar .wc-key {
         display: inline-grid;
         place-items: center;
-        min-width: 21px;
-        height: 21px;
+        min-width: 22px;
+        height: 22px;
         padding: 0 5px;
-        border-radius: 3px;
-        background: rgba(255, 248, 232, 0.92);
-        color: #2b2238;
-        font-size: 11.5px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 232, 174, 0.72);
+        background: radial-gradient(circle, rgba(255, 236, 184, 0.24) 0%, rgba(255, 236, 184, 0.06) 100%);
+        color: #ffefc2;
+        font-family: var(--en-font), sans-serif;
+        font-size: 12px;
         font-weight: 700;
         line-height: 1;
+        text-shadow: 0 0 8px rgba(255, 226, 148, 0.8);
       }
-      #wc-interact-bar .wc-label {
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      #wc-interact-bar .wc-arrow {
-        color: rgba(255, 232, 178, 0.82);
-        font-size: 13px;
-        margin-left: 2px;
-      }
+      #wc-interact-bar .wc-label { overflow: hidden; text-overflow: ellipsis; }
+      #wc-interact-bar .wc-arrow { color: rgba(255, 232, 178, 0.88); font-size: 14px; margin-left: 2px; }
 
-      /* ════════════════ 4. 하단 좌측 키 가이드 숨김 (메뉴 > 게임 안내로 이동) & 하단 우측 줌 컨트롤 슬림화 ════════════════ */
+      /* ════════════════ 4. 하단 좌측 키 가이드 숨김 (메뉴 > 여행자 안내서로 이동) & 우측 줌 컨트롤 ════════════════ */
       #hud-bottom-left {
         display: none !important;
       }
 
       #hud-zoom-ctrl {
-        right: 18px !important;
-        bottom: 16px !important;
-        padding: 3px 6px !important;
-        gap: 3px !important;
-        border-radius: 4px !important;
-        background: rgba(20, 16, 30, 0.38) !important;
-        border: 1px solid rgba(255, 248, 235, 0.28) !important;
+        right: 16px !important;
+        bottom: 14px !important;
+        padding: 4px 16px !important;
+        gap: 4px !important;
+        border-radius: 0 !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.56) 20%, rgba(18, 13, 28, 0.56) 80%, rgba(18, 13, 28, 0) 100%) !important;
+        border: none !important;
         box-shadow: none !important;
-        color: rgba(255, 250, 242, 0.92) !important;
-        opacity: 0.72 !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        color: rgba(255, 250, 242, 0.94) !important;
+        text-shadow: 0 1px 4px rgba(10, 6, 20, 0.92) !important;
+        opacity: 0.82 !important;
       }
       #hud-zoom-ctrl:hover {
-        opacity: 0.98 !important;
-        background: rgba(20, 16, 30, 0.62) !important;
+        opacity: 1 !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.74) 20%, rgba(18, 13, 28, 0.74) 80%, rgba(18, 13, 28, 0) 100%) !important;
       }
       #hud-zoom-ctrl button {
-        width: 22px !important;
-        height: 22px !important;
-        border-radius: 3px !important;
-        border: none !important;
-        background: transparent !important;
-        color: rgba(255, 250, 242, 0.94) !important;
-        font-size: 14px !important;
+        width: 22px !important; height: 22px !important; border-radius: 50% !important;
+        border: none !important; background: transparent !important; color: rgba(255, 250, 242, 0.95) !important; font-size: 14px !important;
       }
-      #hud-zoom-ctrl button:hover {
-        background: rgba(255, 250, 242, 0.16) !important;
-        transform: none !important;
-      }
-      #hud-zoom-ctrl .z-pct {
-        min-width: 38px !important;
-        font-size: 11px !important;
-        font-weight: 500 !important;
-      }
+      #hud-zoom-ctrl button:hover { background: rgba(255, 240, 198, 0.18) !important; color: #ffe9b8 !important; transform: none !important; }
+      #hud-zoom-ctrl .z-pct { min-width: 40px !important; font-size: 11.5px !important; font-weight: 600 !important; }
 
       /* ════════════════ 5. World Map: 블록 없는 순수 글자 + 작은 세련된 마름모 포인트 ════════════════ */
       .wm-modal-heading {
@@ -433,10 +487,7 @@
         font-weight: 700 !important;
         letter-spacing: 0.03em;
         color: #fffaf0 !important;
-        text-shadow:
-          0 1px 4px rgba(18, 12, 28, 0.95),
-          0 0 10px rgba(18, 12, 28, 0.82),
-          0 0 2px rgba(18, 12, 28, 0.95);
+        text-shadow: 0 1px 4px rgba(18, 12, 28, 0.95), 0 0 10px rgba(18, 12, 28, 0.82), 0 0 2px rgba(18, 12, 28, 0.95);
         transition: color 0.16s ease, text-shadow 0.16s ease;
       }
       .rpg-map-pin:hover,
@@ -456,9 +507,7 @@
       .rpg-map-pin:hover .wm-name,
       .rpg-map-pin.active .wm-name {
         color: #ffefc2 !important;
-        text-shadow:
-          0 0 12px rgba(255, 222, 136, 0.85),
-          0 1px 5px rgba(18, 12, 28, 0.96);
+        text-shadow: 0 0 12px rgba(255, 222, 136, 0.85), 0 1px 5px rgba(18, 12, 28, 0.96);
       }
       .rpg-map-pin.here .wm-gem {
         width: 11px;
@@ -467,9 +516,7 @@
         border-color: #fff;
         box-shadow: 0 0 0 3px rgba(255, 230, 158, 0.35), 0 0 14px rgba(255, 220, 128, 0.95);
       }
-      .rpg-map-pin.here .wm-name {
-        color: #ffe9a8 !important;
-      }
+      .rpg-map-pin.here .wm-name { color: #ffe9a8 !important; }
       .rpg-map-detail {
         margin-top: 12px !important;
         padding: 14px 20px !important;
@@ -485,11 +532,7 @@
         letter-spacing: 0.04em;
         margin-bottom: 3px !important;
       }
-      .rpg-map-detail .md-title {
-        font-size: 20px !important;
-        color: #2f2540 !important;
-        margin-bottom: 5px !important;
-      }
+      .rpg-map-detail .md-title { font-size: 20px !important; color: #2f2540 !important; margin-bottom: 5px !important; }
       .rpg-map-detail .md-desc {
         font-family: var(--poetic-font), var(--title-font), serif !important;
         font-size: 13.5px !important;
@@ -513,9 +556,9 @@
         background: rgba(255, 248, 232, 0.7);
       }
 
-      /* ════════════════ 6. MENU 드로어: 섹션별 깔끔한 구분 (수첩 / 자료실 / 안내 / 설정) ════════════════ */
+      /* ════════════════ 6. MENU 드로어: 게임다운 판타지 RPG 메뉴 ════════════════ */
       #rpg-menu-drawer {
-        width: 244px !important;
+        width: 242px !important;
         padding: 10px 10px 12px !important;
         border-radius: 12px !important;
         background: rgba(255, 251, 246, 0.94) !important;
@@ -532,12 +575,13 @@
       }
       .menu-sec-group:last-child { margin-bottom: 0; }
       .menu-sec-label {
-        font-size: 10.5px;
+        font-family: var(--title-font), serif;
+        font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.08em;
-        color: #8e7f9e;
+        color: #866f98;
         padding: 4px 8px 3px;
-        border-bottom: 1px solid rgba(167, 150, 221, 0.20);
+        border-bottom: 1px solid rgba(167, 150, 221, 0.22);
         margin-bottom: 3px;
       }
       #rpg-menu-drawer .drawer-item {
@@ -547,92 +591,152 @@
         border-radius: 6px !important;
         color: #362d48 !important;
         text-align: left !important;
-        display: flex !important;
+        display: flex;
         align-items: center !important;
         justify-content: space-between !important;
       }
       #rpg-menu-drawer .drawer-item:hover {
         background: rgba(154, 134, 212, 0.13) !important;
       }
-      #rpg-menu-drawer .drawer-item.mobile-only-drawer-item {
+      #rpg-menu-drawer .drawer-item.mobile-only-drawer-item,
+      #rpg-menu-drawer .drawer-item.wc-hidden-item {
         display: none !important;
       }
       #rpg-menu-drawer .drawer-divider {
         display: none !important;
       }
-      #rpg-menu-drawer .drawer-sound-box {
-        padding: 4px 8px 6px !important;
-        gap: 6px !important;
-      }
-      #rpg-menu-drawer .drawer-sound-row {
-        font-size: 12px !important;
-        font-weight: 500 !important;
-      }
-      #rpg-menu-drawer .drawer-sound-toggle {
-        border-radius: 5px !important;
-        padding: 3px 9px !important;
-        font-size: 11px !important;
-      }
-      #rpg-menu-drawer .bgm-bar {
-        padding: 2px 6px 4px !important;
-      }
+      #rpg-menu-drawer .drawer-sound-box { padding: 4px 8px 6px !important; gap: 6px !important; }
+      #rpg-menu-drawer .drawer-sound-row { font-size: 12px !important; font-weight: 500 !important; }
+      #rpg-menu-drawer .drawer-sound-toggle { border-radius: 5px !important; padding: 3px 9px !important; font-size: 11px !important; }
+      #rpg-menu-drawer .bgm-bar { padding: 2px 6px 4px !important; }
       #rpg-menu-drawer .bgm-bar select,
-      #rpg-menu-drawer .bgm-small-btn {
-        border-radius: 6px !important;
-        font-size: 11.5px !important;
+      #rpg-menu-drawer .bgm-small-btn { border-radius: 6px !important; font-size: 11.5px !important; }
+      #rpg-menu-drawer #btn-save-reset { color: #9c5264 !important; }
+
+      /* ════════════════ 7. 진짜 펼쳐진 가죽 수첩 UI (#notebook-modal) ════════════════ */
+      #notebook-modal .modal-card {
+        width: min(820px, 94vw) !important;
+        max-height: 86vh !important;
+        padding: 14px !important;
+        border-radius: 16px !important;
+        background: linear-gradient(135deg, #684b3c 0%, #523a2e 50%, #634637 100%) !important;
+        border: 2px solid #8a6852 !important;
+        box-shadow:
+          0 26px 68px rgba(18, 12, 24, 0.58),
+          inset 0 0 0 2px rgba(242, 218, 178, 0.22) !important;
+        position: relative;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
       }
-      #rpg-menu-drawer #btn-save-reset {
-        color: #9c5264 !important;
+      #notebook-modal .modal-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 54px;
+        width: 18px;
+        height: 46px;
+        background: linear-gradient(180deg, #b84b58 0%, #983642 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+        z-index: 5;
+        pointer-events: none;
+      }
+      .wc-journal-paper {
+        background:
+          linear-gradient(90deg, rgba(112, 82, 58, 0.14) 0%, rgba(255, 250, 240, 0) 3.5%, rgba(255, 250, 240, 0) 96.5%, rgba(112, 82, 58, 0.10) 100%),
+          repeating-linear-gradient(180deg, transparent 0px, transparent 29px, rgba(168, 146, 122, 0.13) 30px),
+          #fbf6ec;
+        border-radius: 10px;
+        border: 1px solid rgba(176, 146, 114, 0.45);
+        box-shadow: inset 0 2px 14px rgba(96, 68, 44, 0.10);
+        padding: 18px 22px 20px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
+        overflow: hidden;
+      }
+      #notebook-modal .modal-header {
+        margin-bottom: 12px !important;
+        padding-bottom: 10px !important;
+        border-bottom: 1.5px solid rgba(164, 134, 104, 0.30) !important;
+      }
+      #notebook-modal .modal-header h2 {
+        font-family: var(--title-font), serif !important;
+        font-size: 20px !important;
+        color: #3d2c24 !important;
+        letter-spacing: 0.04em;
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+      }
+      .wc-journal-sub {
+        font-family: var(--en-font), serif;
+        font-size: 13px;
+        font-style: italic;
+        color: #937864;
+        font-weight: 400;
+      }
+      .wc-journal-index {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed rgba(164, 134, 104, 0.34);
+      }
+      .wc-jtab {
+        padding: 7px 13px;
+        border-radius: 6px 6px 2px 2px;
+        border: 1px solid rgba(164, 134, 104, 0.34);
+        background: rgba(244, 234, 218, 0.72);
+        color: #5c4638;
+        font-family: var(--title-font), serif;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.16s ease;
+      }
+      .wc-jtab:hover {
+        background: #fff9ee;
+        color: #3a281e;
+        border-color: rgba(146, 104, 72, 0.58);
+      }
+      .wc-jtab.active {
+        background: #4e3b68;
+        color: #fffaf0;
+        border-color: #4e3b68;
+        box-shadow: 0 3px 10px rgba(62, 44, 92, 0.22);
+      }
+      #notebook-modal #notebook-list {
+        overflow-y: auto;
+        flex: 1;
+        padding-right: 4px;
+      }
+      #notebook-modal .nb-tabs {
+        display: none !important;
       }
 
-      /* 게임 안내 모달 */
-      #guide-modal .modal-card {
-        width: min(520px, 92vw) !important;
-      }
-      .guide-sec {
-        margin-bottom: 14px;
-      }
-      .guide-sec h3 {
-        font-family: var(--title-font), serif;
-        font-size: 14.5px;
-        color: #5c4c9c;
-        margin: 0 0 6px;
-      }
-      .guide-sec p {
-        font-size: 13px;
-        line-height: 1.65;
-        color: #463c5a;
-        margin: 0 0 6px;
-      }
-      .guide-key-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-      }
+      /* 여행자 안내서 모달 */
+      #guide-modal .modal-card { width: min(520px, 92vw) !important; }
+      .guide-sec { margin-bottom: 14px; }
+      .guide-sec h3 { font-family: var(--title-font), serif; font-size: 14.5px; color: #5c4c9c; margin: 0 0 6px; }
+      .guide-sec p { font-size: 13px; line-height: 1.65; color: #463c5a; margin: 0 0 6px; }
+      .guide-key-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
       .guide-key-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 10px;
-        border-radius: 8px;
-        background: rgba(167, 150, 221, 0.09);
-        font-size: 12.5px;
-        color: #362d48;
+        display: flex; align-items: center; gap: 8px; padding: 7px 10px;
+        border-radius: 8px; background: rgba(167, 150, 221, 0.09); font-size: 12.5px; color: #362d48;
       }
       .guide-key-row b {
-        min-width: 44px;
-        text-align: center;
-        padding: 2px 6px;
-        border-radius: 4px;
-        background: #fff;
-        border: 1px solid rgba(167, 150, 221, 0.35);
-        font-size: 11.5px;
-        color: #5c4c9c;
+        min-width: 44px; text-align: center; padding: 2px 6px; border-radius: 4px;
+        background: #fff; border: 1px solid rgba(167, 150, 221, 0.35); font-size: 11.5px; color: #5c4c9c;
       }
 
       @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
         #wc-interact-bar { display: none !important; }
         #rpg-menu-drawer .drawer-item.mobile-only-drawer-item { display: flex !important; }
+        .minimap-frame, #minimap-canvas { width: 148px !important; height: 86px !important; }
       }
     `;
     document.head.appendChild(style);
@@ -655,7 +759,16 @@
     }
     const labelEl = bar.querySelector('.wc-label');
 
-    // 캔버스 drawSpeechPill에서 [E] 프롬프트만 건너뛰기 (캐릭터 가림 방지)
+    // 미니맵 클릭 시 World Map 바로 열기 (실용성 강화)
+    const mmFrame = document.querySelector('.minimap-frame');
+    if (mmFrame && !mmFrame.dataset.wcMapBound) {
+      mmFrame.dataset.wcMapBound = '1';
+      mmFrame.title = '클릭해서 World Map 열기 (M)';
+      mmFrame.addEventListener('click', () => {
+        if (game && typeof game.openTownMapModal === 'function') game.openTownMapModal();
+      });
+    }
+
     if (typeof game.drawSpeechPill === 'function' && !game._wcPillWrapped) {
       game._wcPillWrapped = true;
       const prevPill = game.drawSpeechPill.bind(game);
@@ -776,7 +889,7 @@
     };
   }
 
-  // ── 3. 게임 안내 모달 생성 ──
+  // ── 3. 여행자 안내서 모달 생성 ──
   function ensureGuideModal() {
     let modal = document.getElementById('guide-modal');
     if (modal) return modal;
@@ -786,21 +899,21 @@
     modal.innerHTML = `
       <div class="modal-card">
         <div class="modal-header">
-          <h2>게임 안내</h2>
+          <h2>여행자 안내서</h2>
           <button type="button" class="hud-btn" id="btn-close-guide">닫기</button>
         </div>
         <div class="guide-sec">
-          <h3>여정 소개</h3>
-          <p>세리와 함께 시대를 건너며 12개의 음악 마을을 여행하고, 다양한 아티스트들과의 만남을 수첩에 담아 나만의 첫 무대를 완성해 나가는 이야기입니다.</p>
+          <h3>소리의 대륙으로 떠나는 여정</h3>
+          <p>세리와 함께 시대를 건너며 12개의 음악 마을을 여행하고, 거장들과의 만남을 수첩에 담아 나만의 첫 무대를 완성해 나가는 이야기입니다.</p>
         </div>
         <div class="guide-sec">
-          <h3>기본 조작</h3>
+          <h3>조작 방법</h3>
           <div class="guide-key-grid">
-            <div class="guide-key-row"><b>WASD</b><span>거리·실내 이동</span></div>
+            <div class="guide-key-row"><b>WASD</b><span>거리 · 실내 이동</span></div>
             <div class="guide-key-row"><b>E</b><span>말 걸기 · 문 열기</span></div>
             <div class="guide-key-row"><b>F</b><span>세리와 교감하기</span></div>
             <div class="guide-key-row"><b>M</b><span>World Map 열기</span></div>
-            <div class="guide-key-row"><b>C</b><span>아티스트 도감</span></div>
+            <div class="guide-key-row"><b>C</b><span>만난 인연 (도감)</span></div>
             <div class="guide-key-row"><b>+ / −</b><span>화면 확대 · 축소</span></div>
           </div>
         </div>
@@ -816,45 +929,157 @@
     return modal;
   }
 
-  // ── 4. 사이드 메뉴 (MENU) 4개 카테고리로 깔끔하게 분류 정리 ──
+  // ── 4. 진짜 펼쳐진 가죽 수첩 UI + 수첩 내부 세부 메뉴 탭 구현 ──
+  function installRealJournalUI(game) {
+    const nbModal = document.getElementById('notebook-modal');
+    if (!nbModal || nbModal.dataset.wcJournalReady) return;
+    nbModal.dataset.wcJournalReady = '1';
+
+    const card = nbModal.querySelector('.modal-card');
+    const header = nbModal.querySelector('.modal-header');
+    const list = nbModal.querySelector('#notebook-list');
+    if (!card || !header || !list) return;
+
+    const h2 = header.querySelector('h2');
+    if (h2) h2.innerHTML = '여정의 수첩 <span class="wc-journal-sub">Traveler\u2019s Journal</span>';
+
+    const paper = document.createElement('div');
+    paper.className = 'wc-journal-paper';
+    const idxBar = document.createElement('div');
+    idxBar.className = 'wc-journal-index';
+    idxBar.id = 'wc-journal-index';
+    paper.appendChild(header);
+    paper.appendChild(idxBar);
+    paper.appendChild(list);
+    card.appendChild(paper);
+
+    let curJTab = 'story';
+
+    function renderJournalTabs() {
+      const jokes = Array.isArray(window.EQHYUN_JOKES) ? window.EQHYUN_JOKES : [];
+      const foundSet = (game && game.foundCameos) || new Set();
+      const foundJokes = jokes.filter((j) => foundSet.has(j.id)).length;
+
+      const tabs = [
+        { id: 'story', label: '여정 일기' },
+        { id: 'study', label: '음악사 노트' },
+        { id: 'bars',  label: '작곡 수첩' },
+        { id: 'codex', label: '만난 인연' },
+        { id: 'vault', label: '의뢰와 유물' }
+      ];
+      if (foundJokes > 0) {
+        tabs.push({ id: 'jokes', label: `숨은 한마디 (${foundJokes})` });
+      }
+
+      idxBar.innerHTML = tabs.map((t) =>
+        `<button type="button" class="wc-jtab ${curJTab === t.id ? 'active' : ''}" data-jtab="${t.id}">${t.label}</button>`
+      ).join('');
+
+      idxBar.querySelectorAll('[data-jtab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.jtab;
+          if (id === 'story' || id === 'study' || id === 'jokes') {
+            curJTab = id;
+            renderJournalTabs();
+            if (typeof game._wcOrigOpenNotebook === 'function') game._wcOrigOpenNotebook(id);
+          } else if (id === 'bars') {
+            nbModal.classList.remove('open');
+            if (typeof game.openBarsNote === 'function') game.openBarsNote();
+          } else if (id === 'codex') {
+            nbModal.classList.remove('open');
+            const cb = document.getElementById('btn-codex');
+            if (cb) cb.click();
+          } else if (id === 'vault') {
+            nbModal.classList.remove('open');
+            const vb = document.getElementById('btn-history-vault');
+            if (vb) vb.click();
+          }
+        });
+      });
+    }
+
+    if (typeof game.openNotebookModal === 'function' && !game._wcOrigOpenNotebook) {
+      game._wcOrigOpenNotebook = game.openNotebookModal.bind(game);
+      game.openNotebookModal = function (tab) {
+        curJTab = (tab === 'study' || tab === 'jokes') ? tab : 'story';
+        renderJournalTabs();
+        return game._wcOrigOpenNotebook(curJTab);
+      };
+    }
+  }
+
+  // ── 5. 크리스마스 번외편 해금 전 완전 숨김 (해금 시 히든으로 오픈) ──
+  function syncHiddenChristmasEntry() {
+    const unlocked = typeof window.getEqhyunAffinity === 'function' && window.getEqhyunAffinity().unlocked;
+    const xmasBtn = document.getElementById('btn-drawer-xmas');
+    if (xmasBtn) {
+      xmasBtn.classList.toggle('wc-hidden-item', !unlocked);
+      xmasBtn.style.display = unlocked ? '' : 'none';
+      if (unlocked) {
+        xmasBtn.textContent = '✦ 겨울밤의 비밀 악보';
+        xmasBtn.dataset.fullLabel = '✦ 겨울밤의 비밀 악보';
+      }
+    }
+    const hudXmas = document.getElementById('hud-xmas-btn');
+    if (hudXmas) {
+      hudXmas.style.display = unlocked ? '' : 'none';
+      if (unlocked) hudXmas.textContent = '✦ 겨울밤의 비밀 악보';
+    }
+  }
+
+  // ── 6. 사이드 메뉴 (MENU): 게임스러운 판타지 RPG 제목 & 수첩 세부 메뉴는 수첩 내부로 통합 ──
   function organizeMenuDrawer() {
     const drawer = document.getElementById('rpg-menu-drawer');
     if (!drawer) return;
 
     const guideModal = ensureGuideModal();
+    const game = window.gameInstance;
 
-    // 게임 안내 버튼 생성 (없으면 추가)
+    let journalBtn = document.getElementById('btn-drawer-journal');
+    if (!journalBtn) {
+      journalBtn = document.createElement('button');
+      journalBtn.type = 'button';
+      journalBtn.id = 'btn-drawer-journal';
+      journalBtn.className = 'drawer-item';
+      journalBtn.textContent = '여정의 수첩';
+      journalBtn.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        if (game && typeof game.openNotebookModal === 'function') game.openNotebookModal('story');
+      });
+    }
+
     let guideBtn = document.getElementById('btn-game-guide');
     if (!guideBtn) {
       guideBtn = document.createElement('button');
       guideBtn.type = 'button';
       guideBtn.id = 'btn-game-guide';
       guideBtn.className = 'drawer-item';
-      guideBtn.textContent = '조작 및 여정 안내';
+      guideBtn.textContent = '여행자 안내서';
       guideBtn.addEventListener('click', () => {
         drawer.classList.remove('open');
         guideModal.classList.add('open');
       });
     }
 
-    // 깔끔한 라벨 정돈 (이모지 과다 제거, 기능 명확화)
-    const CLEAN_LABELS = {
-      'btn-drawer-notebook-mobile': '음악 수첩',
+    // 수첩 내부로 통합된 세부 항목들은 메뉴 목록에서 숨김 (클릭 위임용 DOM 유지)
+    ['btn-codex', 'btn-history-vault', 'btn-drawer-notebook-mobile', 'btn-drawer-bars-mobile'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('wc-hidden-item');
+    });
+
+    const RPG_LABELS = {
+      'btn-drawer-journal': '여정의 수첩',
       'btn-drawer-wardrobe-mobile': '옷장 · 스타일',
-      'btn-drawer-bars-mobile': '작업 노트',
-      'btn-codex': '아티스트 도감 (C)',
-      'btn-history-vault': '역사 보물함 · 아티스트 부탁',
       'btn-worldmap': 'World Map (M)',
-      'btn-drawer-xmas': '크리스마스 번외편',
-      'btn-records': '대중음악사 음반장 (LP)',
-      'btn-artists': '아티스트 명부',
-      'btn-synth-toggle': '피아노 건반',
-      'btn-game-guide': '조작 및 여정 안내',
-      'btn-save-now': '지금 저장',
-      'btn-save-reset': '저장 지우고 처음부터'
+      'btn-records': 'LP 턴테이블',
+      'btn-artists': '거장들의 기록',
+      'btn-synth-toggle': '작은 피아노',
+      'btn-game-guide': '여행자 안내서',
+      'btn-save-now': '여정 기록하기',
+      'btn-save-reset': '처음부터 다시 쓰기'
     };
 
-    Object.entries(CLEAN_LABELS).forEach(([id, label]) => {
+    Object.entries(RPG_LABELS).forEach(([id, label]) => {
       const el = document.getElementById(id);
       if (el) {
         el.textContent = label;
@@ -862,7 +1087,15 @@
       }
     });
 
-    // 4개 섹션 컨테이너 생성
+    drawer.querySelectorAll('.drawer-sound-row span').forEach((sp) => {
+      const t = sp.textContent || '';
+      if (t.includes('배경음악') || t.includes('배경 선율')) sp.textContent = '배경 선율';
+      else if (t.includes('효과음')) sp.textContent = '효과음';
+    });
+    drawer.querySelectorAll('.drawer-sound-sub').forEach((sp) => {
+      sp.textContent = '선율 음량';
+    });
+
     const makeGroup = (id, title) => {
       let grp = document.getElementById(id);
       if (!grp) {
@@ -870,14 +1103,17 @@
         grp.id = id;
         grp.className = 'menu-sec-group';
         grp.innerHTML = `<div class="menu-sec-label">${title}</div>`;
+      } else {
+        const lb = grp.querySelector('.menu-sec-label');
+        if (lb) lb.textContent = title;
       }
       return grp;
     };
 
-    const gJournal  = makeGroup('menu-grp-journal',  '수첩 · 여정 기록');
-    const gArchive  = makeGroup('menu-grp-archive',  '음악 자료실');
-    const gGuide    = makeGroup('menu-grp-guide',    '게임 안내');
-    const gSettings = makeGroup('menu-grp-settings', '설정 · 저장');
+    const gJournal  = makeGroup('menu-grp-journal',  '여정');
+    const gArchive  = makeGroup('menu-grp-archive',  '선율의 서고');
+    const gGuide    = makeGroup('menu-grp-guide',    '모험 안내');
+    const gSettings = makeGroup('menu-grp-settings', '환경 설정');
 
     const moveInto = (grp, ids) => {
       ids.forEach((id) => {
@@ -886,14 +1122,15 @@
       });
     };
 
+    gJournal.appendChild(journalBtn);
     moveInto(gJournal, [
-      'btn-drawer-notebook-mobile',
       'btn-drawer-wardrobe-mobile',
-      'btn-drawer-bars-mobile',
+      'btn-worldmap',
+      'btn-drawer-xmas',
       'btn-codex',
       'btn-history-vault',
-      'btn-worldmap',
-      'btn-drawer-xmas'
+      'btn-drawer-notebook-mobile',
+      'btn-drawer-bars-mobile'
     ]);
     moveInto(gArchive, ['btn-records', 'btn-artists', 'btn-synth-toggle']);
     gGuide.appendChild(guideBtn);
@@ -906,10 +1143,11 @@
     if (bgmBar) gSettings.appendChild(bgmBar);
     moveInto(gSettings, ['btn-save-now', 'btn-save-reset']);
 
-    // 순서대로 드로어에 배치
     [gJournal, gArchive, gGuide, gSettings].forEach((grp) => {
       if (grp.parentNode !== drawer) drawer.appendChild(grp);
     });
+
+    syncHiddenChristmasEntry();
   }
 
   function install() {
@@ -920,8 +1158,18 @@
     injectStyles();
     installBottomInteractBar(game);
     installWorldMapOverhaul(game);
+    installRealJournalUI(game);
 
-    // 모든 패치들이 메뉴 항목을 주입한 뒤 안전하게 섹션 정리
+    // 크리스마스 해금 시 자동으로 히든 메뉴 오픈되도록 후킹
+    if (typeof window.syncChristmasHud === 'function' && !window._wcXmasWrapped) {
+      window._wcXmasWrapped = true;
+      const origSync = window.syncChristmasHud;
+      window.syncChristmasHud = function () {
+        origSync();
+        syncHiddenChristmasEntry();
+      };
+    }
+
     setTimeout(organizeMenuDrawer, 450);
     setTimeout(organizeMenuDrawer, 1300);
   }

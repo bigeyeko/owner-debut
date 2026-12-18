@@ -142,7 +142,7 @@ class MusicWalkGame {
     heroPort.onload = () => { this.portraitHeroine = heroPort; this.portraitHeroineSrc = 'assets/portrait_heroine.png'; };
     heroPort.src = 'assets/portrait_heroine.png';
     loadCharImg('assets/portrait_seri.png', (c, u) => { this.portraitSeri = c; this.portraitSeriSrc = u; });
-    loadCharImg('assets/sprite_heroine.png', (c) => { this.spriteHeroine = c; });
+    loadCharImg('assets/sprite_heroine.png?v=3', (c) => { this.spriteHeroine = c; });
     loadCharImg('assets/sprite_seri.png', (c) => { this.spriteSeri = c; });
   }
 

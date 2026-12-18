@@ -186,7 +186,7 @@
     const origGetBaseZoom = game.getBaseZoom.bind(game);
     game.getBaseZoom = function (sc) {
       let z = origGetBaseZoom(sc);
-      if (sc && sc.mode === 'wide-roam') z *= 1.08;
+      if (sc && sc.mode === 'wide-roam') z *= 1.34;
       let minCover = 0.35;
       if (sc && sc.bgImage && sc.worldWidth && sc.worldHeight) {
         minCover = Math.max(this.viewWidth / sc.worldWidth, this.viewHeight / sc.worldHeight);
@@ -194,7 +194,7 @@
       }
       const u = this.userZoom || 1.0;
       const floorZ = sc && sc.mode === 'wide-roam' ? Math.max(0.32, minCover * 0.98) : Math.max(0.42, minCover * 0.62);
-      return Math.min(2.6, Math.max(floorZ, z * u));
+      return Math.min(4.2, Math.max(floorZ, z * u));
     };
 
     const origDrawChar = game.drawCharacterSprite.bind(game);
@@ -208,6 +208,14 @@
         } else {
           boost = type === 'seri' ? 1.12 : 1.32;
         }
+        ctx.save();
+        ctx.translate(x, y); ctx.scale(boost, boost); ctx.translate(-x, -y);
+        origDrawChar(ctx, x, y, facing, phase, type, color, label, cameoOutfit);
+        ctx.restore();
+        return;
+      }
+      if (sc && sc.mode === 'wide-roam') {
+        const boost = type === 'seri' ? 1.18 : 1.24;
         ctx.save();
         ctx.translate(x, y); ctx.scale(boost, boost); ctx.translate(-x, -y);
         origDrawChar(ctx, x, y, facing, phase, type, color, label, cameoOutfit);
@@ -288,7 +296,7 @@
     zoomCtrl.innerHTML = '<button type="button" id="btn-zoom-out" title="축소 (-)">−</button><span class="z-pct" id="zoom-pct" title="기본 크기로">100%</span><button type="button" id="btn-zoom-in" title="확대 (+)">+</button>';
     document.body.appendChild(zoomCtrl);
     function applyZoom(val, immediate) {
-      const clamped = Math.min(2.2, Math.max(0.55, Math.round(val * 100) / 100));
+      const clamped = Math.min(3.2, Math.max(0.55, Math.round(val * 100) / 100));
       game.userZoom = clamped;
       const pctText = `${Math.round(game.userZoom * 100)}%`;
       const pctEl = document.getElementById('zoom-pct');
