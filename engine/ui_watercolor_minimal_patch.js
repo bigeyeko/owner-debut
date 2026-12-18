@@ -104,9 +104,11 @@
       #hud-top-left .region-header {
         position: relative;
         padding: 2px 14px 2px 2px;
-        background: none !important;
+        background: transparent !important;
         border: none !important;
         box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
       }
       #game-container .region-title {
         display: inline-flex !important;
@@ -153,20 +155,16 @@
       }
       .minimap-frame {
         position: relative !important;
-        width: 126px !important;
-        height: 126px !important;
+        width: 132px !important;
+        height: 132px !important;
         border-radius: 50% !important;
         overflow: hidden !important;
-        border: 1.8px solid rgba(255, 246, 228, 0.82) !important;
-        box-shadow:
-          0 0 0 2px rgba(208, 186, 255, 0.28),
-          0 0 22px rgba(214, 192, 255, 0.44),
-          0 0 36px rgba(255, 228, 176, 0.22),
-          0 12px 26px rgba(18, 12, 34, 0.48),
-          inset 0 0 18px rgba(255, 250, 244, 0.26) !important;
-        background: radial-gradient(circle at 32% 24%, rgba(255, 252, 248, 0.28), rgba(24, 18, 42, 0.62)) !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        filter: drop-shadow(0 6px 18px rgba(18, 12, 34, 0.42)) drop-shadow(0 0 14px rgba(255, 232, 184, 0.24));
         cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        transition: transform 0.2s ease, filter 0.2s ease;
       }
       .minimap-frame::after {
         content: '';
@@ -175,24 +173,19 @@
         border-radius: 50%;
         pointer-events: none;
         background:
-          radial-gradient(ellipse 68% 42% at 34% 18%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.10) 52%, rgba(255, 255, 255, 0) 75%),
-          radial-gradient(circle at 74% 84%, rgba(216, 194, 255, 0.30) 0%, rgba(255, 232, 188, 0.14) 36%, rgba(255, 255, 255, 0) 68%),
-          radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 68%, rgba(244, 232, 255, 0.24) 94%, rgba(255, 255, 255, 0.50) 100%);
+          radial-gradient(circle at 50% 50%, rgba(255, 252, 244, 0) 56%, rgba(255, 240, 212, 0.22) 82%, rgba(255, 244, 224, 0) 100%);
       }
       .minimap-frame:hover {
-        transform: scale(1.04);
-        border-color: #fff6d8 !important;
-        box-shadow:
-          0 0 0 2.5px rgba(224, 204, 255, 0.45),
-          0 0 28px rgba(224, 202, 255, 0.62),
-          0 0 42px rgba(255, 230, 174, 0.34),
-          0 14px 30px rgba(18, 12, 34, 0.55) !important;
+        transform: scale(1.05);
+        filter: drop-shadow(0 8px 22px rgba(18, 12, 34, 0.52)) drop-shadow(0 0 20px rgba(255, 232, 174, 0.46));
       }
       #minimap-canvas {
-        width: 126px !important;
-        height: 126px !important;
+        width: 132px !important;
+        height: 132px !important;
         object-fit: cover !important;
         border-radius: 50% !important;
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 56%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0) 100%);
+        mask-image: radial-gradient(circle at 50% 50%, #000 56%, rgba(0, 0, 0, 0.86) 72%, rgba(0, 0, 0, 0) 100%);
       }
       .quest-ribbon-btn {
         display: none !important;
@@ -311,9 +304,9 @@
         filter: brightness(1.03) drop-shadow(0 18px 34px rgba(16, 10, 28, 0.48));
       }
       .wc-vn-char.listening {
-        opacity: 0.72;
-        transform: translateY(10px) scale(0.95) !important;
-        filter: brightness(0.76) saturate(0.86) drop-shadow(0 12px 24px rgba(16, 10, 28, 0.36));
+        opacity: 1 !important;
+        transform: translateY(8px) scale(0.96) !important;
+        filter: brightness(0.90) saturate(0.94) drop-shadow(0 14px 26px rgba(16, 10, 28, 0.36));
       }
       .wc-vn-char.hidden {
         opacity: 0 !important;
@@ -394,10 +387,11 @@
         background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.44) 24%, rgba(18, 13, 28, 0.48) 84%, rgba(18, 13, 28, 0) 100%) !important;
       }
       .rpg-medal-btn {
-        width: 32px !important;
-        height: 32px !important;
+        position: relative !important;
+        width: 34px !important;
+        height: 34px !important;
         padding: 0 !important;
-        border-radius: 6px !important;
+        border-radius: 8px !important;
         border: none !important;
         background: transparent !important;
         box-shadow: none !important;
@@ -408,10 +402,12 @@
         transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease !important;
       }
       .rpg-medal-btn svg {
-        width: 19px !important;
-        height: 19px !important;
+        width: 20px !important;
+        height: 20px !important;
         stroke: currentColor !important;
-        stroke-width: 1.7 !important;
+        stroke-width: 1.75 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
       }
       .rpg-medal-btn svg path,
       .rpg-medal-btn svg line,
@@ -422,22 +418,51 @@
         stroke: currentColor !important;
       }
       .rpg-medal-btn:hover {
-        background: radial-gradient(circle, rgba(255, 240, 198, 0.22) 0%, rgba(255, 240, 198, 0) 72%) !important;
+        background: radial-gradient(circle, rgba(255, 240, 198, 0.24) 0%, rgba(255, 240, 198, 0) 74%) !important;
         color: #ffe9b8 !important;
         transform: translateY(-1px) !important;
         filter: drop-shadow(0 0 8px rgba(255, 232, 178, 0.78)) !important;
+      }
+      .rpg-medal-btn[data-tooltip]::after,
+      .rpg-counter-pill[data-tooltip]::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        top: calc(100% + 7px);
+        right: 0;
+        padding: 5px 10px;
+        border-radius: 8px;
+        background: rgba(20, 15, 32, 0.92);
+        border: 1px solid rgba(255, 236, 194, 0.36);
+        color: #fff9ec;
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(-3px);
+        transition: opacity 0.16s ease, transform 0.16s ease;
+        box-shadow: 0 8px 20px rgba(10, 6, 20, 0.45);
+        z-index: 90;
+      }
+      .rpg-medal-btn[data-tooltip]:hover::after,
+      .rpg-counter-pill[data-tooltip]:hover::after {
+        opacity: 1;
+        transform: translateY(0);
       }
       .medal-sub {
         display: none !important;
       }
 
       .rpg-counter-pill {
+        position: relative !important;
         min-width: 0 !important;
-        padding: 2px 10px 2px 18px !important;
+        padding: 4px 12px 4px 18px !important;
         gap: 5px !important;
         border: none !important;
-        border-radius: 0 !important;
-        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.42) 32%, rgba(18, 13, 28, 0.42) 86%, rgba(18, 13, 28, 0) 100%) !important;
+        border-radius: 999px !important;
+        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.46) 28%, rgba(18, 13, 28, 0.46) 86%, rgba(18, 13, 28, 0) 100%) !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -445,6 +470,14 @@
         font-size: 12.5px !important;
         font-weight: 600 !important;
         text-shadow: 0 1px 5px rgba(14, 10, 24, 0.92) !important;
+        pointer-events: auto !important;
+        cursor: pointer !important;
+        transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease !important;
+      }
+      .rpg-counter-pill:hover {
+        color: #ffe9b8 !important;
+        transform: translateY(-1px) !important;
+        filter: drop-shadow(0 0 8px rgba(255, 224, 152, 0.55)) !important;
       }
       .gold-coin-icon {
         width: 17px !important;
@@ -1704,9 +1737,9 @@
       if (outfit === 'owner1206_shirt' || outfit === 'owner1206_cardigan') outfit = 'flowy_white_shirt_jeans';
       const hair = game.selectedHair || 'long_wavy';
       return {
-        primary: `assets/outfits/${outfit}@${hair}.png?v=3`,
-        fallback1: `assets/outfits/${outfit}.png?v=3`,
-        fallback2: 'assets/sprite_heroine.png?v=3'
+        primary: `assets/outfits/${outfit}@${hair}.png?v=4`,
+        fallback1: `assets/outfits/${outfit}.png?v=4`,
+        fallback2: 'assets/sprite_heroine.png?v=4'
       };
     }
 
@@ -1729,7 +1762,7 @@
 
     function resolvePartnerSprite(line) {
       if (!line) return '';
-      if (line.portrait === 'seri') return 'assets/sprite_seri.png';
+      if (line.portrait === 'seri') return '';
       const spk = String(line.speaker || '').replace(/[✎♪♫]/g, '').trim();
       if (/이큐현|대표님/.test(spk)) return 'assets/npcs/CAM001.png?v=2';
       const cfg = window.MOTION_SPRITES || {};
@@ -1871,6 +1904,7 @@
     installRealJournalUI(game);
     installOutdoorVNStage(game);
     installQuestHudToggle();
+    installTopHudPolish(game);
 
     // 크리스마스 해금 시 자동으로 히든 메뉴 오픈되도록 후킹
     if (typeof window.syncChristmasHud === 'function' && !window._wcXmasWrapped) {
@@ -1884,6 +1918,69 @@
 
     setTimeout(organizeMenuDrawer, 450);
     setTimeout(organizeMenuDrawer, 1300);
+  }
+
+  // ── 9. 우측 상단 아이콘 디자인 통일 + 직관적 툴팁 + ♪ 카운터 클릭/안내 ──
+  function installTopHudPolish(game) {
+    const ICONS = {
+      'btn-notebook': {
+        tip: '여정의 수첩',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/><path d="M16 3v6l1.75-1.3L19.5 9V3"/></svg>'
+      },
+      'btn-wardrobe': {
+        tip: '옷장 · 스타일',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5a2 2 0 1 0-2-2"/><path d="M12 6.5v1.8L4.2 13a1.5 1.5 0 0 0 .8 2.8h14a1.5 1.5 0 0 0 .8-2.8L12 8.3"/><path d="M7.5 15.8v4.2h9v-4.2"/></svg>'
+      },
+      'btn-hud-worldmap': {
+        tip: '월드맵 (M)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6.5 9 3.5 15 6.5 21 3.5 21 17.5 15 20.5 9 17.5 3 20.5 3 6.5"/><line x1="9" y1="3.5" x2="9" y2="17.5"/><line x1="15" y1="6.5" x2="15" y2="20.5"/></svg>'
+      },
+      'btn-bars': {
+        tip: '작곡 수첩 (N)',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6.5l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>'
+      },
+      'btn-menu-toggle': {
+        tip: '메뉴 · 음반장 · 설정',
+        svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg>'
+      }
+    };
+
+    const applyIcons = () => {
+      Object.entries(ICONS).forEach(([id, spec]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.setAttribute('data-tooltip', spec.tip);
+        el.setAttribute('aria-label', spec.tip);
+        el.title = spec.tip;
+        const sub = el.querySelector('.medal-sub');
+        el.innerHTML = spec.svg + (sub ? sub.outerHTML : '');
+      });
+
+      const pill = document.querySelector('#hud-top-right .rpg-counter-pill');
+      if (pill && !pill.dataset.wcPillBound) {
+        pill.dataset.wcPillBound = '1';
+        const tip = '수첩에 기록한 여정·단서 수 · 클릭해 열기';
+        pill.setAttribute('data-tooltip', tip);
+        pill.setAttribute('role', 'button');
+        pill.setAttribute('tabindex', '0');
+        pill.title = tip;
+        pill.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (game && typeof game.openNotebookModal === 'function') game.openNotebookModal('story');
+        });
+        pill.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            if (game && typeof game.openNotebookModal === 'function') game.openNotebookModal('story');
+          }
+        });
+      }
+    };
+
+    applyIcons();
+    setTimeout(applyIcons, 450);
+    setTimeout(applyIcons, 1300);
   }
 
   if (document.readyState === 'loading') {

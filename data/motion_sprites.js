@@ -459,11 +459,16 @@ window.MOTION_SPRITES = {
   },
 
   npcs: {
+    npc_c1_rosetta: { src: 'assets/npcs/gallery/g349.png' }, // 시스터 로제타 사프 (408 갤러리 그림)
     npc_c1_bigmama: { src: 'assets/npcs/gallery/n324.png' }, // 빅 마마 손턴 (12-14)
+    npc_c1_stroll: { src: 'assets/npcs/npc_c1_stroll.png?v=2' }, // 교차로 기타리스트 (수채화 스프라이트)
+    npc_c2_ellington: { src: 'assets/npcs/gallery/g480.png' }, // 듀크 엘링턴 (408 갤러리 그림)
+    npc_c2_billie: { src: 'assets/npcs/gallery/g484.png' }, // 빌리 홀리데이 (408 갤러리 그림)
     npc_p0_reggie: { src: 'assets/npcs/gallery/S008.png' },   // 레지널드 드와이트 = 젊은 엘튼 존 (12-14)
     npc_sonny_static: { src: 'assets/npcs/gallery/n209.png' }, // 소니 롤린스 (합주실)
     npc_sonny_bridge: { src: 'assets/npcs/gallery/n209.png' }, // 소니 롤린스 (다리)
     npc_jim_hall_static: { src: 'assets/npcs/gallery/n210.png' }, // 짐 홀 (연습방)
+    npc_d13_kyuhyun: { src: 'assets/npcs/CAM001.png' }, // 에필로그 이큐현
     // 마을에 서 있는 NPC에 갤러리 그림 쓰기: npc_c6_beatles: { src: 'assets/npcs/gallery/g508.png' },
     // 마을 현장 NPC 93명(npc_g336 등)은 data/town_extras.js 가 여기에 자동으로 넣어요.
     // 특정 NPC만 키나 빠르기를 바꾸고 싶을 때

@@ -124,12 +124,12 @@
         }
       });
       spec.outfitOptions.forEach((o) => {
-        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=3`);
-        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=3`);
+        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=4`);
+        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=4`);
         // 머리 모양별 그림 (예: cozy_cardigan@updo.png)
         spec.hairOptions.forEach((h) => {
-          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=3`);
-          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=3`);
+          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=4`);
+          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=4`);
         });
       });
     }
@@ -145,9 +145,9 @@
     Object.values(window.GAME_SCENES || {}).forEach((sc) => {
       (sc.npcs || []).forEach((n) => {
         const c = CFG.npcs && CFG.npcs[n.id];
-        tryLoad('npc:' + n.id, c && c.src ? c.src : `assets/npcs/${n.id}.png`);
+        tryLoad('npc:' + n.id, c && c.src ? c.src : `assets/npcs/${n.id}.png?v=2`);
       });
-      if (sc.cameo) tryLoad('npc:' + sc.cameo.id, `assets/npcs/${sc.cameo.id}.png`);
+      if (sc.cameo) tryLoad('npc:' + sc.cameo.id, `assets/npcs/${sc.cameo.id}.png?v=2`);
     });
 
     // ── 인물별 움직임 상태 ────────────────────────────────────────
@@ -300,72 +300,10 @@
       ctx.ellipse(0, 5, 27 * cs, 9 * cs, 0, 0, TAU);
       ctx.stroke();
 
-      if (usingFrames || walkAmt < 0.04) {
-        ctx.translate(0, -bounce);
-        ctx.rotate(tilt);
-        ctx.scale(turnScale(m) * (1 + contact * 0.028 - breath * 0.5), 1 - contact * 0.03 + breath);
-        ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 4, W, H);
-      } else {
-        // 모든 의상·헤어에 자동 적용되는 실시간 2족 보행 모션 (상체 바운스·스웨이 + 양다리 교차 스트라이드)
-        const dirScale = turnScale(m);
-        const hipRatio = 0.59;
-        const srcHipY = src.height * hipRatio;
-        const srcLegH = src.height - srcHipY;
-        const dstHipY = -H + 4 + H * hipRatio;
-        const dstLegH = H * (1 - hipRatio);
-        const halfSrcW = sw * 0.5;
-        const halfDstW = W * 0.5;
-
-        const legAngL = stride * 0.21;
-        const legAngR = -stride * 0.21;
-        const liftL = Math.max(0, Math.cos(phase)) * 3.8 * cs * walkAmt;
-        const liftR = Math.max(0, -Math.cos(phase)) * 3.8 * cs * walkAmt;
-        const shiftL = stride * 3.2 * cs;
-        const shiftR = -stride * 3.2 * cs;
-
-        ctx.scale(dirScale, 1);
-
-        const drawLeg = (isLeft) => {
-          const ang = isLeft ? legAngL : legAngR;
-          const lift = isLeft ? liftL : liftR;
-          const shX = isLeft ? shiftL : shiftR;
-          const pivotX = isLeft ? -W * 0.08 : W * 0.08;
-          const srcX = sx + (isLeft ? 0 : halfSrcW);
-          const dstX = isLeft ? -halfDstW : 0;
-          ctx.save();
-          ctx.translate(pivotX + shX, dstHipY - bounce * 0.65 - lift);
-          ctx.rotate(ang);
-          const seam = src.height * 0.025;
-          const seamDst = H * 0.025;
-          ctx.drawImage(
-            src,
-            srcX, srcHipY - seam, halfSrcW, srcLegH + seam,
-            dstX - pivotX, -seamDst, halfDstW, dstLegH + seamDst
-          );
-          ctx.restore();
-        };
-
-        if (stride >= 0) {
-          drawLeg(false);
-          drawLeg(true);
-        } else {
-          drawLeg(true);
-          drawLeg(false);
-        }
-
-        ctx.save();
-        ctx.translate(0, dstHipY - bounce);
-        ctx.rotate(tilt);
-        ctx.scale(1 + contact * 0.022, 1 - contact * 0.025);
-        const upperOverlap = src.height * 0.025;
-        const upperOverlapDst = H * 0.025;
-        ctx.drawImage(
-          src,
-          sx, 0, sw, srcHipY + upperOverlap,
-          -W / 2, -H * hipRatio, W, H * hipRatio + upperOverlapDst
-        );
-        ctx.restore();
-      }
+      ctx.translate(0, -bounce);
+      ctx.rotate(tilt);
+      ctx.scale(turnScale(m) * (1 + contact * 0.024 - breath * 0.5), 1 - contact * 0.026 + breath);
+      ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 4, W, H);
       ctx.restore();
     }
 

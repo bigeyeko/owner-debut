@@ -951,6 +951,7 @@
   function getArtistArchiveItems() {
     if (_cachedArtistItems) return _cachedArtistItems;
     const list = getArtists();
+    const curatedItems = getItems();
     _cachedArtistItems = list.map((a, idx) => {
       const ch = String(a.chapter || 'C1').split(' ')[0];
       const visualType = inferArtistVisual(a, idx);
@@ -960,20 +961,13 @@
       const primarySources = (Array.isArray(a.sources) ? a.sources : []).filter(
         (s) => s && s.url && !String(s.url).includes('chatgpt.com')
       );
-      const eraDefaultImg = {
-        C1: 'Bessie_Smith_(1936)_by_Carl_Van_Vechten.jpg',
-        C2: 'Duke_Ellington_1946.jpg',
-        C3: 'Miles_Davis_by_Palumbo.jpg',
-        C4: 'Hitsville_USA.jpg',
-        C5: 'Brill_Building_001.jpg',
-        C6: 'Fender_Stratocaster.jpg',
-        C7: '78_rpm.jpg',
-        C8: 'LinnDrum_digital_drum_machine_front_panel_.jpg',
-        C9: 'Technics_SL-1200_Original_1972.jpg',
-        C10: 'Compact_Disc.jpg',
-        X1: 'CBGB.jpg',
-        X2: 'Roland_TR-808_(large).jpg'
-      }[ch] || '78_rpm.jpg';
+      const nmLower = String(a.name || '').trim().toLowerCase();
+      const matchedCurated = nmLower.length >= 2 ? curatedItems.find((it) => {
+        if (!it || !it.wikiFile) return false;
+        const t = `${it.title || ''} ${it.subtitle || ''} ${it.searchQuery || ''}`.toLowerCase();
+        const kws = Array.isArray(it.keywords) ? it.keywords.map((k) => String(k || '').toLowerCase()) : [];
+        return t.includes(nmLower) || kws.some((k) => k.length >= 3 && (nmLower.includes(k) || k.includes(nmLower)));
+      }) : null;
 
       return {
         id: 'art_' + a.id,
@@ -986,10 +980,12 @@
         era: `${ch} · ${a.city || '음악사 현장'}`,
         title: `${a.name} · ${sym.label}`,
         subtitle: `${a.kind || '아티스트'} · ${workClean ? `대표작 〈${workClean}〉` : a.era}`,
-        wikiFile: eraDefaultImg,
+        wikiFile: matchedCurated ? matchedCurated.wikiFile : '',
         wikiArtistQuery: a.name,
         searchQuery: `${a.name} ${workClean}`,
-        imageCredit: `${a.name} · Wikipedia / Wikimedia Commons 아카이브`,
+        imageCredit: matchedCurated && matchedCurated.imageCredit
+          ? matchedCurated.imageCredit
+          : `${a.name} · Wikipedia / Wikimedia Commons 아카이브`,
         story: a.line
           ? `${a.name} (${a.era || ch}) — "${a.line}"\n${a.trait ? `특징: ${a.trait}` : ''}`
           : `${a.name} (${a.era || ch}) — ${a.trait || '대중음악사의 중요한 흐름을 남긴 아티스트.'}`,
@@ -1268,7 +1264,10 @@
       <div class="ha-title">${escHtml(item.title)}</div>
       <div class="ha-sub">${escHtml(item.subtitle)}</div>
       <div class="ha-photo-wrap" id="ha-photo-wrap"${isLocalImg ? ' style="background:radial-gradient(circle at 50% 45%,#3c2f24 0%,#211a14 100%);padding:16px"' : ''}>
-        ${imgUrl ? `<img id="ha-real-img" src="${imgUrl}" alt="${escHtml(item.title)}" loading="eager" referrerpolicy="no-referrer"${isLocalImg ? ' style="background:transparent;max-height:230px"' : ''} />` : ''}
+        ${imgUrl
+          ? `<img id="ha-real-img" src="${imgUrl}" alt="${escHtml(item.title)}" loading="eager" referrerpolicy="no-referrer"${isLocalImg ? ' style="background:transparent;max-height:230px"' : ''} />`
+          : `<div class="ha-photo-fallback" id="ha-photo-placeholder"><div style="font-size:30px;margin-bottom:6px">${symInfo.icon}</div><div style="font-size:12.5px;opacity:0.86">${escHtml(item.wikiArtistQuery || item.title)} 아카이브 사진 확인 중…</div></div>`
+        }
         <div class="ha-photo-credit" id="ha-photo-credit">${escHtml(item.imageCredit || 'Wikimedia Commons Archive')}</div>
       </div>
       <div class="ha-story">${escHtml(item.story)}</div>
@@ -1289,9 +1288,9 @@
       </div>
     `;
 
-    const imgEl = card.querySelector('#ha-real-img');
-    if (imgEl) {
-      imgEl.addEventListener('error', () => {
+    const bindImgError = (el) => {
+      if (!el) return;
+      el.addEventListener('error', () => {
         const wrap = card.querySelector('#ha-photo-wrap');
         if (!wrap) return;
         wrap.innerHTML = `
@@ -1302,19 +1301,34 @@
           </div>
         `;
       });
-    }
+    };
+    bindImgError(card.querySelector('#ha-real-img'));
 
     if (item.wikiArtistQuery) {
       fetchArtistWikiPhoto(item.wikiArtistQuery).then((wk) => {
-        if (!wk) return;
         const modal = document.getElementById('history-archive-modal');
         if (!modal || !modal.classList.contains('open')) return;
-        const liveImg = card.querySelector('#ha-real-img');
+        const wrap = card.querySelector('#ha-photo-wrap');
+        let liveImg = card.querySelector('#ha-real-img');
         const credit = card.querySelector('#ha-photo-credit');
-        if (wk.img && liveImg) {
-          liveImg.src = wk.img;
+        if (wk && wk.img) {
+          if (!liveImg && wrap) {
+            const ph = wrap.querySelector('#ha-photo-placeholder');
+            if (ph) ph.remove();
+            liveImg = document.createElement('img');
+            liveImg.id = 'ha-real-img';
+            liveImg.alt = item.title;
+            liveImg.referrerPolicy = 'no-referrer';
+            bindImgError(liveImg);
+            wrap.insertBefore(liveImg, credit || null);
+          }
+          if (liveImg) liveImg.src = wk.img;
           if (credit) credit.textContent = `Wikipedia / Wikimedia Commons · ${item.wikiArtistQuery}`;
+        } else if (!liveImg && wrap) {
+          const ph = wrap.querySelector('#ha-photo-placeholder');
+          if (ph) ph.innerHTML = `<div style="font-size:34px;margin-bottom:6px">${symInfo.icon}</div><div style="font-weight:700;font-size:14px;margin-bottom:4px">${escHtml(item.title)}</div><div style="font-size:11.5px;opacity:0.8">실제 아카이브 사진은 아래 버튼에서 바로 확인할 수 있어.</div>`;
         }
+        if (!wk) return;
         const actions = card.querySelector('#ha-actions-row');
         if (wk.pageUrl && actions && !actions.querySelector('#ha-wiki-live-link')) {
           const a = document.createElement('a');

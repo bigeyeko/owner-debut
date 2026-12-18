@@ -294,8 +294,9 @@
       const b = document.createElement('button');
       b.id = 'btn-bars';
       b.className = 'rpg-medal-btn';
-      b.title = '「안녕, 파랑」 작업 노트 (N)';
-      b.innerHTML = '<span style="font-size:20px;line-height:1">🎼</span>';
+      b.title = '작곡 수첩 · 「안녕, 파랑」 (N)';
+      b.setAttribute('data-tooltip', '작곡 수첩 (N)');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6.5l10-2v11"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>';
       b.addEventListener('click', () => game.openBarsNote());
       medalRow.insertBefore(b, document.getElementById('btn-menu-toggle'));
     }

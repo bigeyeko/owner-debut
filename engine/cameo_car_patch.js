@@ -30,7 +30,7 @@
     eastasia_x2:    { carKey: 'tiburon',     scale: 0.40 }
   };
 
-  // Web Audio 시동 + "부릉~" 가속 퇴장 효과음
+  // Web Audio 윙~ 급가속 퇴장 효과음
   function playCarVroom() {
     try {
       const synth = window.gameSynth;
@@ -41,19 +41,18 @@
 
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.001, now);
-      master.gain.linearRampToValueAtTime(0.24, now + 0.14);
-      master.gain.setValueAtTime(0.24, now + 0.65);
-      master.gain.exponentialRampToValueAtTime(0.001, now + 2.15);
+      master.gain.linearRampToValueAtTime(0.25, now + 0.08);
+      master.gain.setValueAtTime(0.24, now + 0.42);
+      master.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
       master.connect(ctx.destination);
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(220, now);
-      filter.frequency.exponentialRampToValueAtTime(640, now + 0.55);
-      filter.frequency.exponentialRampToValueAtTime(340, now + 1.15);
-      filter.frequency.exponentialRampToValueAtTime(780, now + 1.65);
-      filter.frequency.exponentialRampToValueAtTime(160, now + 2.15);
-      filter.Q.setValueAtTime(2.6, now);
+      filter.frequency.setValueAtTime(260, now);
+      filter.frequency.exponentialRampToValueAtTime(1120, now + 0.45);
+      filter.frequency.exponentialRampToValueAtTime(1380, now + 0.85);
+      filter.frequency.exponentialRampToValueAtTime(220, now + 1.35);
+      filter.Q.setValueAtTime(2.8, now);
       filter.connect(master);
 
       const osc1 = ctx.createOscillator();
@@ -61,17 +60,15 @@
       osc1.type = 'sawtooth';
       osc2.type = 'triangle';
 
-      osc1.frequency.setValueAtTime(48, now);
-      osc1.frequency.exponentialRampToValueAtTime(112, now + 0.48);
-      osc1.frequency.exponentialRampToValueAtTime(74, now + 0.88);
-      osc1.frequency.exponentialRampToValueAtTime(142, now + 1.62);
-      osc1.frequency.exponentialRampToValueAtTime(92, now + 2.15);
+      osc1.frequency.setValueAtTime(62, now);
+      osc1.frequency.exponentialRampToValueAtTime(195, now + 0.55);
+      osc1.frequency.exponentialRampToValueAtTime(235, now + 0.92);
+      osc1.frequency.exponentialRampToValueAtTime(115, now + 1.35);
 
-      osc2.frequency.setValueAtTime(96, now);
-      osc2.frequency.exponentialRampToValueAtTime(224, now + 0.48);
-      osc2.frequency.exponentialRampToValueAtTime(148, now + 0.88);
-      osc2.frequency.exponentialRampToValueAtTime(284, now + 1.62);
-      osc2.frequency.exponentialRampToValueAtTime(184, now + 2.15);
+      osc2.frequency.setValueAtTime(124, now);
+      osc2.frequency.exponentialRampToValueAtTime(390, now + 0.55);
+      osc2.frequency.exponentialRampToValueAtTime(470, now + 0.92);
+      osc2.frequency.exponentialRampToValueAtTime(230, now + 1.35);
 
       const g2 = ctx.createGain();
       g2.gain.setValueAtTime(0.45, now);
@@ -82,22 +79,22 @@
 
       osc1.start(now);
       osc2.start(now);
-      osc1.stop(now + 2.2);
-      osc2.stop(now + 2.2);
+      osc1.stop(now + 1.4);
+      osc2.stop(now + 1.4);
 
       const sr = ctx.sampleRate;
-      const len = Math.floor(sr * 2.1);
+      const len = Math.floor(sr * 1.35);
       const buf = ctx.createBuffer(1, len, sr);
       const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.22;
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.20;
       const nSrc = ctx.createBufferSource();
       nSrc.buffer = buf;
       const nGain = ctx.createGain();
-      nGain.gain.setValueAtTime(0.18, now);
+      nGain.gain.setValueAtTime(0.16, now);
       nSrc.connect(nGain);
       nGain.connect(filter);
       nSrc.start(now);
-      nSrc.stop(now + 2.1);
+      nSrc.stop(now + 1.35);
     } catch (e) { /* 오디오 실패 시 조용히 통과 */ }
   }
 
@@ -130,6 +127,12 @@
       img.src = src;
     });
 
+    function computeFastestExit(sc, car) {
+      const w = (sc && sc.worldWidth) || 3600;
+      const exitX = car.x < w * 0.5 ? -260 : w + 260;
+      return { x: exitX, y: car.y };
+    }
+
     if (window.GAME_SCENES) {
       Object.entries(CITY_CAR_CONFIG).forEach(([sceneId, cfg]) => {
         const sc = window.GAME_SCENES[sceneId];
@@ -137,8 +140,8 @@
         const car = sc.cameo.car;
         car.spriteKey = cfg.carKey;
         car.scale = cfg.scale;
-        const firstTarget = (car.path && car.path[0]) ? car.path[0] : { x: car.exitX != null ? car.exitX : car.x };
-        car.flip = firstTarget.x > car.x;
+        const fastExit = computeFastestExit(sc, car);
+        car.flip = fastExit.x > car.x;
       });
     }
 
@@ -148,14 +151,12 @@
       const car = cs && cs.spec && cs.spec.car;
 
       if (car && !car._route) {
-        car._route = (car.path || []).concat([{
-          x: car._exitX0 != null ? car._exitX0 : car.exitX,
-          y: car._exitY0 != null ? car._exitY0 : car.exitY
-        }]);
-        car._exitX0 = car._route[car._route.length - 1].x;
-        car._exitY0 = car._route[car._route.length - 1].y;
-        // 정차 시에도 출발 첫 구간 방향과 정확히 일치하도록 맞춤
-        car.flip = car._route[0].x > car.x;
+        // 골목으로 꺾지 않고 가장 가까운 좌/우 화면 끝으로 직진 퇴장
+        const fastExit = computeFastestExit(this.currentScene, car);
+        car._route = [fastExit];
+        car._exitX0 = fastExit.x;
+        car._exitY0 = fastExit.y;
+        car.flip = fastExit.x > car.x;
       }
 
       if (cs && car && cs.phase === 'patrol') {
@@ -195,45 +196,40 @@
           cs._boardTimer = 0;
           cs._dipTimer = 0.28;
         } else {
-          const walkSpeed = 96;
+          const walkSpeed = 165;
           cs.x += (cdx / dist) * walkSpeed * dt;
           cs.y += (cdy / dist) * walkSpeed * dt;
           cs.facing = cdx >= 0 ? 1 : -1;
-          cs.walkPhase += dt * 8.5;
+          cs.walkPhase += dt * 12.5;
         }
       } else if (cs && car && cs.phase === 'boarding') {
-        // 4) 문 열고 차에 타서 시동 거는 0.55초 연출
+        // 4) 재빠르게 올라타 시동 거는 0.32초 연출
         cs._boardTimer = (cs._boardTimer || 0) + dt;
         if (cs._dipTimer > 0) cs._dipTimer = Math.max(0, cs._dipTimer - dt);
-        if (cs._boardTimer >= 0.26 && !cs._vroomPlayed) {
+        if (cs._boardTimer >= 0.14 && !cs._vroomPlayed) {
           cs._vroomPlayed = true;
           playCarVroom();
         }
-        if (cs._boardTimer >= 0.56) {
+        if (cs._boardTimer >= 0.32) {
           cs.phase = 'driving_smooth';
-          cs._driveSpeed = 30;
+          cs._driveSpeed = 160;
           cs._leg = 0;
         }
       } else if (cs && car && cs.phase === 'driving_smooth') {
-        // 5) 정방향(↙ 또는 ↘)으로 부드럽게 가속하며 도로를 따라 화면 밖으로 퇴장
+        // 5) 직진만으로 윙~ 하고 빠르게 화면 밖으로 슝 퇴장
         if (cs._dipTimer > 0) cs._dipTimer = Math.max(0, cs._dipTimer - dt);
         const leg = car._route[cs._leg || 0];
         const dx = leg.x - cs.carX;
         const dy = leg.y - cs.carY;
         const dist = Math.hypot(dx, dy);
 
-        // 차 머리가 진행 좌우 방향과 항상 일치
         if (Math.abs(dx) > 12) car.flip = dx > 0;
 
-        // 부드러운 가속 (정지 → 최대 240px/s)
-        cs._driveSpeed = Math.min(240, (cs._driveSpeed || 30) + 210 * dt);
+        // 코믹하게 윙~ 하고 치고 나가는 급가속 (160 → 760px/s)
+        cs._driveSpeed = Math.min(760, (cs._driveSpeed || 160) + 1350 * dt);
 
-        if (dist < 18) {
-          if ((cs._leg || 0) < car._route.length - 1) {
-            cs._leg = (cs._leg || 0) + 1;
-          } else {
-            cs.phase = 'gone';
-          }
+        if (dist < 28) {
+          cs.phase = 'gone';
         } else {
           cs.carX += (dx / dist) * cs._driveSpeed * dt;
           cs.carY += (dy / dist) * cs._driveSpeed * dt;
