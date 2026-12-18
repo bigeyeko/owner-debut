@@ -30,71 +30,186 @@
     eastasia_x2:    { carKey: 'tiburon',     scale: 0.40 }
   };
 
-  // Web Audio 윙~ 급가속 퇴장 효과음
-  function playCarVroom() {
+  // 차종별 8가지 엔진 사운드 프로파일 (배기음·회전수·터보·팝콘 배기음 특징 반영)
+  const CAR_SOUND_PROFILES = {
+    // 포르쉐: 수평대향 6기통 특유의 날카롭고 쫀득한 고회전 하울링 + 짧은 변속 팡!
+    porsche: {
+      dur: 1.38, gain: 0.25, wave1: 'sawtooth', wave2: 'sawtooth', wave3: 'triangle',
+      h2: 1.5, g2: 0.55, h3: 3.0, g3: 0.28,
+      f0: 86, f1: 285, fShift: 220, f2: 345, fEnd: 175,
+      t1: 0.44, tShift: 0.52, t2: 0.94,
+      lp0: 420, lpPeak: 2450, lpEnd: 380, q: 4.2,
+      noise: 0.14, pops: [0.49]
+    },
+    // 미니 쿠퍼: 경쾌하고 통통 튀는 터보 4기통 + 특유의 팝콘 배기음(팦팦!)
+    mini: {
+      dur: 1.32, gain: 0.24, wave1: 'sawtooth', wave2: 'triangle', wave3: 'sine',
+      h2: 2.0, g2: 0.48, h3: 1.5, g3: 0.18,
+      f0: 78, f1: 240, fShift: 185, f2: 278, fEnd: 145,
+      t1: 0.42, tShift: 0.50, t2: 0.88,
+      lp0: 360, lpPeak: 1750, lpEnd: 300, q: 3.2,
+      noise: 0.12, turbo: [980, 2250, 0.045], pops: [0.48, 0.56]
+    },
+    // 지프 랭글러 TJ: 굵고 거친 4.0L 직렬 6기통 오프로더 그르렁 저음 + 거친 배기 입자
+    jeep_tj: {
+      dur: 1.48, gain: 0.27, wave1: 'sawtooth', wave2: 'square', wave3: 'triangle',
+      h2: 0.5, g2: 0.46, h3: 1.5, g3: 0.26,
+      f0: 42, f1: 104, fShift: 84, f2: 126, fEnd: 68,
+      t1: 0.52, tShift: 0.62, t2: 1.05,
+      lp0: 190, lpPeak: 720, lpEnd: 160, q: 2.4,
+      noise: 0.30
+    },
+    // 랜드크루저: 육중한 대형 SUV의 묵직한 초저음 토크 + 은은한 디젤 터보 휘슬
+    landcruiser: {
+      dur: 1.52, gain: 0.27, wave1: 'sawtooth', wave2: 'triangle', wave3: 'sine',
+      h2: 0.5, g2: 0.58, h3: 2.0, g3: 0.20,
+      f0: 35, f1: 86, fShift: 70, f2: 108, fEnd: 56,
+      t1: 0.54, tShift: 0.64, t2: 1.08,
+      lp0: 170, lpPeak: 540, lpEnd: 140, q: 2.0,
+      noise: 0.24, turbo: [660, 1380, 0.038]
+    },
+    // BMW: 매끄럽고 탄력 있게 치고 올라가는 실키 식스(직렬 6기통) 스포츠 세단
+    bmw: {
+      dur: 1.38, gain: 0.25, wave1: 'sawtooth', wave2: 'triangle', wave3: 'sine',
+      h2: 1.5, g2: 0.52, h3: 2.0, g3: 0.32,
+      f0: 60, f1: 188, fShift: 146, f2: 228, fEnd: 118,
+      t1: 0.46, tShift: 0.54, t2: 0.95,
+      lp0: 280, lpPeak: 1420, lpEnd: 240, q: 3.0,
+      noise: 0.14
+    },
+    // 벤츠 W211: 품격 있고 묵직하게 정제된 저음, 조용히 미끄러지는 럭셔리 세단
+    benz_w211: {
+      dur: 1.42, gain: 0.22, wave1: 'triangle', wave2: 'sine', wave3: 'sawtooth',
+      h2: 0.5, g2: 0.55, h3: 1.5, g3: 0.22,
+      f0: 46, f1: 124, fShift: 98, f2: 150, fEnd: 78,
+      t1: 0.50, tShift: 0.58, t2: 0.98,
+      lp0: 180, lpPeak: 660, lpEnd: 150, q: 1.6,
+      noise: 0.07
+    },
+    // 재규어: 영국 V8 그랜드 투어러 특유의 걸걸하고 섹시한 중저음 으르렁거림
+    jaguar: {
+      dur: 1.44, gain: 0.26, wave1: 'sawtooth', wave2: 'sawtooth', wave3: 'triangle',
+      h2: 1.5, g2: 0.44, h3: 0.5, g3: 0.38,
+      f0: 52, f1: 164, fShift: 126, f2: 202, fEnd: 102,
+      t1: 0.48, tShift: 0.56, t2: 0.98,
+      lp0: 240, lpPeak: 1260, lpEnd: 210, q: 3.5,
+      noise: 0.20, pops: [0.54]
+    },
+    // 티뷰론: 90~2000년대 국산 스포츠 쿠페 특유의 카랑카랑하고 경쾌한 4기통 배기음
+    tiburon: {
+      dur: 1.35, gain: 0.24, wave1: 'sawtooth', wave2: 'sawtooth', wave3: 'triangle',
+      h2: 2.0, g2: 0.42, h3: 2.5, g3: 0.18,
+      f0: 70, f1: 224, fShift: 170, f2: 262, fEnd: 132,
+      t1: 0.44, tShift: 0.52, t2: 0.90,
+      lp0: 340, lpPeak: 1850, lpEnd: 280, q: 3.8,
+      noise: 0.16
+    }
+  };
+
+  // Web Audio 차종별 맞춤 급가속 퇴장 효과음
+  function playCarVroom(carKey) {
     try {
+      const p = CAR_SOUND_PROFILES[carKey] || CAR_SOUND_PROFILES.bmw;
       const synth = window.gameSynth;
       if (synth && typeof synth.ensureContext === 'function') synth.ensureContext();
       const ctx = (synth && synth.ctx) || new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === 'suspended') ctx.resume();
       const now = ctx.currentTime;
+      const dur = p.dur;
 
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.001, now);
-      master.gain.linearRampToValueAtTime(0.25, now + 0.08);
-      master.gain.setValueAtTime(0.24, now + 0.42);
-      master.gain.exponentialRampToValueAtTime(0.001, now + 1.35);
+      master.gain.linearRampToValueAtTime(p.gain, now + 0.08);
+      master.gain.setValueAtTime(p.gain * 0.94, now + p.t2 * 0.88);
+      master.gain.exponentialRampToValueAtTime(0.001, now + dur);
       master.connect(ctx.destination);
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(260, now);
-      filter.frequency.exponentialRampToValueAtTime(1120, now + 0.45);
-      filter.frequency.exponentialRampToValueAtTime(1380, now + 0.85);
-      filter.frequency.exponentialRampToValueAtTime(220, now + 1.35);
-      filter.Q.setValueAtTime(2.8, now);
+      filter.frequency.setValueAtTime(p.lp0, now);
+      filter.frequency.exponentialRampToValueAtTime(p.lpPeak * 0.86, now + p.t1);
+      filter.frequency.exponentialRampToValueAtTime(p.lpPeak * 0.62, now + p.tShift);
+      filter.frequency.exponentialRampToValueAtTime(p.lpPeak, now + p.t2);
+      filter.frequency.exponentialRampToValueAtTime(p.lpEnd, now + dur);
+      filter.Q.setValueAtTime(p.q, now);
       filter.connect(master);
 
-      const osc1 = ctx.createOscillator();
-      const osc2 = ctx.createOscillator();
-      osc1.type = 'sawtooth';
-      osc2.type = 'triangle';
+      function makeRevOsc(type, mult, vol) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = type;
+        g.gain.setValueAtTime(vol, now);
+        osc.frequency.setValueAtTime(p.f0 * mult, now);
+        osc.frequency.exponentialRampToValueAtTime(p.f1 * mult, now + p.t1);
+        osc.frequency.exponentialRampToValueAtTime(p.fShift * mult, now + p.tShift);
+        osc.frequency.exponentialRampToValueAtTime(p.f2 * mult, now + p.t2);
+        osc.frequency.exponentialRampToValueAtTime(p.fEnd * mult, now + dur);
+        osc.connect(g);
+        g.connect(filter);
+        osc.start(now);
+        osc.stop(now + dur + 0.05);
+      }
 
-      osc1.frequency.setValueAtTime(62, now);
-      osc1.frequency.exponentialRampToValueAtTime(195, now + 0.55);
-      osc1.frequency.exponentialRampToValueAtTime(235, now + 0.92);
-      osc1.frequency.exponentialRampToValueAtTime(115, now + 1.35);
+      makeRevOsc(p.wave1, 1.0, 1.0);
+      makeRevOsc(p.wave2, p.h2, p.g2);
+      if (p.h3 && p.g3) makeRevOsc(p.wave3 || 'triangle', p.h3, p.g3);
 
-      osc2.frequency.setValueAtTime(124, now);
-      osc2.frequency.exponentialRampToValueAtTime(390, now + 0.55);
-      osc2.frequency.exponentialRampToValueAtTime(470, now + 0.92);
-      osc2.frequency.exponentialRampToValueAtTime(230, now + 1.35);
-
-      const g2 = ctx.createGain();
-      g2.gain.setValueAtTime(0.45, now);
-
-      osc1.connect(filter);
-      osc2.connect(g2);
-      g2.connect(filter);
-
-      osc1.start(now);
-      osc2.start(now);
-      osc1.stop(now + 1.4);
-      osc2.stop(now + 1.4);
-
+      // 배기/노면 질감 노이즈
       const sr = ctx.sampleRate;
-      const len = Math.floor(sr * 1.35);
+      const len = Math.floor(sr * dur);
       const buf = ctx.createBuffer(1, len, sr);
       const d = buf.getChannelData(0);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.20;
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.22;
       const nSrc = ctx.createBufferSource();
       nSrc.buffer = buf;
       const nGain = ctx.createGain();
-      nGain.gain.setValueAtTime(0.16, now);
+      nGain.gain.setValueAtTime(p.noise, now);
       nSrc.connect(nGain);
       nGain.connect(filter);
       nSrc.start(now);
-      nSrc.stop(now + 1.35);
+      nSrc.stop(now + dur);
+
+      // 미니·랜드크루저 터보 휘슬 레이어
+      if (p.turbo) {
+        const tOsc = ctx.createOscillator();
+        const tGain = ctx.createGain();
+        tOsc.type = 'sine';
+        tOsc.frequency.setValueAtTime(p.turbo[0], now);
+        tOsc.frequency.exponentialRampToValueAtTime(p.turbo[1], now + p.t2);
+        tOsc.frequency.exponentialRampToValueAtTime(p.turbo[0] * 1.15, now + dur);
+        tGain.gain.setValueAtTime(0.001, now);
+        tGain.gain.linearRampToValueAtTime(p.turbo[2], now + p.t1 * 0.8);
+        tGain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        tOsc.connect(tGain);
+        tGain.connect(master);
+        tOsc.start(now);
+        tOsc.stop(now + dur + 0.04);
+      }
+
+      // 포르쉐·미니·재규어 변속 팝콘 배기음(pop/burble)
+      if (Array.isArray(p.pops)) {
+        p.pops.forEach((pt) => {
+          const popLen = Math.floor(sr * 0.055);
+          const popBuf = ctx.createBuffer(1, popLen, sr);
+          const pd = popBuf.getChannelData(0);
+          for (let i = 0; i < popLen; i++) {
+            const env = Math.pow(1 - i / popLen, 2.2);
+            pd[i] = (Math.random() * 2 - 1) * env;
+          }
+          const pSrc = ctx.createBufferSource();
+          pSrc.buffer = popBuf;
+          const pBp = ctx.createBiquadFilter();
+          pBp.type = 'bandpass';
+          pBp.frequency.setValueAtTime(carKey === 'porsche' ? 520 : 340, now + pt);
+          pBp.Q.setValueAtTime(1.8, now + pt);
+          const pGain = ctx.createGain();
+          pGain.gain.setValueAtTime(0.32, now + pt);
+          pSrc.connect(pBp);
+          pBp.connect(pGain);
+          pGain.connect(master);
+          pSrc.start(now + pt);
+        });
+      }
     } catch (e) { /* 오디오 실패 시 조용히 통과 */ }
   }
 
@@ -208,7 +323,7 @@
         if (cs._dipTimer > 0) cs._dipTimer = Math.max(0, cs._dipTimer - dt);
         if (cs._boardTimer >= 0.14 && !cs._vroomPlayed) {
           cs._vroomPlayed = true;
-          playCarVroom();
+          playCarVroom(car.spriteKey);
         }
         if (cs._boardTimer >= 0.32) {
           cs.phase = 'driving_smooth';
