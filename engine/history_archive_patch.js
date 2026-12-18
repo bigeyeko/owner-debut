@@ -2151,6 +2151,20 @@
 
     window.openHistoryArchiveModal = openArchiveItemModal;
     window.openHistoryArchiveVault = openArchiveVaultModal;
+    window.__HA_BRIDGE = {
+      getItems,
+      getArtistArchiveItems,
+      getErrands: () => SPARKLE_ERRANDS,
+      getErrandByArchiveId,
+      getErrandStage,
+      isFound,
+      countFound,
+      countArtistArchives,
+      buildItemHintText,
+      syncStoryAutoUnlocks,
+      openItem: openArchiveItemModal,
+      SYMBOL_META
+    };
   }
 
   if (document.readyState === 'loading') {

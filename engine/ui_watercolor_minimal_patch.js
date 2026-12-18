@@ -133,12 +133,16 @@
         box-shadow: 0 1px 3px rgba(10, 6, 22, 0.85), 0 0 7px rgba(246, 220, 156, 0.92) !important;
       }
 
-      /* 달빛 구슬 미니맵 (겹침 방지 padding:0 + 크기 조절 변수 + 클릭 시 현재 도시 전체 지도) */
+      /* 달빛 구슬 미니맵 → 바로 아래 길안내 → 여백 → 수채화 두루마리 퀘스트 리스트 */
       .rpg-minimap-block {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
         width: auto !important;
-        gap: 14px !important;
+        gap: 0 !important;
       }
       .minimap-row {
+        order: 1 !important;
         align-items: flex-end !important;
         gap: 8px !important;
       }
@@ -187,71 +191,20 @@
         display: none !important;
       }
 
-      /* 현재 스토리 목표: 배경·테두리 없는 순수 글자 + 그림자·달빛 글로우 */
-      .quest-status-bar {
-        position: relative !important;
-        width: 300px !important;
-        max-width: 300px !important;
-        padding: 2px 6px 2px 2px !important;
-        border: none !important;
-        border-radius: 0 !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        text-align: left !important;
-        align-items: flex-start !important;
-        gap: 8px !important;
-        transition: transform 0.16s ease, filter 0.16s ease;
-      }
-      .quest-status-bar::before {
-        display: none !important;
-      }
-      .quest-status-bar:hover {
-        transform: translateX(2px);
-        background: transparent !important;
-        filter: drop-shadow(0 0 8px rgba(246, 220, 156, 0.42));
-      }
-      .quest-diamond {
-        color: #f6dc9c !important;
-        font-size: 9px !important;
-        margin-top: 5px;
-        flex-shrink: 0;
-        text-shadow: 0 1px 4px rgba(10, 6, 22, 0.96), 0 0 10px rgba(246, 220, 156, 0.9) !important;
-      }
-      #game-container .quest-bar-text {
-        white-space: normal !important;
-        word-break: keep-all !important;
-        overflow-wrap: break-word !important;
-        overflow: visible !important;
-        text-overflow: clip !important;
-        font-family: 'Gowun Batang', 'Pretendard', serif !important;
-        font-size: 13.5px !important;
-        font-weight: 700 !important;
-        color: #fffdf8 !important;
-        text-shadow:
-          0 1px 3px rgba(8, 5, 18, 0.98),
-          0 2px 9px rgba(8, 5, 18, 0.92),
-          0 0 14px rgba(255, 234, 184, 0.26) !important;
-        line-height: 1.56 !important;
-      }
-      .quest-qmark {
-        display: none !important;
-      }
-
-      /* 목적지 길안내 선택 바 (#nav-landmark-box): 위 스토리 목표와 구분되는 클릭용 반투명 길안내 스트립 */
+      /* 목적지 길안내 선택 바 (#nav-landmark-box): 미니맵 바로 아래에 배치 */
       #nav-landmark-box,
       #nav-landmark-box * {
         color: #f6f2ff !important;
         text-shadow: 0 1px 5px rgba(10, 7, 24, 0.92) !important;
       }
       #nav-landmark-box {
-        margin-top: 2px !important;
-        width: 288px !important;
-        max-width: 288px !important;
-        background: linear-gradient(90deg, rgba(16, 13, 30, 0.56) 0%, rgba(28, 23, 52, 0.32) 74%, rgba(28, 23, 52, 0) 100%) !important;
+        order: 2 !important;
+        margin-top: 8px !important;
+        width: 268px !important;
+        max-width: 268px !important;
+        background: linear-gradient(90deg, rgba(16, 13, 30, 0.60) 0%, rgba(28, 23, 52, 0.36) 76%, rgba(28, 23, 52, 0) 100%) !important;
         border: none !important;
-        border-left: 1.5px solid rgba(246, 220, 156, 0.72) !important;
+        border-left: 2px solid rgba(246, 220, 156, 0.80) !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
@@ -259,8 +212,97 @@
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
-        padding: 5px 22px 5px 11px !important;
+        padding: 5px 18px 5px 11px !important;
         white-space: normal !important;
+      }
+
+      /* 수채화 양피지 두루마리 퀘스트 보드: 길안내 아래 여백을 두고 배치 */
+      .quest-status-bar {
+        order: 3 !important;
+        position: relative !important;
+        margin-top: 14px !important;
+        width: 288px !important;
+        max-width: 288px !important;
+        min-height: 118px !important;
+        padding: 24px 26px 26px 26px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        background: url('assets/ui_quest_scroll.png?v=1') center / 100% 100% no-repeat !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        filter: drop-shadow(0 8px 18px rgba(16, 10, 32, 0.34)) !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: center !important;
+        text-align: left !important;
+        gap: 0 !important;
+        cursor: pointer;
+        transition: transform 0.16s ease, filter 0.16s ease;
+      }
+      .quest-status-bar::before,
+      .quest-diamond,
+      .quest-qmark,
+      #game-container .quest-bar-text {
+        display: none !important;
+      }
+      .quest-status-bar:hover {
+        transform: translateY(-1px);
+        filter: drop-shadow(0 10px 22px rgba(24, 16, 46, 0.42)) brightness(1.02) !important;
+      }
+      #wc-quest-scroll-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: 100%;
+      }
+      .wc-qs-head {
+        font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        color: #8b6a3e;
+        text-transform: uppercase;
+        margin-bottom: 1px;
+      }
+      .wc-qs-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        font-family: 'Gowun Batang', 'Pretendard', serif;
+        font-size: 12.6px;
+        line-height: 1.52;
+        word-break: keep-all;
+        color: #2f2544;
+        text-shadow: none !important;
+      }
+      .wc-qs-item.main {
+        font-weight: 700;
+        color: #261d3a;
+      }
+      .wc-qs-item.main .wc-qs-mark {
+        color: #9e7032;
+        font-size: 13.5px;
+        line-height: 1.4;
+        flex-shrink: 0;
+      }
+      .wc-qs-main-text {
+        text-decoration: underline;
+        text-decoration-color: rgba(158, 112, 50, 0.68);
+        text-underline-offset: 3.5px;
+        text-decoration-thickness: 1.3px;
+      }
+      .wc-qs-item.sub {
+        font-size: 12px;
+        font-weight: 400;
+        color: #4c3f68;
+        padding-left: 2px;
+      }
+      .wc-qs-item.sub .wc-qs-mark {
+        color: #8c78a8;
+        font-weight: 700;
+        flex-shrink: 0;
       }
       #nav-landmark-box .nav-hdr {
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
@@ -1615,6 +1657,186 @@
         color: #2b2340 !important;
         box-shadow: none !important;
       }
+
+      /* ── 수첩 내부 통합 탭: 작곡 수첩 · 아티스트 명부/도감 · 의뢰와 유물 ── */
+      .wc-jb-summary {
+        font-size: 12.5px;
+        color: #655784;
+        padding-bottom: 9px;
+        margin-bottom: 8px;
+        border-bottom: 1px solid rgba(176, 150, 114, 0.30);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .wc-jb-summary b { color: #271f3b; }
+      .wc-jb-bar-row {
+        display: flex;
+        align-items: baseline;
+        gap: 9px;
+        padding: 7px 4px;
+        border-bottom: 1px solid rgba(168, 150, 200, 0.18);
+        font-size: 13px;
+        color: #2b2340;
+      }
+      .wc-jb-bar-row.locked { opacity: 0.48; }
+      .wc-jb-bar-no {
+        font-size: 11px;
+        font-weight: 700;
+        color: #8a6434;
+        min-width: 44px;
+        flex-shrink: 0;
+      }
+      .wc-jb-bar-name { flex: 1; font-weight: 700; word-break: keep-all; }
+      .wc-jb-cg-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .wc-jb-cg-card {
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid rgba(176, 150, 114, 0.42);
+        background: rgba(255, 253, 248, 0.72);
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.15s ease;
+      }
+      .wc-jb-cg-card:hover { transform: translateY(-1px); border-color: #b88e50; }
+      .wc-jb-cg-card.locked { opacity: 0.52; cursor: default; transform: none; }
+      .wc-jb-cg-thumb {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+        background: rgba(226, 218, 240, 0.55);
+      }
+      .wc-jb-cg-cap {
+        font-size: 11.5px;
+        font-weight: 700;
+        color: #352a50;
+        margin-top: 5px;
+        line-height: 1.35;
+      }
+      .wc-jb-filter-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(176, 150, 114, 0.28);
+      }
+      .wc-jb-select,
+      .wc-jb-input {
+        font-family: 'Gowun Batang', serif;
+        font-size: 12px;
+        color: #2b2340;
+        background: rgba(255, 253, 248, 0.88);
+        border: 1px solid rgba(176, 150, 114, 0.48);
+        border-radius: 5px;
+        padding: 5px 8px;
+        outline: none;
+      }
+      .wc-jb-input { flex: 1; min-width: 110px; }
+      .wc-jb-select:focus, .wc-jb-input:focus { border-color: #9e7538; }
+      .wc-jb-pill-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+      .wc-jb-pill {
+        font-family: 'Gowun Batang', serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 5px;
+        border: 1px solid rgba(176, 150, 114, 0.44);
+        background: rgba(255, 253, 248, 0.72);
+        color: #554674;
+        cursor: pointer;
+      }
+      .wc-jb-pill.active {
+        background: linear-gradient(135deg, #f3e6cf, #eae0f8);
+        border-color: #b88e50;
+        color: #261d3a;
+      }
+      .wc-jb-artist-item {
+        border-bottom: 1px solid rgba(168, 150, 200, 0.22);
+      }
+      .wc-jb-artist-head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 4px;
+        background: transparent;
+        border: none;
+        text-align: left;
+        cursor: pointer;
+        font-family: 'Gowun Batang', serif;
+        color: #271f3b;
+      }
+      .wc-jb-artist-head:hover { background: rgba(182, 160, 218, 0.12); }
+      .wc-jb-artist-name { font-size: 13.5px; font-weight: 700; color: #271f3b; }
+      .wc-jb-artist-work { font-size: 11.5px; color: #7a5c8a; margin-top: 1px; }
+      .wc-jb-artist-tag {
+        font-size: 11px;
+        font-weight: 700;
+        color: #8a6434;
+        flex-shrink: 0;
+      }
+      .wc-jb-artist-tag.unmet { color: #9c90b6; font-weight: 400; }
+      .wc-jb-artist-detail {
+        padding: 8px 8px 12px 12px;
+        margin: 0 0 8px 4px;
+        border-left: 2px solid rgba(182, 144, 88, 0.58);
+        background: rgba(255, 253, 248, 0.56);
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+      .wc-jb-artist-port {
+        width: 56px;
+        height: 74px;
+        object-fit: contain;
+        object-position: bottom center;
+        flex-shrink: 0;
+        filter: drop-shadow(0 3px 6px rgba(34, 24, 56, 0.18));
+      }
+      .wc-jb-artist-body { flex: 1; min-width: 0; font-size: 12.5px; line-height: 1.6; color: #352a50; word-break: keep-all; }
+      .wc-jb-btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .wc-jb-action-btn {
+        padding: 4px 11px;
+        border-radius: 5px;
+        border: 1px solid rgba(182, 144, 88, 0.62);
+        background: rgba(244, 234, 214, 0.88);
+        color: #3d2a14;
+        font-family: 'Gowun Batang', serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .wc-jb-action-btn:hover { background: #ebd9b4; }
+      .wc-jb-vault-item {
+        padding: 10px 4px;
+        border-bottom: 1px solid rgba(168, 150, 200, 0.22);
+      }
+      .wc-jb-vault-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .wc-jb-vault-title { font-size: 13.5px; font-weight: 700; color: #271f3b; }
+      .wc-jb-vault-st { font-size: 11px; font-weight: 700; color: #8a6434; flex-shrink: 0; }
+      .wc-jb-vault-st.done { color: #5c7a52; }
+      .wc-jb-vault-st.locked { color: #9c90b6; font-weight: 400; }
+      .wc-jb-vault-desc { font-size: 12.2px; color: #544672; line-height: 1.55; margin-top: 4px; word-break: keep-all; }
       @media (max-width: 820px) {
         #notebook-modal .modal-card { height: 88vh !important; }
         .wc-book-frame {
@@ -2219,6 +2441,24 @@
     card.appendChild(shell);
 
     let curJTab = 'story';
+    let artistChapterFilter = 'ALL';
+    let artistStatusFilter = 'ALL';
+    let artistSearchQuery = '';
+    let expandedArtistId = null;
+    let vaultFilter = 'all';
+
+    nbModal.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') e.stopPropagation();
+    });
+
+    function escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     function syncChronicleMeta() {
       const sc = game && game.currentScene;
@@ -2241,11 +2481,277 @@
       const titleMap = {
         story: ['여정 일기', '지금까지의 발자취'],
         study: ['음악사 노트', '시대별 사운드 메모'],
+        bars:  ['작곡 수첩', '모은 악보 마디 · 추억의 일러스트'],
+        codex: ['아티스트 명부', '만난 거장 · 시대별 인연 도감'],
+        vault: ['의뢰와 유물', '부탁 목록 · 수집한 실물 자료'],
         jokes: ['숨은 한마디', '이큐현 대표님 어록']
       };
       const pair = titleMap[curJTab] || titleMap.story;
       if (rTitle) rTitle.textContent = pair[0];
       if (rNote) rNote.textContent = pair[1];
+    }
+
+    function renderBarsInBook() {
+      const bars = (window.STORY && Array.isArray(window.STORY.bars)) ? window.STORY.bars : [];
+      const flags = (game && game.flags) || {};
+      const collected = bars.filter((b) => flags['bar_' + b.id]).length;
+      const CG_LIST = [
+        { id: 'piano_sunlight', title: '햇살 아래 피아노', src: 'assets/cg_piano_sunlight.webp' },
+        { id: 'studio_night',   title: '밤의 녹음실',      src: 'assets/cg_studio_night.webp' },
+        { id: 'studio_warm',    title: '따뜻한 합주',      src: 'assets/cg_studio_warm.webp' },
+        { id: 'debut_album',    title: '첫 데뷔 앨범',     src: 'assets/cg_debut_album.webp' }
+      ];
+
+      let html = `<div class="wc-jb-summary"><span>수집한 악보 마디</span><b>♪ ${collected} / ${bars.length}</b></div>`;
+      if (bars.length) {
+        html += bars.map((b, idx) => {
+          const ok = !!flags['bar_' + b.id];
+          return `<div class="wc-jb-bar-row ${ok ? '' : 'locked'}">
+            <span class="wc-jb-bar-no">${ok ? '♪' : '·'} ${idx + 1}마디</span>
+            <span class="wc-jb-bar-name">${ok ? escHtml(b.name) : '아직 만나지 못한 선율'}</span>
+          </div>`;
+        }).join('');
+      } else {
+        html += `<div class="note-item">아직 기록된 악보 마디가 없습니다.</div>`;
+      }
+
+      html += `<div class="nb-section-ttl">추억의 일러스트</div><div class="wc-jb-cg-grid">`;
+      html += CG_LIST.map((c) => {
+        const ok = !!flags['cg_' + c.id];
+        return `<button type="button" class="wc-jb-cg-card ${ok ? '' : 'locked'}" data-cg-src="${ok ? c.src : ''}" data-cg-title="${escHtml(c.title)}">
+          ${ok ? `<img class="wc-jb-cg-thumb" src="${c.src}" alt="${escHtml(c.title)}" />` : `<div class="wc-jb-cg-thumb"></div>`}
+          <div class="wc-jb-cg-cap">${ok ? escHtml(c.title) : '잠겨 있는 장면'}</div>
+        </button>`;
+      }).join('') + `</div>`;
+
+      list.innerHTML = html;
+      list.querySelectorAll('.wc-jb-cg-card[data-cg-src]').forEach((btn) => {
+        const src = btn.dataset.cgSrc;
+        if (!src) return;
+        btn.addEventListener('click', () => {
+          const lb = document.getElementById('story-cg-lightbox');
+          if (!lb) return;
+          const img = lb.querySelector('img');
+          const cap = lb.querySelector('.lb-cap');
+          if (img) img.src = src;
+          if (cap) cap.textContent = btn.dataset.cgTitle || '';
+          lb.classList.add('open');
+        });
+      });
+    }
+
+    function renderArtistsInBook() {
+      const rawList = Array.isArray(window.GAME_ARTISTS_408) ? window.GAME_ARTISTS_408 : [];
+      const metMap = (game && game.artistMet) || {};
+      const pName = (game && game.playerName) || '다현';
+      const artists = rawList.map((a) => (window.PlayerText && typeof window.PlayerText.view === 'function' ? window.PlayerText.view(a, pName) : a));
+
+      const chapters = [];
+      const chapSeen = new Set();
+      artists.forEach((a) => {
+        const ch = a.chapterLabel || a.chapter || '';
+        if (ch && !chapSeen.has(ch)) { chapSeen.add(ch); chapters.push(ch); }
+      });
+
+      const q = artistSearchQuery.trim().toLowerCase();
+      const filtered = artists.filter((a) => {
+        const ch = a.chapterLabel || a.chapter || '';
+        if (artistChapterFilter !== 'ALL' && ch !== artistChapterFilter && String(a.chapter) !== String(artistChapterFilter)) return false;
+        const isMet = !!metMap[a.id];
+        if (artistStatusFilter === 'MET' && !isMet) return false;
+        if (artistStatusFilter === 'UNMET' && isMet) return false;
+        if (q) {
+          const hay = `${a.name || ''} ${a.work || ''} ${a.summary || ''} ${ch}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const metCount = artists.filter((a) => !!metMap[a.id]).length;
+      const cfgArtists = (window.MOTION_SPRITES && window.MOTION_SPRITES.artists) || {};
+      const bridge = window.__HA_BRIDGE;
+
+      let html = `
+        <div class="wc-jb-summary"><span>만난 아티스트</span><b>${metCount} / ${artists.length}명 · 표시 ${filtered.length}</b></div>
+        <div class="wc-jb-filter-row">
+          <select class="wc-jb-select" id="wc-jb-art-ch" aria-label="장 필터">
+            <option value="ALL" ${artistChapterFilter === 'ALL' ? 'selected' : ''}>전체 장 (${artists.length})</option>
+            ${chapters.map((ch) => `<option value="${escHtml(ch)}" ${artistChapterFilter === ch ? 'selected' : ''}>${escHtml(ch)}</option>`).join('')}
+          </select>
+          <select class="wc-jb-select" id="wc-jb-art-st" aria-label="만남 상태">
+            <option value="ALL" ${artistStatusFilter === 'ALL' ? 'selected' : ''}>전체</option>
+            <option value="MET" ${artistStatusFilter === 'MET' ? 'selected' : ''}>만남 (${metCount})</option>
+            <option value="UNMET" ${artistStatusFilter === 'UNMET' ? 'selected' : ''}>아직 못 만남</option>
+          </select>
+          <input type="search" class="wc-jb-input" id="wc-jb-art-q" value="${escHtml(artistSearchQuery)}" placeholder="이름 · 작품 검색" />
+        </div>
+      `;
+
+      const slice = filtered.slice(0, 60);
+      if (!slice.length) {
+        html += `<div class="note-item">조건에 맞는 아티스트가 없습니다.</div>`;
+      } else {
+        html += slice.map((a) => {
+          const isMet = !!metMap[a.id];
+          const isOpen = expandedArtistId === a.id;
+          const file = cfgArtists[a.id];
+          const portSrc = file ? (/[/.]/.test(file) ? file : `assets/npcs/gallery/${file}.png`) : '';
+          const archList = (bridge && typeof bridge.getArtistArchiveItems === 'function') ? bridge.getArtistArchiveItems(a.id) : [];
+          return `<div class="wc-jb-artist-item">
+            <button type="button" class="wc-jb-artist-head" data-art-id="${escHtml(a.id)}">
+              <div>
+                <div class="wc-jb-artist-name">${escHtml(a.name)}</div>
+                <div class="wc-jb-artist-work">${escHtml(a.chapterLabel || '')}${a.work ? ' · ' + escHtml(a.work) : ''}</div>
+              </div>
+              <span class="wc-jb-artist-tag ${isMet ? '' : 'unmet'}">${isMet ? '✓ 만남' : '♪ 만나기'}</span>
+            </button>
+            ${isOpen ? `<div class="wc-jb-artist-detail">
+              ${portSrc ? `<img class="wc-jb-artist-port" src="${escHtml(portSrc)}" alt="" onerror="this.style.display='none'" />` : ''}
+              <div class="wc-jb-artist-body">
+                <div>${escHtml(a.summary || a.note || '이 시대 음악의 흐름을 만든 거장입니다.')}</div>
+                <div class="wc-jb-btn-row">
+                  <button type="button" class="wc-jb-action-btn" data-talk-art="${escHtml(a.id)}">이야기 나누기</button>
+                  ${archList.length ? `<button type="button" class="wc-jb-action-btn" data-open-arch="${escHtml(archList[0].id)}">실물 자료 보기</button>` : ''}
+                </div>
+              </div>
+            </div>` : ''}
+          </div>`;
+        }).join('');
+        if (filtered.length > slice.length) {
+          html += `<div class="note-item" style="font-size:11.5px;color:#7c6c9a;">장 필터나 검색어로 더 많은 아티스트(${filtered.length - slice.length}명)를 바로 찾을 수 있어요.</div>`;
+        }
+      }
+
+      list.innerHTML = html;
+
+      const chSel = list.querySelector('#wc-jb-art-ch');
+      const stSel = list.querySelector('#wc-jb-art-st');
+      const qInp = list.querySelector('#wc-jb-art-q');
+      if (chSel) chSel.addEventListener('change', () => { artistChapterFilter = chSel.value; renderArtistsInBook(); });
+      if (stSel) stSel.addEventListener('change', () => { artistStatusFilter = stSel.value; renderArtistsInBook(); });
+      if (qInp) {
+        qInp.addEventListener('input', () => {
+          artistSearchQuery = qInp.value;
+          const pos = qInp.selectionStart || qInp.value.length;
+          renderArtistsInBook();
+          const next = list.querySelector('#wc-jb-art-q');
+          if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch (_) {} }
+        });
+      }
+      list.querySelectorAll('[data-art-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.artId;
+          expandedArtistId = (expandedArtistId === id) ? null : id;
+          renderArtistsInBook();
+        });
+      });
+      list.querySelectorAll('[data-talk-art]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.talkArt;
+          nbModal.classList.remove('open');
+          if (game && typeof game.startArtistMeeting === 'function') game.startArtistMeeting(id);
+        });
+      });
+      list.querySelectorAll('[data-open-arch]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const aid = btn.dataset.openArch;
+          if (!bridge) return;
+          const item = (bridge.getItems() || []).find((x) => x.id === aid);
+          if (item && typeof bridge.openItem === 'function') bridge.openItem(item);
+        });
+      });
+    }
+
+    function renderVaultInBook() {
+      const bridge = window.__HA_BRIDGE;
+      if (!bridge) {
+        list.innerHTML = `<div class="note-item">의뢰와 유물 데이터를 불러오는 중입니다.</div>`;
+        return;
+      }
+      if (typeof bridge.syncStoryAutoUnlocks === 'function') bridge.syncStoryAutoUnlocks(game);
+      const errands = bridge.getErrands() || [];
+      const items = bridge.getItems() || [];
+      const foundCount = typeof bridge.countFound === 'function' ? bridge.countFound(game) : 0;
+
+      const activeErrands = errands.filter((er) => {
+        const st = bridge.getErrandStage(game, er);
+        return st === 'searching' || st === 'deliver';
+      });
+
+      let html = `
+        <div class="wc-jb-summary"><span>수집한 실물 유물</span><b>${foundCount} / ${items.length} · 진행 중 ${activeErrands.length}</b></div>
+        <div class="wc-jb-pill-row">
+          <button type="button" class="wc-jb-pill ${vaultFilter === 'all' ? 'active' : ''}" data-vf="all">전체</button>
+          <button type="button" class="wc-jb-pill ${vaultFilter === 'errands' ? 'active' : ''}" data-vf="errands">부탁 목록 (${activeErrands.length})</button>
+          <button type="button" class="wc-jb-pill ${vaultFilter === 'found' ? 'active' : ''}" data-vf="found">수집한 유물 (${foundCount})</button>
+        </div>
+      `;
+
+      if (vaultFilter === 'errands' || vaultFilter === 'all') {
+        if (errands.length) {
+          html += `<div class="nb-section-ttl">거장들의 부탁</div>`;
+          const showErrands = vaultFilter === 'errands' ? activeErrands : errands.slice(0, 24);
+          if (!showErrands.length) {
+            html += `<div class="note-item">현재 진행 중인 부탁이 없습니다. 마을의 음악가들에게 말을 걸어 보세요.</div>`;
+          } else {
+            html += showErrands.map((er) => {
+              const st = bridge.getErrandStage(game, er);
+              const label = st === 'done' ? '✓ 완료' : st === 'deliver' ? '✦ 전달 대기' : st === 'searching' ? '♪ 찾는 중' : '미수락';
+              const cls = st === 'done' ? 'done' : (st === 'idle' ? 'locked' : '');
+              const hint = (st === 'searching' && typeof bridge.buildItemHintText === 'function') ? bridge.buildItemHintText(er) : (er.desc || '');
+              return `<div class="wc-jb-vault-item">
+                <div class="wc-jb-vault-top">
+                  <span class="wc-jb-vault-title">${escHtml(er.targetName || '')} · ${escHtml(er.itemName || er.title || '')}</span>
+                  <span class="wc-jb-vault-st ${cls}">${label}</span>
+                </div>
+                ${hint ? `<div class="wc-jb-vault-desc">${escHtml(hint)}</div>` : ''}
+              </div>`;
+            }).join('');
+          }
+        }
+      }
+
+      if (vaultFilter === 'found' || vaultFilter === 'all') {
+        const foundItems = items.filter((it) => bridge.isFound(game, it.id));
+        html += `<div class="nb-section-ttl">수집한 실물 자료 (${foundItems.length})</div>`;
+        if (!foundItems.length) {
+          html += `<div class="note-item">아직 수집한 실물 자료가 없습니다. 여정을 진행하며 역사 속 사진과 음반을 모아 보세요.</div>`;
+        } else {
+          html += foundItems.map((it) => `<div class="wc-jb-vault-item">
+            <div class="wc-jb-vault-top">
+              <span class="wc-jb-vault-title">${escHtml(it.title || it.name || it.id)}</span>
+              <button type="button" class="wc-jb-action-btn" data-vault-open="${escHtml(it.id)}">사진 보기</button>
+            </div>
+            ${it.subtitle || it.caption ? `<div class="wc-jb-vault-desc">${escHtml(it.subtitle || it.caption)}</div>` : ''}
+          </div>`).join('');
+        }
+      }
+
+      list.innerHTML = html;
+      list.querySelectorAll('[data-vf]').forEach((btn) => {
+        btn.addEventListener('click', () => { vaultFilter = btn.dataset.vf; renderVaultInBook(); });
+      });
+      list.querySelectorAll('[data-vault-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = items.find((x) => x.id === btn.dataset.vaultOpen);
+          if (item && typeof bridge.openItem === 'function') bridge.openItem(item);
+        });
+      });
+    }
+
+    function openUnifiedTab(tab) {
+      const valid = ['story', 'study', 'bars', 'codex', 'vault', 'jokes'];
+      curJTab = valid.includes(tab) ? tab : 'story';
+      renderJournalTabs();
+      syncChronicleMeta();
+      if (curJTab === 'story' || curJTab === 'study' || curJTab === 'jokes') {
+        if (typeof game._wcOrigOpenNotebook === 'function') game._wcOrigOpenNotebook(curJTab);
+      } else {
+        nbModal.classList.add('open');
+        if (curJTab === 'bars') renderBarsInBook();
+        else if (curJTab === 'codex') renderArtistsInBook();
+        else if (curJTab === 'vault') renderVaultInBook();
+      }
     }
 
     function renderJournalTabs() {
@@ -2257,7 +2763,7 @@
         { id: 'story', img: 'assets/ui_icons/tab_story.png?v=1', label: '여정 일기' },
         { id: 'study', img: 'assets/ui_icons/tab_study.png?v=1', label: '음악사 노트' },
         { id: 'bars',  img: 'assets/ui_icons/tab_bars.png?v=1',  label: '작곡 수첩' },
-        { id: 'codex', img: 'assets/ui_icons/tab_codex.png?v=1', label: '만난 인연' },
+        { id: 'codex', img: 'assets/ui_icons/tab_codex.png?v=1', label: '아티스트 명부 · 도감' },
         { id: 'vault', img: 'assets/ui_icons/tab_vault.png?v=1', label: '의뢰와 유물' }
       ];
       if (foundJokes > 0) {
@@ -2269,38 +2775,48 @@
       ).join('');
 
       idxBar.querySelectorAll('[data-jtab]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const id = btn.dataset.jtab;
-          if (id === 'story' || id === 'study' || id === 'jokes') {
-            curJTab = id;
-            renderJournalTabs();
-            syncChronicleMeta();
-            if (typeof game._wcOrigOpenNotebook === 'function') game._wcOrigOpenNotebook(id);
-          } else if (id === 'bars') {
-            nbModal.classList.remove('open');
-            if (typeof game.openBarsNote === 'function') game.openBarsNote();
-          } else if (id === 'codex') {
-            nbModal.classList.remove('open');
-            const cb = document.getElementById('btn-codex');
-            if (cb) cb.click();
-          } else if (id === 'vault') {
-            nbModal.classList.remove('open');
-            const vb = document.getElementById('btn-history-vault');
-            if (vb) vb.click();
-          }
-        });
+        btn.addEventListener('click', () => openUnifiedTab(btn.dataset.jtab));
       });
     }
 
     if (typeof game.openNotebookModal === 'function' && !game._wcOrigOpenNotebook) {
       game._wcOrigOpenNotebook = game.openNotebookModal.bind(game);
       game.openNotebookModal = function (tab) {
-        curJTab = (tab === 'study' || tab === 'jokes') ? tab : 'story';
-        renderJournalTabs();
-        syncChronicleMeta();
-        return game._wcOrigOpenNotebook(curJTab);
+        return openUnifiedTab(tab || 'story');
       };
     }
+
+    const bindRedirects = () => {
+      game.openBarsNote = () => openUnifiedTab('bars');
+      game.openArtistDirectory = (chapter) => {
+        if (chapter && chapter !== 'ALL') artistChapterFilter = String(chapter);
+        openUnifiedTab('codex');
+      };
+      game.openCodex = () => openUnifiedTab('codex');
+      window.openHistoryArchiveVault = (filter) => {
+        if (filter === 'errands' || filter === 'found' || filter === 'all') vaultFilter = filter;
+        openUnifiedTab('vault');
+      };
+      const interceptBtn = (id, tab) => {
+        const el = document.getElementById(id);
+        if (!el || el.dataset.wcBookRedirect) return;
+        el.dataset.wcBookRedirect = '1';
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const drawer = document.getElementById('rpg-menu-drawer');
+          if (drawer) drawer.classList.remove('open');
+          openUnifiedTab(tab);
+        }, true);
+      };
+      interceptBtn('btn-bars', 'bars');
+      interceptBtn('btn-codex', 'codex');
+      interceptBtn('btn-artists', 'codex');
+      interceptBtn('btn-history-vault', 'vault');
+    };
+    bindRedirects();
+    setTimeout(bindRedirects, 700);
+    setTimeout(bindRedirects, 1600);
   }
 
   // ── 5. 크리스마스 번외편 해금 전 완전 숨김 (해금 시 히든으로 오픈) ──
@@ -2357,7 +2873,7 @@
     }
 
     // 수첩 내부로 통합된 세부 항목들은 메뉴 목록에서 숨김 (클릭 위임용 DOM 유지)
-    ['btn-codex', 'btn-history-vault', 'btn-drawer-notebook-mobile', 'btn-drawer-bars-mobile'].forEach((id) => {
+    ['btn-codex', 'btn-artists', 'btn-history-vault', 'btn-drawer-notebook-mobile', 'btn-drawer-bars-mobile'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.classList.add('wc-hidden-item');
     });
@@ -2724,6 +3240,53 @@
     setTimeout(apply, 950);
   }
 
+  // ── 8-C. 두루마리 퀘스트 리스트 실시간 동기화 (메인 ♪+밑줄 / 서브 -) ──
+  function installQuestScrollList(game) {
+    const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
+    if (!bar) return;
+    let listEl = document.getElementById('wc-quest-scroll-list');
+    if (!listEl) {
+      listEl = document.createElement('div');
+      listEl.id = 'wc-quest-scroll-list';
+      bar.appendChild(listEl);
+    }
+    const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    let lastSig = '';
+
+    const syncScroll = () => {
+      const hudQ = document.getElementById('hud-quest-text');
+      const mainTxt = (hudQ && hudQ.textContent ? hudQ.textContent : '').trim() || '거리의 음악가들과 이야기를 나누며 다음 선율을 찾아보세요.';
+      const subs = [];
+      const bridge = window.__HA_BRIDGE;
+      if (bridge && typeof bridge.getErrands === 'function' && typeof bridge.getErrandStage === 'function') {
+        const curSceneId = game && game.currentScene && game.currentScene.id;
+        const errands = bridge.getErrands() || [];
+        errands.forEach((er) => {
+          const st = bridge.getErrandStage(game, er);
+          if (st === 'searching') {
+            const label = er.itemName ? `${er.itemName} 찾기 (${er.targetName || '부탁'})` : `${er.targetName || ''}의 부탁`;
+            subs.push({ priority: er.sceneId === curSceneId ? 0 : 1, text: label });
+          } else if (st === 'deliver') {
+            const label = er.targetName ? `${er.targetName}에게 ${er.itemName || '물건'} 전하기` : '수집한 물건 전하기';
+            subs.push({ priority: er.sceneId === curSceneId ? 0 : 1, text: label });
+          }
+        });
+      }
+      subs.sort((a, b) => a.priority - b.priority);
+      const topSubs = subs.slice(0, 3).map((x) => x.text);
+      const sig = mainTxt + '||' + topSubs.join('|');
+      if (sig === lastSig) return;
+      lastSig = sig;
+      listEl.innerHTML = `
+        <div class="wc-qs-head">QUEST</div>
+        <div class="wc-qs-item main"><span class="wc-qs-mark">♪</span><span class="wc-qs-main-text">${esc(mainTxt)}</span></div>
+        ${topSubs.map((t) => `<div class="wc-qs-item sub"><span class="wc-qs-mark">-</span><span>${esc(t)}</span></div>`).join('')}
+      `;
+    };
+    syncScroll();
+    setInterval(syncScroll, 350);
+  }
+
   function install() {
     const game = window.gameInstance;
     if (!game || game._wcMinimalInstalled) return;
@@ -2736,6 +3299,7 @@
     installRealJournalUI(game);
     installOutdoorVNStage(game);
     installQuestHudToggle();
+    installQuestScrollList(game);
     installSeriCarePolish();
     installTopHudPolish(game);
     installDressingRoomUI(game);
