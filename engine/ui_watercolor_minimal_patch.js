@@ -74,21 +74,21 @@
     const style = document.createElement('style');
     style.id = 'wc-minimal-ui-style';
     style.textContent = `
-      /* ════════════════ 1. 좌측 상단: 무테두리 달빛 그라데이션 HUD (판타지 JRPG 스타일) ════════════════ */
+      /* ════════════════ 1. 좌측 상단: 배경 없는 달빛 글로우 HUD + 크기 조절 미니맵 ════════════════ */
       #hud-top-left {
         top: 16px !important;
         left: 16px !important;
-        gap: 8px !important;
+        gap: 10px !important;
       }
       #hud-top-left .region-header {
         position: relative;
         display: inline-flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 7px 38px 7px 14px !important;
+        padding: 2px 6px 4px 2px !important;
         border-radius: 0 !important;
         border: none !important;
-        background: linear-gradient(90deg, rgba(16, 13, 30, 0.62) 0%, rgba(28, 22, 52, 0.36) 64%, rgba(28, 22, 52, 0) 100%) !important;
+        background: transparent !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
@@ -98,18 +98,21 @@
         align-items: center !important;
         gap: 8px !important;
         font-family: 'Gowun Batang', var(--title-font), serif !important;
-        font-size: clamp(18px, 1.6vw, 22px) !important;
+        font-size: clamp(19px, 1.7vw, 24px) !important;
         font-weight: 700 !important;
         letter-spacing: 0.05em !important;
         color: #fffdf8 !important;
-        text-shadow: 0 2px 12px rgba(12, 8, 28, 0.88), 0 0 18px rgba(246, 220, 156, 0.22) !important;
+        text-shadow:
+          0 1px 3px rgba(10, 6, 22, 0.98),
+          0 3px 12px rgba(10, 6, 22, 0.88),
+          0 0 20px rgba(255, 232, 178, 0.48) !important;
         animation: none !important;
       }
       #game-container .region-title::before {
         content: '✦';
         font-size: 0.65em;
         color: #f6dc9c;
-        text-shadow: 0 0 10px rgba(246, 220, 156, 0.85);
+        text-shadow: 0 1px 4px rgba(10, 6, 22, 0.94), 0 0 12px rgba(246, 220, 156, 0.95);
         animation: none;
       }
       .region-underline {
@@ -120,20 +123,20 @@
       }
       .ornament-line {
         height: 1px !important;
-        background: linear-gradient(90deg, rgba(246, 220, 156, 0.82) 0%, rgba(214, 200, 255, 0.38) 58%, rgba(214, 200, 255, 0) 100%) !important;
-        box-shadow: 0 0 8px rgba(246, 220, 156, 0.32) !important;
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.88) 0%, rgba(214, 200, 255, 0.42) 58%, rgba(214, 200, 255, 0) 100%) !important;
+        box-shadow: 0 1px 4px rgba(10, 6, 22, 0.72), 0 0 8px rgba(246, 220, 156, 0.42) !important;
       }
       .ornament-curl, .ornament-dot {
         width: 3.5px !important;
         height: 3.5px !important;
         background: #f6dc9c !important;
-        box-shadow: 0 0 6px rgba(246, 220, 156, 0.85) !important;
+        box-shadow: 0 1px 3px rgba(10, 6, 22, 0.85), 0 0 7px rgba(246, 220, 156, 0.92) !important;
       }
 
-      /* 달빛 구슬 미니맵 (테두리 없이 은은한 달빛 광채만 · 클릭 시 현재 도시 전체 지도) */
+      /* 달빛 구슬 미니맵 (겹침 방지 padding:0 + 크기 조절 변수 + 클릭 시 현재 도시 전체 지도) */
       .rpg-minimap-block {
         width: auto !important;
-        gap: 8px !important;
+        gap: 14px !important;
       }
       .minimap-row {
         align-items: flex-end !important;
@@ -141,8 +144,10 @@
       }
       .minimap-frame {
         position: relative !important;
-        width: 118px !important;
-        height: 118px !important;
+        width: var(--wc-mm-size, 144px) !important;
+        height: var(--wc-mm-size, 144px) !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
         border-radius: 50% !important;
         overflow: visible !important;
         border: none !important;
@@ -152,7 +157,7 @@
         background: radial-gradient(circle at 30% 25%, rgba(44, 38, 72, 0.92), rgba(16, 14, 30, 0.96)) !important;
         filter: none !important;
         cursor: pointer;
-        transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
+        transition: width 0.2s ease, height 0.2s ease, transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
       }
       .minimap-frame::after {
         content: '';
@@ -164,14 +169,15 @@
         box-shadow: inset 0 1px 6px rgba(255, 252, 240, 0.42), inset 0 -6px 14px rgba(14, 10, 32, 0.48);
       }
       .minimap-frame:hover {
-        transform: scale(1.045);
+        transform: scale(1.035);
         box-shadow:
           0 0 32px rgba(214, 198, 255, 0.56),
           0 12px 28px rgba(12, 8, 28, 0.58) !important;
       }
       #minimap-canvas {
-        width: 118px !important;
-        height: 118px !important;
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
         object-fit: cover !important;
         border-radius: 50% !important;
         -webkit-mask-image: none !important;
@@ -181,43 +187,37 @@
         display: none !important;
       }
 
-      /* 무테두리 그라데이션 퀘스트 리본 */
+      /* 현재 스토리 목표: 배경·테두리 없는 순수 글자 + 그림자·달빛 글로우 */
       .quest-status-bar {
         position: relative !important;
         width: 300px !important;
         max-width: 300px !important;
-        padding: 9px 26px 9px 14px !important;
+        padding: 2px 6px 2px 2px !important;
         border: none !important;
         border-radius: 0 !important;
-        background: linear-gradient(90deg, rgba(16, 13, 30, 0.66) 0%, rgba(28, 23, 52, 0.44) 72%, rgba(28, 23, 52, 0) 100%) !important;
+        background: transparent !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         text-align: left !important;
         align-items: flex-start !important;
-        gap: 9px !important;
-        transition: background 0.18s ease, transform 0.16s ease;
+        gap: 8px !important;
+        transition: transform 0.16s ease, filter 0.16s ease;
       }
       .quest-status-bar::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 6px;
-        bottom: 6px;
-        width: 2px;
-        background: linear-gradient(180deg, rgba(246, 220, 156, 0) 0%, rgba(246, 220, 156, 0.92) 50%, rgba(246, 220, 156, 0) 100%);
-        box-shadow: 0 0 8px rgba(246, 220, 156, 0.55);
+        display: none !important;
       }
       .quest-status-bar:hover {
         transform: translateX(2px);
-        background: linear-gradient(90deg, rgba(20, 16, 38, 0.78) 0%, rgba(36, 30, 66, 0.52) 76%, rgba(36, 30, 66, 0) 100%) !important;
+        background: transparent !important;
+        filter: drop-shadow(0 0 8px rgba(246, 220, 156, 0.42));
       }
       .quest-diamond {
         color: #f6dc9c !important;
         font-size: 9px !important;
         margin-top: 5px;
         flex-shrink: 0;
-        text-shadow: 0 0 8px rgba(246, 220, 156, 0.8) !important;
+        text-shadow: 0 1px 4px rgba(10, 6, 22, 0.96), 0 0 10px rgba(246, 220, 156, 0.9) !important;
       }
       #game-container .quest-bar-text {
         white-space: normal !important;
@@ -226,36 +226,40 @@
         overflow: visible !important;
         text-overflow: clip !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
-        font-size: 13px !important;
-        font-weight: 600 !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
         color: #fffdf8 !important;
-        text-shadow: 0 1px 7px rgba(10, 7, 24, 0.92) !important;
+        text-shadow:
+          0 1px 3px rgba(8, 5, 18, 0.98),
+          0 2px 9px rgba(8, 5, 18, 0.92),
+          0 0 14px rgba(255, 234, 184, 0.26) !important;
         line-height: 1.56 !important;
       }
       .quest-qmark {
         display: none !important;
       }
 
-      /* 무테두리 그라데이션 길안내 스트립 (#nav-landmark-box) */
+      /* 목적지 길안내 선택 바 (#nav-landmark-box): 위 스토리 목표와 구분되는 클릭용 반투명 길안내 스트립 */
       #nav-landmark-box,
       #nav-landmark-box * {
         color: #f6f2ff !important;
-        text-shadow: 0 1px 5px rgba(10, 7, 24, 0.88) !important;
+        text-shadow: 0 1px 5px rgba(10, 7, 24, 0.92) !important;
       }
       #nav-landmark-box {
-        margin-top: 0 !important;
-        width: 300px !important;
-        max-width: 300px !important;
-        background: linear-gradient(90deg, rgba(16, 13, 30, 0.58) 0%, rgba(28, 23, 52, 0.34) 74%, rgba(28, 23, 52, 0) 100%) !important;
+        margin-top: 2px !important;
+        width: 288px !important;
+        max-width: 288px !important;
+        background: linear-gradient(90deg, rgba(16, 13, 30, 0.56) 0%, rgba(28, 23, 52, 0.32) 74%, rgba(28, 23, 52, 0) 100%) !important;
         border: none !important;
+        border-left: 1.5px solid rgba(246, 220, 156, 0.72) !important;
         border-radius: 0 !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
-        font-weight: 600 !important;
-        padding: 6px 24px 6px 14px !important;
+        font-weight: 700 !important;
+        padding: 5px 22px 5px 11px !important;
         white-space: normal !important;
       }
       #nav-landmark-box .nav-hdr {
@@ -355,64 +359,90 @@
         cursor: pointer;
       }
 
-      /* 퀘스트·목표 안내 ON/OFF: 글자 없이 아이콘만 + 호버 툴팁 */
+      /* 미니맵 크기 조절(+/−) · 목표 안내 ON/OFF 아이콘 열 */
+      .wc-mm-controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 2px;
+        pointer-events: auto;
+      }
+      .wc-mm-ctrl-btn,
       #wc-quest-toggle {
         position: relative;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 30px;
-        height: 30px;
+        width: 26px;
+        height: 26px;
         padding: 0;
-        margin-bottom: 4px;
+        margin: 0;
         border-radius: 50%;
         border: none;
-        background: radial-gradient(circle, rgba(18, 15, 34, 0.56) 0%, rgba(18, 15, 34, 0.16) 72%, rgba(18, 15, 34, 0) 100%);
+        background: transparent;
         box-shadow: none;
         color: #fffcf2;
-        filter: drop-shadow(0 1px 5px rgba(10, 7, 24, 0.92));
+        filter: drop-shadow(0 1px 2px rgba(8, 5, 18, 0.98)) drop-shadow(0 2px 6px rgba(8, 5, 18, 0.84));
         cursor: pointer;
         pointer-events: auto;
-        align-self: flex-end;
-        transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease;
+        transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease, opacity 0.16s ease;
       }
+      .wc-mm-ctrl-btn svg,
       #wc-quest-toggle svg {
-        width: 17px;
-        height: 17px;
+        width: 16px;
+        height: 16px;
         stroke: currentColor;
-        stroke-width: 1.75;
+        stroke-width: 1.85;
         stroke-linecap: round;
         stroke-linejoin: round;
         fill: none;
       }
+      .wc-mm-ctrl-btn:hover,
       #wc-quest-toggle:hover {
-        transform: translateY(-1px) scale(1.06);
+        transform: scale(1.12);
         color: #f6dc9c;
-        filter: drop-shadow(0 0 9px rgba(246, 220, 156, 0.78));
+        filter: drop-shadow(0 1px 2px rgba(8, 5, 18, 0.98)) drop-shadow(0 0 9px rgba(246, 220, 156, 0.82));
       }
+      .wc-mm-ctrl-btn:disabled {
+        opacity: 0.35;
+        cursor: default;
+        transform: none;
+      }
+      .wc-mm-ctrl-btn[data-tooltip]::after,
       #wc-quest-toggle[data-tooltip]::after,
       .minimap-frame[data-tooltip]::before {
         content: attr(data-tooltip);
         position: absolute;
-        left: 50%;
-        bottom: calc(100% + 8px);
-        transform: translateX(-50%) translateY(3px);
-        padding: 5px 10px;
-        border-radius: 8px;
+        left: calc(100% + 8px);
+        top: 50%;
+        transform: translateY(-50%) translateX(-3px);
+        padding: 4px 9px;
+        border-radius: 6px;
         background: rgba(16, 13, 30, 0.92);
-        border: 1px solid rgba(246, 220, 156, 0.32);
+        border: 1px solid rgba(246, 220, 156, 0.34);
         color: #fff9ec;
-        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Gowun Batang', serif;
         font-size: 11.5px;
-        font-weight: 600;
+        font-weight: 700;
         white-space: nowrap;
         pointer-events: none;
         opacity: 0;
-        transition: opacity 0.16s ease, transform 0.16s ease;
+        transition: opacity 0.15s ease, transform 0.15s ease;
         box-shadow: 0 8px 20px rgba(8, 6, 20, 0.5);
         z-index: 95;
       }
-      #wc-quest-toggle[data-tooltip]:hover::after,
+      .minimap-frame[data-tooltip]::before {
+        left: 50%;
+        top: auto;
+        bottom: calc(100% + 8px);
+        transform: translateX(-50%) translateY(3px);
+      }
+      .wc-mm-ctrl-btn[data-tooltip]:hover::after,
+      #wc-quest-toggle[data-tooltip]:hover::after {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
       .minimap-frame[data-tooltip]:hover::before {
         opacity: 1;
         transform: translateX(-50%) translateY(0);
@@ -426,39 +456,42 @@
         color: rgba(246, 220, 156, 0.78);
       }
 
-      /* ════════════════ 2. 우측 상단: 캐릭터보다 작고 섬세한 무블록 얇은 선 아이콘 + 부드러운 페이드 배경 ════════════════ */
+      /* ════════════════ 2. 우측 상단: 겉 테두리·배경 완전 제거, 아이콘 자체 그림자 음영 ════════════════ */
       #hud-top-right {
         top: 14px !important;
         right: 18px !important;
-        gap: 6px !important;
+        gap: 4px !important;
       }
       .medal-row {
-        gap: 6px !important;
+        gap: 8px !important;
         align-items: center !important;
-        padding: 4px 10px 4px 20px !important;
+        padding: 0 !important;
         border: none !important;
-        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.44) 24%, rgba(18, 13, 28, 0.48) 84%, rgba(18, 13, 28, 0) 100%) !important;
+        background: transparent !important;
+        box-shadow: none !important;
       }
       .rpg-medal-btn {
         position: relative !important;
         width: 34px !important;
         height: 34px !important;
         padding: 0 !important;
-        border-radius: 8px !important;
+        border-radius: 50% !important;
         border: none !important;
         background: transparent !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        color: #fffcf2 !important;
-        filter: drop-shadow(0 1px 4px rgba(14, 10, 26, 0.92)) !important;
+        color: #fffdf6 !important;
+        filter:
+          drop-shadow(0 1px 2px rgba(8, 5, 18, 0.98))
+          drop-shadow(0 3px 8px rgba(8, 5, 18, 0.85)) !important;
         transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease !important;
       }
       .rpg-medal-btn svg {
-        width: 20px !important;
-        height: 20px !important;
+        width: 21px !important;
+        height: 21px !important;
         stroke: currentColor !important;
-        stroke-width: 1.75 !important;
+        stroke-width: 1.85 !important;
         stroke-linecap: round !important;
         stroke-linejoin: round !important;
       }
@@ -471,10 +504,12 @@
         stroke: currentColor !important;
       }
       .rpg-medal-btn:hover {
-        background: radial-gradient(circle, rgba(255, 240, 198, 0.24) 0%, rgba(255, 240, 198, 0) 74%) !important;
+        background: transparent !important;
         color: #ffe9b8 !important;
-        transform: translateY(-1px) !important;
-        filter: drop-shadow(0 0 8px rgba(255, 232, 178, 0.78)) !important;
+        transform: translateY(-1px) scale(1.08) !important;
+        filter:
+          drop-shadow(0 1px 2px rgba(8, 5, 18, 0.98))
+          drop-shadow(0 0 10px rgba(255, 232, 178, 0.85)) !important;
       }
       .rpg-medal-btn[data-tooltip]::after,
       .rpg-counter-pill[data-tooltip]::after {
@@ -483,13 +518,13 @@
         top: calc(100% + 7px);
         right: 0;
         padding: 5px 10px;
-        border-radius: 8px;
+        border-radius: 6px;
         background: rgba(20, 15, 32, 0.92);
         border: 1px solid rgba(255, 236, 194, 0.36);
         color: #fff9ec;
-        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-family: 'Gowun Batang', serif;
         font-size: 11.5px;
-        font-weight: 600;
+        font-weight: 700;
         letter-spacing: 0.01em;
         white-space: nowrap;
         pointer-events: none;
@@ -511,18 +546,21 @@
       .rpg-counter-pill {
         position: relative !important;
         min-width: 0 !important;
-        padding: 4px 12px 4px 18px !important;
+        padding: 2px 2px 2px 6px !important;
         gap: 5px !important;
         border: none !important;
-        border-radius: 999px !important;
-        background: linear-gradient(90deg, rgba(18, 13, 28, 0) 0%, rgba(18, 13, 28, 0.46) 28%, rgba(18, 13, 28, 0.46) 86%, rgba(18, 13, 28, 0) 100%) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        color: rgba(255, 250, 240, 0.96) !important;
-        font-size: 12.5px !important;
-        font-weight: 600 !important;
-        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.92) !important;
+        color: #fffdf6 !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        text-shadow:
+          0 1px 3px rgba(8, 5, 18, 0.98),
+          0 2px 8px rgba(8, 5, 18, 0.90) !important;
         pointer-events: auto !important;
         cursor: pointer !important;
         transition: transform 0.16s ease, color 0.16s ease, filter 0.16s ease !important;
@@ -530,15 +568,15 @@
       .rpg-counter-pill:hover {
         color: #ffe9b8 !important;
         transform: translateY(-1px) !important;
-        filter: drop-shadow(0 0 8px rgba(255, 224, 152, 0.55)) !important;
+        filter: drop-shadow(0 0 8px rgba(255, 224, 152, 0.65)) !important;
       }
       .gold-coin-icon {
         width: 17px !important;
         height: 17px !important;
-        font-size: 12px !important;
+        font-size: 13px !important;
         background: transparent !important;
-        color: #f6d58e !important;
-        text-shadow: 0 0 6px rgba(246, 213, 142, 0.65);
+        color: #f6dc9c !important;
+        text-shadow: 0 1px 3px rgba(8, 5, 18, 0.98), 0 0 8px rgba(246, 213, 142, 0.82);
       }
 
       /* ════════════════ 3. 하단 중앙 [E] 상호작용 바: 무테두리 페이드 그라데이션 + 섬세한 골드 밑줄 ════════════════ */
@@ -608,6 +646,121 @@
       }
       #wc-interact-bar .wc-label { overflow: hidden; text-overflow: ellipsis; }
       #wc-interact-bar .wc-arrow { color: rgba(255, 232, 178, 0.88); font-size: 14px; margin-left: 2px; }
+
+      /* ════════════════ 3-B. 세리 교감 바 (#seri-care-bar): 하단 [E] 바와 통일된 달빛 리본 ════════════════ */
+      #seri-care-bar {
+        position: fixed !important;
+        left: 50% !important;
+        bottom: 24px !important;
+        z-index: 45 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 8px 34px 10px !important;
+        border-radius: 0 !important;
+        border: none !important;
+        background: linear-gradient(90deg, rgba(20, 14, 30, 0) 0%, rgba(20, 14, 30, 0.72) 14%, rgba(26, 19, 40, 0.78) 50%, rgba(20, 14, 30, 0.72) 86%, rgba(20, 14, 30, 0) 100%) !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      #seri-care-bar::after {
+        content: '';
+        position: absolute;
+        left: 10%;
+        right: 10%;
+        bottom: 2px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(255, 228, 160, 0) 0%, rgba(255, 228, 160, 0.80) 28%, rgba(255, 240, 198, 0.94) 50%, rgba(255, 228, 160, 0.80) 72%, rgba(255, 228, 160, 0) 100%);
+        box-shadow: 0 0 8px rgba(255, 224, 148, 0.52);
+        pointer-events: none;
+      }
+      #seri-care-bar .seri-care-title {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 0 10px 0 2px !important;
+        margin-right: 4px !important;
+        border-right: 1px solid rgba(246, 220, 156, 0.32) !important;
+        font-family: 'Gowun Batang', var(--title-font), serif !important;
+        font-size: 13px !important;
+        font-weight: 700 !important;
+        color: #f6dc9c !important;
+        letter-spacing: 0.04em !important;
+        text-shadow: 0 1px 6px rgba(10, 6, 20, 0.96), 0 0 10px rgba(246, 220, 156, 0.35) !important;
+      }
+      #seri-care-bar .seri-care-title svg {
+        width: 15px;
+        height: 15px;
+        stroke: #f6dc9c;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #seri-care-bar .seri-care-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 5px 12px !important;
+        border-radius: 6px !important;
+        border: 1px solid transparent !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        color: #fffcf4 !important;
+        font-family: 'Gowun Batang', var(--title-font), serif !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.02em !important;
+        text-shadow: 0 1px 6px rgba(10, 6, 20, 0.96) !important;
+        cursor: pointer !important;
+        transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+      }
+      #seri-care-bar .seri-care-btn:hover {
+        background: rgba(246, 220, 156, 0.14) !important;
+        border-color: rgba(246, 220, 156, 0.42) !important;
+        color: #ffefc2 !important;
+        transform: translateY(-1px) !important;
+        text-shadow: 0 0 10px rgba(255, 226, 150, 0.72), 0 1px 6px rgba(10, 6, 20, 0.96) !important;
+      }
+      #seri-care-bar .seri-care-btn .sc-ico {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 16px;
+        height: 16px;
+        color: #f6dc9c;
+      }
+      #seri-care-bar .seri-care-btn .sc-ico svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #seri-care-bar .seri-care-close {
+        width: 26px !important;
+        height: 26px !important;
+        margin-left: 4px !important;
+        padding: 0 !important;
+        border-radius: 50% !important;
+        border: none !important;
+        background: transparent !important;
+        color: rgba(255, 250, 240, 0.78) !important;
+        font-size: 15px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        transition: color 0.15s ease, transform 0.15s ease !important;
+      }
+      #seri-care-bar .seri-care-close:hover {
+        color: #ffefc2 !important;
+        background: rgba(246, 220, 156, 0.14) !important;
+        transform: scale(1.08) !important;
+      }
 
       /* ════════════════ 4. 하단 좌측 키 가이드 숨김 (메뉴 > 여행자 안내서로 이동) & 우측 줌 컨트롤 ════════════════ */
       #hud-bottom-left {
@@ -1743,7 +1896,8 @@
       @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
         #wc-interact-bar { display: none !important; }
         #rpg-menu-drawer .drawer-item.mobile-only-drawer-item { display: flex !important; }
-        .minimap-frame, #minimap-canvas { width: 96px !important; height: 96px !important; }
+        .minimap-frame { width: 108px !important; height: 108px !important; }
+        #minimap-canvas { width: 100% !important; height: 100% !important; }
       }
     `;
     document.head.appendChild(style);
@@ -2431,16 +2585,77 @@
     }
   }
 
-  // ── 8. 상단/좌측 퀘스트·부탁 안내 ON/OFF 토글 버튼 (클릭 또는 Q키) ──
+  // ── 8. 미니맵 크기 조절(+/−) 및 퀘스트·목표 안내 ON/OFF 토글 버튼 (클릭 또는 Q키) ──
   function installQuestHudToggle() {
     const STORE_KEY = 'owner_debut_quest_hud_hidden_v1';
+    const SIZE_KEY = 'owner_debut_minimap_size_v1';
     const mmRow = document.querySelector('#minimap-wrap .minimap-row');
     if (!mmRow || document.getElementById('wc-quest-toggle')) return;
+
+    // 확대 시에도 미니맵이 선명하도록 캔버스 내부 해상도 보강
+    const mmCanvas = document.getElementById('minimap-canvas');
+    if (mmCanvas && mmCanvas.width < 320) {
+      mmCanvas.width = 320;
+      mmCanvas.height = 180;
+    }
+
+    const controls = document.createElement('div');
+    controls.className = 'wc-mm-controls';
+
+    const MIN_MM = 108;
+    const MAX_MM = 216;
+    const STEP_MM = 18;
+    let mmSize = 144;
+    try {
+      const saved = parseInt(localStorage.getItem(SIZE_KEY) || '', 10);
+      if (!isNaN(saved) && saved >= MIN_MM && saved <= MAX_MM) mmSize = saved;
+    } catch (_) {}
+
+    const plusBtn = document.createElement('button');
+    plusBtn.type = 'button';
+    plusBtn.id = 'wc-mm-plus';
+    plusBtn.className = 'wc-mm-ctrl-btn';
+    plusBtn.setAttribute('data-tooltip', '미니맵 크게');
+    plusBtn.setAttribute('aria-label', '미니맵 크게');
+    plusBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+    const minusBtn = document.createElement('button');
+    minusBtn.type = 'button';
+    minusBtn.id = 'wc-mm-minus';
+    minusBtn.className = 'wc-mm-ctrl-btn';
+    minusBtn.setAttribute('data-tooltip', '미니맵 작게');
+    minusBtn.setAttribute('aria-label', '미니맵 작게');
+    minusBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+
+    const syncSize = () => {
+      document.documentElement.style.setProperty('--wc-mm-size', mmSize + 'px');
+      plusBtn.disabled = mmSize >= MAX_MM;
+      minusBtn.disabled = mmSize <= MIN_MM;
+    };
+    plusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      mmSize = Math.min(MAX_MM, mmSize + STEP_MM);
+      try { localStorage.setItem(SIZE_KEY, String(mmSize)); } catch (_) {}
+      syncSize();
+    });
+    minusBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      mmSize = Math.max(MIN_MM, mmSize - STEP_MM);
+      try { localStorage.setItem(SIZE_KEY, String(mmSize)); } catch (_) {}
+      syncSize();
+    });
+    syncSize();
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'wc-quest-toggle';
-    mmRow.appendChild(btn);
+
+    controls.appendChild(plusBtn);
+    controls.appendChild(minusBtn);
+    controls.appendChild(btn);
+    mmRow.appendChild(controls);
 
     let hidden = false;
     try { hidden = localStorage.getItem(STORE_KEY) === '1'; } catch (_) {}
@@ -2483,6 +2698,32 @@
     sync();
   }
 
+  // ── 8-B. 세리 교감 바 OS 이모지 → 섬세한 라인 SVG 아이콘 교체 ──
+  function installSeriCarePolish() {
+    const apply = () => {
+      const bar = document.getElementById('seri-care-bar');
+      if (!bar || bar.dataset.wcSeriStyled) return;
+      bar.dataset.wcSeriStyled = '1';
+      const titleEl = bar.querySelector('.seri-care-title');
+      if (titleEl) {
+        titleEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="8.5" r="1.6"/><circle cx="12" cy="6.8" r="1.6"/><circle cx="16.5" cy="8.5" r="1.6"/><path d="M8 15.5c0-2.1 1.8-3.6 4-3.6s4 1.5 4 3.6c0 1.4-1.2 2.3-2.6 2.3h-2.8C9.2 17.8 8 16.9 8 15.5z"/></svg><span>세리 교감</span>';
+      }
+      const iconMap = {
+        pet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.4 3.6L17 9.5l-3.6 1.4L12 14.5l-1.4-3.6L7 9.5l3.6-1.4z"/><path d="M5.5 16.5c2 1.8 4.4 2.5 6.5 2.5s4.5-.7 6.5-2.5"/></svg>',
+        hug: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2s-6.8-4.2-6.8-8.8A3.8 3.8 0 0 1 12 7.8a3.8 3.8 0 0 1 6.8 2.6c0 4.6-6.8 8.8-6.8 8.8z"/></svg>',
+        treat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7a2.2 2.2 0 1 1 2.2 2.2 2.2 2.2 0 0 1-1.5-.6l-6.1 6.1a2.2 2.2 0 1 1-3.1 3.1 2.2 2.2 0 1 1-1.5-3.7l6.1-6.1A2.2 2.2 0 1 1 17 7z"/></svg>'
+      };
+      bar.querySelectorAll('.seri-care-btn[data-care]').forEach((b) => {
+        const ico = b.querySelector('.sc-ico');
+        const svg = iconMap[b.dataset.care];
+        if (ico && svg) ico.innerHTML = svg;
+      });
+    };
+    apply();
+    setTimeout(apply, 250);
+    setTimeout(apply, 950);
+  }
+
   function install() {
     const game = window.gameInstance;
     if (!game || game._wcMinimalInstalled) return;
@@ -2495,6 +2736,7 @@
     installRealJournalUI(game);
     installOutdoorVNStage(game);
     installQuestHudToggle();
+    installSeriCarePolish();
     installTopHudPolish(game);
     installDressingRoomUI(game);
 
