@@ -74,27 +74,26 @@
     const style = document.createElement('style');
     style.id = 'wc-minimal-ui-style';
     style.textContent = `
-      /* ════════════════ 1. 좌측 상단: 빈티지 종이·잉크 스타일 (현위치 명패 + 황동 나침반 미니맵 + 한지 퀘스트 카드) ════════════════ */
+      /* ════════════════ 1. 좌측 상단: 달빛 구슬 스타일 (반투명 유리 · 은은한 달빛 그라데이션) ════════════════ */
       #hud-top-left {
         top: 16px !important;
         left: 18px !important;
-        gap: 8px !important;
+        gap: 9px !important;
       }
       #hud-top-left .region-header {
         position: relative;
         display: inline-flex;
         flex-direction: column;
         align-items: flex-start;
-        padding: 6px 16px 6px 13px !important;
-        border-radius: 5px !important;
-        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(242, 231, 209, 0.92) 100%) !important;
-        border: 1px solid rgba(126, 91, 56, 0.56) !important;
+        padding: 7px 18px 7px 14px !important;
+        border-radius: 14px !important;
+        background: linear-gradient(135deg, rgba(22, 20, 42, 0.62) 0%, rgba(48, 40, 78, 0.44) 60%, rgba(28, 25, 52, 0.56) 100%) !important;
+        border: 1px solid rgba(235, 228, 255, 0.28) !important;
         box-shadow:
-          0 4px 12px rgba(34, 21, 10, 0.22),
-          inset 0 0 0 2px rgba(255, 250, 238, 0.68),
-          inset 0 -1px 0 rgba(168, 128, 82, 0.24) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+          0 8px 24px rgba(14, 12, 30, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+        backdrop-filter: blur(14px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(1.35) !important;
       }
       #game-container .region-title {
         display: inline-flex !important;
@@ -104,43 +103,43 @@
         font-size: clamp(17px, 1.55vw, 21px) !important;
         font-weight: 700 !important;
         letter-spacing: 0.04em !important;
-        color: #352315 !important;
-        text-shadow: none !important;
+        color: #fbf9ff !important;
+        text-shadow: 0 2px 10px rgba(16, 12, 36, 0.65) !important;
         animation: none !important;
       }
       #game-container .region-title::before {
         content: '✦';
-        font-size: 0.65em;
-        color: #a67437;
-        text-shadow: none;
+        font-size: 0.68em;
+        color: #f6dc9c;
+        text-shadow: 0 0 10px rgba(246, 220, 156, 0.75);
         animation: none;
       }
       .region-underline {
         width: 100% !important;
         min-width: 112px !important;
-        margin-top: 3px !important;
-        opacity: 0.85;
+        margin-top: 4px !important;
+        opacity: 0.92;
       }
       .ornament-line {
         height: 1px !important;
-        background: linear-gradient(90deg, rgba(154, 112, 62, 0.82) 0%, rgba(154, 112, 62, 0.28) 72%, rgba(154, 112, 62, 0) 100%) !important;
-        box-shadow: none !important;
+        background: linear-gradient(90deg, rgba(246, 220, 156, 0.85) 0%, rgba(206, 192, 255, 0.45) 62%, rgba(206, 192, 255, 0) 100%) !important;
+        box-shadow: 0 0 6px rgba(206, 192, 255, 0.35) !important;
       }
       .ornament-curl, .ornament-dot {
         width: 4px !important;
         height: 4px !important;
-        background: #9f6f36 !important;
-        box-shadow: none !important;
+        background: #f6dc9c !important;
+        box-shadow: 0 0 6px rgba(246, 220, 156, 0.8) !important;
       }
 
-      /* 빈티지 황동 나침반 링 미니맵 (클릭 시 World Map) */
+      /* 달빛 구슬 미니맵 (클릭 시 현재 도시 전체 지도) */
       .rpg-minimap-block {
         width: auto !important;
-        gap: 7px !important;
+        gap: 8px !important;
       }
       .minimap-row {
         align-items: flex-end !important;
-        gap: 8px !important;
+        gap: 9px !important;
       }
       .minimap-frame {
         position: relative !important;
@@ -148,31 +147,31 @@
         height: 122px !important;
         border-radius: 50% !important;
         overflow: hidden !important;
-        border: 2px solid #9f7a47 !important;
+        border: 1.5px solid rgba(238, 232, 255, 0.68) !important;
         box-shadow:
-          0 0 0 2px rgba(249, 241, 224, 0.86),
-          0 0 0 3px rgba(114, 80, 46, 0.56),
-          0 6px 16px rgba(32, 20, 10, 0.34) !important;
-        background: #2c2218 !important;
+          0 0 0 3px rgba(176, 162, 245, 0.18),
+          0 0 24px rgba(176, 162, 245, 0.34),
+          0 10px 26px rgba(14, 10, 30, 0.48) !important;
+        background: radial-gradient(circle at 30% 25%, rgba(44, 38, 72, 0.9), rgba(18, 16, 34, 0.95)) !important;
         filter: none !important;
         cursor: pointer;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.22s ease;
       }
       .minimap-frame::after {
         content: '';
         position: absolute;
-        inset: 3px;
+        inset: 0;
         border-radius: 50%;
         pointer-events: none;
-        border: 1px solid rgba(246, 232, 202, 0.42);
-        box-shadow: inset 0 0 12px rgba(34, 22, 12, 0.35);
+        background: radial-gradient(circle at 28% 20%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 32%, rgba(20, 16, 42, 0.22) 100%);
+        box-shadow: inset 0 1px 6px rgba(255, 255, 255, 0.42), inset 0 -6px 14px rgba(18, 14, 40, 0.42);
       }
       .minimap-frame:hover {
-        transform: scale(1.04);
+        transform: scale(1.045);
         box-shadow:
-          0 0 0 2px rgba(255, 248, 232, 0.95),
-          0 0 0 3.5px rgba(142, 98, 52, 0.72),
-          0 8px 20px rgba(32, 20, 10, 0.42) !important;
+          0 0 0 3.5px rgba(214, 198, 255, 0.34),
+          0 0 30px rgba(196, 180, 255, 0.52),
+          0 12px 28px rgba(14, 10, 30, 0.56) !important;
       }
       #minimap-canvas {
         width: 122px !important;
@@ -186,21 +185,21 @@
         display: none !important;
       }
 
-      /* 빈티지 종이·잉크 퀘스트 메모 카드 */
+      /* 달빛 구슬 반투명 퀘스트 카드 */
       .quest-status-bar {
         position: relative !important;
         width: 288px !important;
         max-width: 288px !important;
-        padding: 9px 13px 9px 12px !important;
-        border: 1px solid rgba(128, 92, 56, 0.54) !important;
-        border-left: 3.5px solid #9f6f36 !important;
-        border-radius: 5px !important;
-        background: linear-gradient(180deg, rgba(251, 245, 232, 0.95) 0%, rgba(242, 231, 209, 0.93) 100%) !important;
+        padding: 10px 14px 10px 13px !important;
+        border: 1px solid rgba(232, 224, 255, 0.26) !important;
+        border-left: 2.5px solid rgba(246, 220, 156, 0.85) !important;
+        border-radius: 14px !important;
+        background: linear-gradient(135deg, rgba(22, 20, 42, 0.66) 0%, rgba(44, 38, 74, 0.50) 58%, rgba(28, 24, 52, 0.62) 100%) !important;
         box-shadow:
-          0 5px 14px rgba(34, 21, 10, 0.22),
-          inset 0 1px 0 rgba(255, 252, 244, 0.85) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+          0 10px 26px rgba(12, 10, 28, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+        backdrop-filter: blur(16px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
         text-align: left !important;
         align-items: flex-start !important;
         gap: 8px !important;
@@ -208,17 +207,17 @@
       }
       .quest-status-bar:hover {
         transform: translateY(-1px);
-        border-color: rgba(122, 82, 44, 0.78) !important;
+        border-color: rgba(240, 232, 255, 0.44) !important;
         box-shadow:
-          0 7px 18px rgba(34, 21, 10, 0.28),
-          inset 0 1px 0 rgba(255, 252, 244, 0.95) !important;
+          0 12px 30px rgba(12, 10, 28, 0.42),
+          inset 0 1px 0 rgba(255, 255, 255, 0.30) !important;
       }
       .quest-diamond {
-        color: #9f6f36 !important;
+        color: #f6dc9c !important;
         font-size: 10px !important;
         margin-top: 4px;
         flex-shrink: 0;
-        text-shadow: none !important;
+        text-shadow: 0 0 8px rgba(246, 220, 156, 0.7) !important;
       }
       #game-container .quest-bar-text {
         white-space: normal !important;
@@ -228,43 +227,43 @@
         text-overflow: clip !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12.8px !important;
-        font-weight: 700 !important;
-        color: #362417 !important;
-        text-shadow: none !important;
-        line-height: 1.52 !important;
+        font-weight: 600 !important;
+        color: #f8f6ff !important;
+        text-shadow: 0 1px 6px rgba(12, 10, 28, 0.65) !important;
+        line-height: 1.54 !important;
       }
       .quest-qmark {
         display: none !important;
       }
 
-      /* 빈티지 종이·잉크 길안내 스트립 (#nav-landmark-box) */
+      /* 달빛 구슬 반투명 길안내 스트립 (#nav-landmark-box) */
       #nav-landmark-box,
       #nav-landmark-box * {
-        color: #46301d !important;
-        text-shadow: none !important;
+        color: #f2eefc !important;
+        text-shadow: 0 1px 4px rgba(12, 10, 28, 0.55) !important;
       }
       #nav-landmark-box {
         margin-top: 0 !important;
         width: 288px !important;
         max-width: 288px !important;
-        background: linear-gradient(180deg, rgba(244, 233, 211, 0.94) 0%, rgba(235, 221, 194, 0.92) 100%) !important;
-        border: 1px solid rgba(128, 92, 56, 0.50) !important;
-        border-radius: 5px !important;
+        background: linear-gradient(135deg, rgba(22, 20, 42, 0.60) 0%, rgba(46, 40, 76, 0.44) 100%) !important;
+        border: 1px solid rgba(232, 224, 255, 0.24) !important;
+        border-radius: 12px !important;
         box-shadow:
-          0 4px 12px rgba(34, 21, 10, 0.18),
-          inset 0 1px 0 rgba(255, 250, 238, 0.72) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+          0 8px 22px rgba(12, 10, 28, 0.28),
+          inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+        backdrop-filter: blur(14px) saturate(1.3) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(1.3) !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
-        font-weight: 700 !important;
-        padding: 6px 11px !important;
+        font-weight: 600 !important;
+        padding: 7px 12px !important;
         white-space: normal !important;
       }
       #nav-landmark-box .nav-hdr {
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
-        color: #4a311d !important;
+        color: #f5f2ff !important;
       }
       #nav-landmark-box .nav-hdr-title {
         white-space: nowrap !important;
@@ -272,23 +271,23 @@
         text-overflow: ellipsis !important;
       }
       #nav-landmark-box .nav-item {
-        background: rgba(252, 247, 236, 0.86) !important;
-        border: 1px solid rgba(142, 106, 68, 0.34) !important;
-        border-radius: 4px !important;
-        color: #3a2617 !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(232, 224, 255, 0.16) !important;
+        border-radius: 8px !important;
+        color: #f5f2ff !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
       }
       #nav-landmark-box .nav-item:hover {
-        background: #fffaf0 !important;
-        border-color: rgba(142, 98, 52, 0.68) !important;
+        background: rgba(210, 196, 255, 0.20) !important;
+        border-color: rgba(236, 226, 255, 0.42) !important;
       }
       #nav-landmark-box .nav-item.active {
-        background: #efe0c2 !important;
-        border-color: #9f6f36 !important;
-        color: #2b1a0e !important;
+        background: linear-gradient(135deg, rgba(164, 146, 240, 0.34), rgba(246, 220, 156, 0.22)) !important;
+        border-color: rgba(246, 220, 156, 0.62) !important;
+        color: #ffffff !important;
       }
       #nav-landmark-box .nav-item .nav-dist {
-        color: #8b5d2c !important;
+        color: #f6dc9c !important;
       }
 
       /* 야외 대화 비주얼노벨 스탠딩 일러스트 무대 */
@@ -339,58 +338,58 @@
         .wc-vn-char { height: min(46vh, 320px); bottom: 118px; }
       }
 
-      /* 상단 중앙 부탁 배너: 빈티지 종이·잉크 띠지 (퀘스트 숨김 시 함께 토글) */
+      /* 상단 중앙 부탁 배너: 달빛 구슬 반투명 리본 (퀘스트 숨김 시 함께 토글) */
       #ha-surprise-banner {
         top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
-        border-radius: 5px !important;
-        border: 1px solid rgba(128, 92, 56, 0.52) !important;
-        padding: 6px 16px !important;
-        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(242, 231, 209, 0.92) 100%) !important;
-        box-shadow: 0 5px 14px rgba(34, 21, 10, 0.22), inset 0 1px 0 rgba(255, 252, 244, 0.82) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(236, 228, 255, 0.30) !important;
+        padding: 7px 18px !important;
+        background: linear-gradient(135deg, rgba(24, 21, 46, 0.68) 0%, rgba(52, 42, 86, 0.52) 100%) !important;
+        box-shadow: 0 8px 24px rgba(12, 10, 28, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+        backdrop-filter: blur(16px) saturate(1.35) !important;
+        -webkit-backdrop-filter: blur(16px) saturate(1.35) !important;
         font-family: 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12.5px !important;
-        font-weight: 700 !important;
-        color: #362417 !important;
-        text-shadow: none !important;
+        font-weight: 600 !important;
+        color: #fbf9ff !important;
+        text-shadow: 0 1px 6px rgba(12, 10, 28, 0.65) !important;
         cursor: pointer;
       }
 
-      /* 퀘스트·목표 안내 ON/OFF 빈티지 잉크 태그 버튼 */
+      /* 퀘스트·목표 안내 ON/OFF 달빛 구슬 캡슐 버튼 */
       #wc-quest-toggle {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        padding: 4px 10px;
+        padding: 5px 12px;
         margin-bottom: 4px;
-        border-radius: 4px;
-        border: 1px solid rgba(128, 92, 56, 0.52);
-        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(240, 228, 204, 0.92) 100%);
-        box-shadow: 0 3px 9px rgba(34, 21, 10, 0.18), inset 0 1px 0 rgba(255, 252, 244, 0.8);
-        backdrop-filter: none;
-        -webkit-backdrop-filter: none;
-        color: #4a311d;
+        border-radius: 999px;
+        border: 1px solid rgba(236, 228, 255, 0.30);
+        background: linear-gradient(135deg, rgba(24, 21, 46, 0.62) 0%, rgba(50, 42, 84, 0.46) 100%);
+        box-shadow: 0 6px 16px rgba(12, 10, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        backdrop-filter: blur(14px) saturate(1.3);
+        -webkit-backdrop-filter: blur(14px) saturate(1.3);
+        color: #f6f3ff;
         font-family: 'Gowun Batang', var(--title-font), serif;
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: 0.02em;
-        text-shadow: none;
+        text-shadow: 0 1px 4px rgba(12, 10, 28, 0.55);
         cursor: pointer;
         pointer-events: auto;
         align-self: flex-end;
-        transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
       }
       #wc-quest-toggle:hover {
         transform: translateY(-1px);
-        background: #fffaf0;
-        border-color: rgba(122, 82, 44, 0.82);
-        box-shadow: 0 5px 12px rgba(34, 21, 10, 0.24);
+        background: linear-gradient(135deg, rgba(36, 30, 68, 0.76) 0%, rgba(68, 56, 112, 0.60) 100%);
+        border-color: rgba(246, 220, 156, 0.62);
+        box-shadow: 0 8px 20px rgba(12, 10, 28, 0.38);
       }
       #wc-quest-toggle .qt-gem {
-        color: #9f6f36;
+        color: #f6dc9c;
         font-size: 10px;
-        text-shadow: none;
+        text-shadow: 0 0 8px rgba(246, 220, 156, 0.75);
       }
       body.wc-quest-hidden .quest-status-bar,
       body.wc-quest-hidden #nav-landmark-box,
@@ -2456,7 +2455,7 @@
     };
   }
 
-  // ── 11. 미니맵 클릭 → 현재 도시 전체 지도 모달 (건물·명소 핀 & 길안내 연동) ──
+  // ── 11. 미니맵 클릭 → 현재 도시 전체 지도 모달 (달빛 구슬 반투명 유리 + 맵을 가리지 않는 번호 구슬 핀) ──
   function installCityMapModal(game) {
     if (!document.getElementById('wc-citymap-style')) {
       const st = document.createElement('style');
@@ -2480,17 +2479,19 @@
         .wc-drawer-lbl { line-height: 1.25; }
 
         #citymap-modal .modal-card {
-          width: min(1040px, 95vw) !important;
+          width: min(1060px, 95vw) !important;
           max-height: 90vh !important;
-          background: linear-gradient(168deg, #faf3e4 0%, #f1e3c8 100%) !important;
-          border: 1.5px solid #9a744c !important;
-          border-radius: 16px !important;
-          box-shadow: 0 22px 54px rgba(32, 20, 10, 0.45), inset 0 0 0 1px rgba(255,250,240,0.75) !important;
-          padding: 18px 20px 20px !important;
+          background: linear-gradient(145deg, rgba(22, 20, 42, 0.84) 0%, rgba(40, 34, 68, 0.76) 52%, rgba(24, 21, 46, 0.86) 100%) !important;
+          backdrop-filter: blur(22px) saturate(1.4) !important;
+          -webkit-backdrop-filter: blur(22px) saturate(1.4) !important;
+          border: 1px solid rgba(232, 224, 255, 0.28) !important;
+          border-radius: 22px !important;
+          box-shadow: 0 24px 64px rgba(8, 6, 22, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+          padding: 18px 22px 22px !important;
           display: flex;
           flex-direction: column;
-          gap: 12px;
-          color: #2f2014;
+          gap: 14px;
+          color: #f7f4ff;
           font-family: 'Gowun Batang', serif;
           overflow: hidden;
         }
@@ -2499,57 +2500,66 @@
           align-items: center;
           justify-content: space-between;
           gap: 12px;
-          padding-bottom: 10px;
-          border-bottom: 1.5px solid rgba(154, 116, 76, 0.35);
+          padding-bottom: 12px;
+          border-bottom: 1px solid rgba(232, 224, 255, 0.16);
         }
-        .wc-cm-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+        .wc-cm-title-wrap { display: flex; flex-direction: column; gap: 3px; }
         .wc-cm-kicker {
           font-size: 11px;
-          letter-spacing: 0.14em;
+          letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: #8a6440;
-          font-weight: 700;
+          color: #cbbef2;
+          font-weight: 600;
         }
         .wc-cm-title {
           margin: 0;
-          font-size: 21px;
+          font-size: 22px;
           font-weight: 700;
-          color: #342112;
+          color: #ffffff;
+          text-shadow: 0 2px 12px rgba(12, 10, 28, 0.55);
         }
         .wc-cm-actions { display: flex; align-items: center; gap: 8px; }
         .wc-cm-btn {
-          background: rgba(255, 250, 240, 0.9);
-          border: 1px solid #9a744c;
-          color: #3a2414;
-          border-radius: 9px;
-          padding: 6px 13px;
+          background: rgba(255, 255, 255, 0.10);
+          border: 1px solid rgba(232, 224, 255, 0.28);
+          color: #f6f3ff;
+          border-radius: 999px;
+          padding: 7px 15px;
           font-size: 13px;
-          font-weight: 700;
+          font-weight: 600;
           font-family: inherit;
           cursor: pointer;
-          transition: background .15s, transform .12s;
+          backdrop-filter: blur(10px);
+          transition: background .16s, border-color .16s, transform .14s;
         }
-        .wc-cm-btn:hover { background: #efe0c2; transform: translateY(-1px); }
+        .wc-cm-btn:hover {
+          background: rgba(214, 200, 255, 0.22);
+          border-color: rgba(246, 220, 156, 0.55);
+          transform: translateY(-1px);
+        }
         .wc-cm-btn.primary {
-          background: #5c3d24;
-          color: #fdf6e8;
-          border-color: #462d19;
+          background: linear-gradient(135deg, rgba(142, 122, 228, 0.72) 0%, rgba(102, 86, 186, 0.78) 100%);
+          color: #ffffff;
+          border-color: rgba(226, 216, 255, 0.45);
+          box-shadow: 0 4px 16px rgba(116, 98, 212, 0.35);
         }
-        .wc-cm-btn.primary:hover { background: #704c2f; }
+        .wc-cm-btn.primary:hover {
+          background: linear-gradient(135deg, rgba(158, 138, 242, 0.86) 0%, rgba(118, 100, 204, 0.88) 100%);
+        }
         .wc-cm-body {
           display: grid;
-          grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.9fr);
-          gap: 16px;
+          grid-template-columns: minmax(0, 1.62fr) minmax(248px, 0.88fr);
+          gap: 18px;
           min-height: 0;
           flex: 1;
         }
         .wc-cm-map-wrap {
           position: relative;
-          border-radius: 12px;
+          border-radius: 16px;
           overflow: hidden;
-          border: 1.5px solid rgba(138, 100, 64, 0.55);
-          background: #dfd0b4;
-          box-shadow: inset 0 0 24px rgba(48, 30, 14, 0.18);
+          border: 1px solid rgba(232, 224, 255, 0.24);
+          background: rgba(14, 12, 28, 0.45);
+          box-shadow: 0 12px 32px rgba(8, 6, 20, 0.42), inset 0 0 0 1px rgba(255,255,255,0.08);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -2575,52 +2585,83 @@
           inset: 0;
           pointer-events: none;
         }
-        .wc-cm-pin {
+        /* 맵을 가리지 않는 작고 영롱한 달빛 번호 구슬 핀 */
+        .wc-cm-orb {
           position: absolute;
-          transform: translate(-50%, -100%);
+          transform: translate(-50%, -50%);
           pointer-events: auto;
           cursor: pointer;
-          border: 1.5px solid #fff8ea;
-          border-radius: 999px;
-          padding: 3px 9px 3px 6px;
-          font-size: 11.5px;
+          width: 26px;
+          height: 26px;
+          padding: 0;
+          border-radius: 50%;
+          border: 1.5px solid rgba(255, 252, 245, 0.88);
+          background: radial-gradient(circle at 32% 28%, rgba(255, 232, 186, 0.96) 0%, rgba(176, 134, 236, 0.84) 58%, rgba(76, 56, 132, 0.90) 100%);
+          color: #ffffff;
+          font-size: 12px;
           font-weight: 700;
-          font-family: 'Gowun Batang', sans-serif;
-          color: #fffaf0;
-          background: rgba(145, 76, 44, 0.94);
-          box-shadow: 0 3px 10px rgba(24, 14, 6, 0.42);
-          display: inline-flex;
-          align-items: center;
-          gap: 4px;
-          white-space: nowrap;
-          max-width: 170px;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          transition: transform .15s, background .15s;
-        }
-        .wc-cm-pin:hover { transform: translate(-50%, -108%) scale(1.06); z-index: 9; }
-        .wc-cm-pin.kind-exit { background: rgba(58, 92, 122, 0.94); }
-        .wc-cm-pin.kind-npc { background: rgba(74, 114, 86, 0.94); }
-        .wc-cm-pin-num {
+          font-family: 'Pretendard', 'Gowun Batang', sans-serif;
+          text-shadow: 0 1px 4px rgba(18, 12, 36, 0.8);
+          box-shadow:
+            0 0 0 3px rgba(214, 198, 255, 0.24),
+            0 4px 12px rgba(12, 8, 28, 0.55),
+            inset 0 1px 3px rgba(255, 255, 255, 0.65);
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 16px;
-          height: 16px;
-          border-radius: 50%;
-          background: rgba(255, 248, 234, 0.25);
-          font-size: 10.5px;
-          flex-shrink: 0;
+          transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease;
+          z-index: 4;
+        }
+        .wc-cm-orb.kind-exit {
+          background: radial-gradient(circle at 32% 28%, rgba(206, 240, 255, 0.96) 0%, rgba(98, 158, 224, 0.88) 60%, rgba(44, 78, 132, 0.92) 100%);
+        }
+        .wc-cm-orb.kind-npc {
+          background: radial-gradient(circle at 32% 28%, rgba(212, 255, 232, 0.96) 0%, rgba(92, 186, 146, 0.88) 60%, rgba(42, 98, 78, 0.92) 100%);
+        }
+        .wc-cm-orb:hover,
+        .wc-cm-orb.active {
+          transform: translate(-50%, -50%) scale(1.24);
+          box-shadow:
+            0 0 0 6px rgba(246, 220, 156, 0.36),
+            0 0 20px rgba(246, 220, 156, 0.72),
+            0 6px 16px rgba(12, 8, 28, 0.65);
+          z-index: 12;
+        }
+        /* 호버할 때만 부드럽게 뜨는 반투명 유리 말풍선 */
+        .wc-cm-orb-tip {
+          position: absolute;
+          left: 50%;
+          bottom: calc(100% + 8px);
+          transform: translateX(-50%) translateY(4px);
+          opacity: 0;
+          pointer-events: none;
+          white-space: nowrap;
+          padding: 4px 10px;
+          border-radius: 999px;
+          background: linear-gradient(135deg, rgba(20, 18, 38, 0.88), rgba(46, 38, 82, 0.84));
+          border: 1px solid rgba(236, 228, 255, 0.36);
+          color: #ffffff;
+          font-size: 11.5px;
+          font-weight: 600;
+          font-family: 'Gowun Batang', sans-serif;
+          box-shadow: 0 6px 16px rgba(8, 6, 20, 0.5);
+          backdrop-filter: blur(10px);
+          transition: opacity .15s ease, transform .15s ease;
+        }
+        .wc-cm-orb:hover .wc-cm-orb-tip,
+        .wc-cm-orb.active .wc-cm-orb-tip {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
         }
         .wc-cm-player {
           position: absolute;
-          width: 16px;
-          height: 16px;
+          width: 15px;
+          height: 15px;
           border-radius: 50%;
           transform: translate(-50%, -50%);
-          background: #f5b942;
-          border: 2.5px solid #fffdf6;
-          box-shadow: 0 0 0 5px rgba(245, 185, 66, 0.34), 0 2px 8px rgba(0,0,0,0.45);
+          background: radial-gradient(circle at 35% 30%, #fff7d6, #f5bd48 68%);
+          border: 2px solid #ffffff;
+          box-shadow: 0 0 0 5px rgba(245, 189, 72, 0.34), 0 0 16px rgba(245, 189, 72, 0.8);
           z-index: 10;
         }
         .wc-cm-legend {
@@ -2633,54 +2674,64 @@
         }
         .wc-cm-legend-title {
           font-size: 13px;
-          font-weight: 700;
-          color: #6b4a2b;
-          margin: 0 0 2px;
+          font-weight: 600;
+          color: #d7cdf5;
+          margin: 0 0 4px;
+          letter-spacing: 0.02em;
         }
         .wc-cm-item {
           text-align: left;
           width: 100%;
-          background: rgba(255, 251, 243, 0.88);
-          border: 1px solid rgba(154, 116, 76, 0.38);
-          border-radius: 10px;
-          padding: 9px 11px;
+          background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(206, 192, 255, 0.06) 100%);
+          border: 1px solid rgba(232, 224, 255, 0.16);
+          border-radius: 13px;
+          padding: 10px 12px;
           cursor: pointer;
           display: flex;
-          align-items: flex-start;
-          gap: 9px;
-          color: #322114;
+          align-items: center;
+          gap: 11px;
+          color: #f8f5ff;
           font-family: inherit;
-          transition: background .15s, border-color .15s;
+          backdrop-filter: blur(8px);
+          transition: background .16s, border-color .16s, transform .14s;
         }
-        .wc-cm-item:hover {
-          background: #f5e8ce;
-          border-color: #8a6440;
+        .wc-cm-item:hover,
+        .wc-cm-item.active {
+          background: linear-gradient(135deg, rgba(168, 150, 242, 0.28) 0%, rgba(246, 220, 156, 0.14) 100%);
+          border-color: rgba(246, 220, 156, 0.56);
+          transform: translateX(2px);
         }
         .wc-cm-badge {
-          width: 22px;
-          height: 22px;
+          width: 24px;
+          height: 24px;
           border-radius: 50%;
-          background: #914c2c;
-          color: #fffaf0;
+          background: radial-gradient(circle at 32% 28%, rgba(255, 232, 186, 0.92), rgba(164, 126, 232, 0.88));
+          color: #ffffff;
           font-size: 11.5px;
           font-weight: 700;
+          font-family: 'Pretendard', sans-serif;
+          text-shadow: 0 1px 3px rgba(18, 12, 36, 0.7);
+          border: 1px solid rgba(255, 255, 255, 0.55);
           display: inline-flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          margin-top: 1px;
         }
-        .wc-cm-badge.kind-exit { background: #3a5c7a; }
-        .wc-cm-badge.kind-npc { background: #4a7256; }
-        .wc-cm-item-name { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
-        .wc-cm-item-sub { font-size: 11.5px; color: #7a5c40; margin-top: 2px; }
+        .wc-cm-badge.kind-exit {
+          background: radial-gradient(circle at 32% 28%, rgba(206, 240, 255, 0.95), rgba(86, 146, 214, 0.9));
+        }
+        .wc-cm-badge.kind-npc {
+          background: radial-gradient(circle at 32% 28%, rgba(212, 255, 232, 0.95), rgba(82, 174, 136, 0.9));
+        }
+        .wc-cm-item-name { font-size: 13.5px; font-weight: 600; line-height: 1.32; color: #ffffff; }
+        .wc-cm-item-sub { font-size: 11.5px; color: #c7bce8; margin-top: 2px; }
         .wc-cm-empty {
           padding: 20px 14px;
           font-size: 13px;
-          color: #7a5c40;
+          color: #d7cdf5;
           text-align: center;
-          background: rgba(255,250,242,0.7);
-          border-radius: 10px;
+          background: rgba(255,255,255,0.06);
+          border-radius: 12px;
         }
         @media (max-width: 780px) {
           .wc-cm-body { grid-template-columns: 1fr; }
@@ -2752,7 +2803,7 @@
           kindText = '만날 사람 · 무대';
         }
         const px = Math.max(4, Math.min(96, (it.x / W) * 100));
-        const py = Math.max(8, Math.min(96, (it.y / H) * 100));
+        const py = Math.max(6, Math.min(94, (it.y / H) * 100));
         return { idx: idx + 1, id: it.id, name, kind, kindText, px, py };
       });
 
@@ -2778,7 +2829,7 @@
             </div>
           </div>
           <div class="wc-cm-legend">
-            <div class="wc-cm-legend-title">이 도시의 건물과 명소 (${entries.length})</div>
+            <div class="wc-cm-legend-title">이 도시의 건물과 명소 (${entries.length}) · 누르면 길안내</div>
             ${entries.length ? entries.map((e) => `
               <button type="button" class="wc-cm-item" data-cm-id="${e.id}">
                 <span class="wc-cm-badge kind-${e.kind}">${e.idx}</span>
@@ -2794,6 +2845,18 @@
 
       const overlay = card.querySelector('#wc-cm-overlay');
       const imgEl = card.querySelector('#wc-cm-img');
+
+      const setHighlight = (id) => {
+        card.querySelectorAll('.wc-cm-orb, .wc-cm-item').forEach((el) => {
+          el.classList.toggle('active', Boolean(id) && el.dataset.cmId === id);
+        });
+      };
+
+      const focusLandmark = (id) => {
+        this._navManualTargetId = id;
+        if (typeof this.setNavTarget === 'function') this.setNavTarget(id);
+        modal.classList.remove('open');
+      };
 
       const renderPins = () => {
         if (!overlay) return;
@@ -2824,21 +2887,19 @@
           html += `<div class="wc-cm-player" style="left:${ux}%;top:${uy}%;" title="현재 내 위치"></div>`;
         }
         html += entries.map((e) =>
-          `<button type="button" class="wc-cm-pin kind-${e.kind}" data-cm-id="${e.id}" style="left:${e.px}%;top:${e.py}%;" title="${e.name}"><span class="wc-cm-pin-num">${e.idx}</span><span>${e.name}</span></button>`
+          `<button type="button" class="wc-cm-orb kind-${e.kind}" data-cm-id="${e.id}" style="left:${e.px}%;top:${e.py}%;" aria-label="${e.idx}. ${e.name}">${e.idx}<span class="wc-cm-orb-tip">${e.name}</span></button>`
         ).join('');
         overlay.innerHTML = html;
-        overlay.querySelectorAll('[data-cm-id]').forEach((btn) => {
+        overlay.querySelectorAll('.wc-cm-orb').forEach((btn) => {
+          btn.addEventListener('mouseenter', () => setHighlight(btn.dataset.cmId));
+          btn.addEventListener('mouseleave', () => setHighlight(null));
           btn.addEventListener('click', () => focusLandmark(btn.dataset.cmId));
         });
       };
 
-      const focusLandmark = (id) => {
-        this._navManualTargetId = id;
-        if (typeof this.setNavTarget === 'function') this.setNavTarget(id);
-        modal.classList.remove('open');
-      };
-
       card.querySelectorAll('.wc-cm-item[data-cm-id]').forEach((btn) => {
+        btn.addEventListener('mouseenter', () => setHighlight(btn.dataset.cmId));
+        btn.addEventListener('mouseleave', () => setHighlight(null));
         btn.addEventListener('click', () => focusLandmark(btn.dataset.cmId));
       });
       card.querySelector('#wc-cm-close').addEventListener('click', () => modal.classList.remove('open'));
