@@ -463,7 +463,19 @@ class MusicWalkGame {
     const item = this.activeInteractable;
 
     if (item.action === 'dialogue') {
-      this.openDialogue(item.dialogueId);
+      if (item.isCameo && item.cameoId && this.foundCameos && this.foundCameos.has(item.cameoId) && typeof window.pickCameoRandomLine === 'function') {
+        const randText = window.pickCameoRandomLine();
+        const baseLines = (window.GAME_DIALOGUES && window.GAME_DIALOGUES[item.dialogueId]) || [];
+        const randId = `__cameo_rand_${item.cameoId}`;
+        const built = [{ speaker: '이큐현', portrait: 'npc', text: randText, onShow: 'triggerCameoExit' }];
+        if (baseLines.length > 1) {
+          built.push(baseLines[baseLines.length - 1]);
+        }
+        if (window.GAME_DIALOGUES) window.GAME_DIALOGUES[randId] = built;
+        this.openDialogue(randId);
+      } else {
+        this.openDialogue(item.dialogueId);
+      }
     } else if (item.action === 'synth') {
       this.openSynth(item.synthMode || 'free');
     } else if (item.action === 'transition') {
@@ -831,7 +843,9 @@ class MusicWalkGame {
           y: this.cameoState.y,
           prompt: '[E] 말 걸어보기',
           action: 'dialogue',
-          dialogueId: this.cameoState.spec.dialogueId
+          dialogueId: this.cameoState.spec.dialogueId,
+          isCameo: true,
+          cameoId: this.cameoState.spec.id
         };
       }
     }
