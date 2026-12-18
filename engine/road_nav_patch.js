@@ -83,7 +83,7 @@
       }
     },
     roots_d01: {
-      bgBust: 'assets/cities/roots.webp?v=hd1',
+      bgBust: 'assets/cities/roots.webp?v=hd2',
       spawn: [0.50, 0.54],
       polygons: [
         [[0.34, 0.02], [0.52, 0.02], [0.58, 0.42], [0.62, 0.98], [0.43, 0.98], [0.42, 0.56], [0.44, 0.36]],
@@ -125,7 +125,7 @@
     },
 
     harbor_d02: {
-      bgBust: 'assets/cities/jazz.webp?v=hd1',
+      bgBust: 'assets/cities/jazz.webp?v=hd2',
       spawn: [0.44, 0.60],
       polygons: [
         [[0.01, 0.72], [0.68, 0.43], [0.76, 0.53], [0.04, 0.90]],
@@ -162,7 +162,7 @@
     },
 
     ny_street_1959: {
-      bgBust: 'assets/cities/modernjazz.webp?v=hd1',
+      bgBust: 'assets/cities/modernjazz.webp?v=hd2',
       spawn: [0.48, 0.50],
       polygons: [
         [[0.10, 0.98], [0.28, 0.44], [0.38, 0.04], [0.44, 0.04], [0.36, 0.52], [0.24, 0.98]],
@@ -216,7 +216,7 @@
     },
 
     market_c4: {
-      bgBust: 'assets/cities/motown.webp?v=hd1',
+      bgBust: 'assets/cities/motown.webp?v=hd2',
       spawn: [0.42, 0.56],
       polygons: [
         [[0.01, 0.78], [0.68, 0.02], [0.84, 0.02], [0.14, 0.98], [0.01, 0.98]],
@@ -243,7 +243,7 @@
     },
 
     wind_c5: {
-      bgBust: 'assets/cities/soul.webp?v=hd1',
+      bgBust: 'assets/cities/soul.webp?v=hd2',
       spawn: [0.50, 0.58],
       polygons: [
         [[0.22, 0.42], [0.76, 0.38], [0.82, 0.58], [0.68, 0.76], [0.26, 0.72]],
@@ -290,7 +290,7 @@
     },
 
     electric_c6: {
-      bgBust: 'assets/cities/rock.webp?v=hd1',
+      bgBust: 'assets/cities/rock.webp?v=hd2',
       spawn: [0.52, 0.56],
       polygons: [
         [[0.20, 0.44], [0.82, 0.34], [0.86, 0.64], [0.22, 0.72]],
@@ -322,7 +322,7 @@
     },
 
     global_c7: {
-      bgBust: 'assets/cities/global.webp?v=hd1',
+      bgBust: 'assets/cities/global.webp?v=hd2',
       spawn: [0.52, 0.54],
       polygons: [
         [[0.18, 0.38], [0.84, 0.36], [0.88, 0.62], [0.16, 0.64]],
@@ -370,7 +370,7 @@
     },
 
     light_c8: {
-      bgBust: 'assets/cities/electronic.webp?v=hd1',
+      bgBust: 'assets/cities/electronic.webp?v=hd2',
       spawn: [0.50, 0.55],
       polygons: [
         [[0.24, 0.38], [0.76, 0.38], [0.82, 0.62], [0.18, 0.62]],
@@ -425,7 +425,7 @@
     },
 
     hiphop_c9: {
-      bgBust: 'assets/cities/future.webp?v=hd1',
+      bgBust: 'assets/cities/future.webp?v=hd2',
       spawn: [0.48, 0.58],
       polygons: [
         [[0.20, 0.40], [0.78, 0.40], [0.84, 0.78], [0.18, 0.78]],
@@ -456,7 +456,7 @@
     },
 
     pop_c10: {
-      bgBust: 'assets/cities/pop.webp?v=hd1',
+      bgBust: 'assets/cities/pop.webp?v=hd2',
       spawn: [0.54, 0.64],
       polygons: [
         [[0.18, 0.46], [0.86, 0.44], [0.90, 0.82], [0.14, 0.84]],
@@ -488,7 +488,7 @@
     },
 
     echo_x1: {
-      bgBust: 'assets/cities/crossroads.webp?v=hd1',
+      bgBust: 'assets/cities/crossroads.webp?v=hd2',
       spawn: [0.48, 0.58],
       polygons: [
         [[0.16, 0.40], [0.86, 0.38], [0.88, 0.72], [0.16, 0.74]],
@@ -512,7 +512,7 @@
     },
 
     eastasia_x2: {
-      bgBust: 'assets/cities/eastasia.webp?v=hd1',
+      bgBust: 'assets/cities/eastasia.webp?v=hd2',
       spawn: [0.50, 0.62],
       polygons: [
         [[0.12, 0.48], [0.88, 0.46], [0.90, 0.74], [0.12, 0.76]],

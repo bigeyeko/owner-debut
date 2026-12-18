@@ -53,17 +53,30 @@ class MiniLpTurntable {
         display: none;
         align-items: center;
         gap: 8px;
-        max-width: min(94vw, 520px);
-        padding: 7px 11px 7px 9px;
+        max-width: min(94vw, 530px);
+        padding: 7px 11px 7px 8px;
         border-radius: 999px;
-        background: rgba(255, 250, 247, 0.94);
+        background: rgba(255, 250, 247, 0.92);
         border: 1.5px solid rgba(181, 160, 222, 0.65);
-        box-shadow: 0 10px 30px rgba(40, 28, 80, 0.28);
-        backdrop-filter: blur(12px);
+        box-shadow: 0 10px 30px rgba(40, 28, 80, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
         color: #3b3352;
         font-family: 'Gowun Batang', 'Apple SD Gothic Neo', sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
       }
       #yt-mini-dock.visible { display: flex; }
+      #yt-mini-dock.ytm-custom-pos { transform: none !important; bottom: auto !important; right: auto !important; }
+      #yt-mini-dock.ytm-dragging { cursor: grabbing !important; box-shadow: 0 16px 38px rgba(40, 28, 80, 0.36); opacity: 0.96; }
+      #yt-mini-dock .ytm-grip {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 18px; height: 26px; flex-shrink: 0;
+        color: rgba(116, 100, 184, 0.72); font-size: 13px; letter-spacing: -1px;
+        cursor: grab; border-radius: 999px;
+      }
+      #yt-mini-dock .ytm-grip:hover { background: rgba(181, 160, 222, 0.18); color: #5b48a8; }
       #yt-mini-dock .ytm-disc {
         width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
         background: radial-gradient(circle at center, #f5c4d4 0 28%, #3b3352 30% 100%);
@@ -122,8 +135,9 @@ class MiniLpTurntable {
     const dock = document.createElement('div');
     dock.id = 'yt-mini-dock';
     dock.innerHTML = `
-      <div class="ytm-disc" id="ytm-open-modal-disc" title="음반장 열기"></div>
-      <div class="ytm-meta" id="ytm-open-modal-meta" title="음반장 열기">
+      <div class="ytm-grip" id="ytm-drag-grip" title="드래그해서 원하는 위치로 이동">⋮⋮</div>
+      <div class="ytm-disc" id="ytm-open-modal-disc" title="음반장 열기 (드래그 이동 가능)"></div>
+      <div class="ytm-meta" id="ytm-open-modal-meta" title="음반장 열기 (드래그 이동 가능)">
         <span class="ytm-title" id="ytm-dock-title">재생 중인 곡 없음</span>
         <span class="ytm-sub" id="ytm-dock-sub">YouTube 연동 재생 중</span>
       </div>
@@ -132,10 +146,92 @@ class MiniLpTurntable {
       <a class="ytm-btn ytm-btn-app" id="ytm-btn-app" href="#" target="_blank" rel="noopener noreferrer" title="YouTube Music에서 열기">🎵 앱</a>
       <button type="button" class="ytm-btn" id="ytm-btn-close" title="끄기">✕</button>
     `;
+    const POS_KEY = 'owner_debut_yt_dock_pos_v1';
+    const clampDockPos = (left, top) => {
+      const rect = dock.getBoundingClientRect();
+      const w = rect.width || 320;
+      const h = rect.height || 46;
+      const maxL = Math.max(8, window.innerWidth - w - 8);
+      const maxT = Math.max(8, window.innerHeight - h - 8);
+      return {
+        left: Math.min(maxL, Math.max(8, left)),
+        top: Math.min(maxT, Math.max(8, top))
+      };
+    };
+    const applySavedPos = () => {
+      try {
+        const raw = localStorage.getItem(POS_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (typeof p.left === 'number' && typeof p.top === 'number') {
+          dock.classList.add('ytm-custom-pos');
+          const c = clampDockPos(p.left, p.top);
+          dock.style.left = `${c.left}px`;
+          dock.style.top = `${c.top}px`;
+        }
+      } catch (_) {}
+    };
     const mount = () => {
       if (!document.body || document.getElementById('yt-mini-dock')) return;
       document.body.appendChild(dock);
+      applySavedPos();
+
+      let dragState = null;
+      let draggedRecently = false;
+      const onPointerDown = (e) => {
+        if (e.target.closest('button, a')) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const rect = dock.getBoundingClientRect();
+        dragState = {
+          startX: pt.clientX,
+          startY: pt.clientY,
+          origLeft: rect.left,
+          origTop: rect.top,
+          moved: false
+        };
+      };
+      const onPointerMove = (e) => {
+        if (!dragState) return;
+        const pt = e.touches ? e.touches[0] : e;
+        const dx = pt.clientX - dragState.startX;
+        const dy = pt.clientY - dragState.startY;
+        if (!dragState.moved && Math.hypot(dx, dy) < 5) return;
+        dragState.moved = true;
+        dock.classList.add('ytm-custom-pos', 'ytm-dragging');
+        const c = clampDockPos(dragState.origLeft + dx, dragState.origTop + dy);
+        dock.style.left = `${c.left}px`;
+        dock.style.top = `${c.top}px`;
+        if (e.cancelable) e.preventDefault();
+      };
+      const onPointerUp = () => {
+        if (!dragState) return;
+        if (dragState.moved) {
+          draggedRecently = true;
+          setTimeout(() => { draggedRecently = false; }, 160);
+          const rect = dock.getBoundingClientRect();
+          try {
+            localStorage.setItem(POS_KEY, JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+          } catch (_) {}
+        }
+        dock.classList.remove('ytm-dragging');
+        dragState = null;
+      };
+      dock.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', onPointerUp);
+      dock.addEventListener('touchstart', onPointerDown, { passive: true });
+      window.addEventListener('touchmove', onPointerMove, { passive: false });
+      window.addEventListener('touchend', onPointerUp);
+      window.addEventListener('resize', () => {
+        if (!dock.classList.contains('ytm-custom-pos')) return;
+        const rect = dock.getBoundingClientRect();
+        const c = clampDockPos(rect.left, rect.top);
+        dock.style.left = `${c.left}px`;
+        dock.style.top = `${c.top}px`;
+      });
+
       const reopen = () => {
+        if (draggedRecently) return;
         const modal = document.getElementById('records-modal');
         if (modal) modal.classList.add('open');
         this.syncMiniDock();

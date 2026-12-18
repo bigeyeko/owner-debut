@@ -108,7 +108,7 @@
     cameraZoom: 1.0,
     worldWidth: 4180,
     worldHeight: 2352,
-    bgImage: 'assets/story/london1967_rain_A.webp?v=2',
+    bgImage: 'assets/story/london1967_rain_A.webp?v=3',
     lighting: 'cozy-night',
     spriteScale: 0.62,
     spawn: { x: 1960, y: 1650 },

@@ -39,32 +39,116 @@
         const AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return null;
         this.ctx = new AC();
+
         const comp = this.ctx.createDynamicsCompressor();
-        comp.threshold.value = -16;
-        comp.ratio.value = 3.5;
+        comp.threshold.value = -15;
+        comp.knee.value = 14;
+        comp.ratio.value = 3.2;
+        comp.attack.value = 0.008;
+        comp.release.value = 0.18;
+
         this.master = this.ctx.createGain();
-        this.master.gain.value = 0.78;
+        this.master.gain.value = 0.82;
         this.master.connect(comp);
         comp.connect(this.ctx.destination);
 
-        // 따뜻한 펜트하우스 잔향
-        const lp = this.ctx.createBiquadFilter();
-        lp.type = 'lowpass';
-        lp.frequency.value = 2400;
-        const d1 = this.ctx.createDelay(1.0);
-        const d2 = this.ctx.createDelay(1.0);
-        d1.delayTime.value = 0.058;
-        d2.delayTime.value = 0.097;
-        const fb1 = this.ctx.createGain(); fb1.gain.value = 0.28;
-        const fb2 = this.ctx.createGain(); fb2.gain.value = 0.25;
-        const wet = this.ctx.createGain(); wet.gain.value = 0.24;
+        // 따뜻한 뉴욕 펜트하우스 스테레오 홀 잔향 (Convolution Reverb)
         this.reverbIn = this.ctx.createGain();
-        this.reverbIn.connect(lp);
-        lp.connect(d1); lp.connect(d2);
-        d1.connect(fb1); fb1.connect(d2);
-        d2.connect(fb2); fb2.connect(d1);
-        d1.connect(wet); d2.connect(wet);
+        const revLp = this.ctx.createBiquadFilter();
+        revLp.type = 'lowpass';
+        revLp.frequency.value = 3400;
+        const conv = this.ctx.createConvolver();
+        const sr = this.ctx.sampleRate;
+        const irLen = Math.floor(sr * 2.15);
+        const ir = this.ctx.createBuffer(2, irLen, sr);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = ir.getChannelData(ch);
+          for (let i = 0; i < irLen; i++) {
+            const t = i / sr;
+            const env = Math.pow(1 - i / irLen, 2.4) * Math.exp(-t * 1.45);
+            data[i] = (Math.random() * 2 - 1) * env * 0.52;
+          }
+        }
+        conv.buffer = ir;
+        const wet = this.ctx.createGain();
+        wet.gain.value = 0.28;
+        this.reverbIn.connect(revLp);
+        revLp.connect(conv);
+        conv.connect(wet);
         wet.connect(comp);
+
+        // 그랜드 피아노 해머 펠트 타건 노이즈 버퍼 (1회 생성)
+        const nLen = Math.floor(sr * 0.045);
+        const nBuf = this.ctx.createBuffer(1, nLen, sr);
+        const nd = nBuf.getChannelData(0);
+        for (let i = 0; i < nLen; i++) {
+          nd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / nLen, 2.6);
+        }
+        this.hammerNoiseBuf = nBuf;
+
+        // 대표님 빨간 노드 EPiano 전용 따뜻한 튜브 프리앰프 + 4.2Hz 스테레오 트레몰로 버스
+        this.epBus = this.ctx.createGain();
+        this.epBus.gain.value = 1.0;
+        const epDrive = this.ctx.createWaveShaper();
+        const curve = new Float32Array(1024);
+        for (let i = 0; i < 1024; i++) {
+          const x = (i * 2) / 1024 - 1;
+          curve[i] = Math.tanh(x * 1.65) / Math.tanh(1.65);
+        }
+        epDrive.curve = curve;
+        const epTone = this.ctx.createBiquadFilter();
+        epTone.type = 'lowshelf';
+        epTone.frequency.value = 260;
+        epTone.gain.value = 3.2;
+        const epTrem = this.ctx.createGain();
+        epTrem.gain.value = 0.90;
+        const lfo = this.ctx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = 4.2;
+        const lfoDepth = this.ctx.createGain();
+        lfoDepth.gain.value = 0.11;
+        lfo.connect(lfoDepth);
+        lfoDepth.connect(epTrem.gain);
+        lfo.start();
+
+        this.epBus.connect(epDrive);
+        epDrive.connect(epTone);
+        epTone.connect(epTrem);
+        if (typeof this.ctx.createStereoPanner === 'function') {
+          const epPan = this.ctx.createStereoPanner();
+          epPan.pan.value = 0.18;
+          epTrem.connect(epPan);
+          epPan.connect(this.master);
+          epPan.connect(this.reverbIn);
+        } else {
+          epTrem.connect(this.master);
+          epTrem.connect(this.reverbIn);
+        }
+
+        // 다현 하얀 그랜드 피아노 전용 어쿠스틱 바디 버스
+        this.grandBus = this.ctx.createGain();
+        this.grandBus.gain.value = 1.0;
+        const grandBody = this.ctx.createBiquadFilter();
+        grandBody.type = 'peaking';
+        grandBody.frequency.value = 340;
+        grandBody.Q.value = 0.9;
+        grandBody.gain.value = 2.4;
+        const grandAir = this.ctx.createBiquadFilter();
+        grandAir.type = 'highshelf';
+        grandAir.frequency.value = 3600;
+        grandAir.gain.value = 1.8;
+        this.grandBus.connect(grandBody);
+        grandBody.connect(grandAir);
+        if (typeof this.ctx.createStereoPanner === 'function') {
+          const gpPan = this.ctx.createStereoPanner();
+          gpPan.pan.value = -0.18;
+          grandAir.connect(gpPan);
+          gpPan.connect(this.master);
+          gpPan.connect(this.reverbIn);
+        } else {
+          grandAir.connect(this.master);
+          grandAir.connect(this.reverbIn);
+        }
       }
       if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       return this.ctx;
@@ -148,7 +232,7 @@
 
       const lookAhead = Math.min(this.endLimit, cur + 0.28);
 
-      // alternate 모드: 16초(4마디 @ 60BPM)마다 하얀 그랜드(ko) ↔ 빨간 노드(lee) 자동 교대
+      // alternate 모드: 16초(4마디 @ 60BPM)마다 하얀 그랜드(ko) ↔ 빨간 노드 EPiano(lee) 자동 교대
       const sideAt = (t) => {
         if (this.mode === 'ko') return 'ko';
         if (this.mode === 'lee') return 'lee';
@@ -177,90 +261,153 @@
       }
     }
 
-    // 하얀 그랜드 피아노 음색 (맑고 풍성한 울림)
+    // 🎹 다현 — 하얀 콘서트 그랜드 피아노 (6배음 + 현 비조화성 + 유니즌 디튠 + 펠트 해머 타건)
     triggerGrandPiano(when, dur, midi, vel) {
       const ctx = this.ctx;
       const freq = midiToFreq(midi);
-      const amp = Math.max(0.02, Math.min(1, vel)) * 0.24;
+      const v = Math.max(0.08, Math.min(1, vel));
+      const amp = v * 0.22;
+      const hold = Math.max(0.10, Math.min(dur, 4.8));
+      const rel = 0.52;
+      const stopAt = when + hold + rel + 0.08;
 
-      const o1 = ctx.createOscillator();
-      const o2 = ctx.createOscillator();
-      o1.type = 'triangle';
-      o2.type = 'sine';
-      o1.frequency.setValueAtTime(freq, when);
-      o2.frequency.setValueAtTime(freq * 2, when);
-      const g2 = ctx.createGain(); g2.gain.value = 0.24;
+      const regFactor = Math.max(0.35, Math.min(1.5, (84 - midi) / 36));
+      const B = 0.00018;
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      const bright = Math.min(4400, 900 + vel * 2700 + (midi - 48) * 32);
-      filter.frequency.setValueAtTime(Math.max(680, bright), when);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(400, bright * 0.42), when + Math.max(0.32, dur));
+      const bright = Math.min(7200, 1200 + v * 4600 + (midi - 48) * 42);
+      filter.frequency.setValueAtTime(Math.max(850, bright), when);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(460, bright * 0.34), when + Math.max(0.38, hold * 0.85));
+      filter.Q.value = 0.7;
 
       const env = ctx.createGain();
-      const hold = Math.max(0.08, Math.min(dur, 4.6));
-      const rel = 0.42;
       env.gain.setValueAtTime(0.0001, when);
-      env.gain.linearRampToValueAtTime(amp, when + 0.008);
-      env.gain.exponentialRampToValueAtTime(Math.max(0.0008, amp * 0.36), when + Math.min(hold, 0.98));
+      env.gain.linearRampToValueAtTime(amp, when + 0.004);
+      env.gain.exponentialRampToValueAtTime(Math.max(0.0008, amp * 0.42), when + Math.min(hold, 0.72 * regFactor));
       env.gain.exponentialRampToValueAtTime(0.0001, when + hold + rel);
 
-      o1.connect(filter);
-      o2.connect(g2); g2.connect(filter);
-      filter.connect(env);
-      env.connect(this.master);
-      if (this.reverbIn) env.connect(this.reverbIn);
+      const oscs = [];
+      const partials = [
+        { n: 1, g: 1.00, d: -1.1 },
+        { n: 1, g: 0.72, d: 1.1 },
+        { n: 2, g: 0.44, d: 0.4 },
+        { n: 3, g: 0.24, d: -0.5 },
+        { n: 4, g: 0.13, d: 0.3 },
+        { n: 5, g: 0.065, d: 0 },
+        { n: 6, g: 0.035, d: 0 }
+      ];
+      for (const p of partials) {
+        const pf = freq * p.n * Math.sqrt(1 + B * p.n * p.n);
+        if (pf > 11500) continue;
+        const o = ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(pf, when);
+        if (p.d) o.detune.setValueAtTime(p.d, when);
+        const pg = ctx.createGain();
+        const pGain = p.g * (p.n > 2 ? (0.55 + 0.45 * v) : 1);
+        pg.gain.setValueAtTime(pGain, when);
+        if (p.n >= 3) {
+          pg.gain.exponentialRampToValueAtTime(Math.max(0.001, pGain * 0.15), when + Math.max(0.18, (hold * 0.65) / (p.n * 0.55)));
+        }
+        o.connect(pg);
+        pg.connect(filter);
+        o.start(when);
+        o.stop(stopAt);
+        oscs.push(o);
+      }
 
-      const entry = { oscs: [o1, o2], gain: env };
+      if (this.hammerNoiseBuf) {
+        const ns = ctx.createBufferSource();
+        ns.buffer = this.hammerNoiseBuf;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(Math.min(4800, 1400 + midi * 28), when);
+        bp.Q.value = 1.6;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime(v * 0.11, when);
+        ng.gain.exponentialRampToValueAtTime(0.0001, when + 0.036);
+        ns.connect(bp); bp.connect(ng); ng.connect(this.grandBus || this.master);
+        ns.start(when);
+        oscs.push(ns);
+      }
+
+      filter.connect(env);
+      env.connect(this.grandBus || this.master);
+
+      const entry = { oscs, gain: env };
       this.activeNodes.add(entry);
-      const stopAt = when + hold + rel + 0.06;
-      o1.start(when); o2.start(when);
-      o1.stop(stopAt); o2.stop(stopAt);
-      o1.onended = () => { this.activeNodes.delete(entry); try { env.disconnect(); filter.disconnect(); } catch (_) {} };
+      oscs[0].onended = () => {
+        this.activeNodes.delete(entry);
+        try { env.disconnect(); filter.disconnect(); } catch (_) {}
+      };
     }
 
-    // 빨간 노드 키보드(Nord Stage 88 EP/Rhodes 스타일) 음색
+    // 🎹 이큐현 대표님 — 빨간 노드 EPiano (Rhodes / Nord Stage 스타일: 따뜻한 바디 + 금속 타인 벨 FM 어택 + 트레몰로)
     triggerNordEP(when, dur, midi, vel) {
       const ctx = this.ctx;
       const freq = midiToFreq(midi);
-      const amp = Math.max(0.02, Math.min(1, vel)) * 0.25;
+      const v = Math.max(0.08, Math.min(1, vel));
+      const amp = v * 0.25;
+      const hold = Math.max(0.10, Math.min(dur, 5.0));
+      const rel = 0.48;
+      const stopAt = when + hold + rel + 0.08;
 
-      const o1 = ctx.createOscillator();
-      const o2 = ctx.createOscillator();
-      o1.type = 'sine';
-      o2.type = 'triangle';
-      o1.frequency.setValueAtTime(freq, when);
-      o2.frequency.setValueAtTime(freq * 3, when);
+      const carrier = ctx.createOscillator();
+      carrier.type = 'sine';
+      carrier.frequency.setValueAtTime(freq, when);
 
+      const mod = ctx.createOscillator();
+      mod.type = 'sine';
+      mod.frequency.setValueAtTime(freq * 2, when);
+      const modGain = ctx.createGain();
+      const bark = freq * (0.28 + v * v * 1.45);
+      modGain.gain.setValueAtTime(bark, when);
+      modGain.gain.exponentialRampToValueAtTime(Math.max(1, bark * 0.08), when + 0.14);
+      modGain.gain.exponentialRampToValueAtTime(0.01, when + Math.min(hold, 0.9));
+      mod.connect(modGain);
+      modGain.connect(carrier.frequency);
+
+      const tine = ctx.createOscillator();
+      tine.type = 'sine';
+      tine.frequency.setValueAtTime(Math.min(11000, freq * 7), when);
       const tineEnv = ctx.createGain();
       tineEnv.gain.setValueAtTime(0.0001, when);
-      tineEnv.gain.linearRampToValueAtTime(0.18 * vel, when + 0.005);
-      tineEnv.gain.exponentialRampToValueAtTime(0.0001, when + 0.16);
+      tineEnv.gain.linearRampToValueAtTime(0.14 * v * v, when + 0.003);
+      tineEnv.gain.exponentialRampToValueAtTime(0.0001, when + 0.11);
+
+      const warm3 = ctx.createOscillator();
+      warm3.type = 'sine';
+      warm3.frequency.setValueAtTime(freq * 3, when);
+      const warm3Gain = ctx.createGain();
+      warm3Gain.gain.setValueAtTime(0.08 * v, when);
+      warm3Gain.gain.exponentialRampToValueAtTime(0.001, when + 0.32);
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(2200, when);
+      filter.frequency.setValueAtTime(Math.min(4200, 1500 + v * 2200), when);
+      filter.frequency.exponentialRampToValueAtTime(1150, when + Math.max(0.35, hold));
 
       const env = ctx.createGain();
-      const hold = Math.max(0.08, Math.min(dur, 4.8));
-      const rel = 0.45;
       env.gain.setValueAtTime(0.0001, when);
-      env.gain.linearRampToValueAtTime(amp, when + 0.012);
-      env.gain.exponentialRampToValueAtTime(Math.max(0.001, amp * 0.48), when + Math.min(hold, 1.2));
+      env.gain.linearRampToValueAtTime(amp, when + 0.007);
+      env.gain.exponentialRampToValueAtTime(Math.max(0.001, amp * 0.54), when + Math.min(hold, 1.35));
       env.gain.exponentialRampToValueAtTime(0.0001, when + hold + rel);
 
-      o1.connect(filter);
-      o2.connect(tineEnv); tineEnv.connect(filter);
+      carrier.connect(filter);
+      warm3.connect(warm3Gain); warm3Gain.connect(filter);
+      tine.connect(tineEnv); tineEnv.connect(filter);
       filter.connect(env);
-      env.connect(this.master);
-      if (this.reverbIn) env.connect(this.reverbIn);
+      env.connect(this.epBus || this.master);
 
-      const entry = { oscs: [o1, o2], gain: env };
+      const oscs = [carrier, mod, tine, warm3];
+      const entry = { oscs, gain: env };
       this.activeNodes.add(entry);
-      const stopAt = when + hold + rel + 0.06;
-      o1.start(when); o2.start(when);
-      o1.stop(stopAt); o2.stop(stopAt);
-      o1.onended = () => { this.activeNodes.delete(entry); try { env.disconnect(); filter.disconnect(); } catch (_) {} };
+      oscs.forEach((o) => { o.start(when); o.stop(stopAt); });
+      carrier.onended = () => {
+        this.activeNodes.delete(entry);
+        try { env.disconnect(); filter.disconnect(); } catch (_) {}
+      };
     }
   }
 

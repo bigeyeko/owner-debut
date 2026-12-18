@@ -284,24 +284,88 @@
       const W = H * (sw / src.height);
       const usingFrames = walking && src === sheet;
       const s = Math.abs(Math.sin(phase));
-      const bounce = walking ? (usingFrames ? s * 2.2 : s * 7) * cs * m.moveAmt : 0;
-      const tilt = walking && !usingFrames ? Math.sin(phase) * 0.065 * m.moveAmt : 0;
-      const contact = walking && !usingFrames ? (1 - s) * m.moveAmt : 0;
-      const breath = walking ? 0 : Math.sin(t * 2.4) * 0.012;
+      const walkAmt = m.moveAmt;
+      const stride = Math.sin(phase) * walkAmt;
+      const bounce = (usingFrames ? s * 2.2 : s * 4.8) * cs * walkAmt;
+      const tilt = !usingFrames ? Math.sin(phase) * 0.032 * walkAmt : 0;
+      const contact = !usingFrames ? (1 - s) * walkAmt : 0;
+      const breath = (1 - walkAmt) * Math.sin(t * 2.4) * 0.011;
 
       ctx.save();
       ctx.translate(x, y);
       shadow(ctx, 21 * cs, bounce);
-      ctx.strokeStyle = 'rgba(255, 232, 175, 0.75)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255, 232, 175, 0.72)';
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.ellipse(0, 5, 27 * cs, 9 * cs, 0, 0, TAU);
       ctx.stroke();
-      ctx.translate(0, -bounce);
-      ctx.rotate(tilt);
-      // 걷기 시트는 오른쪽을 보는 그림 → 왼쪽이면 뒤집기. 방향 바꿀 땐 종이 넘기듯 접혔다 펴짐
-      ctx.scale(turnScale(m) * (1 + contact * 0.035 - breath * 0.5), 1 - contact * 0.04 + breath);
-      ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 4, W, H);
+
+      if (usingFrames || walkAmt < 0.04) {
+        ctx.translate(0, -bounce);
+        ctx.rotate(tilt);
+        ctx.scale(turnScale(m) * (1 + contact * 0.028 - breath * 0.5), 1 - contact * 0.03 + breath);
+        ctx.drawImage(src, sx, 0, sw, src.height, -W / 2, -H + 4, W, H);
+      } else {
+        // 모든 의상·헤어에 자동 적용되는 실시간 2족 보행 모션 (상체 바운스·스웨이 + 양다리 교차 스트라이드)
+        const dirScale = turnScale(m);
+        const hipRatio = 0.59;
+        const srcHipY = src.height * hipRatio;
+        const srcLegH = src.height - srcHipY;
+        const dstHipY = -H + 4 + H * hipRatio;
+        const dstLegH = H * (1 - hipRatio);
+        const halfSrcW = sw * 0.5;
+        const halfDstW = W * 0.5;
+
+        const legAngL = stride * 0.21;
+        const legAngR = -stride * 0.21;
+        const liftL = Math.max(0, Math.cos(phase)) * 3.8 * cs * walkAmt;
+        const liftR = Math.max(0, -Math.cos(phase)) * 3.8 * cs * walkAmt;
+        const shiftL = stride * 3.2 * cs;
+        const shiftR = -stride * 3.2 * cs;
+
+        ctx.scale(dirScale, 1);
+
+        const drawLeg = (isLeft) => {
+          const ang = isLeft ? legAngL : legAngR;
+          const lift = isLeft ? liftL : liftR;
+          const shX = isLeft ? shiftL : shiftR;
+          const pivotX = isLeft ? -W * 0.08 : W * 0.08;
+          const srcX = sx + (isLeft ? 0 : halfSrcW);
+          const dstX = isLeft ? -halfDstW : 0;
+          ctx.save();
+          ctx.translate(pivotX + shX, dstHipY - bounce * 0.65 - lift);
+          ctx.rotate(ang);
+          const seam = src.height * 0.025;
+          const seamDst = H * 0.025;
+          ctx.drawImage(
+            src,
+            srcX, srcHipY - seam, halfSrcW, srcLegH + seam,
+            dstX - pivotX, -seamDst, halfDstW, dstLegH + seamDst
+          );
+          ctx.restore();
+        };
+
+        if (stride >= 0) {
+          drawLeg(false);
+          drawLeg(true);
+        } else {
+          drawLeg(true);
+          drawLeg(false);
+        }
+
+        ctx.save();
+        ctx.translate(0, dstHipY - bounce);
+        ctx.rotate(tilt);
+        ctx.scale(1 + contact * 0.022, 1 - contact * 0.025);
+        const upperOverlap = src.height * 0.025;
+        const upperOverlapDst = H * 0.025;
+        ctx.drawImage(
+          src,
+          sx, 0, sw, srcHipY + upperOverlap,
+          -W / 2, -H * hipRatio, W, H * hipRatio + upperOverlapDst
+        );
+        ctx.restore();
+      }
       ctx.restore();
     }
 

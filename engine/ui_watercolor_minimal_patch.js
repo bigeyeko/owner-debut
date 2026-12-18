@@ -103,9 +103,10 @@
       }
       #hud-top-left .region-header {
         position: relative;
-        padding: 4px 22px 4px 2px;
-        background: linear-gradient(90deg, rgba(18, 12, 32, 0.42) 0%, rgba(18, 12, 32, 0.18) 65%, rgba(18, 12, 32, 0) 100%);
-        border-radius: 4px;
+        padding: 2px 14px 2px 2px;
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
       }
       #game-container .region-title {
         display: inline-flex !important;
@@ -115,97 +116,123 @@
         font-size: clamp(20px, 1.95vw, 26px) !important;
         font-weight: 700 !important;
         letter-spacing: 0.06em !important;
-        color: #fffcf2 !important;
+        color: #fffdf7 !important;
         animation: locFantasyNeon 4.2s ease-in-out infinite !important;
       }
       #game-container .region-title::before {
         content: '✦';
         font-size: 0.68em;
-        color: #ffe29a;
-        text-shadow: 0 0 10px rgba(255, 220, 130, 0.95), 0 0 18px rgba(210, 178, 255, 0.7);
+        color: #ffe6a8;
+        text-shadow: 0 0 10px rgba(255, 224, 148, 0.95), 0 0 18px rgba(210, 184, 255, 0.78);
         animation: starTwinkle 3.4s ease-in-out infinite;
       }
       .region-underline {
-        width: 175px !important;
-        margin-top: 4px !important;
+        width: 168px !important;
+        margin-top: 3px !important;
         opacity: 0.92;
       }
       .ornament-line {
         height: 1.5px !important;
-        background: linear-gradient(90deg, rgba(255, 228, 156, 0.95) 0%, rgba(224, 198, 255, 0.72) 55%, rgba(255, 244, 218, 0) 100%) !important;
-        box-shadow: 0 0 8px rgba(255, 224, 148, 0.65);
+        background: linear-gradient(90deg, rgba(255, 234, 180, 0.95) 0%, rgba(224, 198, 255, 0.78) 55%, rgba(255, 244, 218, 0) 100%) !important;
+        box-shadow: 0 0 10px rgba(255, 224, 148, 0.68);
       }
       .ornament-curl, .ornament-dot {
         width: 5px !important;
         height: 5px !important;
-        background: #ffe9b0 !important;
-        box-shadow: 0 0 8px rgba(255, 226, 148, 0.95);
+        background: #ffefc2 !important;
+        box-shadow: 0 0 8px rgba(255, 232, 168, 0.95);
       }
 
-      /* 실용적이고 한눈에 들어오는 와이드 수채화 미니맵 (클릭 시 World Map) */
+      /* 동그랗고 영롱한 유리구슬(크리스탈 오브) 미니맵 (클릭 시 World Map) */
       .rpg-minimap-block {
         width: auto !important;
-        gap: 8px !important;
+        gap: 9px !important;
       }
       .minimap-row {
         align-items: center !important;
       }
       .minimap-frame {
-        width: 196px !important;
-        height: 112px !important;
-        border-radius: 10px !important;
-        border: 1.5px solid rgba(255, 236, 188, 0.76) !important;
+        position: relative !important;
+        width: 126px !important;
+        height: 126px !important;
+        border-radius: 50% !important;
+        overflow: hidden !important;
+        border: 1.8px solid rgba(255, 246, 228, 0.82) !important;
         box-shadow:
-          0 0 0 1px rgba(255, 232, 174, 0.22),
-          0 0 16px rgba(255, 220, 148, 0.22),
-          0 10px 24px rgba(16, 12, 28, 0.48) !important;
-        background: rgba(18, 14, 28, 0.65) !important;
+          0 0 0 2px rgba(208, 186, 255, 0.28),
+          0 0 22px rgba(214, 192, 255, 0.44),
+          0 0 36px rgba(255, 228, 176, 0.22),
+          0 12px 26px rgba(18, 12, 34, 0.48),
+          inset 0 0 18px rgba(255, 250, 244, 0.26) !important;
+        background: radial-gradient(circle at 32% 24%, rgba(255, 252, 248, 0.28), rgba(24, 18, 42, 0.62)) !important;
         cursor: pointer;
-        transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      }
+      .minimap-frame::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        pointer-events: none;
+        background:
+          radial-gradient(ellipse 68% 42% at 34% 18%, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.10) 52%, rgba(255, 255, 255, 0) 75%),
+          radial-gradient(circle at 74% 84%, rgba(216, 194, 255, 0.30) 0%, rgba(255, 232, 188, 0.14) 36%, rgba(255, 255, 255, 0) 68%),
+          radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 68%, rgba(244, 232, 255, 0.24) 94%, rgba(255, 255, 255, 0.50) 100%);
       }
       .minimap-frame:hover {
-        border-color: #ffe7a8 !important;
+        transform: scale(1.04);
+        border-color: #fff6d8 !important;
         box-shadow:
-          0 0 0 1px rgba(255, 232, 174, 0.45),
-          0 0 20px rgba(255, 220, 148, 0.40),
-          0 10px 26px rgba(16, 12, 28, 0.56) !important;
+          0 0 0 2.5px rgba(224, 204, 255, 0.45),
+          0 0 28px rgba(224, 202, 255, 0.62),
+          0 0 42px rgba(255, 230, 174, 0.34),
+          0 14px 30px rgba(18, 12, 34, 0.55) !important;
       }
       #minimap-canvas {
-        width: 196px !important;
-        height: 112px !important;
+        width: 126px !important;
+        height: 126px !important;
         object-fit: cover !important;
-        border-radius: 8px !important;
+        border-radius: 50% !important;
       }
       .quest-ribbon-btn {
         display: none !important;
       }
 
-      /* 퀘스트 문구: 잘리지 않고 또렷하게 읽히는 무테두리 그라데이션 띠 */
+      /* 몽환적인 진주빛 유리구슬 감성 퀘스트 캡슐 */
       .quest-status-bar {
+        position: relative !important;
         width: auto !important;
-        max-width: 320px !important;
-        padding: 7px 22px 7px 10px !important;
-        border: none !important;
-        border-left: 2px solid rgba(255, 226, 150, 0.85) !important;
-        border-radius: 2px !important;
-        background: linear-gradient(90deg, rgba(18, 13, 28, 0.76) 0%, rgba(18, 13, 28, 0.54) 76%, rgba(18, 13, 28, 0) 100%) !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        max-width: 316px !important;
+        padding: 9px 15px 9px 13px !important;
+        border: 1px solid rgba(255, 246, 232, 0.46) !important;
+        border-radius: 18px !important;
+        background: linear-gradient(125deg, rgba(255, 250, 245, 0.26) 0%, rgba(196, 176, 236, 0.20) 45%, rgba(34, 26, 56, 0.48) 100%) !important;
+        box-shadow:
+          0 8px 24px rgba(20, 14, 38, 0.28),
+          0 0 18px rgba(214, 194, 255, 0.20),
+          inset 0 1px 0 rgba(255, 255, 255, 0.48),
+          inset 0 -1px 10px rgba(208, 186, 255, 0.20) !important;
+        backdrop-filter: blur(14px) saturate(135%) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
         text-align: left !important;
         align-items: flex-start !important;
-        gap: 7px !important;
-        transition: background 0.2s ease;
+        gap: 8px !important;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
       }
       .quest-status-bar:hover {
-        background: linear-gradient(90deg, rgba(18, 13, 28, 0.88) 0%, rgba(18, 13, 28, 0.64) 80%, rgba(18, 13, 28, 0) 100%) !important;
+        transform: translateY(-1px);
+        border-color: rgba(255, 244, 212, 0.72) !important;
+        box-shadow:
+          0 10px 28px rgba(20, 14, 38, 0.34),
+          0 0 24px rgba(226, 206, 255, 0.34),
+          inset 0 1px 0 rgba(255, 255, 255, 0.60) !important;
       }
       .quest-diamond {
-        color: #ffd97d !important;
+        color: #ffeaad !important;
         font-size: 11px !important;
         margin-top: 2px;
         flex-shrink: 0;
-        text-shadow: 0 0 8px rgba(255, 217, 125, 0.85);
+        text-shadow: 0 0 10px rgba(255, 232, 158, 0.95), 0 0 16px rgba(212, 186, 255, 0.7);
       }
       #game-container .quest-bar-text {
         white-space: normal !important;
@@ -213,45 +240,144 @@
         text-overflow: clip !important;
         font-size: 13px !important;
         font-weight: 600 !important;
-        color: #fffdf6 !important;
-        text-shadow: 0 1px 6px rgba(10, 6, 20, 0.96), 0 0 2px rgba(10, 6, 20, 0.95) !important;
-        line-height: 1.45 !important;
+        color: #fffef9 !important;
+        text-shadow: 0 1px 6px rgba(16, 10, 30, 0.88), 0 0 12px rgba(255, 244, 224, 0.24) !important;
+        line-height: 1.48 !important;
       }
       .quest-qmark {
         display: none !important;
       }
 
-      /* 아래 길안내 텍스트 (#nav-landmark-box): 어두운 배경에서도 100% 선명한 밝은 크림 골드 */
+      /* 길안내 유리구슬 캡슐 (#nav-landmark-box) */
       #nav-landmark-box,
       #nav-landmark-box * {
-        color: #ffe9b8 !important;
-        text-shadow: 0 1px 5px rgba(10, 6, 20, 0.96), 0 0 2px rgba(10, 6, 20, 0.95) !important;
+        color: #fff4d8 !important;
+        text-shadow: 0 1px 5px rgba(16, 10, 30, 0.90) !important;
       }
       #nav-landmark-box {
-        max-width: 310px !important;
-        background: linear-gradient(90deg, rgba(18, 13, 28, 0.68) 0%, rgba(18, 13, 28, 0.40) 76%, rgba(18, 13, 28, 0) 100%) !important;
-        border: none !important;
-        border-radius: 2px !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
+        max-width: 316px !important;
+        background: linear-gradient(125deg, rgba(255, 248, 240, 0.22) 0%, rgba(192, 174, 236, 0.18) 52%, rgba(30, 22, 52, 0.44) 100%) !important;
+        border: 1px solid rgba(255, 242, 218, 0.42) !important;
+        border-radius: 999px !important;
+        box-shadow:
+          0 6px 18px rgba(18, 12, 34, 0.24),
+          inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+        backdrop-filter: blur(12px) saturate(130%) !important;
+        -webkit-backdrop-filter: blur(12px) saturate(130%) !important;
         font-size: 12.5px !important;
         font-weight: 600 !important;
-        padding: 5px 18px 5px 10px !important;
+        padding: 6px 14px !important;
         white-space: normal !important;
       }
+      #nav-landmark-box .nav-hdr-title {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
 
-      /* 상단 중앙 부탁 배너: 은은한 양쪽 페이드 띠 */
+      /* 야외 대화 비주얼노벨 스탠딩 일러스트 무대 */
+      #wc-vn-stage {
+        position: fixed;
+        inset: 0;
+        z-index: 46;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.28s ease;
+        overflow: hidden;
+      }
+      #wc-vn-stage.open { opacity: 1; }
+      .wc-vn-char {
+        position: absolute;
+        bottom: 108px;
+        height: min(64vh, 520px);
+        max-width: 42vw;
+        object-fit: contain;
+        object-position: bottom center;
+        filter: drop-shadow(0 16px 32px rgba(16, 10, 28, 0.42));
+        transition: transform 0.28s cubic-bezier(.22, 1, .36, 1), opacity 0.26s ease, filter 0.26s ease;
+        will-change: transform, opacity, filter;
+      }
+      #wc-vn-left {
+        left: max(2vw, 18px);
+        transform: translateY(14px) scale(0.96);
+      }
+      #wc-vn-right {
+        right: max(2vw, 18px);
+        transform: translateY(14px) scale(0.96);
+      }
+      .wc-vn-char.speaking {
+        opacity: 1;
+        transform: translateY(0) scale(1.03) !important;
+        filter: brightness(1.03) drop-shadow(0 18px 34px rgba(16, 10, 28, 0.48));
+      }
+      .wc-vn-char.listening {
+        opacity: 0.72;
+        transform: translateY(10px) scale(0.95) !important;
+        filter: brightness(0.76) saturate(0.86) drop-shadow(0 12px 24px rgba(16, 10, 28, 0.36));
+      }
+      .wc-vn-char.hidden {
+        opacity: 0 !important;
+        transform: translateY(22px) scale(0.92) !important;
+      }
+      @media (max-width: 760px) {
+        .wc-vn-char { height: min(46vh, 320px); bottom: 118px; }
+      }
+
+      /* 상단 중앙 부탁 배너: 유리구슬 감성 반투명 캡슐 (퀘스트 숨김 시 함께 토글) */
       #ha-surprise-banner {
         top: calc(env(safe-area-inset-top, 0px) + 16px) !important;
-        border-radius: 2px !important;
-        border: none !important;
-        padding: 5px 28px !important;
-        background: linear-gradient(90deg, rgba(20, 15, 30, 0) 0%, rgba(20, 15, 30, 0.64) 16%, rgba(20, 15, 30, 0.64) 84%, rgba(20, 15, 30, 0) 100%) !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        border-radius: 999px !important;
+        border: 1px solid rgba(255, 244, 224, 0.44) !important;
+        padding: 6px 18px !important;
+        background: linear-gradient(125deg, rgba(255, 250, 244, 0.24) 0%, rgba(198, 178, 240, 0.20) 48%, rgba(30, 22, 52, 0.50) 100%) !important;
+        box-shadow: 0 8px 22px rgba(18, 12, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
+        backdrop-filter: blur(14px) saturate(135%) !important;
+        -webkit-backdrop-filter: blur(14px) saturate(135%) !important;
         font-size: 12.5px !important;
-        color: #fffaf0 !important;
-        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.94);
+        color: #fffdf8 !important;
+        text-shadow: 0 1px 5px rgba(14, 10, 24, 0.92);
+        cursor: pointer;
+      }
+
+      /* 퀘스트·목표 안내 ON/OFF 유리구슬 토글 버튼 */
+      #wc-quest-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 245, 226, 0.50);
+        background: linear-gradient(135deg, rgba(255, 250, 244, 0.28) 0%, rgba(198, 178, 242, 0.22) 55%, rgba(32, 24, 56, 0.44) 100%);
+        box-shadow: 0 6px 16px rgba(18, 12, 34, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+        backdrop-filter: blur(12px) saturate(135%);
+        -webkit-backdrop-filter: blur(12px) saturate(135%);
+        color: #fffaf0;
+        font-family: var(--title-font), serif;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-shadow: 0 1px 4px rgba(14, 10, 26, 0.9);
+        cursor: pointer;
+        pointer-events: auto;
+        align-self: flex-start;
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+      }
+      #wc-quest-toggle:hover {
+        transform: translateY(-1px);
+        border-color: rgba(255, 242, 208, 0.85);
+        box-shadow: 0 8px 20px rgba(18, 12, 34, 0.32), 0 0 14px rgba(224, 202, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+      #wc-quest-toggle .qt-gem {
+        color: #ffeaad;
+        text-shadow: 0 0 8px rgba(255, 228, 152, 0.95);
+      }
+      body.wc-quest-hidden .quest-status-bar,
+      body.wc-quest-hidden #nav-landmark-box,
+      body.wc-quest-hidden #ha-surprise-banner {
+        display: none !important;
+      }
+      body.wc-quest-hidden #wc-quest-toggle {
+        opacity: 0.82;
       }
 
       /* ════════════════ 2. 우측 상단: 캐릭터보다 작고 섬세한 무블록 얇은 선 아이콘 + 부드러운 페이드 배경 ════════════════ */
@@ -736,7 +862,7 @@
       @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
         #wc-interact-bar { display: none !important; }
         #rpg-menu-drawer .drawer-item.mobile-only-drawer-item { display: flex !important; }
-        .minimap-frame, #minimap-canvas { width: 148px !important; height: 86px !important; }
+        .minimap-frame, #minimap-canvas { width: 96px !important; height: 96px !important; }
       }
     `;
     document.head.appendChild(style);
@@ -1150,6 +1276,180 @@
     syncHiddenChristmasEntry();
   }
 
+  // ── 7. 야외(wide-roam) 대화 시 비주얼노벨 스탠딩 일러스트 무대 ──
+  function installOutdoorVNStage(game) {
+    let stage = document.getElementById('wc-vn-stage');
+    if (!stage) {
+      stage = document.createElement('div');
+      stage.id = 'wc-vn-stage';
+      stage.innerHTML = '<img id="wc-vn-left" class="wc-vn-char hidden" alt="" /><img id="wc-vn-right" class="wc-vn-char hidden" alt="" />';
+      (document.getElementById('game-container') || document.body).appendChild(stage);
+    }
+    const leftImg = stage.querySelector('#wc-vn-left');
+    const rightImg = stage.querySelector('#wc-vn-right');
+    let lastPartnerSrc = '';
+
+    function resolveHeroineSprite() {
+      let outfit = game.selectedOutfit || 'flowy_white_shirt_jeans';
+      if (outfit === 'owner1206_shirt' || outfit === 'owner1206_cardigan') outfit = 'flowy_white_shirt_jeans';
+      const hair = game.selectedHair || 'long_wavy';
+      return {
+        primary: `assets/outfits/${outfit}@${hair}.png?v=3`,
+        fallback1: `assets/outfits/${outfit}.png?v=3`,
+        fallback2: 'assets/sprite_heroine.png?v=3'
+      };
+    }
+
+    function setHeroineImg() {
+      const h = resolveHeroineSprite();
+      if (leftImg.dataset.targetPrimary === h.primary) return;
+      leftImg.dataset.targetPrimary = h.primary;
+      leftImg.onerror = () => {
+        if (leftImg.dataset.stage === '1') {
+          leftImg.dataset.stage = '2';
+          leftImg.src = h.fallback2;
+        } else if (!leftImg.dataset.stage) {
+          leftImg.dataset.stage = '1';
+          leftImg.src = h.fallback1;
+        }
+      };
+      leftImg.dataset.stage = '';
+      leftImg.src = h.primary;
+    }
+
+    function resolvePartnerSprite(line) {
+      if (!line) return '';
+      if (line.portrait === 'seri') return 'assets/sprite_seri.png';
+      const spk = String(line.speaker || '').replace(/[✎♪♫]/g, '').trim();
+      if (/이큐현|대표님/.test(spk)) return 'assets/npcs/CAM001.png?v=2';
+      const cfg = window.MOTION_SPRITES || {};
+      const talker = game._motionTalker;
+      if (talker) {
+        if (talker === game.cameoState) return 'assets/npcs/CAM001.png?v=2';
+        if (talker.id) {
+          if (cfg.npcs && cfg.npcs[talker.id] && cfg.npcs[talker.id].src) return cfg.npcs[talker.id].src;
+          return `assets/npcs/${talker.id}.png`;
+        }
+      }
+      const sc = game.currentScene;
+      if (sc && Array.isArray(sc.npcs) && spk) {
+        const hit = sc.npcs.find((n) => n.name && (spk === n.name || spk.includes(n.name) || n.name.includes(spk)));
+        if (hit) {
+          if (cfg.npcs && cfg.npcs[hit.id] && cfg.npcs[hit.id].src) return cfg.npcs[hit.id].src;
+          return `assets/npcs/${hit.id}.png`;
+        }
+      }
+      if (game._motionArtist && cfg.artists && cfg.artists[game._motionArtist]) {
+        const file = cfg.artists[game._motionArtist];
+        return /[/.]/.test(file) ? file : `assets/npcs/gallery/${file}.png`;
+      }
+      return '';
+    }
+
+    function updateVNStage() {
+      const sc = game.currentScene;
+      const ds = game.dialogueState;
+      const isOutdoor = !!(sc && sc.mode === 'wide-roam');
+      if (!isOutdoor || !ds || !ds.lines || !ds.lines[ds.index]) {
+        stage.classList.remove('open');
+        leftImg.classList.add('hidden');
+        rightImg.classList.add('hidden');
+        lastPartnerSrc = '';
+        return;
+      }
+      const line = ds.lines[ds.index];
+      const spk = String(line.speaker || '');
+      const isHeroineSpeaking = line.portrait === 'heroine' || spk.includes(game.playerName || '다현') || spk.includes('다현');
+      const isNarrator = !line.portrait && (!spk || spk === '안내' || spk === '내레이션');
+
+      setHeroineImg();
+      const partnerSrc = !isHeroineSpeaking ? resolvePartnerSprite(line) : lastPartnerSrc;
+      if (partnerSrc) lastPartnerSrc = partnerSrc;
+
+      stage.classList.add('open');
+      leftImg.classList.remove('hidden', 'speaking', 'listening');
+      leftImg.classList.add(isHeroineSpeaking ? 'speaking' : 'listening');
+
+      if (lastPartnerSrc && !isNarrator) {
+        if (rightImg.getAttribute('src') !== lastPartnerSrc) {
+          rightImg.onerror = () => { rightImg.classList.add('hidden'); };
+          rightImg.src = lastPartnerSrc;
+        }
+        rightImg.classList.remove('hidden', 'speaking', 'listening');
+        rightImg.classList.add(isHeroineSpeaking ? 'listening' : 'speaking');
+      } else {
+        rightImg.classList.add('hidden');
+      }
+    }
+
+    const origRender = game.renderDialogueLine.bind(game);
+    game.renderDialogueLine = function () {
+      origRender();
+      updateVNStage();
+    };
+    const origAdv = game.advanceDialogue.bind(game);
+    game.advanceDialogue = function () {
+      origAdv();
+      if (!this.dialogueState) updateVNStage();
+    };
+    if (typeof game.closeDialogue === 'function') {
+      const origClose = game.closeDialogue.bind(game);
+      game.closeDialogue = function () {
+        const res = origClose();
+        updateVNStage();
+        return res;
+      };
+    }
+  }
+
+  // ── 8. 상단/좌측 퀘스트·부탁 안내 ON/OFF 토글 버튼 (클릭 또는 Q키) ──
+  function installQuestHudToggle() {
+    const STORE_KEY = 'owner_debut_quest_hud_hidden_v1';
+    const mmRow = document.querySelector('#minimap-wrap .minimap-row');
+    if (!mmRow || document.getElementById('wc-quest-toggle')) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'wc-quest-toggle';
+    mmRow.appendChild(btn);
+
+    let hidden = false;
+    try { hidden = localStorage.getItem(STORE_KEY) === '1'; } catch (_) {}
+
+    const sync = () => {
+      document.body.classList.toggle('wc-quest-hidden', hidden);
+      btn.innerHTML = hidden
+        ? '<span class="qt-gem">✦</span><span>목표 보기</span>'
+        : '<span class="qt-gem">✦</span><span>목표 숨기기</span>';
+      btn.title = hidden ? '퀘스트·부탁 안내 켜기 (Q)' : '퀘스트·부탁 안내 숨기기 (Q)';
+    };
+    const toggle = () => {
+      hidden = !hidden;
+      try { localStorage.setItem(STORE_KEY, hidden ? '1' : '0'); } catch (_) {}
+      sync();
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggle();
+    });
+
+    // 상단 부탁 배너를 클릭해도 간편하게 숨길 수 있게 연결
+    document.addEventListener('click', (e) => {
+      const banner = e.target && e.target.closest && e.target.closest('#ha-surprise-banner');
+      if (banner && !hidden) toggle();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.key === 'q' || e.key === 'Q') toggle();
+    });
+
+    sync();
+  }
+
   function install() {
     const game = window.gameInstance;
     if (!game || game._wcMinimalInstalled) return;
@@ -1159,6 +1459,8 @@
     installBottomInteractBar(game);
     installWorldMapOverhaul(game);
     installRealJournalUI(game);
+    installOutdoorVNStage(game);
+    installQuestHudToggle();
 
     // 크리스마스 해금 시 자동으로 히든 메뉴 오픈되도록 후킹
     if (typeof window.syncChristmasHud === 'function' && !window._wcXmasWrapped) {
