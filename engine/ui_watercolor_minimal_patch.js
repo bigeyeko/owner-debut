@@ -750,7 +750,7 @@
       #wc-interact-bar .wc-label { overflow: hidden; text-overflow: ellipsis; }
       #wc-interact-bar .wc-arrow { color: rgba(255, 232, 178, 0.88); font-size: 14px; margin-left: 2px; }
 
-      /* ════════════════ 3-B. 세리 교감 바 (#seri-care-bar): 하단 [E] 바와 통일된 달빛 리본 ════════════════ */
+      /* ════════════════ 3-B. 세리랑 놀기 바 (#seri-care-bar): 뽀짝 파스텔 젤리 필 ════════════════ */
       #seri-care-bar {
         position: fixed !important;
         left: 50% !important;
@@ -758,46 +758,45 @@
         z-index: 45 !important;
         display: inline-flex !important;
         align-items: center !important;
-        gap: 6px !important;
-        padding: 8px 34px 10px !important;
-        border-radius: 0 !important;
-        border: none !important;
-        background: linear-gradient(90deg, rgba(20, 14, 30, 0) 0%, rgba(20, 14, 30, 0.72) 14%, rgba(26, 19, 40, 0.78) 50%, rgba(20, 14, 30, 0.72) 86%, rgba(20, 14, 30, 0) 100%) !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
+        gap: 8px !important;
+        padding: 8px 12px 9px 14px !important;
+        border-radius: 999px !important;
+        border: 2px solid rgba(240, 190, 196, 0.88) !important;
+        background: linear-gradient(180deg, rgba(255, 253, 249, 0.96) 0%, rgba(255, 242, 245, 0.95) 100%) !important;
+        box-shadow:
+          0 12px 28px rgba(78, 48, 62, 0.22),
+          0 3px 0 rgba(235, 182, 188, 0.55),
+          inset 0 2px 0 rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
       }
       #seri-care-bar::after {
-        content: '';
-        position: absolute;
-        left: 10%;
-        right: 10%;
-        bottom: 2px;
-        height: 1px;
-        background: linear-gradient(90deg, rgba(255, 228, 160, 0) 0%, rgba(255, 228, 160, 0.80) 28%, rgba(255, 240, 198, 0.94) 50%, rgba(255, 228, 160, 0.80) 72%, rgba(255, 228, 160, 0) 100%);
-        box-shadow: 0 0 8px rgba(255, 224, 148, 0.52);
-        pointer-events: none;
+        display: none !important;
       }
       #seri-care-bar .seri-care-title {
         display: inline-flex !important;
         align-items: center !important;
         gap: 6px !important;
-        padding: 0 10px 0 2px !important;
-        margin-right: 4px !important;
-        border-right: 1px solid rgba(246, 220, 156, 0.32) !important;
-        font-family: 'HeirofLight', 'Gowun Batang', var(--title-font), serif !important;
-        font-size: 13px !important;
+        padding: 5px 11px 5px 8px !important;
+        margin-right: 2px !important;
+        border-right: none !important;
+        border-radius: 999px !important;
+        background: linear-gradient(180deg, #ffeef2 0%, #ffdde6 100%) !important;
+        border: 1.5px dashed rgba(232, 148, 166, 0.72) !important;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
+        font-size: 12.5px !important;
         font-weight: 700 !important;
-        color: #f6dc9c !important;
-        letter-spacing: 0.04em !important;
-        text-shadow: 0 1px 6px rgba(10, 6, 20, 0.96), 0 0 10px rgba(246, 220, 156, 0.35) !important;
+        color: #7c4252 !important;
+        letter-spacing: 0.01em !important;
+        text-shadow: none !important;
+        white-space: nowrap !important;
       }
       #seri-care-bar .seri-care-title svg {
-        width: 15px;
-        height: 15px;
-        stroke: #f6dc9c;
-        stroke-width: 1.8;
-        fill: none;
+        width: 16px;
+        height: 16px;
+        fill: #ee8ea4;
+        stroke: #d46c85;
+        stroke-width: 1.1;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
@@ -805,64 +804,118 @@
         display: inline-flex !important;
         align-items: center !important;
         gap: 6px !important;
-        padding: 5px 12px !important;
-        border-radius: 6px !important;
-        border: 1px solid transparent !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        color: #fffcf4 !important;
+        padding: 7px 14px !important;
+        border-radius: 999px !important;
+        border: 1.8px solid #f0c97e !important;
+        background: linear-gradient(180deg, #fff9e8 0%, #ffedc2 100%) !important;
+        box-shadow:
+          0 3px 0 rgba(224, 178, 96, 0.45),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.92) !important;
+        color: #6b4b1e !important;
         font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
-        font-size: 13.5px !important;
+        font-size: 13px !important;
         font-weight: 700 !important;
-        letter-spacing: 0.02em !important;
-        text-shadow: 0 1px 6px rgba(10, 6, 20, 0.96) !important;
+        letter-spacing: 0.01em !important;
+        text-shadow: none !important;
         cursor: pointer !important;
-        transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
+        white-space: nowrap !important;
+        transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease !important;
+      }
+      #seri-care-bar .seri-care-btn[data-care="hug"] {
+        border-color: #f0aec0 !important;
+        background: linear-gradient(180deg, #fff2f6 0%, #ffdce7 100%) !important;
+        box-shadow:
+          0 3px 0 rgba(224, 146, 168, 0.45),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.92) !important;
+        color: #7d364b !important;
+      }
+      #seri-care-bar .seri-care-btn[data-care="treat"] {
+        border-color: #ebb082 !important;
+        background: linear-gradient(180deg, #fff5eb 0%, #ffe2c8 100%) !important;
+        box-shadow:
+          0 3px 0 rgba(218, 154, 102, 0.45),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.92) !important;
+        color: #784420 !important;
       }
       #seri-care-bar .seri-care-btn:hover {
-        background: rgba(246, 220, 156, 0.14) !important;
-        border-color: rgba(246, 220, 156, 0.42) !important;
-        color: #ffefc2 !important;
-        transform: translateY(-1px) !important;
-        text-shadow: 0 0 10px rgba(255, 226, 150, 0.72), 0 1px 6px rgba(10, 6, 20, 0.96) !important;
+        transform: translateY(-3px) scale(1.04) !important;
+        filter: brightness(1.02) !important;
+        box-shadow:
+          0 5px 0 rgba(224, 178, 96, 0.40),
+          0 8px 16px rgba(120, 74, 86, 0.16),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.96) !important;
+      }
+      #seri-care-bar .seri-care-btn[data-care="hug"]:hover {
+        box-shadow:
+          0 5px 0 rgba(224, 146, 168, 0.40),
+          0 8px 16px rgba(120, 74, 86, 0.16),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.96) !important;
+      }
+      #seri-care-bar .seri-care-btn[data-care="treat"]:hover {
+        box-shadow:
+          0 5px 0 rgba(218, 154, 102, 0.40),
+          0 8px 16px rgba(120, 74, 86, 0.16),
+          inset 0 1.5px 0 rgba(255, 255, 255, 0.96) !important;
+      }
+      #seri-care-bar .seri-care-btn:active {
+        transform: translateY(1px) scale(0.96) !important;
+        box-shadow: 0 1px 0 rgba(180, 130, 140, 0.35) !important;
       }
       #seri-care-bar .seri-care-btn .sc-ico {
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        width: 16px;
-        height: 16px;
-        color: #f6dc9c;
+        width: 17px;
+        height: 17px;
+        color: #e29d2c;
+      }
+      #seri-care-bar .seri-care-btn[data-care="hug"] .sc-ico {
+        color: #ea6c8e;
+      }
+      #seri-care-bar .seri-care-btn[data-care="treat"] .sc-ico {
+        color: #df8242;
       }
       #seri-care-bar .seri-care-btn .sc-ico svg {
-        width: 15px;
-        height: 15px;
-        stroke: currentColor;
-        stroke-width: 1.8;
-        fill: none;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        stroke: none;
       }
       #seri-care-bar .seri-care-close {
         width: 26px !important;
         height: 26px !important;
-        margin-left: 4px !important;
+        margin-left: 2px !important;
         padding: 0 !important;
         border-radius: 50% !important;
-        border: none !important;
-        background: transparent !important;
-        color: rgba(255, 250, 240, 0.78) !important;
-        font-size: 15px !important;
+        border: 1.5px solid rgba(232, 174, 186, 0.55) !important;
+        background: rgba(255, 232, 238, 0.72) !important;
+        color: #9e6272 !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
         cursor: pointer !important;
-        transition: color 0.15s ease, transform 0.15s ease !important;
+        transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease !important;
       }
       #seri-care-bar .seri-care-close:hover {
-        color: #ffefc2 !important;
-        background: rgba(246, 220, 156, 0.14) !important;
-        transform: scale(1.08) !important;
+        color: #7c384b !important;
+        background: #ffd7e2 !important;
+        transform: scale(1.12) rotate(90deg) !important;
+      }
+      @media (max-width: 640px) {
+        #seri-care-bar {
+          flex-wrap: wrap !important;
+          justify-content: center !important;
+          border-radius: 22px !important;
+          max-width: calc(100vw - 24px) !important;
+          padding: 8px 10px !important;
+          gap: 6px !important;
+        }
+        #seri-care-bar .seri-care-btn {
+          padding: 6px 11px !important;
+          font-size: 12px !important;
+        }
       }
 
       /* ════════════════ 4. 하단 좌측 키 가이드 숨김 (메뉴 > 여행자 안내서로 이동) & 우측 줌 컨트롤 ════════════════ */
@@ -3308,25 +3361,33 @@
     sync();
   }
 
-  // ── 8-B. 세리 교감 바 OS 이모지 → 섬세한 라인 SVG 아이콘 교체 ──
+  // ── 8-B. 세리랑 놀기 바 뽀짝 아이콘 & 귀여운 문구 교체 ──
   function installSeriCarePolish() {
     const apply = () => {
       const bar = document.getElementById('seri-care-bar');
-      if (!bar || bar.dataset.wcSeriStyled) return;
-      bar.dataset.wcSeriStyled = '1';
+      if (!bar || bar.dataset.wcSeriStyled === '2') return;
+      bar.dataset.wcSeriStyled = '2';
       const titleEl = bar.querySelector('.seri-care-title');
       if (titleEl) {
-        titleEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="8.5" r="1.6"/><circle cx="12" cy="6.8" r="1.6"/><circle cx="16.5" cy="8.5" r="1.6"/><path d="M8 15.5c0-2.1 1.8-3.6 4-3.6s4 1.5 4 3.6c0 1.4-1.2 2.3-2.6 2.3h-2.8C9.2 17.8 8 16.9 8 15.5z"/></svg><span>세리 교감</span>';
+        titleEl.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.8" cy="9.2" r="2.1"/><circle cx="10.4" cy="5.8" r="2.1"/><circle cx="15.0" cy="6.4" r="2.1"/><circle cx="18.2" cy="10.0" r="2.0"/><path d="M7.2 16.0c0-2.7 2.2-4.6 5.0-4.6s5.0 1.9 5.0 4.6c0 1.9-1.4 3.0-3.1 3.0-.8 0-1.4-.3-1.9-.3s-1.1.3-1.9.3c-1.7 0-3.1-1.1-3.1-3.0z"/></svg><span>세리랑 놀기</span>';
       }
       const iconMap = {
-        pet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l1.4 3.6L17 9.5l-3.6 1.4L12 14.5l-1.4-3.6L7 9.5l3.6-1.4z"/><path d="M5.5 16.5c2 1.8 4.4 2.5 6.5 2.5s4.5-.7 6.5-2.5"/></svg>',
-        hug: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19.2s-6.8-4.2-6.8-8.8A3.8 3.8 0 0 1 12 7.8a3.8 3.8 0 0 1 6.8 2.6c0 4.6-6.8 8.8-6.8 8.8z"/></svg>',
-        treat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7a2.2 2.2 0 1 1 2.2 2.2 2.2 2.2 0 0 1-1.5-.6l-6.1 6.1a2.2 2.2 0 1 1-3.1 3.1 2.2 2.2 0 1 1-1.5-3.7l6.1-6.1A2.2 2.2 0 1 1 17 7z"/></svg>'
+        pet: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.1 5.3L19.4 10l-5.3 2.1L12 17.4l-2.1-5.3L4.6 10l5.3-2.1L12 2.8z"/><circle cx="18.4" cy="17.8" r="1.7"/><circle cx="6.2" cy="18.2" r="1.2"/></svg>',
+        hug: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.4s-7.4-4.5-7.4-9.6A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.4 3.0c0 5.1-7.4 9.6-7.4 9.6z"/></svg>',
+        treat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 5.4a2.7 2.7 0 0 1 1.9 4.6 2.7 2.7 0 0 1-2.7 2.6l-4.2 4.2a2.7 2.7 0 0 1-2.6 2.7 2.7 2.7 0 0 1-4.6-1.9 2.7 2.7 0 0 1-1.9-4.6 2.7 2.7 0 0 1 2.7-2.6l4.2-4.2a2.7 2.7 0 0 1 2.6-2.7 2.7 2.7 0 0 1 4.6 1.9z"/></svg>'
+      };
+      const labelMap = {
+        pet: '쓰담쓰담',
+        hug: '안아주기',
+        treat: '간식 주기'
       };
       bar.querySelectorAll('.seri-care-btn[data-care]').forEach((b) => {
-        const ico = b.querySelector('.sc-ico');
-        const svg = iconMap[b.dataset.care];
-        if (ico && svg) ico.innerHTML = svg;
+        const key = b.dataset.care;
+        const svg = iconMap[key];
+        const lbl = labelMap[key];
+        if (svg && lbl) {
+          b.innerHTML = `<span class="sc-ico" aria-hidden="true">${svg}</span><span>${lbl}</span>`;
+        }
       });
     };
     apply();
