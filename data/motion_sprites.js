@@ -102,7 +102,7 @@ window.MOTION_SPRITES = {
     NPC110: 'g511', // Led Zeppelin ← 지미 페이지 그림
     // 12-11 다현님 요청: assets/npcs/ 에 원래 있던 그림 15장 + g433 (경로를 통째로 적으면 갤러리 밖 그림도 돼요)
     NPC205: 'assets/npcs/npc_c1_bessie.png', // 베시 스미스
-    NPC008: 'assets/npcs/npc_c2_lil.png', // 릴 하딘 암스트롱
+    NPC008: 'assets/npcs/npc_c2_lil.png?v=3', // 릴 하딘 암스트롱
     NPC366: 'assets/npcs/npc_coltrane_static.png', // 존 콜트레인
     NPC334: 'assets/npcs/npc_joao_static.png', // 주앙 지우베르투
     NPC357: 'assets/npcs/npc_miles_static.png', // 마일스 데이비스
@@ -462,6 +462,7 @@ window.MOTION_SPRITES = {
     npc_c1_rosetta: { src: 'assets/npcs/gallery/g349.png' }, // 시스터 로제타 사프 (408 갤러리 그림)
     npc_c1_bigmama: { src: 'assets/npcs/gallery/n324.png' }, // 빅 마마 손턴 (12-14)
     npc_c1_stroll: { src: 'assets/npcs/npc_c1_stroll.png?v=2' }, // 교차로 기타리스트 (수채화 스프라이트)
+    npc_c2_lil: { src: 'assets/npcs/npc_c2_lil.png?v=3' }, // 릴 하딘 암스트롱 (새 수채화 일러스트)
     npc_c2_ellington: { src: 'assets/npcs/gallery/g480.png' }, // 듀크 엘링턴 (408 갤러리 그림)
     npc_c2_billie: { src: 'assets/npcs/gallery/g484.png' }, // 빌리 홀리데이 (408 갤러리 그림)
     npc_p0_reggie: { src: 'assets/npcs/gallery/S008.png' },   // 레지널드 드와이트 = 젊은 엘튼 존 (12-14)
