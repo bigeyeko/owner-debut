@@ -97,7 +97,7 @@
         display: inline-flex !important;
         align-items: center !important;
         gap: 8px !important;
-        font-family: 'Gowun Batang', var(--title-font), serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', var(--title-font), serif !important;
         font-size: clamp(19px, 1.7vw, 24px) !important;
         font-weight: 700 !important;
         letter-spacing: 0.05em !important;
@@ -209,37 +209,37 @@
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
         padding: 5px 18px 5px 11px !important;
         white-space: normal !important;
       }
 
-      /* 수채화 양피지 두루마리 퀘스트 보드: 길안내 아래 여백을 두고 배치 */
+      /* 심플 양피지 두루마리 퀘스트 보드: 길안내 아래 여백을 두고 배치 */
       .quest-status-bar {
         order: 3 !important;
         position: relative !important;
         margin-top: 14px !important;
-        width: 288px !important;
-        max-width: 288px !important;
-        min-height: 118px !important;
-        padding: 24px 26px 26px 26px !important;
+        width: 276px !important;
+        max-width: 276px !important;
+        min-height: 112px !important;
+        padding: 30px 26px 30px 26px !important;
         border: none !important;
         border-radius: 0 !important;
-        background: url('assets/ui_quest_scroll.png?v=1') center / 100% 100% no-repeat !important;
+        background: url('assets/ui_quest_scroll.png?v=2') center / 100% 100% no-repeat !important;
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        filter: drop-shadow(0 8px 18px rgba(16, 10, 32, 0.34)) !important;
+        filter: drop-shadow(0 8px 18px rgba(16, 10, 32, 0.30)) !important;
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
-        justify-content: center !important;
+        justify-content: flex-start !important;
         text-align: left !important;
         gap: 0 !important;
-        cursor: pointer;
-        transition: transform 0.16s ease, filter 0.16s ease;
+        cursor: default;
+        transition: filter 0.16s ease;
       }
       .quest-status-bar::before,
       .quest-diamond,
@@ -248,34 +248,48 @@
         display: none !important;
       }
       .quest-status-bar:hover {
-        transform: translateY(-1px);
-        filter: drop-shadow(0 10px 22px rgba(24, 16, 46, 0.42)) brightness(1.02) !important;
+        transform: none;
+        filter: drop-shadow(0 10px 22px rgba(24, 16, 46, 0.36)) !important;
       }
       #wc-quest-scroll-list {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 4px;
         width: 100%;
       }
       .wc-qs-head {
-        font-family: 'Cormorant Garamond', 'Gowun Batang', serif;
-        font-size: 10.5px;
+        font-family: 'Cormorant Garamond', 'HeirofLight', serif;
+        font-size: 11px;
         font-weight: 700;
-        letter-spacing: 0.16em;
-        color: #8b6a3e;
+        letter-spacing: 0.22em;
+        color: #7c5d36;
         text-transform: uppercase;
-        margin-bottom: 1px;
+        text-align: center;
+        padding-bottom: 5px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid rgba(158, 126, 84, 0.32);
+      }
+      .wc-qs-entry {
+        display: flex;
+        flex-direction: column;
       }
       .wc-qs-item {
         display: flex;
         align-items: flex-start;
         gap: 6px;
-        font-family: 'Gowun Batang', 'Pretendard', serif;
+        padding: 3px 5px;
+        border-radius: 5px;
+        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif;
         font-size: 12.6px;
-        line-height: 1.52;
+        line-height: 1.48;
         word-break: keep-all;
         color: #2f2544;
         text-shadow: none !important;
+        cursor: pointer;
+        transition: background 0.14s ease;
+      }
+      .wc-qs-item:hover {
+        background: rgba(158, 112, 50, 0.09);
       }
       .wc-qs-item.main {
         font-weight: 700;
@@ -284,8 +298,12 @@
       .wc-qs-item.main .wc-qs-mark {
         color: #9e7032;
         font-size: 13.5px;
-        line-height: 1.4;
+        line-height: 1.38;
         flex-shrink: 0;
+      }
+      .wc-qs-label {
+        flex: 1;
+        min-width: 0;
       }
       .wc-qs-main-text {
         text-decoration: underline;
@@ -297,15 +315,58 @@
         font-size: 12px;
         font-weight: 400;
         color: #4c3f68;
-        padding-left: 2px;
+        padding-left: 7px;
       }
       .wc-qs-item.sub .wc-qs-mark {
         color: #8c78a8;
         font-weight: 700;
         flex-shrink: 0;
       }
+      .wc-qs-caret {
+        font-size: 10px;
+        color: #8c7048;
+        margin-left: 2px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        transition: transform 0.16s ease, color 0.14s ease;
+      }
+      .wc-qs-entry.open .wc-qs-caret {
+        transform: rotate(180deg);
+        color: #6b4b22;
+      }
+      .wc-qs-detail {
+        display: none;
+        margin: 3px 4px 4px 16px;
+        padding: 6px 9px;
+        border-left: 2px solid rgba(158, 112, 50, 0.48);
+        background: rgba(255, 250, 238, 0.56);
+        border-radius: 0 5px 5px 0;
+        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
+        font-size: 11.4px;
+        line-height: 1.56;
+        color: #403457;
+        word-break: keep-all;
+        text-shadow: none !important;
+      }
+      .wc-qs-entry.open .wc-qs-detail {
+        display: block;
+      }
+      .wc-qs-open-nb {
+        display: inline-block;
+        margin-top: 5px;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
+        font-size: 11px;
+        font-weight: 700;
+        color: #8a6434;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 2.5px;
+      }
+      .wc-qs-open-nb:hover {
+        color: #5f421d;
+      }
       #nav-landmark-box .nav-hdr {
-        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12px !important;
         color: #f6dc9c !important;
       }
@@ -320,7 +381,7 @@
         border-left: 1.5px solid rgba(232, 224, 255, 0.24) !important;
         border-radius: 0 !important;
         color: #f5f2ff !important;
-        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
       }
       #nav-landmark-box .nav-item:hover {
         background: linear-gradient(90deg, rgba(164, 146, 240, 0.32), rgba(164, 146, 240, 0)) !important;
@@ -393,7 +454,7 @@
         box-shadow: none !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        font-family: 'Gowun Batang', 'Pretendard', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif !important;
         font-size: 12.5px !important;
         font-weight: 600 !important;
         color: #fffdf8 !important;
@@ -464,7 +525,7 @@
         background: rgba(16, 13, 30, 0.92);
         border: 1px solid rgba(246, 220, 156, 0.34);
         color: #fff9ec;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 11.5px;
         font-weight: 700;
         white-space: nowrap;
@@ -564,7 +625,7 @@
         background: rgba(20, 15, 32, 0.92);
         border: 1px solid rgba(255, 236, 194, 0.36);
         color: #fff9ec;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 11.5px;
         font-weight: 700;
         letter-spacing: 0.01em;
@@ -597,7 +658,7 @@
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         color: #fffdf6 !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         text-shadow:
@@ -724,7 +785,7 @@
         padding: 0 10px 0 2px !important;
         margin-right: 4px !important;
         border-right: 1px solid rgba(246, 220, 156, 0.32) !important;
-        font-family: 'Gowun Batang', var(--title-font), serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', var(--title-font), serif !important;
         font-size: 13px !important;
         font-weight: 700 !important;
         color: #f6dc9c !important;
@@ -750,7 +811,7 @@
         background: transparent !important;
         box-shadow: none !important;
         color: #fffcf4 !important;
-        font-family: 'Gowun Batang', var(--title-font), serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', var(--title-font), serif !important;
         font-size: 13.5px !important;
         font-weight: 700 !important;
         letter-spacing: 0.02em !important;
@@ -987,7 +1048,7 @@
       }
       .menu-sec-group:last-child { margin-bottom: 0; }
       .menu-sec-label {
-        font-family: 'Gowun Batang', var(--title-font), serif;
+        font-family: 'HeirofLight', 'Gowun Batang', var(--title-font), serif;
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.1em;
@@ -998,7 +1059,7 @@
       }
       #rpg-menu-drawer .drawer-item {
         padding: 8px 10px !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 13.5px !important;
         font-weight: 700 !important;
         border-radius: 6px !important;
@@ -1041,7 +1102,7 @@
         margin-bottom: 6px !important;
       }
       #rpg-menu-drawer .drawer-sound-row {
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 12.5px !important;
         font-weight: 700 !important;
         color: #362c4e !important;
@@ -1052,7 +1113,7 @@
       #rpg-menu-drawer .drawer-sound-toggle {
         border-radius: 4px !important;
         padding: 3px 10px !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 11px !important;
         font-weight: 700 !important;
         background: rgba(238, 232, 248, 0.85) !important;
@@ -1069,7 +1130,7 @@
       #rpg-menu-drawer .bgm-bar select,
       #rpg-menu-drawer .bgm-small-btn {
         border-radius: 6px !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 11.5px !important;
         background: rgba(255, 254, 252, 0.90) !important;
         border: 1px solid rgba(176, 158, 208, 0.42) !important;
@@ -1096,7 +1157,7 @@
         align-items: center !important;
         justify-content: center !important;
         color: #2b2340 !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
       }
       #notebook-modal .modal-card::before {
         display: none !important;
@@ -1150,7 +1211,7 @@
       }
       .wc-book-head h2 {
         margin: 0 !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 22px !important;
         font-weight: 700 !important;
         color: #271f3b !important;
@@ -1211,7 +1272,7 @@
         background: rgba(42, 33, 64, 0.94);
         border: 1px solid rgba(226, 204, 158, 0.55);
         color: #fffbf2;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 11px;
         font-weight: 700;
         white-space: nowrap;
@@ -1360,7 +1421,7 @@
         border-radius: 99px;
         background: #8a6434;
         color: #fffdf8;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 9.5px;
         font-weight: 700;
         display: inline-flex;
@@ -1378,7 +1439,7 @@
         background: rgba(42, 33, 64, 0.94);
         border: 1px solid rgba(226, 204, 158, 0.55);
         color: #fffbf2;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 12px;
         font-weight: 700;
         white-space: nowrap;
@@ -1399,7 +1460,7 @@
       }
       #notebook-modal #notebook-list .nb-section-ttl,
       #notebook-modal #notebook-list .nb-study-group-ttl {
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
         letter-spacing: 0.08em !important;
@@ -1573,7 +1634,7 @@
         background: rgba(244, 234, 214, 0.85) !important;
         border: 1px solid rgba(182, 144, 88, 0.60) !important;
         color: #463218 !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
         cursor: pointer;
@@ -1731,7 +1792,7 @@
       }
       .wc-jb-select,
       .wc-jb-input {
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 12px;
         color: #2b2340;
         background: rgba(255, 253, 248, 0.88);
@@ -1749,7 +1810,7 @@
         margin-bottom: 10px;
       }
       .wc-jb-pill {
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 11.5px;
         font-weight: 700;
         padding: 4px 10px;
@@ -1778,7 +1839,7 @@
         border: none;
         text-align: left;
         cursor: pointer;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         color: #271f3b;
       }
       .wc-jb-artist-head:hover { background: rgba(182, 160, 218, 0.12); }
@@ -1816,7 +1877,7 @@
         border: 1px solid rgba(182, 144, 88, 0.62);
         background: rgba(244, 234, 214, 0.88);
         color: #3d2a14;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 11.5px;
         font-weight: 700;
         cursor: pointer;
@@ -1899,7 +1960,7 @@
         background: rgba(251, 245, 232, 0.92);
         border: 1px solid rgba(128, 92, 56, 0.54);
         box-shadow: 0 4px 12px rgba(34, 21, 10, 0.22);
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 12px;
         font-weight: 700;
         color: #3a2617;
@@ -1950,14 +2011,14 @@
         text-align: center;
       }
       .wc-dr-plaque-title {
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 14.5px;
         font-weight: 700;
         color: #352315;
         margin-bottom: 2px;
       }
       .wc-dr-plaque-sub {
-        font-family: 'Gowun Batang', 'Pretendard', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif;
         font-size: 11.5px;
         color: #7c5632;
         word-break: keep-all;
@@ -1985,7 +2046,7 @@
       }
       .wc-dr-head h2 {
         margin: 0 !important;
-        font-family: 'Gowun Batang', serif !important;
+        font-family: 'HeirofLight', 'Gowun Batang', serif !important;
         font-size: 19px !important;
         font-weight: 700 !important;
         color: #352315 !important;
@@ -1996,7 +2057,7 @@
         border: 1px solid rgba(128, 92, 56, 0.55);
         background: rgba(255, 251, 242, 0.92);
         color: #4a311d;
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
@@ -2016,7 +2077,7 @@
         padding-right: 4px;
       }
       .wc-dr-sec-title {
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 13px;
         font-weight: 700;
         color: #7c5229;
@@ -2035,7 +2096,7 @@
         border: 1px solid rgba(142, 104, 66, 0.38);
         background: rgba(255, 252, 246, 0.88);
         color: #3a2617;
-        font-family: 'Gowun Batang', 'Pretendard', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', 'Pretendard', serif;
         font-size: 12px;
         font-weight: 700;
         text-align: center;
@@ -2093,7 +2154,7 @@
         flex: 1;
       }
       .wc-dr-outfit-name {
-        font-family: 'Gowun Batang', serif;
+        font-family: 'HeirofLight', 'Gowun Batang', serif;
         font-size: 12.5px;
         font-weight: 700;
         color: #352315;
@@ -3240,7 +3301,7 @@
     setTimeout(apply, 950);
   }
 
-  // ── 8-C. 두루마리 퀘스트 리스트 실시간 동기화 (메인 ♪+밑줄 / 서브 -) ──
+  // ── 8-C. 두루마리 퀘스트 리스트 실시간 동기화 (소제목 먼저 → 누르면 상세 내용 펼침) ──
   function installQuestScrollList(game) {
     const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
     if (!bar) return;
@@ -3251,38 +3312,207 @@
       bar.appendChild(listEl);
     }
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function getMainShortTitle(sc, f, fullText) {
+      const id = (sc && sc.id) || '';
+      if (id === 'studio_d00') {
+        if (!f.p_asleep) return '작업실 노트북 확인하기';
+        if (!f.p_played) return '세리와 잠든 주인 깨우기';
+        return '열린 문 너머로 나가기';
+      }
+      if (id === 'p_studio_1967') return '1967년 런던 거리로 나가기';
+      if (id === 'p_london_1967') {
+        if (!f.p_chase) return '안경 쓴 청년에게 말 걸기';
+        if (!f.p_gotEnvelope) return '세리에게서 봉투 되찾기';
+        if (!f.p_toHall) return '청년에게 봉투 돌려주기';
+        if (!f.p_jammed) return '불 켜진 작은 홀 들어가기';
+        if (!f.p_doorOpen) return '세리에게 레코드 보여주기';
+        return '1장 「뿌리의 교차로」로 떠나기';
+      }
+      if (id === 'p6_london_hall') {
+        return !f.p_jammed ? '피아노 곁에서 멜로디 붙이기' : '거리로 나가 레코드 보여주기';
+      }
+      if (id === 'roots_d01' || id.startsWith('c1_')) {
+        if (!f.c1_bessie_step1) return '베시 스미스의 블루스 이야기';
+        if (!f.c1_bessie1) return '블루스 주고받기 배우기';
+        if (!f.bar_c1) return '첫 번째 소절 합주 완성';
+        if (!f.c1_ros_done) return '시스터 로제타 사프 만나기';
+        if (!f.c1_bigmama1) return '빅 마마 손턴 만나기';
+        return '2장 「푸른 항구」로 떠나기';
+      }
+      if (id === 'harbor_d02' || id.startsWith('c2_')) {
+        if (!f.c2_lil_step1) return '릴 하딘의 재즈 탄생 이야기';
+        if (!f.c2_memo) return '릴 하딘에게 메모 받기';
+        if (!f.c2_ell_step1) return '엘링턴 악단에 메모 전하기';
+        if (!f.c2_named) return '엘링턴·스트레이혼과 합주하기';
+        if (!f.c2_listened) return '리스닝 바 보컬 이야기 듣기';
+        return '3장 「즉흥의 정원」으로 떠나기';
+      }
+      if (id === 'ny_street_1959' || id === 'ny_rehearsal_d03' || id === 'c3_club_jim_hall') {
+        if (!f.c3_metSonny) return '다리 위 소니 롤린스 만나기';
+        if (!f.c3_metJim) return '짐 홀에게 메모 전하기';
+        if (!f.bar_c3) return '마일스·빌 에반스 합주 세션';
+        return '4장 「레코드 시장」으로 떠나기';
+      }
+      if (id === 'market_c4') {
+        if (!f.c4_gotErrand) return '마빈 게이에게 테이프 전하기';
+        if (!f.c4_metOtis) return '오티스 레딩 만나기';
+        if (!f.c4_stevie_step1) return '스티비 원더 이야기 듣기';
+        if (!f.c4_metStevie) return '〈Superstition〉 편곡 체험';
+        if (!f.bar_c4) return '마빈 게이와 후렴 녹음하기';
+        return '5장 「바람언덕」으로 떠나기';
+      }
+      if (id === 'wind_c5') {
+        if (!f.c5_metCarole) return '캐럴 킹의 고민 듣기';
+        if (!f.c5_metWoody || !f.c5_metJoni) return '우디 거스리·조니 미첼 만나기';
+        if (!f.bar_c5) return '캐럴 킹과 첫 가사 쓰기';
+        return '6장 「전깃불거리」로 떠나기';
+      }
+      if (id === 'electric_c6') {
+        if (!f.c6_failed) return '지하 공연장 무대 올라가기';
+        if (!f.c6_metBeatles || !f.c6_metLennon) return '비틀스 스튜디오·존 레논 만나기';
+        if (!f.bar_c6) return '지미 헨드릭스와 끝까지 합주';
+        return '7장 「리듬 교역항」으로 떠나기';
+      }
+      if (id === 'global_c7') {
+        if (!f.c7_metTubby) return '킹 터비의 덥 믹싱 체험';
+        if (!f.c7_metFela || !f.c7_metMarley) return '펠라 쿠티·밥 말리 만나기';
+        if (!f.bar_c7) return '쉼표와 드롭 소절 완성하기';
+        return '8장 「빛의 공방」으로 떠나기';
+      }
+      if (id === 'light_c8') {
+        if (!f.c8_metDelia || !f.c8_metWendy) return '델리아·웬디 공방 둘러보기';
+        if (!f.bar_c8) return '도나 서머와 소절 완성하기';
+        return '9장 「비트 야드」로 떠나기';
+      }
+      if (id === 'hiphop_c9') {
+        if (!f.c9_metHerc) return 'DJ 쿨 허크에게 LP 전하기';
+        if (!f.c9_metDilla || !f.c9_metSylvia) return '제이 딜라·실비아 로빈슨 만나기';
+        if (!f.bar_c9) return '브레이크 루프 완성하기';
+        return '10장 「별빛 방송도시」로 떠나기';
+      }
+      if (id === 'pop_c10') {
+        if (!f.c10_metPrince) return '옥상 무대 프린스 만나기';
+        if (!f.bar_c10) return '마이클 잭슨·퀸시 존스 합주';
+        return '현실 귀환 · 첫 데뷔 무대로';
+      }
+      if (id === 'echo_x1') return !f.x1_studied ? '인도 음악 거장들 만나기' : '인도 음악 노트 복습하기';
+      if (id === 'eastasia_x2') return !f.x2_studied ? '사카모토·레코드 가게 탐방' : '동아시아 음악 노트 복습';
+
+      const clean = String(fullText || '').trim();
+      if (clean.length <= 20) return clean || '다음 선율 찾아 떠나기';
+      return clean.slice(0, 19).replace(/[,\s·]+$/, '') + '…';
+    }
+
+    let expandedKey = null;
     let lastSig = '';
 
     const syncScroll = () => {
       const hudQ = document.getElementById('hud-quest-text');
-      const mainTxt = (hudQ && hudQ.textContent ? hudQ.textContent : '').trim() || '거리의 음악가들과 이야기를 나누며 다음 선율을 찾아보세요.';
+      const mainDetail = (hudQ && hudQ.textContent ? hudQ.textContent : '').trim() || '거리의 음악가들과 이야기를 나누며 다음 선율을 찾아보세요.';
+      const mainTitle = getMainShortTitle(game && game.currentScene, (game && game.flags) || {}, mainDetail);
+
       const subs = [];
       const bridge = window.__HA_BRIDGE;
       if (bridge && typeof bridge.getErrands === 'function' && typeof bridge.getErrandStage === 'function') {
         const curSceneId = game && game.currentScene && game.currentScene.id;
         const errands = bridge.getErrands() || [];
-        errands.forEach((er) => {
+        errands.forEach((er, idx) => {
           const st = bridge.getErrandStage(game, er);
           if (st === 'searching') {
-            const label = er.itemName ? `${er.itemName} 찾기 (${er.targetName || '부탁'})` : `${er.targetName || ''}의 부탁`;
-            subs.push({ priority: er.sceneId === curSceneId ? 0 : 1, text: label });
+            const title = er.itemName ? `${er.itemName} 찾기` : `${er.targetName || ''}의 부탁`;
+            const hint = (typeof bridge.buildItemHintText === 'function' && bridge.buildItemHintText(er))
+              || er.desc
+              || `${er.targetName || '거장'}의 부탁을 받아 ${er.itemName || '물건'}을(를) 찾고 있어요.`;
+            subs.push({
+              key: 'sub_' + (er.id || idx),
+              priority: er.sceneId === curSceneId ? 0 : 1,
+              title,
+              detail: hint
+            });
           } else if (st === 'deliver') {
-            const label = er.targetName ? `${er.targetName}에게 ${er.itemName || '물건'} 전하기` : '수집한 물건 전하기';
-            subs.push({ priority: er.sceneId === curSceneId ? 0 : 1, text: label });
+            const title = er.targetName ? `${er.targetName}에게 전하기` : '수집한 물건 전하기';
+            const detail = `${er.itemName || '수집한 물건'}을(를) 찾았어요. ${er.targetName || '거장'}에게 돌아가 전해 주세요.`;
+            subs.push({
+              key: 'sub_' + (er.id || idx),
+              priority: er.sceneId === curSceneId ? 0 : 1,
+              title,
+              detail
+            });
           }
         });
       }
       subs.sort((a, b) => a.priority - b.priority);
-      const topSubs = subs.slice(0, 3).map((x) => x.text);
-      const sig = mainTxt + '||' + topSubs.join('|');
+      const topSubs = subs.slice(0, 3);
+      const validKeys = new Set(['main', ...topSubs.map((x) => x.key)]);
+      if (expandedKey && !validKeys.has(expandedKey)) expandedKey = null;
+
+      const sig = `${expandedKey || ''}|${mainTitle}|${mainDetail}||` + topSubs.map((x) => `${x.key}:${x.title}:${x.detail}`).join('|');
       if (sig === lastSig) return;
       lastSig = sig;
-      listEl.innerHTML = `
+
+      const mainOpen = expandedKey === 'main';
+      let html = `
         <div class="wc-qs-head">QUEST</div>
-        <div class="wc-qs-item main"><span class="wc-qs-mark">♪</span><span class="wc-qs-main-text">${esc(mainTxt)}</span></div>
-        ${topSubs.map((t) => `<div class="wc-qs-item sub"><span class="wc-qs-mark">-</span><span>${esc(t)}</span></div>`).join('')}
+        <div class="wc-qs-entry ${mainOpen ? 'open' : ''}">
+          <div class="wc-qs-item main" role="button" tabindex="0" data-qs-key="main" aria-expanded="${mainOpen ? 'true' : 'false'}">
+            <span class="wc-qs-mark">♪</span>
+            <span class="wc-qs-label"><span class="wc-qs-main-text">${esc(mainTitle)}</span></span>
+            <span class="wc-qs-caret" aria-hidden="true">▾</span>
+          </div>
+          <div class="wc-qs-detail">
+            <div>${esc(mainDetail)}</div>
+            <span class="wc-qs-open-nb" role="button" tabindex="0" data-qs-nb="story">수첩에서 보기 ›</span>
+          </div>
+        </div>
       `;
+
+      topSubs.forEach((s) => {
+        const isOpen = expandedKey === s.key;
+        html += `
+          <div class="wc-qs-entry ${isOpen ? 'open' : ''}">
+            <div class="wc-qs-item sub" role="button" tabindex="0" data-qs-key="${esc(s.key)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span class="wc-qs-mark">-</span>
+              <span class="wc-qs-label">${esc(s.title)}</span>
+              <span class="wc-qs-caret" aria-hidden="true">▾</span>
+            </div>
+            <div class="wc-qs-detail">
+              <div>${esc(s.detail)}</div>
+              <span class="wc-qs-open-nb" role="button" tabindex="0" data-qs-nb="vault">의뢰와 유물 보기 ›</span>
+            </div>
+          </div>
+        `;
+      });
+
+      listEl.innerHTML = html;
     };
+
+    if (!bar.dataset.wcQuestAccordionBound) {
+      bar.dataset.wcQuestAccordionBound = '1';
+      bar.addEventListener('click', (e) => {
+        const nbBtn = e.target && e.target.closest && e.target.closest('[data-qs-nb]');
+        if (nbBtn) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const tab = nbBtn.dataset.qsNb || 'story';
+          if (game && typeof game.openNotebookModal === 'function') game.openNotebookModal(tab);
+          return;
+        }
+        const row = e.target && e.target.closest && e.target.closest('[data-qs-key]');
+        if (row) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          const k = row.dataset.qsKey;
+          expandedKey = (expandedKey === k) ? null : k;
+          syncScroll();
+          return;
+        }
+        // 두루마리 빈 여백 클릭 시에도 수첩이 의도치 않게 열리지 않도록 차단
+        e.preventDefault();
+        e.stopImmediatePropagation();
+      }, true);
+    }
+
     syncScroll();
     setInterval(syncScroll, 350);
   }
@@ -3567,7 +3797,7 @@
           flex-direction: column;
           gap: 14px;
           color: #2e2544 !important;
-          font-family: 'Gowun Batang', serif !important;
+          font-family: 'HeirofLight', 'Gowun Batang', serif !important;
           overflow: hidden;
         }
         #citymap-modal .modal-card::before {
@@ -3610,7 +3840,7 @@
           padding: 6px 14px;
           font-size: 12.5px;
           font-weight: 700;
-          font-family: 'Gowun Batang', serif;
+          font-family: 'HeirofLight', 'Gowun Batang', serif;
           cursor: pointer;
           transition: background .16s, border-color .16s, transform .14s;
         }
@@ -3651,7 +3881,7 @@
           background: rgba(42, 33, 64, 0.94);
           border: 1px solid rgba(226, 204, 158, 0.55);
           color: #fffbf2;
-          font-family: 'Gowun Batang', serif;
+          font-family: 'HeirofLight', 'Gowun Batang', serif;
           font-size: 11px;
           font-weight: 700;
           white-space: nowrap;
@@ -3750,7 +3980,7 @@
           color: #fffbf2;
           font-size: 11.5px;
           font-weight: 700;
-          font-family: 'Gowun Batang', serif;
+          font-family: 'HeirofLight', 'Gowun Batang', serif;
           box-shadow: 0 6px 16px rgba(18, 12, 36, 0.36);
           transition: opacity .15s ease, transform .15s ease;
         }
@@ -3799,7 +4029,7 @@
           align-items: center;
           gap: 11px;
           color: #2b2340;
-          font-family: 'Gowun Batang', serif;
+          font-family: 'HeirofLight', 'Gowun Batang', serif;
           transition: background .16s, border-color .16s, transform .14s;
         }
         .wc-cm-item:hover,

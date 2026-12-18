@@ -4,6 +4,16 @@
    되돌리려면 index.html 의 styles_v2.css 줄만 지우면 됨.
    ───────────────────────────────────────────────────────────── */
 @font-face {
+  font-family: 'HeirofLight';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/HeirofLightRegular.woff') format('woff');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'HeirofLight';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/HeirofLightBold.woff') format('woff');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
   font-family: 'NEXON Lv2 Gothic';
   src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-04@2.1/NEXON%20Lv2%20Gothic.woff') format('woff');
   font-weight: 400; font-style: normal; font-display: swap;
@@ -39,10 +49,10 @@
   font-weight: normal; font-style: normal; font-display: swap;
 }
 :root {
-  --ui-font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  --ui-font: 'HeirofLight', 'Gowun Batang', serif;
   --dialogue-font: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
-  --choice-font: 'Netmarble', 'Pretendard', sans-serif;
-  --poetic-font: 'RIDIBatang', 'Gowun Batang', serif;
+  --choice-font: 'HeirofLight', 'NEXON Lv2 Gothic', serif;
+  --poetic-font: 'HeirofLight', 'Gowun Batang', serif;
   --seri-font: 'OmuDaye', 'Pretendard', sans-serif;
   --ink: #3b3352;
   --ink-soft: #6d6589;
@@ -59,7 +69,7 @@
   --gold: #e2bd7b;
   --shadow: 0 12px 34px rgba(64, 44, 110, 0.18);
   --shadow-lg: 0 24px 60px rgba(40, 28, 80, 0.28);
-  --title-font: 'Gowun Batang', 'AppleMyungjo', 'Nanum Myeongjo', serif;
+  --title-font: 'HeirofLight', 'Gowun Batang', serif;
   --en-font: 'Cormorant Garamond', Georgia, serif;
   /* 예전 변수도 새 톤으로 (패치들이 이 이름을 씀) */
   --gold-border: var(--line);
@@ -671,8 +681,7 @@ input.hud-btn, select.hud-btn { border-radius: 12px !important; }
   letter-spacing: 0.01em;
   line-height: 1.62;
 }
-/* 5. 감성 독백 · 괄호 지문 · 이큐현 한마디 · 수첩 인용문: 서정 명조(리디바탕) */
-.dialogue-panel.tone-poetic .dialogue-text,
+/* 5. 감성 독백 · 괄호 지문 · 이큐현 한마디: NPC 대사는 넥슨 Lv2 고딕 통일, 수첩 인용문은 빛의계승자체 */
 .nb-joke-quote,
 .nb-joke-overlap,
 .note-item {
@@ -680,8 +689,10 @@ input.hud-btn, select.hud-btn { border-radius: 12px !important; }
   letter-spacing: 0.01em;
 }
 .dialogue-panel.tone-poetic .dialogue-text {
+  font-family: var(--dialogue-font) !important;
   font-size: 17.5px;
   line-height: 1.75;
+  letter-spacing: -0.01em;
 }
 
 /* ════════════════ 세리 3종 교감 바 (#seri-care-bar) ════════════════ */
