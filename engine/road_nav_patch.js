@@ -42,7 +42,11 @@
       tries++;
       const x = (0.10 + rand() * 0.80) * W;
       const y = (0.20 + rand() * 0.68) * H;
-      if (isOnRoad(sc, x, y)) pts.push({ x: Math.round(x), y: Math.round(y) });
+      if (isOnRoad(sc, x, y)) {
+        const car = sc && sc.cameo && sc.cameo.car;
+        if (car && Math.hypot(x - car.x, y - car.y) < 220) continue;
+        pts.push({ x: Math.round(x), y: Math.round(y) });
+      }
     }
     if (!pts.length && sc.spawn) pts.push({ x: sc.spawn.x, y: sc.spawn.y });
     return pts;
@@ -155,8 +159,8 @@
         npc_g496:         [0.42, 0.68],
         npc_g487:         [0.69, 0.45]
       },
-      cameo: [0.71, 0.53],
-      car: [0.68, 0.49],
+      cameo: [0.23, 0.69],
+      car: [0.18, 0.72],
       carPath: [[0.34, 0.65]],
       carExit: [-0.06, 0.84]
     },
