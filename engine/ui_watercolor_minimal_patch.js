@@ -1528,13 +1528,14 @@
     }
     const labelEl = bar.querySelector('.wc-label');
 
-    // 미니맵 클릭 시 World Map 바로 열기 (실용성 강화)
+    // 미니맵 클릭 시 현재 도시 전체 지도 열기 (건물·명소 위치 확인)
     const mmFrame = document.querySelector('.minimap-frame');
     if (mmFrame && !mmFrame.dataset.wcMapBound) {
       mmFrame.dataset.wcMapBound = '1';
-      mmFrame.title = '클릭해서 World Map 열기 (M)';
+      mmFrame.title = '클릭해서 현재 도시 전체 지도 보기';
       mmFrame.addEventListener('click', () => {
-        if (game && typeof game.openTownMapModal === 'function') game.openTownMapModal();
+        if (game && typeof game.openCityMapModal === 'function') game.openCityMapModal();
+        else if (game && typeof game.openTownMapModal === 'function') game.openTownMapModal();
       });
     }
 
@@ -1725,6 +1726,28 @@
     btnRow.className = 'wc-j-header-btns';
     Array.from(header.querySelectorAll('button')).forEach((b) => btnRow.appendChild(b));
     header.appendChild(btnRow);
+
+    // 수첩 닫기 오류 방지: 닫기 버튼 직접 바인딩 + 바깥 배경 클릭 닫기
+    const closeNotebookSafely = () => {
+      nbModal.classList.remove('open');
+      if (window.gameTurntable) try { window.gameTurntable.stop(); } catch (_) {}
+    };
+    const nbCloseBtn = header.querySelector('.close-modal-btn');
+    if (nbCloseBtn && !nbCloseBtn.dataset.wcCloseBound) {
+      nbCloseBtn.dataset.wcCloseBound = '1';
+      nbCloseBtn.type = 'button';
+      nbCloseBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        closeNotebookSafely();
+      });
+    }
+    if (!nbModal.dataset.wcBackdropClose) {
+      nbModal.dataset.wcBackdropClose = '1';
+      nbModal.addEventListener('click', (e) => {
+        if (e.target === nbModal) closeNotebookSafely();
+      });
+    }
 
     const binderBody = document.createElement('div');
     binderBody.className = 'wc-binder-body';
@@ -1936,10 +1959,24 @@
       'btn-save-reset': '처음부터 다시 쓰기'
     };
 
+    const DRAWER_ICONS = {
+      'btn-drawer-journal': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v12.5H7.5A2.5 2.5 0 0 0 5 22V4.5z"/><path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19"/><path d="M9 9h6"/></svg>',
+      'btn-drawer-wardrobe-mobile': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 0-2-2"/><path d="M12 6v2.2"/><path d="M12 8.2 3.5 14a1.5 1.5 0 0 0 .85 2.75h15.3a1.5 1.5 0 0 0 .85-2.75L12 8.2z"/></svg>',
+      'btn-worldmap': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 4 15 6 21 4 21 18 15 20 9 18 3 20 3 6"/><line x1="9" y1="4" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="20"/></svg>',
+      'btn-drawer-xmas': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.4L20 10.6l-5.8 2.2L12 18.2l-2.2-5.4L4 10.6l5.8-2.2z"/></svg>',
+      'btn-records': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6.5a5.5 5.5 0 0 1 5.5 5.5"/></svg>',
+      'btn-artists': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12" cy="10" r="2.2"/></svg>',
+      'btn-synth-toggle': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7.5 5v8.5M12 5v8.5M16.5 5v8.5M9.5 13.5V19M14.5 13.5V19"/></svg>',
+      'btn-game-guide': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>',
+      'btn-save-now': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>',
+      'btn-save-reset': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>'
+    };
+
     Object.entries(RPG_LABELS).forEach(([id, label]) => {
       const el = document.getElementById(id);
       if (el) {
-        el.textContent = label;
+        const ico = DRAWER_ICONS[id] || '';
+        el.innerHTML = (ico ? `<span class="wc-drawer-ico" aria-hidden="true">${ico}</span>` : '') + `<span class="wc-drawer-lbl">${label}</span>`;
         el.dataset.fullLabel = label;
       }
     });
@@ -2189,11 +2226,24 @@
     injectStyles();
     installBottomInteractBar(game);
     installWorldMapOverhaul(game);
+    installCityMapModal(game);
     installRealJournalUI(game);
     installOutdoorVNStage(game);
     installQuestHudToggle();
     installTopHudPolish(game);
     installDressingRoomUI(game);
+
+    // 전역 ESC 키로 열려 있는 모달 닫기 (수첩 포함)
+    if (!window._wcEscModalBound) {
+      window._wcEscModalBound = true;
+      window.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        ['citymap-modal', 'notebook-modal', 'wardrobe-modal', 'worldmap-modal', 'records-modal', 'wc-guide-modal'].forEach((mid) => {
+          const m = document.getElementById(mid);
+          if (m && m.classList.contains('open')) m.classList.remove('open');
+        });
+      });
+    }
 
     // 크리스마스 해금 시 자동으로 히든 메뉴 오픈되도록 후킹
     if (typeof window.syncChristmasHud === 'function' && !window._wcXmasWrapped) {
@@ -2403,6 +2453,407 @@
       renderSelectors();
       updateMirror(false);
       modal.classList.add('open');
+    };
+  }
+
+  // ── 11. 미니맵 클릭 → 현재 도시 전체 지도 모달 (건물·명소 핀 & 길안내 연동) ──
+  function installCityMapModal(game) {
+    if (!document.getElementById('wc-citymap-style')) {
+      const st = document.createElement('style');
+      st.id = 'wc-citymap-style';
+      st.textContent = `
+        #rpg-menu-drawer .drawer-item {
+          display: flex !important;
+          align-items: center !important;
+          gap: 9px !important;
+        }
+        .wc-drawer-ico {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 17px;
+          height: 17px;
+          flex-shrink: 0;
+          opacity: 0.78;
+        }
+        .wc-drawer-ico svg { width: 16px; height: 16px; }
+        .wc-drawer-lbl { line-height: 1.25; }
+
+        #citymap-modal .modal-card {
+          width: min(1040px, 95vw) !important;
+          max-height: 90vh !important;
+          background: linear-gradient(168deg, #faf3e4 0%, #f1e3c8 100%) !important;
+          border: 1.5px solid #9a744c !important;
+          border-radius: 16px !important;
+          box-shadow: 0 22px 54px rgba(32, 20, 10, 0.45), inset 0 0 0 1px rgba(255,250,240,0.75) !important;
+          padding: 18px 20px 20px !important;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          color: #2f2014;
+          font-family: 'Gowun Batang', serif;
+          overflow: hidden;
+        }
+        .wc-cm-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-bottom: 10px;
+          border-bottom: 1.5px solid rgba(154, 116, 76, 0.35);
+        }
+        .wc-cm-title-wrap { display: flex; flex-direction: column; gap: 2px; }
+        .wc-cm-kicker {
+          font-size: 11px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #8a6440;
+          font-weight: 700;
+        }
+        .wc-cm-title {
+          margin: 0;
+          font-size: 21px;
+          font-weight: 700;
+          color: #342112;
+        }
+        .wc-cm-actions { display: flex; align-items: center; gap: 8px; }
+        .wc-cm-btn {
+          background: rgba(255, 250, 240, 0.9);
+          border: 1px solid #9a744c;
+          color: #3a2414;
+          border-radius: 9px;
+          padding: 6px 13px;
+          font-size: 13px;
+          font-weight: 700;
+          font-family: inherit;
+          cursor: pointer;
+          transition: background .15s, transform .12s;
+        }
+        .wc-cm-btn:hover { background: #efe0c2; transform: translateY(-1px); }
+        .wc-cm-btn.primary {
+          background: #5c3d24;
+          color: #fdf6e8;
+          border-color: #462d19;
+        }
+        .wc-cm-btn.primary:hover { background: #704c2f; }
+        .wc-cm-body {
+          display: grid;
+          grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.9fr);
+          gap: 16px;
+          min-height: 0;
+          flex: 1;
+        }
+        .wc-cm-map-wrap {
+          position: relative;
+          border-radius: 12px;
+          overflow: hidden;
+          border: 1.5px solid rgba(138, 100, 64, 0.55);
+          background: #dfd0b4;
+          box-shadow: inset 0 0 24px rgba(48, 30, 14, 0.18);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 300px;
+        }
+        .wc-cm-map-stage {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .wc-cm-img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          max-height: 68vh;
+          object-fit: contain;
+        }
+        .wc-cm-overlay {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        .wc-cm-pin {
+          position: absolute;
+          transform: translate(-50%, -100%);
+          pointer-events: auto;
+          cursor: pointer;
+          border: 1.5px solid #fff8ea;
+          border-radius: 999px;
+          padding: 3px 9px 3px 6px;
+          font-size: 11.5px;
+          font-weight: 700;
+          font-family: 'Gowun Batang', sans-serif;
+          color: #fffaf0;
+          background: rgba(145, 76, 44, 0.94);
+          box-shadow: 0 3px 10px rgba(24, 14, 6, 0.42);
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+          white-space: nowrap;
+          max-width: 170px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          transition: transform .15s, background .15s;
+        }
+        .wc-cm-pin:hover { transform: translate(-50%, -108%) scale(1.06); z-index: 9; }
+        .wc-cm-pin.kind-exit { background: rgba(58, 92, 122, 0.94); }
+        .wc-cm-pin.kind-npc { background: rgba(74, 114, 86, 0.94); }
+        .wc-cm-pin-num {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background: rgba(255, 248, 234, 0.25);
+          font-size: 10.5px;
+          flex-shrink: 0;
+        }
+        .wc-cm-player {
+          position: absolute;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          transform: translate(-50%, -50%);
+          background: #f5b942;
+          border: 2.5px solid #fffdf6;
+          box-shadow: 0 0 0 5px rgba(245, 185, 66, 0.34), 0 2px 8px rgba(0,0,0,0.45);
+          z-index: 10;
+        }
+        .wc-cm-legend {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          overflow-y: auto;
+          max-height: 68vh;
+          padding-right: 4px;
+        }
+        .wc-cm-legend-title {
+          font-size: 13px;
+          font-weight: 700;
+          color: #6b4a2b;
+          margin: 0 0 2px;
+        }
+        .wc-cm-item {
+          text-align: left;
+          width: 100%;
+          background: rgba(255, 251, 243, 0.88);
+          border: 1px solid rgba(154, 116, 76, 0.38);
+          border-radius: 10px;
+          padding: 9px 11px;
+          cursor: pointer;
+          display: flex;
+          align-items: flex-start;
+          gap: 9px;
+          color: #322114;
+          font-family: inherit;
+          transition: background .15s, border-color .15s;
+        }
+        .wc-cm-item:hover {
+          background: #f5e8ce;
+          border-color: #8a6440;
+        }
+        .wc-cm-badge {
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          background: #914c2c;
+          color: #fffaf0;
+          font-size: 11.5px;
+          font-weight: 700;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+          margin-top: 1px;
+        }
+        .wc-cm-badge.kind-exit { background: #3a5c7a; }
+        .wc-cm-badge.kind-npc { background: #4a7256; }
+        .wc-cm-item-name { font-size: 13.5px; font-weight: 700; line-height: 1.3; }
+        .wc-cm-item-sub { font-size: 11.5px; color: #7a5c40; margin-top: 2px; }
+        .wc-cm-empty {
+          padding: 20px 14px;
+          font-size: 13px;
+          color: #7a5c40;
+          text-align: center;
+          background: rgba(255,250,242,0.7);
+          border-radius: 10px;
+        }
+        @media (max-width: 780px) {
+          .wc-cm-body { grid-template-columns: 1fr; }
+          .wc-cm-legend { max-height: 28vh; }
+        }
+      `;
+      document.head.appendChild(st);
+    }
+
+    let modal = document.getElementById('citymap-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'citymap-modal';
+      modal.className = 'modal-backdrop';
+      modal.innerHTML = `<div class="modal-card"></div>`;
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+      document.body.appendChild(modal);
+    }
+
+    function cleanLabel(raw) {
+      return String(raw || '')
+        .replace(/^[→↓↑←🌀🔒📦💎💬✨🐾]+\s*/g, '')
+        .replace(/\[E\]\s*/g, '')
+        .replace(/들어가기\s*·?/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function resolveOutdoorCityScene(g) {
+      const sc = g && g.currentScene;
+      if (!sc) return null;
+      if (sc.bgImage && sc.type !== 'room') return sc;
+      const scenes = (g.scenes && typeof g.scenes === 'object') ? g.scenes : {};
+      const exitIt = (sc.interactables || []).find((it) => it.action === 'transition' && it.targetScene && scenes[it.targetScene]);
+      if (exitIt && scenes[exitIt.targetScene]) return scenes[exitIt.targetScene];
+      return sc;
+    }
+
+    game.openCityMapModal = function () {
+      const city = resolveOutdoorCityScene(this);
+      if (!city) {
+        if (typeof this.openTownMapModal === 'function') this.openTownMapModal();
+        return;
+      }
+      const isIndoors = this.currentScene && this.currentScene.id !== city.id;
+      const W = city.worldWidth || 3840;
+      const H = city.worldHeight || 2160;
+      const flags = this.flags || {};
+
+      const items = (city.interactables || []).filter((it) => {
+        if (it.hidden) return false;
+        if (it.showIf && !flags[it.showIf]) return false;
+        if (it.hideIf && flags[it.hideIf]) return false;
+        return typeof it.x === 'number' && typeof it.y === 'number';
+      });
+
+      const entries = items.map((it, idx) => {
+        const rawPrompt = (it.unlockFlag && !flags[it.unlockFlag] && it.lockedPrompt)
+          ? it.lockedPrompt
+          : (it.openPrompt && it.unlockFlag && flags[it.unlockFlag] ? it.openPrompt : it.prompt);
+        const name = cleanLabel(rawPrompt || it.label || it.id);
+        let kind = 'building';
+        let kindText = '건물 · 명소';
+        if (it.transitKind || /_to_|출구|기차|항구로|떠나기|다음/.test(it.id + ' ' + name)) {
+          kind = 'exit';
+          kindText = '도시 이동 출구';
+        } else if (it.type === 'npc') {
+          kind = 'npc';
+          kindText = '만날 사람 · 무대';
+        }
+        const px = Math.max(4, Math.min(96, (it.x / W) * 100));
+        const py = Math.max(8, Math.min(96, (it.y / H) * 100));
+        return { idx: idx + 1, id: it.id, name, kind, kindText, px, py };
+      });
+
+      const card = modal.querySelector('.modal-card');
+      card.innerHTML = `
+        <div class="wc-cm-head">
+          <div class="wc-cm-title-wrap">
+            <span class="wc-cm-kicker">CITY MAP${isIndoors ? ' · 현재 실내에 있음' : ''}</span>
+            <h2 class="wc-cm-title">${city.title || '현재 도시 지도'}</h2>
+          </div>
+          <div class="wc-cm-actions">
+            <button type="button" class="wc-cm-btn primary" id="wc-cm-to-world">소리의 대륙 전체 지도</button>
+            <button type="button" class="wc-cm-btn" id="wc-cm-close">닫기</button>
+          </div>
+        </div>
+        <div class="wc-cm-body">
+          <div class="wc-cm-map-wrap">
+            <div class="wc-cm-map-stage">
+              ${city.bgImage
+                ? `<img class="wc-cm-img" id="wc-cm-img" src="${city.bgImage}" alt="${city.title || ''}" />`
+                : `<div class="wc-cm-empty">이 도시는 현재 배경 지도 이미지를 준비 중입니다.</div>`}
+              <div class="wc-cm-overlay" id="wc-cm-overlay"></div>
+            </div>
+          </div>
+          <div class="wc-cm-legend">
+            <div class="wc-cm-legend-title">이 도시의 건물과 명소 (${entries.length})</div>
+            ${entries.length ? entries.map((e) => `
+              <button type="button" class="wc-cm-item" data-cm-id="${e.id}">
+                <span class="wc-cm-badge kind-${e.kind}">${e.idx}</span>
+                <div>
+                  <div class="wc-cm-item-name">${e.name}</div>
+                  <div class="wc-cm-item-sub">${e.kindText}</div>
+                </div>
+              </button>
+            `).join('') : '<div class="wc-cm-empty">표시할 명소가 없습니다.</div>'}
+          </div>
+        </div>
+      `;
+
+      const overlay = card.querySelector('#wc-cm-overlay');
+      const imgEl = card.querySelector('#wc-cm-img');
+
+      const renderPins = () => {
+        if (!overlay) return;
+        if (imgEl && imgEl.naturalWidth && imgEl.naturalHeight) {
+          const box = imgEl.getBoundingClientRect();
+          const stage = overlay.parentElement.getBoundingClientRect();
+          const imgRatio = imgEl.naturalWidth / imgEl.naturalHeight;
+          const boxRatio = box.width / (box.height || 1);
+          let rw = box.width, rh = box.height, ox = box.left - stage.left, oy = box.top - stage.top;
+          if (imgRatio > boxRatio) {
+            rh = box.width / imgRatio;
+            oy += (box.height - rh) / 2;
+          } else {
+            rw = box.height * imgRatio;
+            ox += (box.width - rw) / 2;
+          }
+          overlay.style.left = ox + 'px';
+          overlay.style.top = oy + 'px';
+          overlay.style.width = rw + 'px';
+          overlay.style.height = rh + 'px';
+          overlay.style.right = 'auto';
+          overlay.style.bottom = 'auto';
+        }
+        let html = '';
+        if (!isIndoors && this.player && typeof this.player.x === 'number') {
+          const ux = Math.max(3, Math.min(97, (this.player.x / W) * 100));
+          const uy = Math.max(3, Math.min(97, (this.player.y / H) * 100));
+          html += `<div class="wc-cm-player" style="left:${ux}%;top:${uy}%;" title="현재 내 위치"></div>`;
+        }
+        html += entries.map((e) =>
+          `<button type="button" class="wc-cm-pin kind-${e.kind}" data-cm-id="${e.id}" style="left:${e.px}%;top:${e.py}%;" title="${e.name}"><span class="wc-cm-pin-num">${e.idx}</span><span>${e.name}</span></button>`
+        ).join('');
+        overlay.innerHTML = html;
+        overlay.querySelectorAll('[data-cm-id]').forEach((btn) => {
+          btn.addEventListener('click', () => focusLandmark(btn.dataset.cmId));
+        });
+      };
+
+      const focusLandmark = (id) => {
+        this._navManualTargetId = id;
+        if (typeof this.setNavTarget === 'function') this.setNavTarget(id);
+        modal.classList.remove('open');
+      };
+
+      card.querySelectorAll('.wc-cm-item[data-cm-id]').forEach((btn) => {
+        btn.addEventListener('click', () => focusLandmark(btn.dataset.cmId));
+      });
+      card.querySelector('#wc-cm-close').addEventListener('click', () => modal.classList.remove('open'));
+      card.querySelector('#wc-cm-to-world').addEventListener('click', () => {
+        modal.classList.remove('open');
+        if (typeof this.openTownMapModal === 'function') this.openTownMapModal();
+      });
+
+      modal.classList.add('open');
+      if (imgEl) {
+        if (imgEl.complete) setTimeout(renderPins, 30);
+        else imgEl.addEventListener('load', renderPins, { once: true });
+      } else {
+        renderPins();
+      }
     };
   }
 
