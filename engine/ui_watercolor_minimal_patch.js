@@ -768,19 +768,19 @@
         background: rgba(255, 248, 232, 0.7);
       }
 
-      /* ════════════════ 6. MENU 드로어: 달빛 유리 왼쪽 정렬 RPG 메뉴 ════════════════ */
+      /* ════════════════ 6. MENU 드로어: 밝은 달빛 진주·라벤더 수채화 RPG 메뉴 ════════════════ */
       #rpg-menu-drawer {
-        width: 244px !important;
-        padding: 12px 12px 14px !important;
-        border-radius: 16px !important;
-        background: linear-gradient(155deg, rgba(18, 15, 36, 0.90) 0%, rgba(34, 28, 60, 0.86) 55%, rgba(20, 17, 40, 0.92) 100%) !important;
-        backdrop-filter: blur(22px) saturate(1.35) !important;
-        -webkit-backdrop-filter: blur(22px) saturate(1.35) !important;
-        border: 1px solid rgba(232, 224, 255, 0.20) !important;
+        width: 248px !important;
+        padding: 14px 14px 16px !important;
+        border-radius: 10px !important;
+        background: linear-gradient(160deg, rgba(252, 249, 255, 0.95) 0%, rgba(244, 239, 252, 0.94) 55%, rgba(250, 245, 240, 0.95) 100%) !important;
+        backdrop-filter: blur(16px) !important;
+        -webkit-backdrop-filter: blur(16px) !important;
+        border: 1px solid rgba(186, 160, 120, 0.50) !important;
         box-shadow:
-          0 20px 52px rgba(8, 6, 22, 0.62),
-          inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-        color: #f4f0ff !important;
+          0 18px 44px rgba(34, 26, 58, 0.28),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.85) !important;
+        color: #2e2544 !important;
         max-height: 82vh;
         overflow-y: auto;
       }
@@ -796,18 +796,18 @@
         font-size: 11px;
         font-weight: 700;
         letter-spacing: 0.1em;
-        color: rgba(246, 220, 156, 0.84);
+        color: #8c6a3e;
         padding: 4px 8px 5px;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.12);
+        border-bottom: 1px solid rgba(182, 156, 118, 0.28);
         margin-bottom: 4px;
       }
       #rpg-menu-drawer .drawer-item {
         padding: 8px 10px !important;
-        font-family: 'Gowun Batang', 'Pretendard', serif !important;
-        font-size: 13px !important;
-        font-weight: 600 !important;
-        border-radius: 8px !important;
-        color: #f3effe !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+        border-radius: 6px !important;
+        color: #2f2646 !important;
         text-align: left !important;
         display: flex !important;
         align-items: center !important;
@@ -818,17 +818,17 @@
         transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease !important;
       }
       #rpg-menu-drawer .drawer-item .wc-drawer-ico {
-        color: rgba(214, 200, 255, 0.78);
+        color: #7c68a8;
         opacity: 0.95;
         transition: color 0.16s ease;
       }
       #rpg-menu-drawer .drawer-item:hover {
-        background: linear-gradient(90deg, rgba(164, 146, 240, 0.24) 0%, rgba(164, 146, 240, 0.04) 100%) !important;
-        color: #fffdf8 !important;
+        background: linear-gradient(90deg, rgba(196, 174, 232, 0.26) 0%, rgba(232, 206, 158, 0.14) 100%) !important;
+        color: #1f1733 !important;
         transform: translateX(2px);
       }
       #rpg-menu-drawer .drawer-item:hover .wc-drawer-ico {
-        color: #f6dc9c;
+        color: #9e7538;
       }
       #rpg-menu-drawer .drawer-item.mobile-only-drawer-item,
       #rpg-menu-drawer .drawer-item.wc-hidden-item {
@@ -838,148 +838,140 @@
         display: none !important;
       }
       #rpg-menu-drawer .drawer-sound-box {
-        padding: 6px 8px 8px !important;
+        padding: 8px 10px !important;
         gap: 7px !important;
-        background: rgba(255, 255, 255, 0.04) !important;
-        border: 1px solid rgba(232, 224, 255, 0.10) !important;
-        border-radius: 10px !important;
+        background: rgba(255, 254, 252, 0.72) !important;
+        border: 1px solid rgba(182, 162, 206, 0.30) !important;
+        border-radius: 6px !important;
         margin-bottom: 6px !important;
       }
       #rpg-menu-drawer .drawer-sound-row {
-        font-size: 12px !important;
-        font-weight: 600 !important;
-        color: #ebe4fc !important;
+        font-family: 'Gowun Batang', serif !important;
+        font-size: 12.5px !important;
+        font-weight: 700 !important;
+        color: #362c4e !important;
       }
       #rpg-menu-drawer .drawer-sound-sub {
-        color: #bfb4df !important;
+        color: #716390 !important;
       }
       #rpg-menu-drawer .drawer-sound-toggle {
-        border-radius: 999px !important;
-        padding: 3px 11px !important;
+        border-radius: 4px !important;
+        padding: 3px 10px !important;
+        font-family: 'Gowun Batang', serif !important;
         font-size: 11px !important;
-        font-weight: 600 !important;
-        background: rgba(255, 255, 255, 0.10) !important;
-        border: 1px solid rgba(232, 224, 255, 0.24) !important;
-        color: #f4f0ff !important;
+        font-weight: 700 !important;
+        background: rgba(238, 232, 248, 0.85) !important;
+        border: 1px solid rgba(168, 150, 204, 0.42) !important;
+        color: #4c3e6e !important;
       }
       #rpg-menu-drawer .drawer-sound-toggle.on,
       #rpg-menu-drawer .drawer-sound-toggle[aria-pressed="true"] {
-        background: linear-gradient(135deg, rgba(164, 146, 240, 0.55), rgba(124, 102, 206, 0.65)) !important;
-        border-color: rgba(246, 220, 156, 0.50) !important;
-        color: #ffffff !important;
+        background: linear-gradient(135deg, #8b74c9, #725bb4) !important;
+        border-color: rgba(182, 146, 94, 0.55) !important;
+        color: #fffdf8 !important;
       }
       #rpg-menu-drawer .bgm-bar { padding: 2px 2px 6px !important; gap: 6px !important; }
       #rpg-menu-drawer .bgm-bar select,
       #rpg-menu-drawer .bgm-small-btn {
-        border-radius: 8px !important;
+        border-radius: 6px !important;
+        font-family: 'Gowun Batang', serif !important;
         font-size: 11.5px !important;
-        background: rgba(255, 255, 255, 0.08) !important;
-        border: 1px solid rgba(232, 224, 255, 0.20) !important;
-        color: #f6f2ff !important;
+        background: rgba(255, 254, 252, 0.90) !important;
+        border: 1px solid rgba(176, 158, 208, 0.42) !important;
+        color: #2f2646 !important;
       }
-      #rpg-menu-drawer #btn-save-reset { color: #f0a8b8 !important; }
-      #rpg-menu-drawer #btn-save-reset .wc-drawer-ico { color: #f0a8b8 !important; }
+      #rpg-menu-drawer #btn-save-reset { color: #a6465c !important; }
+      #rpg-menu-drawer #btn-save-reset .wc-drawer-ico { color: #a6465c !important; }
 
-      /* ════════════════ 7. 달빛 성좌 연대기 스타일 여정의 수첩 (#notebook-modal) ════════════════ */
+      /* ════════════════ 7. 달빛 별자리 펼친 책 여정의 수첩 (#notebook-modal) ════════════════ */
       #notebook-modal .modal-card {
-        width: min(980px, 94vw) !important;
-        height: min(680px, 86vh) !important;
-        max-height: 88vh !important;
+        width: min(1040px, 95vw) !important;
+        height: min(675px, 88vh) !important;
+        max-height: 90vh !important;
         padding: 0 !important;
-        border-radius: 18px !important;
-        background:
-          radial-gradient(circle at 14% 8%, rgba(164, 146, 240, 0.18) 0%, rgba(164, 146, 240, 0) 42%),
-          radial-gradient(circle at 88% 92%, rgba(246, 220, 156, 0.10) 0%, rgba(246, 220, 156, 0) 40%),
-          linear-gradient(150deg, rgba(16, 14, 32, 0.90) 0%, rgba(28, 24, 52, 0.86) 52%, rgba(18, 15, 36, 0.92) 100%) !important;
-        backdrop-filter: blur(24px) saturate(1.35) !important;
-        -webkit-backdrop-filter: blur(24px) saturate(1.35) !important;
-        border: 1px solid rgba(232, 224, 255, 0.22) !important;
-        box-shadow:
-          0 28px 72px rgba(6, 4, 18, 0.72),
-          inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
         position: relative;
-        overflow: hidden !important;
+        overflow: visible !important;
         display: flex !important;
-        flex-direction: column !important;
-        color: #f6f2ff !important;
-        font-family: 'Gowun Batang', serif !important;
-      }
-      /* 1px 골드 필리그리 내부 프레임 */
-      #notebook-modal .modal-card::before {
-        content: '' !important;
-        display: block !important;
-        position: absolute;
-        inset: 10px;
-        border-radius: 12px;
-        border: 1px solid rgba(246, 220, 156, 0.20);
-        pointer-events: none;
-        z-index: 2;
-      }
-      /* 네 모서리 작은 금빛 다이아몬드 장식 */
-      .wc-jb-corner {
-        display: block !important;
-        position: absolute;
-        width: 6px;
-        height: 6px;
-        background: #f6dc9c;
-        transform: rotate(45deg);
-        box-shadow: 0 0 8px rgba(246, 220, 156, 0.75);
-        pointer-events: none;
-        z-index: 4;
-      }
-      .wc-jb-corner.tl { top: 8px; left: 8px; }
-      .wc-jb-corner.tr { top: 8px; right: 8px; }
-      .wc-jb-corner.bl { bottom: 8px; left: 8px; }
-      .wc-jb-corner.br { bottom: 8px; right: 8px; }
-
-      /* 상단 연대기 바 */
-      #notebook-modal .wc-chronicle-top {
-        position: relative;
-        z-index: 5;
-        margin: 0 !important;
-        padding: 18px 26px 14px !important;
-        border-bottom: 1px solid rgba(246, 220, 156, 0.18) !important;
-        display: flex !important;
-        flex-direction: row !important;
         align-items: center !important;
-        justify-content: space-between !important;
-        gap: 12px !important;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0) 100%);
+        justify-content: center !important;
+        color: #2b2340 !important;
+        font-family: 'Gowun Batang', serif !important;
       }
-      .wc-chronicle-brand {
+      #notebook-modal .modal-card::before {
+        display: none !important;
+      }
+      .wc-book-shell {
+        position: relative;
+        width: 100%;
+        height: 100%;
         display: flex;
-        align-items: baseline;
-        gap: 10px;
+        align-items: stretch;
+      }
+      .wc-book-frame {
+        position: relative;
+        flex: 1;
         min-width: 0;
+        height: 100%;
+        background: url('assets/ui_journal_book.png?v=1') center / 100% 100% no-repeat;
+        filter: drop-shadow(0 24px 48px rgba(18, 12, 38, 0.48));
+        display: grid;
+        grid-template-columns: 44.5% 47%;
+        justify-content: center;
+        column-gap: 4%;
+        padding: 7.4% 6.4% 11.2% 6.4%;
+        box-sizing: border-box;
       }
-      .wc-chronicle-star {
-        color: #f6dc9c;
-        font-size: 13px;
-        text-shadow: 0 0 10px rgba(246, 220, 156, 0.85);
+      .wc-book-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-width: 0;
+        min-height: 0;
+        padding: 6px 14px 6px 10px;
+        color: #2b2340;
       }
-      #notebook-modal .wc-chronicle-top h2 {
+      .wc-book-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(176, 150, 114, 0.36);
+      }
+      .wc-book-kicker {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #8b74a8;
+        margin-bottom: 2px;
+      }
+      .wc-book-head h2 {
         margin: 0 !important;
         font-family: 'Gowun Batang', serif !important;
-        font-size: 20px !important;
+        font-size: 22px !important;
         font-weight: 700 !important;
+        color: #271f3b !important;
         letter-spacing: 0.04em;
-        color: #fffdf8 !important;
-        text-shadow: 0 2px 10px rgba(8, 6, 22, 0.6);
+        text-shadow: none !important;
       }
-      .wc-chronicle-loc {
-        font-size: 12px;
-        color: rgba(246, 220, 156, 0.82);
-        letter-spacing: 0.04em;
-        padding-left: 10px;
-        border-left: 1px solid rgba(232, 224, 255, 0.22);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+      .wc-book-loc {
+        font-size: 12.5px;
+        color: #7c623d;
+        margin-top: 3px;
+        font-weight: 700;
       }
       .wc-j-header-btns {
         display: flex;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
         flex-shrink: 0;
       }
       #notebook-modal .wc-j-icon-btn {
@@ -987,30 +979,31 @@
         display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        width: 32px !important;
-        height: 32px !important;
+        width: 30px !important;
+        height: 30px !important;
         padding: 0 !important;
         margin: 0 !important;
         border-radius: 50% !important;
-        border: none !important;
-        background: transparent !important;
-        color: rgba(240, 234, 255, 0.84) !important;
+        border: 1px solid rgba(176, 150, 114, 0.34) !important;
+        background: rgba(255, 253, 248, 0.72) !important;
+        color: #463a62 !important;
         box-shadow: none !important;
         cursor: pointer;
-        transition: color 0.16s ease, background 0.16s ease, transform 0.14s ease !important;
+        transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.14s ease !important;
       }
       #notebook-modal .wc-j-icon-btn svg {
-        width: 17px;
-        height: 17px;
+        width: 15px;
+        height: 15px;
         stroke: currentColor;
-        stroke-width: 1.75;
+        stroke-width: 1.8;
         stroke-linecap: round;
         stroke-linejoin: round;
         fill: none;
       }
       #notebook-modal .wc-j-icon-btn:hover {
-        color: #f6dc9c !important;
-        background: rgba(246, 220, 156, 0.12) !important;
+        color: #1f1733 !important;
+        background: rgba(244, 234, 214, 0.95) !important;
+        border-color: rgba(182, 146, 94, 0.65) !important;
         transform: scale(1.06);
       }
       #notebook-modal .wc-j-icon-btn[data-tooltip]::after {
@@ -1018,123 +1011,71 @@
         position: absolute;
         top: calc(100% + 7px);
         right: 0;
-        padding: 5px 10px;
-        border-radius: 7px;
-        background: rgba(14, 11, 28, 0.94);
-        border: 1px solid rgba(246, 220, 156, 0.34);
-        color: #fff9ec;
-        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        padding: 4px 9px;
+        border-radius: 6px;
+        background: rgba(42, 33, 64, 0.94);
+        border: 1px solid rgba(226, 204, 158, 0.55);
+        color: #fffbf2;
+        font-family: 'Gowun Batang', serif;
         font-size: 11px;
-        font-weight: 600;
+        font-weight: 700;
         white-space: nowrap;
         pointer-events: none;
         opacity: 0;
-        transform: translateY(-3px);
-        transition: opacity 0.15s ease, transform 0.15s ease;
-        box-shadow: 0 8px 18px rgba(6, 4, 16, 0.55);
-        z-index: 30;
+        transition: opacity 0.15s ease;
+        z-index: 40;
       }
       #notebook-modal .wc-j-icon-btn[data-tooltip]:hover::after {
         opacity: 1;
-        transform: translateY(0);
       }
-
-      /* 본문 2단 레이아웃 */
-      .wc-chronicle-body {
-        position: relative;
-        z-index: 3;
-        flex: 1;
-        min-height: 0;
-        display: grid;
-        grid-template-columns: 186px minmax(0, 1fr);
+      .wc-book-goal {
+        margin: 18px 0 auto;
+        padding: 12px 14px;
+        border-left: 2px solid rgba(182, 144, 88, 0.78);
+        background: linear-gradient(90deg, rgba(238, 228, 250, 0.48) 0%, rgba(255, 252, 245, 0.10) 100%);
       }
-      .wc-chronicle-nav {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 18px 14px 20px 22px;
-        border-right: 1px solid rgba(232, 224, 255, 0.12);
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0%, rgba(255, 255, 255, 0) 100%);
-        overflow-y: auto;
-      }
-      .wc-journal-index {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        width: 100%;
-      }
-      .wc-jtab {
-        position: relative;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        width: 100%;
-        padding: 9px 10px 9px 12px;
-        border-radius: 6px;
-        border: none;
-        background: transparent;
-        color: rgba(226, 218, 248, 0.74);
-        font-family: 'Gowun Batang', serif;
-        font-size: 13.5px;
-        font-weight: 600;
-        cursor: pointer;
-        text-align: left;
-        transition: color 0.16s ease, background 0.16s ease, padding-left 0.16s ease;
-      }
-      .wc-jtab:hover {
-        color: #fffdf8;
-        background: linear-gradient(90deg, rgba(232, 224, 255, 0.10) 0%, rgba(232, 224, 255, 0) 100%);
-      }
-      .wc-jtab.active {
-        color: #fffdf8;
-        background: linear-gradient(90deg, rgba(246, 220, 156, 0.16) 0%, rgba(164, 146, 240, 0.06) 65%, rgba(164, 146, 240, 0) 100%);
-        padding-left: 15px;
-      }
-      .wc-jtab.active::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 6px;
-        bottom: 6px;
-        width: 2px;
-        background: linear-gradient(180deg, rgba(246, 220, 156, 0) 0%, #f6dc9c 50%, rgba(246, 220, 156, 0) 100%);
-        box-shadow: 0 0 8px rgba(246, 220, 156, 0.8);
-      }
-      .wc-jtab .jt-ico {
+      .wc-book-goal-kicker {
         font-size: 11px;
-        color: rgba(246, 220, 156, 0.72);
-        width: 14px;
-        text-align: center;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #8a6434;
+        margin-bottom: 5px;
       }
-      .wc-jtab.active .jt-ico {
-        color: #f6dc9c;
-        text-shadow: 0 0 8px rgba(246, 220, 156, 0.85);
+      .wc-book-goal-text {
+        font-size: 13.5px;
+        line-height: 1.65;
+        color: #2b2340;
+        font-weight: 700;
+        word-break: keep-all;
       }
-      .wc-j-nav-foot {
+      .wc-book-foot {
         margin-top: 16px;
-        padding-top: 12px;
-        border-top: 1px solid rgba(232, 224, 255, 0.12);
+        padding-top: 10px;
+        border-top: 1px solid rgba(176, 150, 114, 0.30);
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
       }
-      .wc-j-nav-foot-lbl {
-        font-family: 'Cormorant Garamond', var(--en-font), serif;
-        font-size: 10px;
-        letter-spacing: 0.18em;
-        color: rgba(196, 184, 232, 0.66);
-        margin-bottom: 4px;
+      .wc-book-foot-lbl {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        color: #8474a2;
       }
-      .wc-j-nav-foot-val {
-        font-size: 12px;
-        color: rgba(246, 220, 156, 0.88);
-        font-weight: 600;
+      .wc-book-foot-val {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #5c487c;
       }
 
-      /* 오른쪽 무카드 연대기 본문 */
+      /* 오른쪽 페이지: 선명한 짙은 보라 잉크 기록 본문 */
       .wc-jpage-right {
         display: flex;
         flex-direction: column;
         min-width: 0;
         min-height: 0;
-        padding: 18px 28px 22px 26px;
+        padding: 6px 10px 6px 14px;
         background: transparent;
         overflow: hidden;
       }
@@ -1143,19 +1084,19 @@
         align-items: baseline;
         justify-content: space-between;
         gap: 10px;
-        padding: 0 0 11px;
-        margin-bottom: 14px;
-        border-bottom: 1px solid rgba(246, 220, 156, 0.18);
+        padding: 0 0 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid rgba(176, 150, 114, 0.36);
       }
       .wc-j-right-title {
         font-size: 18px;
         font-weight: 700;
-        color: #fffdf8;
+        color: #271f3b;
         letter-spacing: 0.03em;
       }
       .wc-j-right-note {
         font-size: 12px;
-        color: rgba(206, 196, 238, 0.78);
+        color: #7c6c9a;
       }
       #notebook-modal .nb-tabs {
         display: none !important;
@@ -1164,93 +1105,157 @@
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-        padding-right: 8px;
+        padding-right: 6px;
         display: flex;
         flex-direction: column;
         gap: 0;
         background: transparent !important;
       }
 
-      /* ── 내부 수첩 요소: AI HTML 카드·알약·라이트모드 완전 제거 → 달빛 에디토리얼 연대기 ── */
+      /* 오른쪽 책갈피 레일: 글자 없이 수채화 아이콘만 + 호버 툴팁 */
+      .wc-bookmark-rail {
+        position: absolute;
+        top: 13%;
+        right: -12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        z-index: 12;
+      }
+      .wc-jtab {
+        position: relative;
+        width: 54px;
+        height: 46px;
+        padding: 0 6px 0 8px;
+        border: 1px solid rgba(182, 152, 108, 0.56);
+        border-left: none;
+        border-radius: 0 10px 10px 0;
+        background: linear-gradient(135deg, rgba(250, 246, 255, 0.96) 0%, rgba(232, 224, 248, 0.95) 100%);
+        box-shadow: 3px 5px 14px rgba(24, 16, 46, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+      }
+      .wc-jtab:hover {
+        transform: translateX(4px);
+        background: linear-gradient(135deg, #fffdf8 0%, #ede4fb 100%);
+        border-color: rgba(184, 142, 82, 0.85);
+      }
+      .wc-jtab.active {
+        transform: translateX(6px);
+        background: linear-gradient(135deg, #fffaf0 0%, #f1e4cb 100%);
+        border-color: #b88e50;
+        box-shadow: 4px 6px 16px rgba(32, 22, 54, 0.30);
+      }
+      .wc-jtab .jt-img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+        filter: drop-shadow(0 2px 3px rgba(38, 28, 64, 0.18));
+      }
+      .wc-jtab .jt-badge {
+        position: absolute;
+        top: 3px;
+        right: 4px;
+        min-width: 15px;
+        height: 15px;
+        padding: 0 3px;
+        border-radius: 99px;
+        background: #8a6434;
+        color: #fffdf8;
+        font-family: 'Gowun Batang', serif;
+        font-size: 9.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .wc-jtab[data-tooltip]::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        right: calc(100% + 10px);
+        top: 50%;
+        transform: translateY(-50%) translateX(4px);
+        padding: 5px 10px;
+        border-radius: 6px;
+        background: rgba(42, 33, 64, 0.94);
+        border: 1px solid rgba(226, 204, 158, 0.55);
+        color: #fffbf2;
+        font-family: 'Gowun Batang', serif;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+        box-shadow: 0 6px 16px rgba(18, 12, 36, 0.34);
+        z-index: 40;
+      }
+      .wc-jtab[data-tooltip]:hover::after {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+      }
+
+      /* ── 내부 수첩 요소: 종이 위 직접 쓰인 선명한 짙은 보라 잉크 (카드·알약 없음) ── */
       #notebook-modal #notebook-list .nb-goal-card {
-        position: relative !important;
-        background: linear-gradient(90deg, rgba(246, 220, 156, 0.11) 0%, rgba(164, 146, 240, 0.04) 68%, rgba(164, 146, 240, 0) 100%) !important;
-        border: none !important;
-        border-left: 2px solid rgba(246, 220, 156, 0.85) !important;
-        border-radius: 0 !important;
-        padding: 10px 16px !important;
-        margin: 0 0 18px !important;
-        box-shadow: none !important;
-      }
-      #notebook-modal #notebook-list .nb-goal-kicker {
-        font-size: 11px !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.08em !important;
-        color: #f6dc9c !important;
-        margin-bottom: 4px !important;
-      }
-      #notebook-modal #notebook-list .nb-goal-text {
-        font-size: 14px !important;
-        line-height: 1.6 !important;
-        color: #fffdf8 !important;
-        font-weight: 600 !important;
+        display: none !important;
       }
       #notebook-modal #notebook-list .nb-section-ttl,
       #notebook-modal #notebook-list .nb-study-group-ttl {
         font-family: 'Gowun Batang', serif !important;
         font-size: 12px !important;
         font-weight: 700 !important;
-        letter-spacing: 0.1em !important;
-        color: rgba(246, 220, 156, 0.86) !important;
-        margin: 14px 0 8px !important;
-        padding: 0 0 6px !important;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.14) !important;
+        letter-spacing: 0.08em !important;
+        color: #8a6434 !important;
+        margin: 12px 0 6px !important;
+        padding: 0 0 5px !important;
+        border-bottom: 1px solid rgba(176, 150, 114, 0.30) !important;
         background: transparent !important;
       }
       #notebook-modal #notebook-list .nb-section-ttl:first-child,
       #notebook-modal #notebook-list .nb-study-group-ttl:first-child {
         margin-top: 0 !important;
       }
-
-      /* 여정 일기: 수직 달빛 타임라인 */
       #notebook-modal #notebook-list .nb-timeline {
         position: relative !important;
         display: flex !important;
         flex-direction: column !important;
         gap: 0 !important;
-        padding-left: 18px !important;
-        border-left: 1px solid rgba(246, 220, 156, 0.24) !important;
-        margin-left: 6px !important;
+        padding-left: 16px !important;
+        border-left: 1px solid rgba(176, 146, 104, 0.42) !important;
+        margin-left: 5px !important;
       }
       #notebook-modal #notebook-list .nb-clean-item {
         position: relative !important;
         background: transparent !important;
         border: none !important;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.10) !important;
+        border-bottom: 1px solid rgba(168, 150, 200, 0.20) !important;
         border-radius: 0 !important;
-        padding: 11px 4px 12px !important;
+        padding: 10px 4px 11px !important;
         margin: 0 !important;
         box-shadow: none !important;
-        color: #f3effe !important;
+        color: #2b2340 !important;
       }
       #notebook-modal #notebook-list .nb-clean-item:last-child {
         border-bottom: none !important;
       }
       #notebook-modal #notebook-list .nb-timeline-dot {
         position: absolute !important;
-        left: -22px !important;
-        top: 17px !important;
+        left: -20px !important;
+        top: 16px !important;
         width: 7px !important;
         height: 7px !important;
         border-radius: 50% !important;
-        background: #f6dc9c !important;
-        box-shadow: 0 0 8px rgba(246, 220, 156, 0.85) !important;
+        background: #b88e50 !important;
+        box-shadow: 0 0 0 2px rgba(252, 248, 240, 0.9) !important;
       }
       #notebook-modal #notebook-list .nb-entry-meta {
         display: flex !important;
         align-items: center !important;
         gap: 8px !important;
-        margin-bottom: 4px !important;
+        margin-bottom: 3px !important;
       }
       #notebook-modal #notebook-list .nb-tag {
         background: transparent !important;
@@ -1260,22 +1265,23 @@
         font-size: 11px !important;
         font-weight: 700 !important;
         letter-spacing: 0.06em !important;
-        color: #f6dc9c !important;
+        color: #8a6434 !important;
       }
-      #notebook-modal #notebook-list .nb-tag.bar { color: #d6c4ff !important; }
-      #notebook-modal #notebook-list .nb-tag.cameo { color: #f6dc9c !important; }
+      #notebook-modal #notebook-list .nb-tag.bar { color: #67509e !important; }
+      #notebook-modal #notebook-list .nb-tag.cameo { color: #8a6434 !important; }
       #notebook-modal #notebook-list .nb-entry-text {
         font-size: 13.5px !important;
         line-height: 1.65 !important;
-        color: #f2eefc !important;
+        color: #2b2340 !important;
+        font-weight: 400 !important;
         word-break: keep-all;
       }
 
-      /* 음악사 노트: 무카드 헤어라인 아코디언 */
+      /* 음악사 노트: 종이 위 아코디언 */
       #notebook-modal #notebook-list .nb-study-card {
         background: transparent !important;
         border: none !important;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.14) !important;
+        border-bottom: 1px solid rgba(168, 150, 200, 0.24) !important;
         border-radius: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
@@ -1290,45 +1296,44 @@
         align-items: center !important;
         justify-content: space-between !important;
         gap: 10px !important;
-        padding: 12px 4px !important;
+        padding: 11px 4px !important;
         background: transparent !important;
         border: none !important;
         cursor: pointer;
         text-align: left !important;
-        color: #fffdf8 !important;
-        transition: color 0.15s ease, background 0.15s ease;
+        color: #271f3b !important;
       }
       #notebook-modal #notebook-list .nb-study-head:hover {
-        background: linear-gradient(90deg, rgba(246, 220, 156, 0.08) 0%, rgba(246, 220, 156, 0) 100%) !important;
+        background: rgba(182, 160, 218, 0.14) !important;
       }
       #notebook-modal #notebook-list .nb-study-lead {
         display: flex;
         align-items: baseline;
-        gap: 10px;
+        gap: 9px;
         min-width: 0;
       }
       #notebook-modal #notebook-list .nb-node {
-        color: #f6dc9c !important;
+        color: #9e7538 !important;
         font-size: 10px !important;
       }
       #notebook-modal #notebook-list .nb-study-title {
-        font-size: 14.5px !important;
+        font-size: 14px !important;
         font-weight: 700 !important;
-        color: #fffdf8 !important;
+        color: #271f3b !important;
       }
       #notebook-modal #notebook-list .nb-study-sub {
         font-size: 12px !important;
-        color: rgba(206, 196, 238, 0.78) !important;
+        color: #6b5d8a !important;
         margin-top: 2px !important;
       }
       #notebook-modal #notebook-list .nb-study-body {
-        padding: 4px 8px 16px 20px !important;
-        border-left: 1px solid rgba(246, 220, 156, 0.28) !important;
+        padding: 4px 8px 14px 18px !important;
+        border-left: 1.5px solid rgba(182, 144, 88, 0.45) !important;
         margin: 0 0 10px 6px !important;
         background: transparent !important;
       }
       #notebook-modal #notebook-list .nb-study-sec {
-        margin-bottom: 10px !important;
+        margin-bottom: 9px !important;
         background: transparent !important;
         border: none !important;
         padding: 0 !important;
@@ -1336,13 +1341,13 @@
       #notebook-modal #notebook-list .nb-study-sec-q {
         font-size: 12px !important;
         font-weight: 700 !important;
-        color: #f6dc9c !important;
+        color: #8a6434 !important;
         margin-bottom: 3px !important;
       }
       #notebook-modal #notebook-list .nb-study-sec-a {
         font-size: 13px !important;
         line-height: 1.65 !important;
-        color: #ece6fc !important;
+        color: #2f2646 !important;
       }
       #notebook-modal #notebook-list .nb-study-terms {
         display: flex;
@@ -1353,51 +1358,51 @@
       #notebook-modal #notebook-list .nb-study-term {
         background: transparent !important;
         border: none !important;
-        border-bottom: 1px dotted rgba(246, 220, 156, 0.45) !important;
+        border-bottom: 1px dotted rgba(154, 122, 82, 0.55) !important;
         border-radius: 0 !important;
         padding: 1px 0 !important;
         font-size: 12px !important;
-        color: #e4d8ff !important;
+        color: #5b4884 !important;
       }
       #notebook-modal #notebook-list .nb-study-next {
         font-size: 12.5px !important;
-        color: rgba(246, 220, 156, 0.88) !important;
+        color: #7c582b !important;
         margin-top: 8px !important;
         padding-top: 8px !important;
-        border-top: 1px dashed rgba(232, 224, 255, 0.16) !important;
+        border-top: 1px dashed rgba(176, 150, 114, 0.36) !important;
       }
       #notebook-modal #notebook-list .nb-study-play {
         margin-top: 10px !important;
-        padding: 5px 14px !important;
-        border-radius: 999px !important;
-        background: rgba(246, 220, 156, 0.12) !important;
-        border: 1px solid rgba(246, 220, 156, 0.46) !important;
-        color: #fff6dc !important;
+        padding: 5px 13px !important;
+        border-radius: 4px !important;
+        background: rgba(244, 234, 214, 0.85) !important;
+        border: 1px solid rgba(182, 144, 88, 0.60) !important;
+        color: #463218 !important;
         font-family: 'Gowun Batang', serif !important;
         font-size: 12px !important;
-        font-weight: 600 !important;
+        font-weight: 700 !important;
         cursor: pointer;
       }
       #notebook-modal #notebook-list .nb-study-play:hover {
-        background: rgba(246, 220, 156, 0.24) !important;
+        background: rgba(236, 220, 190, 0.95) !important;
       }
 
-      /* 숨은 한마디: 문학적 인용 연대기 */
+      /* 숨은 한마디 */
       #notebook-modal #notebook-list .nb-joke-summary {
         font-size: 12.5px !important;
-        color: rgba(214, 204, 242, 0.84) !important;
-        padding: 0 0 10px !important;
+        color: #665886 !important;
+        padding: 0 0 9px !important;
         margin-bottom: 8px !important;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.14) !important;
+        border-bottom: 1px solid rgba(176, 150, 114, 0.30) !important;
         background: transparent !important;
         border-radius: 0 !important;
       }
       #notebook-modal #notebook-list .nb-joke-card {
         background: transparent !important;
         border: none !important;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.12) !important;
+        border-bottom: 1px solid rgba(168, 150, 200, 0.22) !important;
         border-radius: 0 !important;
-        padding: 12px 4px !important;
+        padding: 11px 4px !important;
         margin: 0 !important;
         box-shadow: none !important;
       }
@@ -1412,67 +1417,68 @@
         cursor: pointer;
       }
       #notebook-modal #notebook-list .nb-joke-quote {
-        font-size: 14px !important;
+        font-size: 13.8px !important;
         line-height: 1.62 !important;
-        color: #fffdf8 !important;
+        color: #271f3b !important;
         font-style: italic;
       }
       #notebook-modal #notebook-list .nb-qmark {
-        color: #f6dc9c !important;
+        color: #9e7538 !important;
         margin-right: 4px;
       }
       #notebook-modal #notebook-list .nb-joke-toggle {
         font-size: 11.5px !important;
-        color: rgba(246, 220, 156, 0.82) !important;
+        color: #8a6434 !important;
         flex-shrink: 0;
       }
       #notebook-modal #notebook-list .nb-joke-detail {
         margin-top: 8px !important;
-        padding: 6px 0 4px 14px !important;
-        border-left: 1.5px solid rgba(246, 220, 156, 0.42) !important;
+        padding: 6px 0 4px 13px !important;
+        border-left: 1.5px solid rgba(182, 144, 88, 0.55) !important;
         background: transparent !important;
       }
       #notebook-modal #notebook-list .nb-joke-meta {
         font-size: 12px !important;
-        color: #f6dc9c !important;
+        color: #8a6434 !important;
         margin-bottom: 4px !important;
+        font-weight: 700;
       }
       #notebook-modal #notebook-list .nb-joke-overlap {
         font-size: 12.8px !important;
         line-height: 1.6 !important;
-        color: #e6dff8 !important;
+        color: #3a3054 !important;
         background: transparent !important;
         border: none !important;
         padding: 0 !important;
       }
-
-      /* 기타 레거시 항목 안전 오버라이드 */
       #notebook-modal #notebook-list .note-item,
       #notebook-modal #notebook-list .nb-card,
       #notebook-modal #notebook-list .nb-quest-box {
         background: transparent !important;
         border: none !important;
-        border-bottom: 1px solid rgba(232, 224, 255, 0.12) !important;
+        border-bottom: 1px solid rgba(168, 150, 200, 0.22) !important;
         border-radius: 0 !important;
         padding: 10px 4px !important;
-        color: #f3effe !important;
+        color: #2b2340 !important;
         box-shadow: none !important;
       }
       @media (max-width: 820px) {
         #notebook-modal .modal-card { height: 88vh !important; }
-        .wc-chronicle-body { grid-template-columns: 1fr; }
-        .wc-chronicle-nav {
-          flex-direction: row;
-          align-items: center;
-          padding: 10px 14px;
-          border-right: none;
-          border-bottom: 1px solid rgba(232, 224, 255, 0.12);
-          overflow-x: auto;
+        .wc-book-frame {
+          grid-template-columns: 1fr;
+          padding: 24px 20px;
+          background: linear-gradient(160deg, #fcf9ff, #f5f0fb) !important;
+          border: 1px solid rgba(182, 152, 108, 0.55);
+          border-radius: 10px;
         }
-        .wc-journal-index { flex-direction: row; gap: 4px; }
-        .wc-jtab { width: auto; white-space: nowrap; padding: 7px 11px; }
-        .wc-j-nav-foot { display: none; }
-        .wc-jpage-right { padding: 14px 16px 18px; }
+        .wc-book-left { display: none; }
+        .wc-bookmark-rail {
+          position: static;
+          flex-direction: row;
+          justify-content: center;
+          margin-top: 8px;
+        }
+        .wc-jtab { border-radius: 8px; border-left: 1px solid rgba(182, 152, 108, 0.56); }
       }
 
       /* ════════════════ 8. 실제 드레스룸 옷장 (#wardrobe-modal) ════════════════ */
@@ -1933,7 +1939,7 @@
     return modal;
   }
 
-  // ── 4. 달빛 성좌 연대기 스타일 여정의 수첩 (#notebook-modal) ──
+  // ── 4. 달빛 별자리 펼친 책 여정의 수첩 (#notebook-modal) ──
   function installRealJournalUI(game) {
     const nbModal = document.getElementById('notebook-modal');
     if (!nbModal || nbModal.dataset.wcJournalReady) return;
@@ -1944,14 +1950,6 @@
     const list = nbModal.querySelector('#notebook-list');
     if (!card || !header || !list) return;
 
-    ['tl', 'tr', 'bl', 'br'].forEach((pos) => {
-      const c = document.createElement('span');
-      c.className = `wc-jb-corner ${pos}`;
-      c.setAttribute('aria-hidden', 'true');
-      card.appendChild(c);
-    });
-
-    // 기존 헤더 버튼들을 아이콘 + 호버 툴팁으로 정돈
     const CLOSE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
     const RESET_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>';
     const EXPORT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
@@ -2007,34 +2005,45 @@
       });
     }
 
-    // 상단 연대기 헤더 바
-    header.className = 'modal-header wc-chronicle-top';
-    header.innerHTML = `
-      <div class="wc-chronicle-brand">
-        <span class="wc-chronicle-star" aria-hidden="true">✦</span>
+    header.remove();
+
+    const shell = document.createElement('div');
+    shell.className = 'wc-book-shell';
+
+    const bookFrame = document.createElement('div');
+    bookFrame.className = 'wc-book-frame';
+
+    // 왼쪽 페이지: 표지 정보 · 지금 향할 곳 · 여행자 기록
+    const leftPage = document.createElement('aside');
+    leftPage.className = 'wc-book-left';
+
+    const bookHead = document.createElement('div');
+    bookHead.className = 'wc-book-head';
+    bookHead.innerHTML = `
+      <div>
+        <div class="wc-book-kicker">STARLIGHT JOURNAL</div>
         <h2>여정의 수첩</h2>
-        <span class="wc-chronicle-loc" id="wc-j-kicker">소리의 대륙</span>
+        <div class="wc-book-loc" id="wc-j-kicker">소리의 대륙</div>
       </div>
     `;
-    header.appendChild(btnRow);
+    bookHead.appendChild(btnRow);
 
-    // 본문 2단: 왼쪽 장(章) 네비게이션 + 오른쪽 무카드 연대기 본문
-    const bodyWrap = document.createElement('div');
-    bodyWrap.className = 'wc-chronicle-body';
+    const goalBox = document.createElement('div');
+    goalBox.className = 'wc-book-goal';
+    goalBox.innerHTML = `
+      <div class="wc-book-goal-kicker">✦ 지금 향할 곳</div>
+      <div class="wc-book-goal-text" id="wc-j-goal-text">거리의 음악가들과 이야기를 나누며 다음 선율을 찾아보세요.</div>
+    `;
 
-    const navRail = document.createElement('aside');
-    navRail.className = 'wc-chronicle-nav';
+    const bookFoot = document.createElement('div');
+    bookFoot.className = 'wc-book-foot';
+    bookFoot.innerHTML = '<div class="wc-book-foot-lbl">MUSIC TRAVEL PASS</div><div class="wc-book-foot-val" id="wc-j-ticket-body">다현 & 세리 · ♪ 0</div>';
 
-    const idxBar = document.createElement('div');
-    idxBar.className = 'wc-journal-index';
-    idxBar.id = 'wc-journal-index';
-    navRail.appendChild(idxBar);
+    leftPage.appendChild(bookHead);
+    leftPage.appendChild(goalBox);
+    leftPage.appendChild(bookFoot);
 
-    const navFoot = document.createElement('div');
-    navFoot.className = 'wc-j-nav-foot';
-    navFoot.innerHTML = '<div class="wc-j-nav-foot-lbl">TRAVELER</div><div class="wc-j-nav-foot-val" id="wc-j-ticket-body">여정 기록 중 ♪</div>';
-    navRail.appendChild(navFoot);
-
+    // 오른쪽 페이지: 본문 리스트
     const rightPage = document.createElement('section');
     rightPage.className = 'wc-jpage-right';
     const rightHead = document.createElement('div');
@@ -2043,11 +2052,17 @@
     rightPage.appendChild(rightHead);
     rightPage.appendChild(list);
 
-    bodyWrap.appendChild(navRail);
-    bodyWrap.appendChild(rightPage);
+    bookFrame.appendChild(leftPage);
+    bookFrame.appendChild(rightPage);
 
-    card.appendChild(header);
-    card.appendChild(bodyWrap);
+    // 오른쪽 책갈피 레일 (글자 없이 수채화 아이콘만 + 호버 툴팁)
+    const idxBar = document.createElement('div');
+    idxBar.className = 'wc-bookmark-rail';
+    idxBar.id = 'wc-journal-index';
+
+    shell.appendChild(bookFrame);
+    shell.appendChild(idxBar);
+    card.appendChild(shell);
 
     let curJTab = 'story';
 
@@ -2060,6 +2075,12 @@
         const notesLen = (game && Array.isArray(game.notes)) ? game.notes.length : 0;
         const name = (game && game.playerName) || '다현';
         tBody.textContent = `${name} & 세리 · ♪ ${notesLen}`;
+      }
+      const goalEl = document.getElementById('wc-j-goal-text');
+      if (goalEl) {
+        const hudQ = document.getElementById('hud-quest-text');
+        const qTxt = hudQ ? (hudQ.textContent || '').trim() : '';
+        if (qTxt) goalEl.textContent = qTxt;
       }
       const rTitle = document.getElementById('wc-j-right-title');
       const rNote = document.getElementById('wc-j-right-note');
@@ -2079,18 +2100,18 @@
       const foundJokes = jokes.filter((j) => foundSet.has(j.id)).length;
 
       const tabs = [
-        { id: 'story', ico: '✦', label: '여정 일기' },
-        { id: 'study', ico: '♪', label: '음악사 노트' },
-        { id: 'bars',  ico: '𝄞', label: '작곡 수첩' },
-        { id: 'codex', ico: '✧', label: '만난 인연' },
-        { id: 'vault', ico: '◈', label: '의뢰와 유물' }
+        { id: 'story', img: 'assets/ui_icons/tab_story.png?v=1', label: '여정 일기' },
+        { id: 'study', img: 'assets/ui_icons/tab_study.png?v=1', label: '음악사 노트' },
+        { id: 'bars',  img: 'assets/ui_icons/tab_bars.png?v=1',  label: '작곡 수첩' },
+        { id: 'codex', img: 'assets/ui_icons/tab_codex.png?v=1', label: '만난 인연' },
+        { id: 'vault', img: 'assets/ui_icons/tab_vault.png?v=1', label: '의뢰와 유물' }
       ];
       if (foundJokes > 0) {
-        tabs.push({ id: 'jokes', ico: '❖', label: `숨은 한마디 (${foundJokes})` });
+        tabs.push({ id: 'jokes', img: 'assets/ui_icons/tab_jokes.png?v=1', label: `숨은 한마디 (${foundJokes})`, badge: foundJokes });
       }
 
       idxBar.innerHTML = tabs.map((t) =>
-        `<button type="button" class="wc-jtab ${curJTab === t.id ? 'active' : ''}" data-jtab="${t.id}"><span class="jt-ico" aria-hidden="true">${t.ico}</span><span>${t.label}</span></button>`
+        `<button type="button" class="wc-jtab ${curJTab === t.id ? 'active' : ''}" data-jtab="${t.id}" data-tooltip="${t.label}" aria-label="${t.label}"><img class="jt-img" src="${t.img}" alt="" />${t.badge ? `<span class="jt-badge">${t.badge}</span>` : ''}</button>`
       ).join('');
 
       idxBar.querySelectorAll('[data-jtab]').forEach((btn) => {
@@ -2700,7 +2721,7 @@
     };
   }
 
-  // ── 11. 미니맵 클릭 → 현재 도시 전체 지도 모달 (달빛 구슬 반투명 유리 + 맵을 가리지 않는 번호 구슬 핀) ──
+  // ── 11. 미니맵 클릭 → 현재 도시 전체 지도 모달 (밝은 달빛 양피지 + 건물별 수채화 RPG 아이콘 핀) ──
   function installCityMapModal(game) {
     if (!document.getElementById('wc-citymap-style')) {
       const st = document.createElement('style');
@@ -2718,27 +2739,38 @@
           width: 17px;
           height: 17px;
           flex-shrink: 0;
-          opacity: 0.78;
+          opacity: 0.84;
         }
         .wc-drawer-ico svg { width: 16px; height: 16px; }
         .wc-drawer-lbl { line-height: 1.25; }
 
         #citymap-modal .modal-card {
-          width: min(1060px, 95vw) !important;
+          position: relative !important;
+          width: min(1080px, 95vw) !important;
           max-height: 90vh !important;
-          background: linear-gradient(145deg, rgba(22, 20, 42, 0.84) 0%, rgba(40, 34, 68, 0.76) 52%, rgba(24, 21, 46, 0.86) 100%) !important;
-          backdrop-filter: blur(22px) saturate(1.4) !important;
-          -webkit-backdrop-filter: blur(22px) saturate(1.4) !important;
-          border: 1px solid rgba(232, 224, 255, 0.28) !important;
-          border-radius: 22px !important;
-          box-shadow: 0 24px 64px rgba(8, 6, 22, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-          padding: 18px 22px 22px !important;
+          background:
+            linear-gradient(180deg, rgba(252, 249, 255, 0.72) 0%, rgba(246, 242, 253, 0.76) 100%),
+            url('assets/ui_citymap_frame.png?v=1') center / 100% 100% no-repeat !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          border: 1px solid rgba(188, 166, 214, 0.55) !important;
+          border-radius: 10px !important;
+          box-shadow: 0 24px 64px rgba(24, 18, 44, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+          padding: 34px 44px 32px !important;
           display: flex;
           flex-direction: column;
           gap: 14px;
-          color: #f7f4ff;
-          font-family: 'Gowun Batang', serif;
+          color: #2e2544 !important;
+          font-family: 'Gowun Batang', serif !important;
           overflow: hidden;
+        }
+        #citymap-modal .modal-card::before {
+          content: '';
+          position: absolute;
+          inset: 12px;
+          border-radius: 6px;
+          border: 1px solid rgba(186, 160, 120, 0.34);
+          pointer-events: none;
         }
         .wc-cm-head {
           display: flex;
@@ -2746,65 +2778,97 @@
           justify-content: space-between;
           gap: 12px;
           padding-bottom: 12px;
-          border-bottom: 1px solid rgba(232, 224, 255, 0.16);
+          border-bottom: 1px solid rgba(176, 150, 114, 0.36);
         }
-        .wc-cm-title-wrap { display: flex; flex-direction: column; gap: 3px; }
+        .wc-cm-title-wrap { display: flex; flex-direction: column; gap: 2px; }
         .wc-cm-kicker {
+          font-family: 'Cormorant Garamond', serif;
           font-size: 11px;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: #cbbef2;
+          color: #8474a2;
           font-weight: 600;
         }
         .wc-cm-title {
           margin: 0;
           font-size: 22px;
           font-weight: 700;
-          color: #ffffff;
-          text-shadow: 0 2px 12px rgba(12, 10, 28, 0.55);
+          color: #271f3b;
         }
         .wc-cm-actions { display: flex; align-items: center; gap: 8px; }
         .wc-cm-btn {
-          background: rgba(255, 255, 255, 0.10);
-          border: 1px solid rgba(232, 224, 255, 0.28);
-          color: #f6f3ff;
-          border-radius: 999px;
-          padding: 7px 15px;
-          font-size: 13px;
-          font-weight: 600;
-          font-family: inherit;
+          background: rgba(255, 253, 248, 0.84);
+          border: 1px solid rgba(182, 152, 108, 0.52);
+          color: #3a2f56;
+          border-radius: 6px;
+          padding: 6px 14px;
+          font-size: 12.5px;
+          font-weight: 700;
+          font-family: 'Gowun Batang', serif;
           cursor: pointer;
-          backdrop-filter: blur(10px);
           transition: background .16s, border-color .16s, transform .14s;
         }
         .wc-cm-btn:hover {
-          background: rgba(214, 200, 255, 0.22);
-          border-color: rgba(246, 220, 156, 0.55);
+          background: #f5ebd8;
+          border-color: #b88e50;
           transform: translateY(-1px);
         }
         .wc-cm-btn.primary {
-          background: linear-gradient(135deg, rgba(142, 122, 228, 0.72) 0%, rgba(102, 86, 186, 0.78) 100%);
-          color: #ffffff;
-          border-color: rgba(226, 216, 255, 0.45);
-          box-shadow: 0 4px 16px rgba(116, 98, 212, 0.35);
+          background: linear-gradient(135deg, #efe4fa 0%, #f5ebd8 100%);
+          color: #2c2242;
+          border-color: rgba(182, 146, 94, 0.65);
         }
-        .wc-cm-btn.primary:hover {
-          background: linear-gradient(135deg, rgba(158, 138, 242, 0.86) 0%, rgba(118, 100, 204, 0.88) 100%);
+        .wc-cm-close-ico {
+          position: relative;
+          width: 34px;
+          height: 34px;
+          padding: 0;
+          border-radius: 50%;
+          border: 1px solid rgba(176, 150, 114, 0.38);
+          background: rgba(255, 253, 248, 0.78);
+          color: #463a62;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: background .15s, color .15s, border-color .15s;
         }
+        .wc-cm-close-ico svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+        .wc-cm-close-ico:hover { background: #f5ebd8; border-color: #b88e50; color: #1f1733; }
+        .wc-cm-close-ico[data-tooltip]::after {
+          content: attr(data-tooltip);
+          position: absolute;
+          top: calc(100% + 7px);
+          right: 0;
+          padding: 4px 9px;
+          border-radius: 6px;
+          background: rgba(42, 33, 64, 0.94);
+          border: 1px solid rgba(226, 204, 158, 0.55);
+          color: #fffbf2;
+          font-family: 'Gowun Batang', serif;
+          font-size: 11px;
+          font-weight: 700;
+          white-space: nowrap;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity 0.15s ease;
+          z-index: 30;
+        }
+        .wc-cm-close-ico[data-tooltip]:hover::after { opacity: 1; }
         .wc-cm-body {
           display: grid;
-          grid-template-columns: minmax(0, 1.62fr) minmax(248px, 0.88fr);
+          grid-template-columns: minmax(0, 1.62fr) minmax(256px, 0.88fr);
           gap: 18px;
           min-height: 0;
           flex: 1;
         }
         .wc-cm-map-wrap {
           position: relative;
-          border-radius: 16px;
+          border-radius: 6px;
           overflow: hidden;
-          border: 1px solid rgba(232, 224, 255, 0.24);
-          background: rgba(14, 12, 28, 0.45);
-          box-shadow: 0 12px 32px rgba(8, 6, 20, 0.42), inset 0 0 0 1px rgba(255,255,255,0.08);
+          border: 1.5px solid rgba(182, 152, 108, 0.56);
+          background: rgba(246, 240, 232, 0.72);
+          box-shadow: 0 8px 24px rgba(38, 28, 62, 0.14);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -2822,7 +2886,7 @@
           display: block;
           width: 100%;
           height: 100%;
-          max-height: 68vh;
+          max-height: 66vh;
           object-fit: contain;
         }
         .wc-cm-overlay {
@@ -2830,49 +2894,41 @@
           inset: 0;
           pointer-events: none;
         }
-        /* 맵을 가리지 않는 작고 영롱한 달빛 번호 구슬 핀 */
+        /* 건물·명소별 수채화 RPG 아이콘 핀 (숫자 제거) */
         .wc-cm-orb {
           position: absolute;
           transform: translate(-50%, -50%);
           pointer-events: auto;
           cursor: pointer;
-          width: 26px;
-          height: 26px;
+          width: 36px;
+          height: 36px;
           padding: 0;
           border-radius: 50%;
-          border: 1.5px solid rgba(255, 252, 245, 0.88);
-          background: radial-gradient(circle at 32% 28%, rgba(255, 232, 186, 0.96) 0%, rgba(176, 134, 236, 0.84) 58%, rgba(76, 56, 132, 0.90) 100%);
-          color: #ffffff;
-          font-size: 12px;
-          font-weight: 700;
-          font-family: 'Pretendard', 'Gowun Batang', sans-serif;
-          text-shadow: 0 1px 4px rgba(18, 12, 36, 0.8);
+          border: 1.5px solid rgba(255, 252, 245, 0.94);
+          background: radial-gradient(circle at 32% 28%, rgba(255, 253, 248, 0.96) 0%, rgba(238, 230, 250, 0.92) 72%, rgba(212, 196, 236, 0.92) 100%);
           box-shadow:
-            0 0 0 3px rgba(214, 198, 255, 0.24),
-            0 4px 12px rgba(12, 8, 28, 0.55),
-            inset 0 1px 3px rgba(255, 255, 255, 0.65);
+            0 0 0 2px rgba(182, 146, 94, 0.55),
+            0 5px 14px rgba(24, 16, 46, 0.42);
           display: inline-flex;
           align-items: center;
           justify-content: center;
           transition: transform .18s cubic-bezier(.22,1,.36,1), box-shadow .18s ease;
           z-index: 4;
         }
-        .wc-cm-orb.kind-exit {
-          background: radial-gradient(circle at 32% 28%, rgba(206, 240, 255, 0.96) 0%, rgba(98, 158, 224, 0.88) 60%, rgba(44, 78, 132, 0.92) 100%);
-        }
-        .wc-cm-orb.kind-npc {
-          background: radial-gradient(circle at 32% 28%, rgba(212, 255, 232, 0.96) 0%, rgba(92, 186, 146, 0.88) 60%, rgba(42, 98, 78, 0.92) 100%);
+        .wc-cm-orb img {
+          width: 24px;
+          height: 24px;
+          object-fit: contain;
+          pointer-events: none;
         }
         .wc-cm-orb:hover,
         .wc-cm-orb.active {
-          transform: translate(-50%, -50%) scale(1.24);
+          transform: translate(-50%, -50%) scale(1.22);
           box-shadow:
-            0 0 0 6px rgba(246, 220, 156, 0.36),
-            0 0 20px rgba(246, 220, 156, 0.72),
-            0 6px 16px rgba(12, 8, 28, 0.65);
+            0 0 0 4px rgba(214, 174, 108, 0.58),
+            0 8px 18px rgba(24, 16, 46, 0.52);
           z-index: 12;
         }
-        /* 호버할 때만 부드럽게 뜨는 반투명 유리 말풍선 */
         .wc-cm-orb-tip {
           position: absolute;
           left: 50%;
@@ -2882,15 +2938,14 @@
           pointer-events: none;
           white-space: nowrap;
           padding: 4px 10px;
-          border-radius: 999px;
-          background: linear-gradient(135deg, rgba(20, 18, 38, 0.88), rgba(46, 38, 82, 0.84));
-          border: 1px solid rgba(236, 228, 255, 0.36);
-          color: #ffffff;
+          border-radius: 6px;
+          background: rgba(42, 33, 64, 0.94);
+          border: 1px solid rgba(226, 204, 158, 0.58);
+          color: #fffbf2;
           font-size: 11.5px;
-          font-weight: 600;
-          font-family: 'Gowun Batang', sans-serif;
-          box-shadow: 0 6px 16px rgba(8, 6, 20, 0.5);
-          backdrop-filter: blur(10px);
+          font-weight: 700;
+          font-family: 'Gowun Batang', serif;
+          box-shadow: 0 6px 16px rgba(18, 12, 36, 0.36);
           transition: opacity .15s ease, transform .15s ease;
         }
         .wc-cm-orb:hover .wc-cm-orb-tip,
@@ -2904,79 +2959,74 @@
           height: 15px;
           border-radius: 50%;
           transform: translate(-50%, -50%);
-          background: radial-gradient(circle at 35% 30%, #fff7d6, #f5bd48 68%);
+          background: radial-gradient(circle at 35% 30%, #fff7d6, #e5a938 68%);
           border: 2px solid #ffffff;
-          box-shadow: 0 0 0 5px rgba(245, 189, 72, 0.34), 0 0 16px rgba(245, 189, 72, 0.8);
+          box-shadow: 0 0 0 5px rgba(229, 169, 56, 0.36), 0 0 14px rgba(229, 169, 56, 0.8);
           z-index: 10;
         }
         .wc-cm-legend {
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          gap: 6px;
           overflow-y: auto;
-          max-height: 68vh;
+          max-height: 66vh;
           padding-right: 4px;
         }
         .wc-cm-legend-title {
-          font-size: 13px;
-          font-weight: 600;
-          color: #d7cdf5;
+          font-size: 12.5px;
+          font-weight: 700;
+          color: #7c5c32;
           margin: 0 0 4px;
+          padding-bottom: 6px;
+          border-bottom: 1px solid rgba(176, 150, 114, 0.30);
           letter-spacing: 0.02em;
         }
         .wc-cm-item {
           text-align: left;
           width: 100%;
-          background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(206, 192, 255, 0.06) 100%);
-          border: 1px solid rgba(232, 224, 255, 0.16);
-          border-radius: 13px;
-          padding: 10px 12px;
+          background: rgba(255, 254, 252, 0.72);
+          border: 1px solid rgba(176, 158, 206, 0.32);
+          border-radius: 6px;
+          padding: 9px 11px;
           cursor: pointer;
           display: flex;
           align-items: center;
           gap: 11px;
-          color: #f8f5ff;
-          font-family: inherit;
-          backdrop-filter: blur(8px);
+          color: #2b2340;
+          font-family: 'Gowun Batang', serif;
           transition: background .16s, border-color .16s, transform .14s;
         }
         .wc-cm-item:hover,
         .wc-cm-item.active {
-          background: linear-gradient(135deg, rgba(168, 150, 242, 0.28) 0%, rgba(246, 220, 156, 0.14) 100%);
-          border-color: rgba(246, 220, 156, 0.56);
+          background: linear-gradient(135deg, rgba(252, 246, 234, 0.96) 0%, rgba(240, 234, 252, 0.94) 100%);
+          border-color: rgba(182, 146, 94, 0.72);
           transform: translateX(2px);
         }
         .wc-cm-badge {
-          width: 24px;
-          height: 24px;
+          width: 32px;
+          height: 32px;
           border-radius: 50%;
-          background: radial-gradient(circle at 32% 28%, rgba(255, 232, 186, 0.92), rgba(164, 126, 232, 0.88));
-          color: #ffffff;
-          font-size: 11.5px;
-          font-weight: 700;
-          font-family: 'Pretendard', sans-serif;
-          text-shadow: 0 1px 3px rgba(18, 12, 36, 0.7);
-          border: 1px solid rgba(255, 255, 255, 0.55);
+          background: radial-gradient(circle at 32% 28%, #fffdf8, #ece4f8);
+          border: 1px solid rgba(182, 146, 94, 0.45);
           display: inline-flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
         }
-        .wc-cm-badge.kind-exit {
-          background: radial-gradient(circle at 32% 28%, rgba(206, 240, 255, 0.95), rgba(86, 146, 214, 0.9));
+        .wc-cm-badge img {
+          width: 22px;
+          height: 22px;
+          object-fit: contain;
         }
-        .wc-cm-badge.kind-npc {
-          background: radial-gradient(circle at 32% 28%, rgba(212, 255, 232, 0.95), rgba(82, 174, 136, 0.9));
-        }
-        .wc-cm-item-name { font-size: 13.5px; font-weight: 600; line-height: 1.32; color: #ffffff; }
-        .wc-cm-item-sub { font-size: 11.5px; color: #c7bce8; margin-top: 2px; }
+        .wc-cm-item-name { font-size: 13.5px; font-weight: 700; line-height: 1.32; color: #271f3b; }
+        .wc-cm-item-sub { font-size: 11.5px; color: #756796; margin-top: 2px; }
         .wc-cm-empty {
           padding: 20px 14px;
           font-size: 13px;
-          color: #d7cdf5;
+          color: #6b5e8a;
           text-align: center;
-          background: rgba(255,255,255,0.06);
-          border-radius: 12px;
+          background: rgba(255, 254, 252, 0.72);
+          border-radius: 6px;
         }
         @media (max-width: 780px) {
           .wc-cm-body { grid-template-columns: 1fr; }
@@ -3003,6 +3053,26 @@
         .replace(/들어가기\s*·?/g, '')
         .replace(/\s+/g, ' ')
         .trim();
+    }
+
+    function resolvePinIcon(it, name) {
+      const txt = `${it.id || ''} ${name || ''} ${it.transitKind || ''}`;
+      if (it.transitKind || /_to_|출구|기차|역|항구로|부두|여객선|떠나기|다음|배|선착장\s*출구/.test(txt)) {
+        return { icon: 'assets/ui_icons/pin_transit.png?v=1', kind: 'exit', kindText: '이동 · 승강장' };
+      }
+      if (/아티스트|만나기|레코드문|거장/.test(txt) || it.type === 'npc') {
+        return { icon: 'assets/ui_icons/pin_artist.png?v=1', kind: 'npc', kindText: '아티스트 · 무대' };
+      }
+      if (/연습실|스튜디오|녹음|피아노|악단|작업실/.test(txt)) {
+        return { icon: 'assets/ui_icons/pin_studio.png?v=1', kind: 'building', kindText: '연습실 · 스튜디오' };
+      }
+      if (/리스닝|축음기|바\b|카페|커피|식당|음반|레코드|가게/.test(txt)) {
+        return { icon: 'assets/ui_icons/pin_bar.png?v=1', kind: 'building', kindText: '리스닝 바 · 카페' };
+      }
+      if (/클럽|홀|극장|살롱|공연|무대|재즈|댄스/.test(txt)) {
+        return { icon: 'assets/ui_icons/pin_club.png?v=1', kind: 'building', kindText: '클럽 · 공연장' };
+      }
+      return { icon: 'assets/ui_icons/pin_house.png?v=1', kind: 'building', kindText: '마을 공간 · 명소' };
     }
 
     function resolveOutdoorCityScene(g) {
@@ -3033,35 +3103,29 @@
         return typeof it.x === 'number' && typeof it.y === 'number';
       });
 
-      const entries = items.map((it, idx) => {
+      const entries = items.map((it) => {
         const rawPrompt = (it.unlockFlag && !flags[it.unlockFlag] && it.lockedPrompt)
           ? it.lockedPrompt
           : (it.openPrompt && it.unlockFlag && flags[it.unlockFlag] ? it.openPrompt : it.prompt);
         const name = cleanLabel(rawPrompt || it.label || it.id);
-        let kind = 'building';
-        let kindText = '건물 · 명소';
-        if (it.transitKind || /_to_|출구|기차|항구로|떠나기|다음/.test(it.id + ' ' + name)) {
-          kind = 'exit';
-          kindText = '도시 이동 출구';
-        } else if (it.type === 'npc') {
-          kind = 'npc';
-          kindText = '만날 사람 · 무대';
-        }
+        const meta = resolvePinIcon(it, name);
         const px = Math.max(4, Math.min(96, (it.x / W) * 100));
         const py = Math.max(6, Math.min(94, (it.y / H) * 100));
-        return { idx: idx + 1, id: it.id, name, kind, kindText, px, py };
+        return { id: it.id, name, icon: meta.icon, kind: meta.kind, kindText: meta.kindText, px, py };
       });
 
       const card = modal.querySelector('.modal-card');
       card.innerHTML = `
         <div class="wc-cm-head">
           <div class="wc-cm-title-wrap">
-            <span class="wc-cm-kicker">CITY MAP${isIndoors ? ' · 현재 실내에 있음' : ''}</span>
+            <span class="wc-cm-kicker">CITY CHART${isIndoors ? ' · 현재 실내에 있음' : ''}</span>
             <h2 class="wc-cm-title">${city.title || '현재 도시 지도'}</h2>
           </div>
           <div class="wc-cm-actions">
             <button type="button" class="wc-cm-btn primary" id="wc-cm-to-world">소리의 대륙 전체 지도</button>
-            <button type="button" class="wc-cm-btn" id="wc-cm-close">닫기</button>
+            <button type="button" class="wc-cm-close-ico" id="wc-cm-close" data-tooltip="닫기 (ESC)" aria-label="닫기">
+              <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
           </div>
         </div>
         <div class="wc-cm-body">
@@ -3077,7 +3141,7 @@
             <div class="wc-cm-legend-title">이 도시의 건물과 명소 (${entries.length}) · 누르면 길안내</div>
             ${entries.length ? entries.map((e) => `
               <button type="button" class="wc-cm-item" data-cm-id="${e.id}">
-                <span class="wc-cm-badge kind-${e.kind}">${e.idx}</span>
+                <span class="wc-cm-badge"><img src="${e.icon}" alt="" /></span>
                 <div>
                   <div class="wc-cm-item-name">${e.name}</div>
                   <div class="wc-cm-item-sub">${e.kindText}</div>
@@ -3132,7 +3196,7 @@
           html += `<div class="wc-cm-player" style="left:${ux}%;top:${uy}%;" title="현재 내 위치"></div>`;
         }
         html += entries.map((e) =>
-          `<button type="button" class="wc-cm-orb kind-${e.kind}" data-cm-id="${e.id}" style="left:${e.px}%;top:${e.py}%;" aria-label="${e.idx}. ${e.name}">${e.idx}<span class="wc-cm-orb-tip">${e.name}</span></button>`
+          `<button type="button" class="wc-cm-orb kind-${e.kind}" data-cm-id="${e.id}" style="left:${e.px}%;top:${e.py}%;" aria-label="${e.name}"><img src="${e.icon}" alt="" /><span class="wc-cm-orb-tip">${e.name}</span></button>`
         ).join('');
         overlay.innerHTML = html;
         overlay.querySelectorAll('.wc-cm-orb').forEach((btn) => {
