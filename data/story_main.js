@@ -870,12 +870,23 @@
     const lil = moveNpc(c2, 'npc_c2_lil', 420, 600);
     const duke = moveNpc(c2, 'npc_c2_ellington', 820, 590);
     moveNpc(c2, 'npc_c2_billie', 0, 0); // 축음기는 실내 물건으로
+    const louis = {
+      id: 'npc_c2_louis',
+      name: '루이 암스트롱',
+      role: '코넷 · 트럼펫 (1925)',
+      color: '#d49a45',
+      x: 528,
+      y: 588,
+      speed: 0,
+      waypoints: [{ x: 528, y: 588 }],
+      bubble: '🎺'
+    };
     const pier = room('c2_pier_club', {
       from: 'harbor_d02', door: { x: 640, y: 1860 },
       depth: { refH: 245 }, title: '선착장 재즈 클럽', subtitle: '2장 · 그랜드 피아노 · 석양의 항구',
       exitLabel: '푸른 항구로 나가기',
-      items: [{ id: 'c2r_lil', type: 'npc', x: 420, y: 600, radius: 125, prompt: '[E] 피아노 앞 · 릴 하딘', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' }],
-      npcs: lil ? [lil] : []
+      items: [{ id: 'c2r_lil', type: 'npc', x: 470, y: 595, radius: 145, prompt: '[E] 피아노 앞 · 릴 하딘 & 루이 암스트롱', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' }],
+      npcs: lil ? [lil, louis] : [louis]
     });
     const ell = room('c2_ellington_hall', {
       from: 'harbor_d02', door: { x: 3120, y: 620 },
@@ -891,7 +902,7 @@
       exitLabel: '푸른 항구로 나가기',
       items: [{ id: 'c2r_phono', type: 'object', x: 660, y: 570, radius: 125, prompt: '[E] 축음기 · 빌리 홀리데이 & 엘라 피츠제럴드 음반', action: 'dialogue', dialogueId: 'c2_billie_ella', highlightColor: '#f4a261' }]
     });
-    toRoom(c2, 'c2_piano_pier', pier, '[E] 선착장 재즈 클럽 들어가기 · 릴 하딘');
+    toRoom(c2, 'c2_piano_pier', pier, '[E] 선착장 재즈 클럽 들어가기 · 릴 하딘 & 루이 암스트롱');
     toRoom(c2, 'c2_bandstand', ell, '[E] 엘링턴 악단 연습실 들어가기');
     toRoom(c2, 'c2_small_stage', bar, '[E] 리스닝 바 들어가기 · 축음기', { type: 'era_door' });
   }
