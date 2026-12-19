@@ -1173,8 +1173,9 @@
       const sy = (target.y - game.camera.y) * game.camera.zoom;
       const vw = game.viewWidth;
       const vh = game.viewHeight;
-      const marginX = 92;
-      const marginY = 76;
+      const isMobileVw = vw <= 768;
+      const marginX = isMobileVw ? 24 : 92;
+      const marginY = isMobileVw ? 114 : 76;
 
       if (sx >= marginX && sx <= vw - marginX && sy >= marginY && sy <= vh - marginY) return;
 
@@ -1233,12 +1234,14 @@
       ctx.restore();
 
       // 2) 투박한 검정 알약 대신 반투명 페이드 그라데이션 + 섬세한 골드 밑줄
-      ctx.font = '600 13px "Gowun Batang", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif';
+      ctx.font = isMobileVw
+        ? '700 11.5px "NEXON Lv2 Gothic", Pretendard, -apple-system, sans-serif'
+        : '600 13px "NEXON Lv2 Gothic", Pretendard, -apple-system, BlinkMacSystemFont, sans-serif';
       const tw = ctx.measureText(label).width;
-      const pw = tw + 40;
-      const ph = 28;
-      let lx = ax - cos * (pw / 2 + 24);
-      let ly = ay - sin * 24;
+      const pw = Math.min(vw - 24, tw + (isMobileVw ? 28 : 40));
+      const ph = isMobileVw ? 25 : 28;
+      let lx = isMobileVw ? (vw / 2) : (ax - cos * (pw / 2 + 24));
+      let ly = isMobileVw ? (vh - 96) : (ay - sin * 24);
       lx = Math.max(pw / 2 + 12, Math.min(vw - pw / 2 - 12, lx));
       ly = Math.max(26, Math.min(vh - 26, ly));
 

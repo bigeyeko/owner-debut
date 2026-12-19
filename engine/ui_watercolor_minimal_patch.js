@@ -2436,7 +2436,7 @@
           <button type="button" class="hud-btn" id="btn-close-guide">닫기</button>
         </div>
         <div class="guide-sec">
-          <h3>소리의 대륙으로 떠나는 여정</h3>
+          <h3>셀레나리아으로 떠나는 여정</h3>
           <p>세리와 함께 시대를 건너며 12개의 음악 마을을 여행하고, 거장들과의 만남을 수첩에 담아 나만의 첫 무대를 완성해 나가는 이야기입니다.</p>
         </div>
         <div class="guide-sec">
@@ -2546,7 +2546,7 @@
       <div>
         <div class="wc-book-kicker">STARLIGHT JOURNAL</div>
         <h2>여정의 수첩</h2>
-        <div class="wc-book-loc" id="wc-j-kicker">소리의 대륙</div>
+        <div class="wc-book-loc" id="wc-j-kicker">셀레나리아</div>
       </div>
     `;
     bookHead.appendChild(btnRow);
@@ -2610,7 +2610,7 @@
     function syncChronicleMeta() {
       const sc = game && game.currentScene;
       const kicker = document.getElementById('wc-j-kicker');
-      if (kicker) kicker.textContent = (sc && sc.title) ? sc.title : '소리의 대륙';
+      if (kicker) kicker.textContent = (sc && sc.title) ? sc.title : '셀레나리아';
       const tBody = document.getElementById('wc-j-ticket-body');
       if (tBody) {
         const notesLen = (game && Array.isArray(game.notes)) ? game.notes.length : 0;
@@ -4252,7 +4252,7 @@
             <h2 class="wc-cm-title">${city.title || '현재 도시 지도'}</h2>
           </div>
           <div class="wc-cm-actions">
-            <button type="button" class="wc-cm-btn primary" id="wc-cm-to-world">소리의 대륙 전체 지도</button>
+            <button type="button" class="wc-cm-btn primary" id="wc-cm-to-world">셀레나리아 전체 지도</button>
             <button type="button" class="wc-cm-close-ico" id="wc-cm-close" data-tooltip="닫기 (ESC)" aria-label="닫기">
               <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
             </button>
