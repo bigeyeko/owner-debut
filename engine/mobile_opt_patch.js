@@ -1,10 +1,14 @@
 // 《우리 주인 데뷔시키기》 모바일 전용 UI/UX 최적화 패치 (engine/mobile_opt_patch.js)
 // - 데스크톱(769px 이상) 레이아웃은 일절 건드리지 않고, 모바일(<= 768px) 화면만 최적화
-// - 해결 항목:
+// - 포함 기능:
 //   1) 상단 지역명 잘림('뿌리의 교차') 방지 + iOS safe-area(노치/다이나믹 아일랜드) 여백 확보
 //   2) 모래 위 투명 퀘스트 두루마리 → 모바일 전용 접이식 크림 미니 카드
 //   3) 기존 우측 상단 밑줄 텍스트(#mobile-touch-pad) → 하단 엄지 전용 5버튼 액션 독으로 통합
-//   4) 자동이동('자동이동 중')·상호작용('ready') 상태 실시간 동기화
+//   4) 플로팅(숨김) 조이스틱 + 탭 이동 병행:
+//      - 평소엔 화면을 전혀 가리지 않고 숨어 있음
+//      - 짧게 톡 탭하면 기존 탭 이동 / 두 번 탭 상호작용 그대로 작동
+//      - 꾹 누른 채 드래그하면 손가락 댄 자리에 반투명 조이스틱이 나타나 360도 조작, 손 떼면 사라짐
+//      - 두 손가락 핀치 줌 시 자동 해제
 //   5) 대화창·세리랑 놀기·수첩·도시지도·메뉴 드로어 모바일 화면 폭 맞춤
 
 (function initMobileOptPatch() {
@@ -20,7 +24,8 @@
     style.textContent = `
       #wc-mobile-dock,
       #wc-mobile-touch-hint,
-      #wc-mobile-quest-toggle {
+      #wc-mobile-quest-toggle,
+      #wc-float-joy {
         display: none;
       }
 
@@ -215,7 +220,46 @@
           transform: translateX(-50%) translateY(16px) !important;
         }
 
-        /* ── 5. 첫 접속 터치 힌트 ── */
+        /* ── 5. 플로팅(숨김) 조이스틱 (#wc-float-joy) ── */
+        #wc-float-joy {
+          position: fixed !important;
+          left: 0;
+          top: 0;
+          width: 98px !important;
+          height: 98px !important;
+          margin-left: -49px !important;
+          margin-top: -49px !important;
+          border-radius: 50% !important;
+          background: radial-gradient(circle, rgba(255, 250, 240, 0.16) 0%, rgba(44, 32, 68, 0.30) 100%) !important;
+          border: 1.8px solid rgba(255, 234, 180, 0.68) !important;
+          box-shadow: 0 6px 20px rgba(20, 14, 38, 0.28), inset 0 0 12px rgba(255, 244, 214, 0.24) !important;
+          pointer-events: none !important;
+          z-index: 43 !important;
+          display: block !important;
+          opacity: 0;
+          transform: scale(0.86);
+          transition: opacity 0.14s ease, transform 0.14s ease;
+        }
+        #wc-float-joy.active {
+          opacity: 1 !important;
+          transform: scale(1) !important;
+        }
+        #wc-float-joy-knob {
+          position: absolute !important;
+          left: 50%;
+          top: 50%;
+          width: 40px !important;
+          height: 40px !important;
+          margin-left: -20px !important;
+          margin-top: -20px !important;
+          border-radius: 50% !important;
+          background: radial-gradient(circle at 35% 30%, #fffdf8 0%, #f5e2ba 65%, #dfc088 100%) !important;
+          border: 1.5px solid rgba(255, 255, 255, 0.90) !important;
+          box-shadow: 0 4px 12px rgba(26, 18, 44, 0.36) !important;
+          will-change: transform;
+        }
+
+        /* ── 6. 첫 접속 터치 힌트 ── */
         #wc-mobile-touch-hint {
           position: fixed !important;
           left: 50% !important;
@@ -240,7 +284,7 @@
           opacity: 1 !important;
         }
 
-        /* ── 6. 모달·드로어·세리랑 놀기 바 안전 영역 정렬 ── */
+        /* ── 7. 모달·드로어·세리랑 놀기 바 안전 영역 정렬 ── */
         #rpg-menu-drawer {
           top: calc(52px + env(safe-area-inset-top, 0px)) !important;
           right: 10px !important;
@@ -269,6 +313,16 @@
     return window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
   }
 
+  function isOverlayBlocking() {
+    return !!(
+      document.querySelector('#dialogue-box.open') ||
+      document.querySelector('.modal-backdrop.open') ||
+      document.querySelector('.modal.open') ||
+      document.querySelector('#rpg-menu-drawer.open') ||
+      document.querySelector('#seri-care-bar.open')
+    );
+  }
+
   function installMobileQuestToggle() {
     const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
     if (!bar) return;
@@ -291,6 +345,130 @@
       syncText();
     });
     head.appendChild(btn);
+  }
+
+  function installFloatingJoystick() {
+    if (document.getElementById('wc-float-joy')) return;
+    const joy = document.createElement('div');
+    joy.id = 'wc-float-joy';
+    joy.innerHTML = '<div id="wc-float-joy-knob"></div>';
+    document.body.appendChild(joy);
+    const knob = document.getElementById('wc-float-joy-knob');
+
+    const ACTIVATE_DIST = 14;
+    const MAX_RADIUS = 36;
+    const DEADZONE = 0.28;
+
+    let touchId = null;
+    let originX = 0;
+    let originY = 0;
+    let active = false;
+    const held = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false };
+
+    function setVirtualKey(key, pressed) {
+      if (held[key] === pressed) return;
+      held[key] = pressed;
+      const g = window.game;
+      if (g && g.keys) {
+        g.keys[key] = pressed;
+      }
+      window.dispatchEvent(new KeyboardEvent(pressed ? 'keydown' : 'keyup', { key, bubbles: true }));
+    }
+
+    function releaseAll() {
+      setVirtualKey('ArrowLeft', false);
+      setVirtualKey('ArrowRight', false);
+      setVirtualKey('ArrowUp', false);
+      setVirtualKey('ArrowDown', false);
+      active = false;
+      window.__wcFloatJoyActive = false;
+      touchId = null;
+      joy.classList.remove('active');
+      if (knob) knob.style.transform = 'translate3d(0px, 0px, 0)';
+    }
+
+    function isCanvasTouch(target) {
+      if (!target) return false;
+      if (target.tagName === 'CANVAS') return true;
+      return !target.closest('#hud-top-left, #hud-top-right, #wc-mobile-dock, #dialogue-box, #seri-care-bar, #rpg-menu-drawer, .modal-card, button, a, input, select');
+    }
+
+    window.addEventListener('touchstart', (e) => {
+      if (!isMobileViewport() || isOverlayBlocking()) {
+        if (active) releaseAll();
+        return;
+      }
+      if (e.touches.length !== 1) {
+        if (active) releaseAll();
+        return;
+      }
+      if (!isCanvasTouch(e.target)) return;
+      const t = e.touches[0];
+      touchId = t.identifier;
+      originX = t.clientX;
+      originY = t.clientY;
+      active = false;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (touchId === null) return;
+      if (e.touches.length !== 1 || isOverlayBlocking()) {
+        releaseAll();
+        return;
+      }
+      let t = null;
+      for (let i = 0; i < e.touches.length; i++) {
+        if (e.touches[i].identifier === touchId) {
+          t = e.touches[i];
+          break;
+        }
+      }
+      if (!t) return;
+
+      const dx = t.clientX - originX;
+      const dy = t.clientY - originY;
+      const dist = Math.hypot(dx, dy);
+
+      if (!active) {
+        if (dist < ACTIVATE_DIST) return;
+        active = true;
+        window.__wcFloatJoyActive = true;
+        joy.style.left = `${originX}px`;
+        joy.style.top = `${originY}px`;
+        joy.classList.add('active');
+        // 자동이동이 켜져 있으면 수동 조작으로 자연스럽게 전환
+        const origAuto = document.getElementById('mtp-btn-auto');
+        if (origAuto && origAuto.classList.contains('active')) {
+          origAuto.click();
+        }
+      }
+
+      const clamped = Math.min(MAX_RADIUS, dist);
+      const angle = Math.atan2(dy, dx);
+      const kx = Math.cos(angle) * clamped;
+      const ky = Math.sin(angle) * clamped;
+      if (knob) knob.style.transform = `translate3d(${kx.toFixed(1)}px, ${ky.toFixed(1)}px, 0)`;
+
+      const nx = kx / MAX_RADIUS;
+      const ny = ky / MAX_RADIUS;
+      setVirtualKey('ArrowLeft', nx < -DEADZONE);
+      setVirtualKey('ArrowRight', nx > DEADZONE);
+      setVirtualKey('ArrowUp', ny < -DEADZONE);
+      setVirtualKey('ArrowDown', ny > DEADZONE);
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (touchId === null) return;
+      for (let i = 0; i < e.changedTouches.length; i++) {
+        if (e.changedTouches[i].identifier === touchId) {
+          releaseAll();
+          break;
+        }
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchcancel', releaseAll, { passive: true });
+    window.addEventListener('blur', releaseAll);
   }
 
   function installMobileDock() {
@@ -355,7 +533,6 @@
 
     document.body.appendChild(dock);
 
-    // 기존 #mtp-btn-auto / #mtp-btn-e 상태를 실시간 동기화
     setInterval(() => {
       if (!isMobileViewport()) return;
       const origAuto = document.getElementById('mtp-btn-auto');
@@ -382,7 +559,7 @@
     } catch (_) {}
     const hint = document.createElement('div');
     hint.id = 'wc-mobile-touch-hint';
-    hint.textContent = '화면을 터치해 이동 · 아래 버튼으로 자동이동과 대화';
+    hint.textContent = '화면을 꾹 끌어 조이스틱 이동 · 톡 탭하면 그곳으로 이동';
     document.body.appendChild(hint);
     setTimeout(() => hint.classList.add('show'), 500);
     setTimeout(() => hint.classList.remove('show'), 4600);
@@ -392,6 +569,7 @@
   function boot() {
     injectMobileStyles();
     installMobileDock();
+    installFloatingJoystick();
     installMobileQuestToggle();
     showOneTimeTouchHint();
     setTimeout(installMobileQuestToggle, 800);

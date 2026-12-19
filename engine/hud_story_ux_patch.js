@@ -1210,6 +1210,7 @@
       if (qBarEl) {
         qBarEl.addEventListener('click', (ev) => {
           if (!isMobileTouchEnv()) return;
+          if (ev.target && ev.target.closest('#wc-mobile-quest-toggle, .wc-qs-item, .wc-qs-open-nb, .wc-qs-head')) return;
           ev.preventDefault();
           ev.stopImmediatePropagation();
           startAutoMove();
@@ -1393,6 +1394,7 @@
             if (typeof game.applyUserZoom === 'function') game.applyUserZoom(next, true);
             return;
           }
+          if (window.__wcFloatJoyActive) { draggingId = null; isDragging = false; touchGoal = null; syncAutoBtn(); return; }
           if (draggingId === null || e.pointerId !== draggingId) return;
           if (!canTouchWalk()) { draggingId = null; isDragging = false; touchGoal = null; syncAutoBtn(); return; }
           if (!isDragging && Math.hypot(e.clientX - dragStartClientX, e.clientY - dragStartClientY) > 14) {
