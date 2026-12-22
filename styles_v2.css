@@ -84,8 +84,11 @@ button, input, select, textarea { font-family: var(--ui-font); }
 #game-container { width: 100%; height: 100%; height: 100dvh; overflow: hidden; }
 .rpg-viewport-frame { display: none; }
 
-/* ════════════════ 타이틀 ════════════════ */
+/* ════════════════ 타이틀 (시작 화면은 원래 고운바탕 + Pretendard 폰트 유지) ════════════════ */
 #title-screen {
+  --title-font: 'Gowun Batang', 'AppleMyungjo', 'Nanum Myeongjo', serif;
+  --ui-font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  font-family: var(--ui-font);
   background: none;
   backdrop-filter: none;
   justify-content: flex-end;
