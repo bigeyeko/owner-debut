@@ -30,7 +30,7 @@
       look: '(밴드스탠드의 소음이 잦아든 뒤, 연주자들이 겉옷을 벗고 모이는 응접실.)', seri: '🐾 (세리가 피아노 의자 밑으로 쏙 들어가 눕는다)' },
     { code: 'C4', city: 'market_c4', door: { x: 3500, y: 1000 }, img: 'bg_afterhours_c4_motown.webp', name: '히츠빌 스튜디오 A', sub: '좁은 녹음실 · 드럼 부스 · 마이크 스탠드', light: 'cozy-night', color: '#5da271',
       look: '(낮의 녹음이 끝난 스튜디오. 테이프는 멈췄지만 드럼 부스엔 아직 열기가 남아 있다.)', seri: '🐾 (세리가 드럼 부스 쪽으로 귀를 쫑긋 세운다)' },
-    { code: 'C5', city: 'wind_c5', door: { x: 2496, y: 792 }, img: 'bg_afterhours_c5_folk.webp', name: '로럴 캐년 포크 캐빈', sub: '통창 · 벽난로 · 어쿠스틱 기타', light: 'golden-afternoon', color: '#6ea87a',
+    { code: 'C5', city: 'wind_c5', door: { x: 2189, y: 1229 }, img: 'bg_afterhours_c5_folk.webp', name: '로럴 캐년 포크 캐빈', sub: '통창 · 벽난로 · 어쿠스틱 기타', light: 'golden-afternoon', color: '#6ea87a',
       look: '(통창 너머로 언덕이 보이는 오두막. 기타 몇 대가 소파에 기대어 다음 노래를 기다린다.)', seri: '🐾 (세리가 벽난로 앞 러그 위에서 몸을 동그랗게 만다)' },
     { code: 'C6', city: 'electric_c6', door: { x: 2496, y: 860 }, img: 'bg_afterhours_c6_pub.webp', name: '런던 소호 록 펍', sub: '붉은 가죽 소파 · 바 카운터 · 작은 무대', light: 'cozy-night', color: '#e06d53',
       look: '(앰프를 끈 밴드들이 맥주잔을 들고 모이는 펍. 무대는 작아도 이야기는 길다.)', seri: '🐾 (세리가 바 카운터 아래 발판에 턱을 괸다)' },
@@ -44,7 +44,7 @@
       look: '(생방송이 끝난 그린룸. 꺼진 모니터에 무대 조명의 잔상이 남아 있다.)', seri: '🐾 (세리가 분장 거울 속 자기 모습을 한참 바라본다)' },
     { code: 'X1', city: 'echo_x1', door: { x: 1536, y: 1440 }, img: 'bg_afterhours_x1_maqha.webp', name: '카이로 엘 피샤위 찻집', sub: '아치 거울 · 놋쇠 등 · 낮은 탁자', light: 'cozy-night', color: '#b56576',
       look: '(놋쇠 등 아래 찻잔이 식어 간다. 노래 한 곡이 밤새 길게 이어지는 곳이다.)', seri: '🐾 (세리가 낮은 탁자 옆 방석에 조용히 앉는다)' },
-    { code: 'X2', city: 'eastasia_x2', door: { x: 528, y: 960 }, img: 'bg_afterhours_x2_kissaten.webp', name: '재즈 킷사텐 · 음악다방', sub: '대형 스피커 · 레코드 벽 · 원목 카운터', light: 'cozy-night', color: '#e07a9a',
+    { code: 'X2', city: 'eastasia_x2', door: { x: 499, y: 922 }, img: 'bg_afterhours_x2_kissaten.webp', name: '재즈 킷사텐 · 음악다방', sub: '대형 스피커 · 레코드 벽 · 원목 카운터', light: 'cozy-night', color: '#e07a9a',
       look: '(레코드 벽 앞 대형 스피커. 손님들은 말을 줄이고 바늘이 내려가는 순간을 기다린다.)', seri: '🐾 (세리가 스피커 쪽을 향해 귀를 세우고 꼼짝하지 않는다)' }
   ];
 
