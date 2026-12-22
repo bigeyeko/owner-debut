@@ -291,6 +291,118 @@
       return { route: pts, flip: firstDx > 10 };
     }
 
+    // 12개 도시별 이스터에그 랜덤 숨은 스폰 지점 (외곽 구석 도로·이동 가능 구역 검증 완료)
+    // 각 도시에 진입할 때마다 3~4개 구석 중 한 곳을 무작위로 선택 (직전 위치 연속 중복 방지)
+    const CITY_RANDOM_SPOTS = {
+      roots_d01: [
+        { x: 0.100, y: 0.500, carX: 0.045, carY: 0.535 },
+        { x: 0.910, y: 0.320, carX: 0.855, carY: 0.355 },
+        { x: 0.090, y: 0.860, carX: 0.145, carY: 0.830 },
+        { x: 0.610, y: 0.900, carX: 0.555, carY: 0.935 }
+      ],
+      harbor_d02: [
+        { x: 0.105, y: 0.785, carX: 0.052, carY: 0.825 },
+        { x: 0.070, y: 0.460, carX: 0.125, carY: 0.495 },
+        { x: 0.930, y: 0.360, carX: 0.875, carY: 0.395 }
+      ],
+      ny_street_1959: [
+        { x: 0.160, y: 0.900, carX: 0.115, carY: 0.945 },
+        { x: 0.350, y: 0.200, carX: 0.405, carY: 0.235 },
+        { x: 0.910, y: 0.900, carX: 0.855, carY: 0.935 }
+      ],
+      market_c4: [
+        { x: 0.110, y: 0.850, carX: 0.055, carY: 0.890 },
+        { x: 0.210, y: 0.340, carX: 0.265, carY: 0.375 },
+        { x: 0.910, y: 0.600, carX: 0.855, carY: 0.635 },
+        { x: 0.690, y: 0.880, carX: 0.635, carY: 0.915 }
+      ],
+      wind_c5: [
+        { x: 0.140, y: 0.890, carX: 0.075, carY: 0.920 },
+        { x: 0.230, y: 0.360, carX: 0.285, carY: 0.395 },
+        { x: 0.890, y: 0.340, carX: 0.835, carY: 0.375 },
+        { x: 0.870, y: 0.800, carX: 0.815, carY: 0.835 }
+      ],
+      electric_c6: [
+        { x: 0.810, y: 0.810, carX: 0.860, carY: 0.850 },
+        { x: 0.210, y: 0.380, carX: 0.265, carY: 0.415 },
+        { x: 0.870, y: 0.280, carX: 0.815, carY: 0.315 },
+        { x: 0.170, y: 0.860, carX: 0.225, carY: 0.830 }
+      ],
+      global_c7: [
+        { x: 0.210, y: 0.570, carX: 0.155, carY: 0.610 },
+        { x: 0.730, y: 0.820, carX: 0.785, carY: 0.790 },
+        { x: 0.850, y: 0.540, carX: 0.795, carY: 0.575 }
+      ],
+      light_c8: [
+        { x: 0.780, y: 0.800, carX: 0.830, carY: 0.840 },
+        { x: 0.190, y: 0.600, carX: 0.245, carY: 0.635 },
+        { x: 0.770, y: 0.340, carX: 0.715, carY: 0.375 }
+      ],
+      hiphop_c9: [
+        { x: 0.180, y: 0.830, carX: 0.125, carY: 0.860 },
+        { x: 0.210, y: 0.360, carX: 0.265, carY: 0.395 },
+        { x: 0.790, y: 0.480, carX: 0.735, carY: 0.515 },
+        { x: 0.870, y: 0.880, carX: 0.815, carY: 0.850 }
+      ],
+      pop_c10: [
+        { x: 0.200, y: 0.780, carX: 0.145, carY: 0.810 },
+        { x: 0.190, y: 0.460, carX: 0.245, carY: 0.495 },
+        { x: 0.870, y: 0.380, carX: 0.815, carY: 0.415 },
+        { x: 0.890, y: 0.820, carX: 0.835, carY: 0.790 }
+      ],
+      echo_x1: [
+        { x: 0.810, y: 0.800, carX: 0.860, carY: 0.840 },
+        { x: 0.170, y: 0.400, carX: 0.225, carY: 0.435 },
+        { x: 0.870, y: 0.340, carX: 0.815, carY: 0.375 },
+        { x: 0.190, y: 0.720, carX: 0.245, carY: 0.690 }
+      ],
+      eastasia_x2: [
+        { x: 0.840, y: 0.870, carX: 0.900, carY: 0.910 },
+        { x: 0.090, y: 0.340, carX: 0.145, carY: 0.375 },
+        { x: 0.230, y: 0.600, carX: 0.175, carY: 0.570 }
+      ]
+    };
+
+    function applyRandomCameoSpot(sc) {
+      if (!sc || !sc.cameo || !sc.cameo.car) return;
+      const spots = CITY_RANDOM_SPOTS[sc.id];
+      if (!spots || !spots.length) return;
+
+      const prevIdx = typeof sc.cameo._lastSpotIdx === 'number' ? sc.cameo._lastSpotIdx : -1;
+      let idx = Math.floor(Math.random() * spots.length);
+      if (spots.length > 1 && idx === prevIdx) {
+        idx = (idx + 1 + Math.floor(Math.random() * (spots.length - 1))) % spots.length;
+      }
+      sc.cameo._lastSpotIdx = idx;
+
+      const spot = spots[idx];
+      const w = sc.worldWidth || 3840;
+      const h = sc.worldHeight || 2560;
+      const cx = Math.round(spot.x * w);
+      const cy = Math.round(spot.y * h);
+      const carX = Math.round(spot.carX * w);
+      const carY = Math.round(spot.carY * h);
+
+      sc.cameo.x = cx;
+      sc.cameo.y = cy;
+      sc.cameo.patrol = [{ x: cx, y: cy }];
+
+      const car = sc.cameo.car;
+      car.x = carX;
+      car.y = carY;
+      car.path = [];
+      delete car.exitX;
+      delete car.exitY;
+      delete car._route;
+
+      const built = buildRoadRoute(sc, car);
+      car._route = built.route;
+      const lastPt = built.route[built.route.length - 1];
+      car._exitX0 = lastPt.x;
+      car._exitY0 = lastPt.y;
+      car.flip = built.flip;
+    }
+
     if (window.GAME_SCENES) {
       Object.entries(CITY_CAR_CONFIG).forEach(([sceneId, cfg]) => {
         const sc = window.GAME_SCENES[sceneId];
@@ -301,6 +413,28 @@
         const built = buildRoadRoute(sc, car);
         car.flip = built.flip;
       });
+    }
+
+    // 도시 진입 시마다 이큐현·차량을 외곽 숨은 스폰 후보지 중 한 곳으로 무작위 배치
+    if (typeof game.loadScene === 'function' && !game._cameoRandomSpawnHooked) {
+      game._cameoRandomSpawnHooked = true;
+      const origLoadScene = game.loadScene.bind(game);
+      game.loadScene = function (sceneId, ...args) {
+        const sc = window.GAME_SCENES && window.GAME_SCENES[sceneId];
+        if (sc && sc.cameo && sc.cameo.car) {
+          applyRandomCameoSpot(sc);
+        }
+        return origLoadScene(sceneId, ...args);
+      };
+    }
+
+    // 이미 도시 씬이 로드된 직후 패치가 붙은 경우에도 현재 씬에 랜덤 스폰 1회 반영
+    if (game.currentScene && game.currentScene.cameo && game.cameoState && game.cameoState.phase === 'patrol') {
+      applyRandomCameoSpot(game.currentScene);
+      game.cameoState.x = game.currentScene.cameo.x;
+      game.cameoState.y = game.currentScene.cameo.y;
+      game.cameoState.carX = game.currentScene.cameo.car.x;
+      game.cameoState.carY = game.currentScene.cameo.car.y;
     }
 
     const origUpdate = game.update.bind(game);
