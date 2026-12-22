@@ -125,11 +125,11 @@
       });
       spec.outfitOptions.forEach((o) => {
         tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=5`);
-        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=5`);
+        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=6`);
         // 머리 모양별 그림 (예: cozy_cardigan@updo.png)
         spec.hairOptions.forEach((h) => {
           tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=5`);
-          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=5`);
+          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=6`);
         });
       });
     }
@@ -216,11 +216,9 @@
       return sc && sc.mode === 'wide-roam' && sc.bgImage ? 1.45 : 1.0;
     }
 
-    // 걷기 시트 칸 수: 설정값 → 그림 비율로 추정 → 4
-    function frameCount(id, im) {
-      if (outfitCfg[id] && outfitCfg[id].walkFrames) return outfitCfg[id].walkFrames;
-      const guess = Math.round(im.width / (im.height * 0.5));
-      return guess >= 2 && guess <= 12 ? guess : 4;
+    // 걷기 시트 칸 수: 모든 주인공 걷기 시트는 4칸 고정 (캐시 어긋남 시 3칸·5칸 오분할 방지)
+    function frameCount(id) {
+      return (outfitCfg[id] && outfitCfg[id].walkFrames) || 4;
     }
 
     // 지금 옷·머리에 맞는 그림 찾기: 옷@머리 → 옷 → 옷@다른 머리
