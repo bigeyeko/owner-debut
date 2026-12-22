@@ -140,7 +140,7 @@
       ],
       interactables: {
         c2_bandstand:   [0.49, 0.42],
-        c2_piano_pier:  [0.32, 0.80],
+        c2_piano_pier:  [0.46, 0.71],
         c2_small_stage: [0.24, 0.50],
         c2_to_c3:       [0.87, 0.39]
       },
@@ -155,14 +155,14 @@
         npc_g495:         [0.21, 0.50],
         npc_g497:         [0.31, 0.47],
         // 강변 선착장(피어) & 아치 다리 입구
-        npc_c2_lil:       [0.32, 0.80],
+        npc_c2_lil:       [0.46, 0.71],
         npc_g496:         [0.42, 0.68],
         npc_g487:         [0.69, 0.45]
       },
-      cameo: [0.23, 0.69],
-      car: [0.18, 0.72],
-      carPath: [[0.34, 0.65]],
-      carExit: [-0.06, 0.84]
+      cameo: [0.258, 0.699],
+      car: [0.22, 0.72],
+      carPath: [[0.12, 0.80]],
+      carExit: [-0.06, 0.92]
     },
 
     ny_street_1959: {
@@ -630,6 +630,7 @@
     const hay = `${it.id || ''} ${it.prompt || ''} ${it.eraTag || ''} ${it.targetScene || ''}`;
     if (/기차역|승강장|완행|역\s*개찰/.test(hay)) return '🚂';
     if (/공항|탑승구|탑승\s*게이트|비행/.test(hay)) return '✈️';
+    if (/재즈\s*클럽|반지하\s*클럽/.test(hay)) return '🎷';
     if (/여객선|부두|선착장|페리|항구\s*부두/.test(hay)) return '⛴️';
     if (/버스|정류장/.test(hay)) return '🚌';
     if (/지하철|전철|브롱크스.*역/.test(hay)) return '🚇';
@@ -1086,7 +1087,8 @@
 
         const playerD = Math.hypot(it.x - game.player.x, it.y - game.player.y);
         const hoverD = mouseWorld.active ? Math.hypot(it.x - mouseWorld.x, (it.y - 24) - mouseWorld.y) : Infinity;
-        if (playerD > 235 && hoverD > 85) return;
+        const alwaysShow = isTarget || it.type === 'door' || it.type === 'era_door';
+        if (!alwaysShow && playerD > 235 && hoverD > 85) return;
 
         const ico = getBuildingIcon(it, game.flags);
         const label = `${isTarget ? '★ ' : ''}${ico} ${cleanLabel(it)}`;

@@ -128,18 +128,18 @@ window.GAME_SCENES = {
     cameo: {
       id: 'CAM001_C2',
       name: '이큐현',
-      x: 1680,
-      y: 1420,
-      patrol: [{ x: 3060, y: 1220 }, { x: 3220, y: 1270 }],
+      x: 990,
+      y: 1790,
+      patrol: [{ x: 990, y: 1790 }],
       speed: 24,
       outfit: { coat: '#334155', tie: '#8c4a4a', shirt: '#f2ece1' },
-      car: { model: '재규어', color: '#27593d', x: 1460, y: 1520, path: [{ x: 880, y: 1880 }, { x: 260, y: 2260 }], exitX: -240, exitY: 2560 },
+      car: { model: '재규어', color: '#27593d', x: 845, y: 1843, path: [{ x: 461, y: 2048 }], exitX: -230, exitY: 2355 },
       dialogueId: 'cam001_c2',
       note: 'C2 공연장 옆 선착장 기둥 뒤에서 더블브레스트 재킷 차림의 이큐현을 만났다. 다크그린 재규어로 퇴장했다.'
     },
     interactables: [
       { id: 'c2_bandstand', type: 'npc', x: 3120, y: 620, radius: 150, prompt: '[E] 강변 밴드스탠드 · 듀크 엘링턴 & 빌리 스트레이혼', action: 'dialogue', dialogueId: 'c2_ellington', highlightColor: '#90dbf4' },
-      { id: 'c2_piano_pier', type: 'instrument', x: 640, y: 1860, radius: 145, prompt: '[E] 목소리 선착장 피아노 · 릴 하딘 & 루이 암스트롱', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' },
+      { id: 'c2_piano_pier', type: 'instrument', x: 1766, y: 1818, radius: 145, prompt: '[E] 목소리 선착장 피아노 · 릴 하딘 & 루이 암스트롱', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' },
       { id: 'c2_small_stage', type: 'era_door', eraTag: '1935/1938 작은 공연장', x: 3320, y: 1620, radius: 145, prompt: '[E] 빌리 홀리데이 & 엘라 피츠제럴드', action: 'dialogue', dialogueId: 'c2_billie_ella', highlightColor: '#f4a261' },
       { id: 'c2_to_c3', type: 'door', x: 1920, y: 2260, radius: 130, prompt: '→ [E] C3 즉흥의 정원으로 이동', action: 'transition', targetScene: 'ny_street_1959', targetSpawn: { x: 1920, y: 1820 }, highlightColor: '#ffe8a3' }
     ],
