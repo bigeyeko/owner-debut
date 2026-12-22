@@ -16,16 +16,16 @@ window.MOTION_SPRITES = {
 
   outfits: [
     // 수채화 리디자인 기본 의상 + 인물 폴더 의상 6종 (총 7종, 헤어 3종 지원)
-    { id: 'flowy_white_shirt_jeans' },
-    { id: 'cozy_cardigan' },
-    { id: 'brown_onepiece' },
-    { id: 'hoodie_jeans' },
-    { id: 'black_stage_dress' },
-    { id: 'artist_style' },
-    { id: 'pajamas' },
+    { id: 'flowy_white_shirt_jeans', walkFrames: 4 },
+    { id: 'cozy_cardigan', walkFrames: 4 },
+    { id: 'brown_onepiece', walkFrames: 4 },
+    { id: 'hoodie_jeans', walkFrames: 4 },
+    { id: 'black_stage_dress', walkFrames: 4 },
+    { id: 'artist_style', walkFrames: 4 },
+    { id: 'pajamas', walkFrames: 4 },
     // 기존 스페셜 의상 유지
-    { id: 'onepiece', label: '크림 원피스 (클래식)', desc: '햇살 아래 산뜻하게 흐르는 기존 크림 원피스' },
-    { id: 'tiered_dress', label: '티어드 원피스', desc: '프릴이 층층이 흐르는 크림색 롱 원피스' }
+    { id: 'onepiece', walkFrames: 4, label: '크림 원피스 (클래식)', desc: '햇살 아래 산뜻하게 흐르는 기존 크림 원피스' },
+    { id: 'tiered_dress', walkFrames: 4, label: '티어드 원피스', desc: '프릴이 층층이 흐르는 크림색 롱 원피스' }
   ],
 
   // 408명 아티스트 만남 대화창에 띄울 그림: { 'NPC001': 'g493' } 처럼 적으면 assets/npcs/gallery/g493.png 를 써요

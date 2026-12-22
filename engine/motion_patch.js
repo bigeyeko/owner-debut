@@ -124,12 +124,12 @@
         }
       });
       spec.outfitOptions.forEach((o) => {
-        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=4`);
-        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=4`);
+        tryLoad('outfit:' + o.id, `assets/outfits/${o.id}.png?v=5`);
+        tryLoad('walk:' + o.id, `assets/outfits/${o.id}_walk.png?v=5`);
         // 머리 모양별 그림 (예: cozy_cardigan@updo.png)
         spec.hairOptions.forEach((h) => {
-          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=4`);
-          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=4`);
+          tryLoad(`outfit:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}.png?v=5`);
+          tryLoad(`walk:${o.id}@${h.id}`, `assets/outfits/${o.id}@${h.id}_walk.png?v=5`);
         });
       });
     }
@@ -276,7 +276,7 @@
       if (walking && sheet) {
         const n = frameCount(id, sheet);
         sw = sheet.width / n;
-        sx = (Math.floor((phase / TAU) * n) % n) * sw;
+        sx = (Math.floor((((phase % TAU) + TAU) % TAU) / TAU * n) % n) * sw;
         src = sheet;
       } else if (!single) {
         sw = sheet.width / frameCount(id, sheet); // 서 있을 땐 첫 칸
