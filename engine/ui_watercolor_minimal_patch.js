@@ -2194,6 +2194,12 @@
         background: #fffaf0;
         border-color: #9f6f36;
       }
+      .wc-dr-hair-btn.is-disabled {
+        opacity: 0.44;
+        cursor: not-allowed !important;
+        text-decoration: line-through;
+        filter: grayscale(0.4);
+      }
       .wc-dr-hair-btn.active {
         background: #efe0c2;
         border: 1.5px solid #9f6f36;
@@ -3724,15 +3730,53 @@
     if (!modal || modal.dataset.wcDressingRoomReady) return;
     modal.dataset.wcDressingRoomReady = '1';
 
-    function resolvePreviewUrls(outfitId, hairId) {
+    // 실제 assets/outfits/ 에 존재하는 의상별 헤어 목록 (없는 헤어 선택 시 오표기 방지)
+    const OUTFIT_HAIRS = {
+      flowy_white_shirt_jeans: ['loose_long_wave', 'long_straight'],
+      cozy_cardigan: ['loose_long_wave', 'long_straight', 'updo'],
+      brown_onepiece: ['loose_long_wave', 'long_straight', 'updo'],
+      hoodie_jeans: ['loose_long_wave', 'long_straight', 'updo'],
+      black_stage_dress: ['loose_long_wave', 'long_straight', 'updo'],
+      artist_style: ['loose_long_wave', 'updo'],
+      pajamas: ['long_straight', 'updo'],
+      onepiece: ['loose_long_wave'],
+      tiered_dress: ['loose_long_wave']
+    };
+    window.OUTFIT_SUPPORTED_HAIRS = OUTFIT_HAIRS;
+
+    function normalizeOutfitId(outfitId) {
       let id = outfitId || 'flowy_white_shirt_jeans';
       if (id === 'owner1206_shirt' || id === 'owner1206_cardigan') id = 'flowy_white_shirt_jeans';
-      const hair = hairId || 'loose_long_wave';
-      return [
-        `assets/outfits/${id}@${hair}.png?v=4`,
-        `assets/outfits/${id}.png?v=4`,
-        'assets/sprite_heroine.png?v=4'
-      ];
+      return id;
+    }
+
+    function getSupportedHairs(outfitId) {
+      const id = normalizeOutfitId(outfitId);
+      return OUTFIT_HAIRS[id] || ['loose_long_wave', 'long_straight', 'updo'];
+    }
+
+    function resolveEffectiveHair(outfitId, hairId) {
+      const supported = getSupportedHairs(outfitId);
+      if (hairId && supported.includes(hairId)) return hairId;
+      return supported[0] || 'loose_long_wave';
+    }
+
+    function resolvePreviewUrls(outfitId, hairId) {
+      const id = normalizeOutfitId(outfitId);
+      const supported = getSupportedHairs(id);
+      const effHair = resolveEffectiveHair(id, hairId);
+      const urls = [];
+      if (id === 'tiered_dress') {
+        urls.push(`assets/outfits/tiered_dress.png?v=4`);
+      } else {
+        urls.push(`assets/outfits/${id}@${effHair}.png?v=4`);
+        supported.forEach((h) => {
+          if (h !== effHair) urls.push(`assets/outfits/${id}@${h}.png?v=4`);
+        });
+        urls.push(`assets/outfits/${id}.png?v=4`);
+      }
+      urls.push('assets/sprite_heroine.png?v=4');
+      return urls;
     }
 
     function setImgWithFallback(imgEl, urls) {
@@ -3790,7 +3834,9 @@
       const outfitGrid = card.querySelector('#wc-dr-outfit-grid');
 
       const updateMirror = (animate) => {
-        const curHair = spec.hairOptions.find((h) => h.id === this.selectedHair) || spec.hairOptions[0];
+        const effHairId = resolveEffectiveHair(this.selectedOutfit, this.selectedHair);
+        if (this.selectedHair !== effHairId) this.selectedHair = effHairId;
+        const curHair = spec.hairOptions.find((h) => h.id === effHairId) || spec.hairOptions[0];
         const curOutfit = spec.outfitOptions.find((o) => o.id === this.selectedOutfit) || spec.outfitOptions[0];
         if (plaqueTitle) plaqueTitle.textContent = curOutfit ? curOutfit.label : '';
         if (plaqueSub) plaqueSub.textContent = curHair ? `헤어 · ${curHair.label}` : '';
@@ -3808,9 +3854,13 @@
       };
 
       const renderSelectors = () => {
-        hairRow.innerHTML = spec.hairOptions.map((h) => `
-          <button type="button" class="wc-dr-hair-btn ${this.selectedHair === h.id ? 'active' : ''}" data-hair="${h.id}">${h.label}</button>
-        `).join('');
+        const supportedHairs = getSupportedHairs(this.selectedOutfit);
+        const effHairId = resolveEffectiveHair(this.selectedOutfit, this.selectedHair);
+        if (this.selectedHair !== effHairId) this.selectedHair = effHairId;
+        hairRow.innerHTML = spec.hairOptions.map((h) => {
+          const ok = supportedHairs.includes(h.id);
+          return `<button type="button" class="wc-dr-hair-btn ${effHairId === h.id ? 'active' : ''} ${ok ? '' : 'is-disabled'}" data-hair="${h.id}" ${ok ? '' : 'disabled title="이 의상에는 아직 준비되지 않은 헤어예요"'}>${h.label}${ok ? '' : ' (미지원)'}</button>`;
+        }).join('');
 
         outfitGrid.innerHTML = spec.outfitOptions.map((o) => `
           <button type="button" class="wc-dr-outfit-card ${this.selectedOutfit === o.id ? 'active' : ''}" data-outfit="${o.id}">
@@ -3828,6 +3878,7 @@
 
         hairRow.querySelectorAll('[data-hair]').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (btn.disabled) return;
             this.selectedHair = btn.dataset.hair;
             if (typeof this.requestAutosave === 'function') this.requestAutosave();
             renderSelectors();
@@ -3838,6 +3889,7 @@
         outfitGrid.querySelectorAll('[data-outfit]').forEach((btn) => {
           btn.addEventListener('click', () => {
             this.selectedOutfit = btn.dataset.outfit;
+            this.selectedHair = resolveEffectiveHair(this.selectedOutfit, this.selectedHair);
             if (typeof this.requestAutosave === 'function') this.requestAutosave();
             renderSelectors();
             updateMirror(true);

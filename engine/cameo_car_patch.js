@@ -222,8 +222,8 @@
     const h = (sprite ? sprite.height : 1024) * (car.scale || 0.40);
     const doorSide = car.flip ? -1 : 1;
     return {
-      x: cs.carX + doorSide * w * 0.14,
-      y: cs.carY + h * 0.13
+      x: cs.carX + doorSide * w * 0.06,
+      y: cs.carY + h * 0.11
     };
   }
 
@@ -273,6 +273,24 @@
       };
     }
 
+    function buildRoadRoute(sc, car) {
+      const pts = [];
+      if (Array.isArray(car.path)) {
+        car.path.forEach((p) => {
+          if (p && typeof p.x === 'number' && typeof p.y === 'number') pts.push({ x: p.x, y: p.y });
+        });
+      }
+      if (typeof car.exitX === 'number' && typeof car.exitY === 'number') {
+        pts.push({ x: car.exitX, y: car.exitY });
+      }
+      if (!pts.length) {
+        const fastExit = computeFastestExit(sc, car);
+        return { route: [{ x: fastExit.x, y: fastExit.y }], flip: fastExit.flip };
+      }
+      const firstDx = pts[0].x - car.x;
+      return { route: pts, flip: firstDx > 10 };
+    }
+
     if (window.GAME_SCENES) {
       Object.entries(CITY_CAR_CONFIG).forEach(([sceneId, cfg]) => {
         const sc = window.GAME_SCENES[sceneId];
@@ -280,8 +298,8 @@
         const car = sc.cameo.car;
         car.spriteKey = cfg.carKey;
         car.scale = cfg.scale;
-        const fastExit = computeFastestExit(sc, car);
-        car.flip = fastExit.flip;
+        const built = buildRoadRoute(sc, car);
+        car.flip = built.flip;
       });
     }
 
@@ -291,12 +309,13 @@
       const car = cs && cs.spec && cs.spec.car;
 
       if (car && !car._route) {
-        // 바퀴 정면(↙ 또는 ↘ 30°) 그대로 가장 가까운 화면 끝으로 직진 퇴장
-        const fastExit = computeFastestExit(this.currentScene, car);
-        car._route = [{ x: fastExit.x, y: fastExit.y }];
-        car._exitX0 = fastExit.x;
-        car._exitY0 = fastExit.y;
-        car.flip = fastExit.flip;
+        // 도시별 실제 도로 경로(car.path → exitX/exitY)를 따라 자연스럽게 퇴장
+        const built = buildRoadRoute(this.currentScene, car);
+        car._route = built.route;
+        const lastPt = built.route[built.route.length - 1];
+        car._exitX0 = lastPt.x;
+        car._exitY0 = lastPt.y;
+        car.flip = built.flip;
       }
 
       if (cs && car && cs.phase === 'patrol') {
@@ -343,36 +362,46 @@
           cs.walkPhase += dt * 12.5;
         }
       } else if (cs && car && cs.phase === 'boarding') {
-        // 4) 재빠르게 올라타 시동 거는 0.32초 연출
+        // 4) 문 열고 자연스럽게 올라타 시동 거는 0.56초 연출
         cs._boardTimer = (cs._boardTimer || 0) + dt;
         if (cs._dipTimer > 0) cs._dipTimer = Math.max(0, cs._dipTimer - dt);
-        if (cs._boardTimer >= 0.14 && !cs._vroomPlayed) {
+        if (cs._boardTimer >= 0.28 && !cs._vroomPlayed) {
           cs._vroomPlayed = true;
+          cs._dipTimer = 0.26;
           playCarVroom(car.spriteKey);
         }
-        if (cs._boardTimer >= 0.32) {
+        if (cs._boardTimer >= 0.56) {
           cs.phase = 'driving_smooth';
-          cs._driveSpeed = 160;
+          cs._driveSpeed = 85;
           cs._leg = 0;
         }
       } else if (cs && car && cs.phase === 'driving_smooth') {
-        // 5) 직진만으로 윙~ 하고 빠르게 화면 밖으로 슝 퇴장
+        // 5) 도로 웨이포인트(path → exit)를 순서대로 따라 부드럽게 가속 퇴장
         if (cs._dipTimer > 0) cs._dipTimer = Math.max(0, cs._dipTimer - dt);
-        const leg = car._route[cs._leg || 0];
-        const dx = leg.x - cs.carX;
-        const dy = leg.y - cs.carY;
-        const dist = Math.hypot(dx, dy);
-
-        if (Math.abs(dx) > 12) car.flip = dx > 0;
-
-        // 코믹하게 윙~ 하고 치고 나가는 급가속 (160 → 760px/s)
-        cs._driveSpeed = Math.min(760, (cs._driveSpeed || 160) + 1350 * dt);
-
-        if (dist < 28) {
+        const legIdx = cs._leg || 0;
+        const leg = car._route[legIdx];
+        if (!leg) {
           cs.phase = 'gone';
         } else {
-          cs.carX += (dx / dist) * cs._driveSpeed * dt;
-          cs.carY += (dy / dist) * cs._driveSpeed * dt;
+          const dx = leg.x - cs.carX;
+          const dy = leg.y - cs.carY;
+          const dist = Math.hypot(dx, dy);
+
+          if (Math.abs(dx) > 18) car.flip = dx > 0;
+
+          // 부드러운 가속 (85 → 540px/s)
+          cs._driveSpeed = Math.min(540, (cs._driveSpeed || 85) + 680 * dt);
+
+          if (dist < 28) {
+            if (legIdx + 1 < car._route.length) {
+              cs._leg = legIdx + 1;
+            } else {
+              cs.phase = 'gone';
+            }
+          } else {
+            cs.carX += (dx / dist) * cs._driveSpeed * dt;
+            cs.carY += (dy / dist) * cs._driveSpeed * dt;
+          }
         }
       }
 
@@ -396,12 +425,15 @@
       const cs = this.cameoState;
       const curPhase = cs ? (cs._realPhase || cs.phase) : null;
       if (type === 'cameo' && cs && curPhase === 'boarding') {
-        const p = Math.min(1, (cs._boardTimer || 0) / 0.28);
-        if (p >= 1) return; // 문 안으로 완전히 탑승 완료
+        const t = Math.max(0, (cs._boardTimer || 0) - 0.08);
+        const p = Math.min(1, t / 0.32);
+        if (p >= 1) return; // 운전석으로 완전히 탑승 완료
+        const car = cs.spec && cs.spec.car;
+        const slideX = (car && car.flip ? 1 : -1) * p * 18;
         ctx.save();
-        ctx.globalAlpha = Math.max(0, 1 - p);
-        ctx.translate(x, y);
-        const s = 1 - p * 0.22;
+        ctx.globalAlpha = Math.max(0, 1 - p * p);
+        ctx.translate(x + slideX, y - p * 8);
+        const s = 1 - p * 0.16;
         ctx.scale(s, s);
         ctx.translate(-x, -y);
         origDrawChar(ctx, x, y, facing, phase, type, color, label, cameoOutfit);
