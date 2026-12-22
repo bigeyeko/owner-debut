@@ -882,7 +882,7 @@
       bubble: '🎺'
     };
     const pier = room('c2_pier_club', {
-      from: 'harbor_d02', door: { x: 640, y: 1860 },
+      from: 'harbor_d02', door: { x: 2220, y: 1820 },
       depth: { refH: 245 }, title: '선착장 재즈 클럽', subtitle: '2장 · 그랜드 피아노 · 석양의 항구',
       exitLabel: '푸른 항구로 나가기',
       items: [{ id: 'c2r_lil', type: 'npc', x: 470, y: 595, radius: 145, prompt: '[E] 피아노 앞 · 릴 하딘 & 루이 암스트롱', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' }],

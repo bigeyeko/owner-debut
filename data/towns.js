@@ -118,7 +118,7 @@ window.GAME_SCENES = {
     cameraZoom: 1.0,
     worldWidth: 3840,
     worldHeight: 2560,
-    bgImage: 'assets/cities/jazz.webp',
+    bgImage: 'assets/cities/jazz.webp?v=hd3',
     animeGrade: true,
     lighting: 'bright-day',
     spawn: { x: 1920, y: 1580 },
@@ -139,7 +139,7 @@ window.GAME_SCENES = {
     },
     interactables: [
       { id: 'c2_bandstand', type: 'npc', x: 3120, y: 620, radius: 150, prompt: '[E] 강변 밴드스탠드 · 듀크 엘링턴 & 빌리 스트레이혼', action: 'dialogue', dialogueId: 'c2_ellington', highlightColor: '#90dbf4' },
-      { id: 'c2_piano_pier', type: 'instrument', x: 1766, y: 1818, radius: 145, prompt: '[E] 목소리 선착장 피아노 · 릴 하딘 & 루이 암스트롱', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' },
+      { id: 'c2_piano_pier', type: 'instrument', x: 2304, y: 1894, radius: 155, prompt: '[E] 목소리 선착장 피아노 · 릴 하딘 & 루이 암스트롱', action: 'dialogue', dialogueId: 'd02_band', highlightColor: '#ffd27d' },
       { id: 'c2_small_stage', type: 'era_door', eraTag: '1935/1938 작은 공연장', x: 3320, y: 1620, radius: 145, prompt: '[E] 빌리 홀리데이 & 엘라 피츠제럴드', action: 'dialogue', dialogueId: 'c2_billie_ella', highlightColor: '#f4a261' },
       { id: 'c2_to_c3', type: 'door', x: 1920, y: 2260, radius: 130, prompt: '→ [E] C3 즉흥의 정원으로 이동', action: 'transition', targetScene: 'ny_street_1959', targetSpawn: { x: 1920, y: 1820 }, highlightColor: '#ffe8a3' }
     ],
