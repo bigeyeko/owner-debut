@@ -3731,16 +3731,17 @@
     modal.dataset.wcDressingRoomReady = '1';
 
     // 실제 assets/outfits/ 에 존재하는 의상별 헤어 목록 (없는 헤어 선택 시 오표기 방지)
+    const ALL_HAIRS = ['loose_long_wave', 'long_straight', 'updo'];
     const OUTFIT_HAIRS = {
-      flowy_white_shirt_jeans: ['loose_long_wave', 'long_straight'],
-      cozy_cardigan: ['loose_long_wave', 'long_straight', 'updo'],
-      brown_onepiece: ['loose_long_wave', 'long_straight', 'updo'],
-      hoodie_jeans: ['loose_long_wave', 'long_straight', 'updo'],
-      black_stage_dress: ['loose_long_wave', 'long_straight', 'updo'],
-      artist_style: ['loose_long_wave', 'updo'],
-      pajamas: ['long_straight', 'updo'],
-      onepiece: ['loose_long_wave'],
-      tiered_dress: ['loose_long_wave']
+      flowy_white_shirt_jeans: ALL_HAIRS,
+      cozy_cardigan: ALL_HAIRS,
+      brown_onepiece: ALL_HAIRS,
+      hoodie_jeans: ALL_HAIRS,
+      black_stage_dress: ALL_HAIRS,
+      artist_style: ALL_HAIRS,
+      pajamas: ALL_HAIRS,
+      onepiece: ALL_HAIRS,
+      tiered_dress: ALL_HAIRS
     };
     window.OUTFIT_SUPPORTED_HAIRS = OUTFIT_HAIRS;
 
@@ -3766,15 +3767,11 @@
       const supported = getSupportedHairs(id);
       const effHair = resolveEffectiveHair(id, hairId);
       const urls = [];
-      if (id === 'tiered_dress') {
-        urls.push(`assets/outfits/tiered_dress.png?v=4`);
-      } else {
-        urls.push(`assets/outfits/${id}@${effHair}.png?v=4`);
-        supported.forEach((h) => {
-          if (h !== effHair) urls.push(`assets/outfits/${id}@${h}.png?v=4`);
-        });
-        urls.push(`assets/outfits/${id}.png?v=4`);
-      }
+      urls.push(`assets/outfits/${id}@${effHair}.png?v=5`);
+      supported.forEach((h) => {
+        if (h !== effHair) urls.push(`assets/outfits/${id}@${h}.png?v=5`);
+      });
+      urls.push(`assets/outfits/${id}.png?v=5`);
       urls.push('assets/sprite_heroine.png?v=4');
       return urls;
     }
