@@ -11,7 +11,7 @@
   const CITY_TRANSIT_SPEC = {
     p_london_1967: {
       back: {
-        rx: 0.08, ry: 0.42,
+        rx: 0.14, ry: 0.54,
         transitKind: 'portal',
         label: '작업실로 돌아가기',
         shortLabel: '← 작업실',
@@ -25,7 +25,7 @@
     },
     roots_d01: {
       back: {
-        rx: 0.08, ry: 0.50,
+        rx: 0.10, ry: 0.49,
         transitKind: 'portal',
         label: '1967 런던 거리행',
         shortLabel: '← 1967 런던',
@@ -39,7 +39,7 @@
     },
     harbor_d02: {
       back: {
-        rx: 0.09, ry: 0.78,
+        rx: 0.12, ry: 0.76,
         transitKind: 'train',
         label: 'C1 뿌리의 교차로행 기차역',
         shortLabel: '← C1 뿌리의 교차로',
@@ -53,7 +53,7 @@
     },
     ny_street_1959: {
       back: {
-        rx: 0.34, ry: 0.24,
+        rx: 0.80, ry: 0.46,
         transitKind: 'ferry',
         label: 'C2 푸른 항구행 여객선 부두',
         shortLabel: '← C2 푸른 항구',
@@ -67,7 +67,7 @@
     },
     market_c4: {
       back: {
-        rx: 0.10, ry: 0.86,
+        rx: 0.14, ry: 0.86,
         transitKind: 'bus',
         label: 'C3 즉흥의 정원행 버스 정류장',
         shortLabel: '← C3 즉흥의 정원',
@@ -81,7 +81,7 @@
     },
     wind_c5: {
       back: {
-        rx: 0.14, ry: 0.88,
+        rx: 0.16, ry: 0.86,
         transitKind: 'train',
         label: 'C4 레코드 시장행 완행 기차역',
         shortLabel: '← C4 레코드 시장',
@@ -95,7 +95,7 @@
     },
     electric_c6: {
       back: {
-        rx: 0.50, ry: 0.28,
+        rx: 0.52, ry: 0.28,
         transitKind: 'airport',
         label: 'C5 바람언덕행 공항 탑승구',
         shortLabel: '← C5 바람언덕',
@@ -109,7 +109,7 @@
     },
     global_c7: {
       back: {
-        rx: 0.22, ry: 0.54,
+        rx: 0.26, ry: 0.68,
         transitKind: 'ferry',
         label: 'C6 전깃불거리행 여객선 부두',
         shortLabel: '← C6 전깃불거리',
@@ -123,7 +123,7 @@
     },
     light_c8: {
       back: {
-        rx: 0.23, ry: 0.66,
+        rx: 0.24, ry: 0.72,
         transitKind: 'airport',
         label: 'C7 리듬 교역항행 국제공항',
         shortLabel: '← C7 리듬 교역항',
@@ -137,7 +137,7 @@
     },
     hiphop_c9: {
       back: {
-        rx: 0.22, ry: 0.64,
+        rx: 0.22, ry: 0.66,
         transitKind: 'subway',
         label: 'C8 빛의 공방행 지하철역',
         shortLabel: '← C8 빛의 공방',
@@ -151,7 +151,7 @@
     },
     pop_c10: {
       back: {
-        rx: 0.21, ry: 0.62,
+        rx: 0.18, ry: 0.72,
         transitKind: 'airport',
         label: 'C9 비트 야드행 공항 게이트',
         shortLabel: '← C9 비트 야드',
@@ -176,7 +176,7 @@
     },
     echo_x1: {
       back: {
-        rx: 0.21, ry: 0.62,
+        rx: 0.42, ry: 0.82,
         transitKind: 'train',
         label: 'C10 별빛 방송도시행 승강장',
         shortLabel: '← C10 별빛 방송도시',
@@ -187,7 +187,7 @@
         targetSpawn: { x: 2980, y: 1820 }
       },
       next: {
-        rx: 0.82, ry: 0.78,
+        rx: 0.82, ry: 0.60,
         transitKind: 'train',
         label: 'X2 동아시아 레코드 거리행 열차',
         shortLabel: '→ X2 동아시아 거리',
@@ -201,7 +201,7 @@
     },
     eastasia_x2: {
       back: {
-        rx: 0.08, ry: 0.40,
+        rx: 0.12, ry: 0.52,
         transitKind: 'train',
         label: 'X1 메아리역행 레코드 열차',
         shortLabel: '← X1 메아리역',
@@ -212,7 +212,7 @@
         targetSpawn: { x: 2940, y: 1960 }
       },
       next: {
-        rx: 0.88, ry: 0.88,
+        rx: 0.84, ry: 0.86,
         transitKind: 'portal',
         label: 'C1 뿌리의 교차로행 순환 열차',
         shortLabel: '→ C1 순환 노선',
@@ -606,7 +606,30 @@
     modal.classList.add('open');
   }
 
-  // ── 은은한 수채화 빛 포탈 캔버스 렌더링 (배경 그림체를 해치거나 캐릭터를 가리지 않는 반투명 빛 기운) ──
+  // ── 이동수단 컨셉별 은은한 수채화 빛·입자 + 근접 수채화 미니 이정표 ──
+  function deriveSignLabel(it, isLocked) {
+    const ico = KIND_EMOJI[it.transitKind] || '🌀';
+    if (it.transitShortLabel) return `${ico} ${it.transitShortLabel}`;
+    const raw = String((isLocked ? it.lockedPrompt : it.openPrompt) || it.prompt || '')
+      .replace(/^[🔒🌀🚂⛴️🚌✈️🚇🚪→←\s]+/g, '')
+      .replace(/\[E\]\s*/g, '')
+      .trim();
+    if (!raw) return isLocked ? '🔒 잠긴 이동 길목' : `${ico} 이동 승강장`;
+    const short = raw.length > 20 ? raw.slice(0, 19) + '…' : raw;
+    return isLocked ? `🔒 ${short}` : `${ico} ${short}`;
+  }
+
+  function drawRoundedRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
   function drawTransitLandmarks(ctx, game, sc) {
     if (!sc || sc.mode !== 'wide-roam' || !sc.interactables) return;
     const t = performance.now() * 0.0022;
@@ -620,6 +643,7 @@
 
     sc.interactables.forEach((it) => {
       if (!it || !it.transitKind) return;
+      const kind = it.transitKind;
       const isLocked = !!(it.unlockFlag && !flags[it.unlockFlag]);
       const isBack = it.transitDir === 'back';
       const x = it.x;
@@ -629,23 +653,38 @@
       const nearBoost = Math.max(0, 1 - dist / 460);
       const pulse = 0.5 + 0.5 * Math.sin(t + x * 0.008);
 
-      // 색상 팔레트: 다음 도시(따뜻한 샴페인 골드), 이전 도시(연한 안개빛 스카이블루), 잠김(차분한 옅은 은빛)
-      const rgb = isLocked
-        ? '216, 200, 178'
-        : (isBack ? '176, 222, 255' : '255, 232, 170');
-      const coreRgb = isLocked
-        ? '236, 224, 206'
-        : (isBack ? '224, 244, 255' : '255, 248, 222');
+      // 컨셉별 부드러운 수채화 팔레트
+      let rgb = isBack ? '176, 222, 255' : '255, 232, 170';
+      let coreRgb = isBack ? '228, 246, 255' : '255, 249, 226';
+      if (isLocked) {
+        rgb = '216, 200, 178';
+        coreRgb = '238, 226, 208';
+      } else if (kind === 'ferry') {
+        rgb = '156, 218, 242';
+        coreRgb = '226, 248, 255';
+      } else if (kind === 'train') {
+        rgb = '252, 214, 146';
+        coreRgb = '255, 244, 214';
+      } else if (kind === 'subway') {
+        rgb = '178, 198, 252';
+        coreRgb = '232, 240, 255';
+      } else if (kind === 'bus') {
+        rgb = '248, 224, 168';
+        coreRgb = '255, 248, 228';
+      } else if (kind === 'airport') {
+        rgb = '206, 230, 255';
+        coreRgb = '255, 252, 238';
+      }
 
       ctx.save();
 
       // 1) 바닥에 스며드는 부드러운 수채화 빛 번짐
-      const glowRx = 46 + pulse * 5;
-      const glowRy = 16 + pulse * 2;
-      const groundAlpha = (isLocked ? 0.14 : 0.24) + pulse * 0.08 + nearBoost * 0.12;
+      const glowRx = (kind === 'ferry' ? 52 : 44) + pulse * 5;
+      const glowRy = (kind === 'ferry' ? 18 : 15) + pulse * 2;
+      const groundAlpha = (isLocked ? 0.14 : 0.22) + pulse * 0.07 + nearBoost * 0.12;
       const groundGrad = ctx.createRadialGradient(x, y + 4, 2, x, y + 4, glowRx);
       groundGrad.addColorStop(0, `rgba(${coreRgb}, ${groundAlpha * 1.15})`);
-      groundGrad.addColorStop(0.55, `rgba(${rgb}, ${groundAlpha * 0.55})`);
+      groundGrad.addColorStop(0.55, `rgba(${rgb}, ${groundAlpha * 0.52})`);
       groundGrad.addColorStop(1, `rgba(${rgb}, 0)`);
       ctx.fillStyle = groundGrad;
       ctx.save();
@@ -656,32 +695,56 @@
       ctx.fill();
       ctx.restore();
 
-      // 2) 잔잔하게 번지는 얇은 동심원 파동 링
-      const ringAlpha = (isLocked ? 0.22 : 0.38) + pulse * 0.16 + nearBoost * 0.18;
+      // 2) 이동수단 컨셉별 바닥 링 & 고유 입자
+      const ringAlpha = (isLocked ? 0.22 : 0.36) + pulse * 0.14 + nearBoost * 0.18;
       ctx.strokeStyle = `rgba(${coreRgb}, ${ringAlpha})`;
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.35;
       ctx.beginPath();
-      ctx.ellipse(x, y + 4, 30 + pulse * 4, 10.5 + pulse * 1.4, 0, 0, Math.PI * 2);
+      ctx.ellipse(x, y + 4, 29 + pulse * 3.5, 10 + pulse * 1.3, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      if (!isLocked) {
-        const rip = (t * 0.36 + (x % 97) * 0.01) % 1;
-        ctx.strokeStyle = `rgba(${rgb}, ${(1 - rip) * (0.28 + nearBoost * 0.16)})`;
+      if (!isLocked && kind === 'ferry') {
+        // 선착장: 잔잔하게 겹쳐 퍼지는 이중 수면 물결
+        for (let w = 0; w < 2; w++) {
+          const rip = (t * 0.32 + w * 0.5 + (x % 53) * 0.01) % 1;
+          ctx.strokeStyle = `rgba(${rgb}, ${(1 - rip) * (0.34 + nearBoost * 0.16)})`;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.ellipse(x, y + 5, 22 + rip * 40, 7.5 + rip * 13.5, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      } else if (!isLocked && kind === 'train') {
+        // 기차역: 따뜻한 호박색 랜턴 빛 + 아주 옅게 피어오르는 증기 입자
+        for (let k = 0; k < 3; k++) {
+          const p = (t * 0.22 + k * 0.33 + (x % 29) * 0.02) % 1;
+          const sx = x + Math.sin(t * 0.7 + k * 1.9) * (10 + p * 14);
+          const sy = y - 10 - p * 68;
+          const fade = Math.sin(p * Math.PI);
+          ctx.fillStyle = `rgba(255, 248, 236, ${fade * (0.14 + nearBoost * 0.08)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, 5 + p * 10, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (!isLocked) {
+        // 포탈 · 버스 · 지하철 · 공항: 잔잔한 단일 파동 링
+        const rip = (t * 0.34 + (x % 97) * 0.01) % 1;
+        ctx.strokeStyle = `rgba(${rgb}, ${(1 - rip) * (0.26 + nearBoost * 0.15)})`;
         ctx.lineWidth = 1.1;
         ctx.beginPath();
-        ctx.ellipse(x, y + 4, 24 + rip * 32, 8.5 + rip * 11, 0, 0, Math.PI * 2);
+        ctx.ellipse(x, y + 4, 24 + rip * 30, 8.5 + rip * 10.5, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      // 3) 반투명 수직 빛 커튼 (screen 블렌드로 배경·캐릭터가 자연스럽게 비침)
-      const veilH = isLocked ? 54 : 88;
-      const veilW = isLocked ? 22 : 30;
-      const veilAlpha = (isLocked ? 0.08 : 0.17) + pulse * 0.05 + nearBoost * 0.08;
+      // 3) 반투명 빛 커튼 (포탈은 조금 더 높이, 나머지 승강장은 바닥 위 은은하게)
+      const isPortal = kind === 'portal';
+      const veilH = isLocked ? 46 : (isPortal ? 88 : 58);
+      const veilW = isLocked ? 20 : (isPortal ? 30 : 24);
+      const veilAlpha = (isLocked ? 0.07 : (isPortal ? 0.17 : 0.11)) + pulse * 0.04 + nearBoost * 0.07;
       ctx.save();
       ctx.globalCompositeOperation = 'screen';
       const veilGrad = ctx.createLinearGradient(x, y + 4, x, y - veilH);
       veilGrad.addColorStop(0, `rgba(${coreRgb}, ${veilAlpha})`);
-      veilGrad.addColorStop(0.5, `rgba(${rgb}, ${veilAlpha * 0.55})`);
+      veilGrad.addColorStop(0.55, `rgba(${rgb}, ${veilAlpha * 0.5})`);
       veilGrad.addColorStop(1, `rgba(${rgb}, 0)`);
       ctx.fillStyle = veilGrad;
       ctx.beginPath();
@@ -689,35 +752,55 @@
       ctx.fill();
       ctx.restore();
 
-      // 4) 천천히 피어오르는 별빛 먼지 입자
-      const moteCount = isLocked ? 2 : 4;
+      // 4) 천천히 피어오르는 별빛 / 물빛 입자
+      const moteCount = isLocked ? 2 : (isPortal ? 4 : 3);
       for (let k = 0; k < moteCount; k++) {
-        const p = (t * 0.28 + k * (1 / moteCount) + (x % 31) * 0.03) % 1;
+        const p = (t * 0.26 + k * (1 / moteCount) + (x % 31) * 0.03) % 1;
         const mx = x + Math.sin(t * 1.1 + k * 2.3) * (14 + k * 3);
-        const my = y - 4 - p * (isLocked ? 46 : 82);
+        const my = y - 4 - p * (isLocked ? 42 : (isPortal ? 80 : 56));
         const fade = Math.sin(p * Math.PI);
-        const r = 1.4 + (k % 2) * 0.7;
-        ctx.fillStyle = `rgba(${coreRgb}, ${fade * (isLocked ? 0.35 : 0.68)})`;
+        const r = 1.3 + (k % 2) * 0.65;
+        ctx.fillStyle = `rgba(${coreRgb}, ${fade * (isLocked ? 0.32 : 0.62)})`;
         ctx.beginPath();
         ctx.arc(mx, my, r, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      // 5) 잠긴 스토리 포탈일 때 가까이 다가갔을 때만 작고 은은한 자물쇠 표시
-      if (isLocked && dist < 340) {
-        const badgeAlpha = Math.min(0.82, (1 - dist / 340) * 1.4);
-        ctx.globalAlpha = badgeAlpha;
-        ctx.fillStyle = 'rgba(34, 28, 44, 0.52)';
-        ctx.beginPath();
-        ctx.arc(x, y - 36, 12, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(240, 220, 182, 0.55)';
-        ctx.lineWidth = 1.1;
-        ctx.stroke();
-        ctx.font = '11px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('🔒', x, y - 35.5);
+      // 5) 가까이 다가갔을 때만(440px 이내) 은은하게 뜨는 수채화 미니 이정표
+      if (dist < 440) {
+        const tagAlpha = Math.max(0, Math.min(0.94, (1 - (dist - 190) / 250)));
+        if (tagAlpha > 0.04) {
+          const text = deriveSignLabel(it, isLocked);
+          ctx.save();
+          ctx.globalAlpha = tagAlpha;
+          ctx.font = "600 12.5px 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif";
+          const tw = ctx.measureText(text).width;
+          const pw = tw + 20;
+          const ph = 25;
+          const px = x - pw / 2;
+          const py = y - (isPortal ? 66 : 48) + Math.sin(t * 1.4) * 1.6;
+
+          ctx.shadowColor = 'rgba(34, 24, 48, 0.22)';
+          ctx.shadowBlur = 8;
+          ctx.shadowOffsetY = 2;
+          ctx.fillStyle = isLocked ? 'rgba(246, 240, 230, 0.88)' : 'rgba(254, 250, 242, 0.90)';
+          drawRoundedRectPath(ctx, px, py, pw, ph, 12.5);
+          ctx.fill();
+
+          ctx.shadowColor = 'transparent';
+          ctx.strokeStyle = isLocked
+            ? 'rgba(164, 144, 118, 0.55)'
+            : (kind === 'ferry' ? 'rgba(116, 174, 206, 0.65)' : 'rgba(184, 150, 102, 0.62)');
+          ctx.lineWidth = 1.1;
+          drawRoundedRectPath(ctx, px, py, pw, ph, 12.5);
+          ctx.stroke();
+
+          ctx.fillStyle = isLocked ? '#6b5c4d' : '#3a2e4c';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(text, x, py + ph / 2 + 0.5);
+          ctx.restore();
+        }
       }
 
       ctx.restore();

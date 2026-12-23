@@ -3,14 +3,14 @@
 
 (function attachCameoCarPatch() {
   const CAR_ASSET_FILES = {
-    tiburon: 'assets/cars/car_tiburon.png',
-    benz_w211: 'assets/cars/car_benz_w211.png',
-    jaguar: 'assets/cars/car_jaguar.png',
-    mini: 'assets/cars/car_mini.png',
-    porsche: 'assets/cars/car_porsche.png',
-    bmw: 'assets/cars/car_bmw.png',
-    landcruiser: 'assets/cars/car_landcruiser.png',
-    jeep_tj: 'assets/cars/car_jeep_tj.png'
+    tiburon: 'assets/cars/car_tiburon.png?v=2',
+    benz_w211: 'assets/cars/car_benz_w211.png?v=2',
+    jaguar: 'assets/cars/car_jaguar.png?v=2',
+    mini: 'assets/cars/car_mini.png?v=2',
+    porsche: 'assets/cars/car_porsche.png?v=2',
+    bmw: 'assets/cars/car_bmw.png?v=2',
+    landcruiser: 'assets/cars/car_landcruiser.png?v=2',
+    jeep_tj: 'assets/cars/car_jeep_tj.png?v=2'
   };
 
   // 인물·건물 비율에 맞춘 자연스러운 차량 크기
@@ -291,75 +291,69 @@
       return { route: pts, flip: firstDx > 10 };
     }
 
-    // 12개 도시별 이스터에그 랜덤 숨은 스폰 지점 (외곽 구석 도로·이동 가능 구역 검증 완료)
-    // 각 도시에 진입할 때마다 3~4개 구석 중 한 곳을 무작위로 선택 (직전 위치 연속 중복 방지)
+    // 12개 도시별 실제 도로·광장 위 스폰 지점 (무대·계단·건물·선로·물 위 배제, 육안 검증 완료)
+    // 각 도시에 진입할 때마다 도로 위 후보지 중 한 곳을 무작위로 선택 (직전 위치 연속 중복 방지)
     const CITY_RANDOM_SPOTS = {
       roots_d01: [
-        { x: 0.100, y: 0.500, carX: 0.045, carY: 0.535 },
-        { x: 0.910, y: 0.320, carX: 0.855, carY: 0.355 },
-        { x: 0.090, y: 0.860, carX: 0.145, carY: 0.830 },
-        { x: 0.610, y: 0.900, carX: 0.555, carY: 0.935 }
+        { x: 0.210, y: 0.470, carX: 0.140, carY: 0.500 },
+        { x: 0.560, y: 0.190, carX: 0.490, carY: 0.200 },
+        { x: 0.810, y: 0.500, carX: 0.880, carY: 0.520 },
+        { x: 0.600, y: 0.870, carX: 0.530, carY: 0.900 }
       ],
       harbor_d02: [
-        { x: 0.105, y: 0.785, carX: 0.052, carY: 0.825 },
-        { x: 0.070, y: 0.460, carX: 0.125, carY: 0.495 },
-        { x: 0.930, y: 0.360, carX: 0.875, carY: 0.395 }
+        { x: 0.150, y: 0.770, carX: 0.080, carY: 0.800 },
+        { x: 0.370, y: 0.610, carX: 0.300, carY: 0.640 },
+        { x: 0.860, y: 0.260, carX: 0.920, carY: 0.240 }
       ],
       ny_street_1959: [
-        { x: 0.160, y: 0.900, carX: 0.115, carY: 0.945 },
-        { x: 0.350, y: 0.200, carX: 0.405, carY: 0.235 },
-        { x: 0.910, y: 0.900, carX: 0.855, carY: 0.935 }
+        { x: 0.210, y: 0.850, carX: 0.140, carY: 0.880 },
+        { x: 0.350, y: 0.400, carX: 0.280, carY: 0.420 },
+        { x: 0.540, y: 0.420, carX: 0.480, carY: 0.440 }
       ],
       market_c4: [
-        { x: 0.110, y: 0.850, carX: 0.055, carY: 0.890 },
-        { x: 0.210, y: 0.340, carX: 0.265, carY: 0.375 },
-        { x: 0.910, y: 0.600, carX: 0.855, carY: 0.635 },
-        { x: 0.690, y: 0.880, carX: 0.635, carY: 0.915 }
+        { x: 0.170, y: 0.850, carX: 0.100, carY: 0.880 },
+        { x: 0.680, y: 0.220, carX: 0.740, carY: 0.180 },
+        { x: 0.510, y: 0.440, carX: 0.450, carY: 0.460 }
       ],
       wind_c5: [
-        { x: 0.140, y: 0.890, carX: 0.075, carY: 0.920 },
-        { x: 0.230, y: 0.360, carX: 0.285, carY: 0.395 },
-        { x: 0.890, y: 0.340, carX: 0.835, carY: 0.375 },
-        { x: 0.870, y: 0.800, carX: 0.815, carY: 0.835 }
+        { x: 0.170, y: 0.870, carX: 0.100, carY: 0.900 },
+        { x: 0.430, y: 0.460, carX: 0.360, carY: 0.480 },
+        { x: 0.800, y: 0.560, carX: 0.860, carY: 0.580 }
       ],
       electric_c6: [
-        { x: 0.810, y: 0.810, carX: 0.860, carY: 0.850 },
-        { x: 0.210, y: 0.380, carX: 0.265, carY: 0.415 },
-        { x: 0.870, y: 0.280, carX: 0.815, carY: 0.315 },
-        { x: 0.170, y: 0.860, carX: 0.225, carY: 0.830 }
+        { x: 0.630, y: 0.320, carX: 0.560, carY: 0.340 },
+        { x: 0.590, y: 0.540, carX: 0.520, carY: 0.560 },
+        { x: 0.650, y: 0.720, carX: 0.720, carY: 0.740 }
       ],
       global_c7: [
-        { x: 0.210, y: 0.570, carX: 0.155, carY: 0.610 },
-        { x: 0.730, y: 0.820, carX: 0.785, carY: 0.790 },
-        { x: 0.850, y: 0.540, carX: 0.795, carY: 0.575 }
+        { x: 0.210, y: 0.580, carX: 0.140, carY: 0.600 },
+        { x: 0.530, y: 0.420, carX: 0.460, carY: 0.440 },
+        { x: 0.350, y: 0.700, carX: 0.280, carY: 0.720 }
       ],
       light_c8: [
-        { x: 0.780, y: 0.800, carX: 0.830, carY: 0.840 },
-        { x: 0.190, y: 0.600, carX: 0.245, carY: 0.635 },
-        { x: 0.770, y: 0.340, carX: 0.715, carY: 0.375 }
+        { x: 0.550, y: 0.540, carX: 0.480, carY: 0.560 },
+        { x: 0.210, y: 0.660, carX: 0.140, carY: 0.680 },
+        { x: 0.790, y: 0.640, carX: 0.860, carY: 0.660 }
       ],
       hiphop_c9: [
-        { x: 0.180, y: 0.830, carX: 0.125, carY: 0.860 },
-        { x: 0.210, y: 0.360, carX: 0.265, carY: 0.395 },
-        { x: 0.790, y: 0.480, carX: 0.735, carY: 0.515 },
-        { x: 0.870, y: 0.880, carX: 0.815, carY: 0.850 }
+        { x: 0.210, y: 0.840, carX: 0.140, carY: 0.860 },
+        { x: 0.490, y: 0.600, carX: 0.420, carY: 0.620 },
+        { x: 0.770, y: 0.640, carX: 0.840, carY: 0.660 }
       ],
       pop_c10: [
-        { x: 0.200, y: 0.780, carX: 0.145, carY: 0.810 },
-        { x: 0.190, y: 0.460, carX: 0.245, carY: 0.495 },
-        { x: 0.870, y: 0.380, carX: 0.815, carY: 0.415 },
-        { x: 0.890, y: 0.820, carX: 0.835, carY: 0.790 }
+        { x: 0.210, y: 0.800, carX: 0.140, carY: 0.820 },
+        { x: 0.770, y: 0.800, carX: 0.840, carY: 0.820 },
+        { x: 0.550, y: 0.880, carX: 0.480, carY: 0.900 }
       ],
       echo_x1: [
-        { x: 0.810, y: 0.800, carX: 0.860, carY: 0.840 },
-        { x: 0.170, y: 0.400, carX: 0.225, carY: 0.435 },
-        { x: 0.870, y: 0.340, carX: 0.815, carY: 0.375 },
-        { x: 0.190, y: 0.720, carX: 0.245, carY: 0.690 }
+        { x: 0.270, y: 0.720, carX: 0.200, carY: 0.740 },
+        { x: 0.550, y: 0.580, carX: 0.480, carY: 0.600 },
+        { x: 0.150, y: 0.820, carX: 0.080, carY: 0.840 }
       ],
       eastasia_x2: [
-        { x: 0.840, y: 0.870, carX: 0.900, carY: 0.910 },
-        { x: 0.090, y: 0.340, carX: 0.145, carY: 0.375 },
-        { x: 0.230, y: 0.600, carX: 0.175, carY: 0.570 }
+        { x: 0.810, y: 0.860, carX: 0.880, carY: 0.880 },
+        { x: 0.630, y: 0.740, carX: 0.560, carY: 0.760 },
+        { x: 0.190, y: 0.500, carX: 0.120, carY: 0.520 }
       ]
     };
 
