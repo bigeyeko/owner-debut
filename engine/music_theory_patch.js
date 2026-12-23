@@ -58,6 +58,7 @@
     }
 
     stop() {
+      this._playSeq = (this._playSeq || 0) + 1;
       if (this._stopTimer) {
         clearTimeout(this._stopTimer);
         this._stopTimer = null;
@@ -190,9 +191,26 @@
 
     play(previewId, onEnd) {
       this.stop();
+      this._playSeq = (this._playSeq || 0) + 1;
+      const mySeq = this._playSeq;
       const ctx = this._getCtx();
       if (!ctx) { if (onEnd) onEnd(); return; }
+      this._onEnd = onEnd || null;
 
+      if (ctx.state === 'suspended' && typeof ctx.resume === 'function') {
+        ctx.resume().then(() => {
+          if (this._playSeq !== mySeq) return;
+          this._schedulePreview(ctx, previewId, onEnd);
+        }).catch(() => {
+          if (this._playSeq !== mySeq) return;
+          this._schedulePreview(ctx, previewId, onEnd);
+        });
+        return;
+      }
+      this._schedulePreview(ctx, previewId, onEnd);
+    }
+
+    _schedulePreview(ctx, previewId, onEnd) {
       if (window.gameBgm && typeof window.gameBgm.duckTemporarily === 'function') {
         try { window.gameBgm.duckTemporarily(3300); } catch (_) {}
       }
@@ -986,16 +1004,7 @@
       }
     });
 
-    // 대화창 클릭 시 선택지 영역 내부 클릭은 대사 넘김 방지
-    const dlgPanel = document.getElementById('dialogue-panel');
-    if (dlgPanel && !dlgPanel.dataset.mtSafeBound) {
-      dlgPanel.dataset.mtSafeBound = '1';
-      dlgPanel.addEventListener('click', (e) => {
-        if (e.target && e.target.closest && e.target.closest('.mt-choices-wrap')) {
-          e.stopPropagation();
-        }
-      }, true);
-    }
+    // 선택지 영역 클릭은 각 wrap의 버블 단계에서 차단하여 내부 버튼(미리듣기·이론·카드) 클릭이 정상 전달되도록 함
 
     // 1) renderDialogueLine 래핑: 음악 선택지 카드 강화
     const origRender = game.renderDialogueLine.bind(game);
@@ -1014,6 +1023,7 @@
       choicesEl.innerHTML = '';
       const wrap = document.createElement('div');
       wrap.className = 'mt-choices-wrap';
+      wrap.addEventListener('click', (ev) => { ev.stopPropagation(); });
       wrap.innerHTML = `
         <div class="mt-choices-header">
           <span>♪ ${esc(cfg.topic)}</span>
