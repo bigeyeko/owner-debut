@@ -1,15 +1,11 @@
 // 《우리 주인 데뷔시키기》 모바일 전용 UI/UX 최적화 패치 (engine/mobile_opt_patch.js)
-// - 데스크톱(769px 이상) 레이아웃은 일절 건드리지 않고, 모바일(<= 768px) 화면만 최적화
-// - 포함 기능:
-//   1) 상단 지역명 잘림('뿌리의 교차') 방지 + iOS safe-area(노치/다이나믹 아일랜드) 여백 확보
-//   2) 모래 위 투명 퀘스트 두루마리 → 모바일 전용 접이식 크림 미니 카드
-//   3) 기존 우측 상단 밑줄 텍스트(#mobile-touch-pad) → 하단 엄지 전용 5버튼 액션 독으로 통합
-//   4) 플로팅(숨김) 조이스틱 + 탭 이동 병행:
-//      - 평소엔 화면을 전혀 가리지 않고 숨어 있음
-//      - 짧게 톡 탭하면 기존 탭 이동 / 두 번 탭 상호작용 그대로 작동
-//      - 꾹 누른 채 드래그하면 손가락 댄 자리에 반투명 조이스틱이 나타나 360도 조작, 손 떼면 사라짐
-//      - 두 손가락 핀치 줌 시 자동 해제
-//   5) 대화창·세리랑 놀기·수첩·도시지도·메뉴 드로어 모바일 화면 폭 맞춤
+// - 시안 F (하단 완전 제로 HUD):
+//   1) 하단 고정 버튼 독(#wc-mobile-dock) 완전 제거 → 화면 하단 100% 개방
+//   2) 상호작용 대상 인접 시 대상 바로 위에 배경 없는 글씨 + 얇은 밑줄(#wc-world-interact-link)만 표시, 탭하면 대화·입장
+//   3) 자동이동 버튼(#wc-mobile-quest-auto)을 좌측 상단 퀘스트 카드 헤더에 통합
+//   4) 세리랑 놀기(#btn-drawer-seri-mobile)를 상단 메뉴(≡) 드로어에 통합 (캔버스 위 세리 직접 탭도 유지)
+//   5) 플로팅(숨김) 조이스틱 + 톡 탭 이동 병행 유지
+//   6) 데스크톱(769px 이상) 레이아웃은 일절 건드리지 않음
 
 (function initMobileOptPatch() {
   if (window.__WC_MOBILE_OPT_INSTALLED__) return;
@@ -22,9 +18,9 @@
     const style = document.createElement('style');
     style.id = STYLE_ID;
     style.textContent = `
-      #wc-mobile-dock,
       #wc-mobile-touch-hint,
-      #wc-mobile-quest-toggle,
+      #wc-mobile-quest-bar-head,
+      #wc-world-interact-link,
       #wc-float-joy {
         display: none;
       }
@@ -52,8 +48,10 @@
           gap: 5px !important;
         }
 
-        /* ── 2. 기존 모바일 상단 밑줄 퀵버튼·미니맵·랜드마크·줌 숨김 (하단 독으로 통합) ── */
+        /* ── 2. 기존 모바일 상단 퀵버튼·하단 바·미니맵·랜드마크·줌 숨김 ── */
         #mobile-touch-pad,
+        #wc-interact-bar,
+        #wc-mobile-dock,
         #hud-minimap-wrap,
         .rpg-minimap-block,
         #nav-landmark-box,
@@ -61,15 +59,15 @@
           display: none !important;
         }
 
-        /* ── 3. 퀘스트 두루마리 → 모바일 전용 접이식 반투명 크림 미니 카드 ── */
+        /* ── 3. 퀘스트 카드: 접이식 크림 미니 카드 + 자동이동 버튼 내장 ── */
         #btn-quest-bar,
         .quest-status-bar {
           position: relative !important;
-          width: min(258px, calc(100vw - 24px)) !important;
+          width: min(268px, calc(100vw - 24px)) !important;
           min-height: 0 !important;
           max-height: none !important;
           margin-top: 4px !important;
-          padding: 7px 11px 8px !important;
+          padding: 7px 10px 8px !important;
           background: linear-gradient(180deg, rgba(255, 252, 246, 0.92) 0%, rgba(248, 242, 252, 0.90) 100%) !important;
           background-image: none !important;
           border: 1.5px solid rgba(196, 170, 130, 0.72) !important;
@@ -80,31 +78,81 @@
           overflow: hidden !important;
         }
         #btn-quest-bar .wc-qs-head {
+          display: none !important;
+        }
+        #wc-mobile-quest-bar-head {
           display: flex !important;
           align-items: center !important;
           justify-content: space-between !important;
-          text-align: left !important;
-          font-size: 10px !important;
-          letter-spacing: 0.16em !important;
+          gap: 6px !important;
+          width: 100% !important;
+          padding-bottom: 5px !important;
           margin-bottom: 4px !important;
-          padding-bottom: 4px !important;
           border-bottom: 1px solid rgba(186, 160, 120, 0.30) !important;
+        }
+        #wc-mobile-quest-bar-head .wcmq-title {
+          font-family: 'Cormorant Garamond', 'HeirofLight', serif !important;
+          font-size: 10.5px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.18em !important;
           color: #82623a !important;
+          text-transform: uppercase !important;
+        }
+        #wc-mobile-quest-bar-head .wcmq-actions {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 4px !important;
+        }
+        #wc-mobile-quest-auto {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 4px !important;
+          padding: 3px 8px !important;
+          border-radius: 999px !important;
+          border: 1px solid rgba(146, 118, 206, 0.55) !important;
+          background: linear-gradient(180deg, #f6f1ff 0%, #ebe1ff 100%) !important;
+          color: #4b3185 !important;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
+          font-size: 10.5px !important;
+          font-weight: 700 !important;
+          line-height: 1.1 !important;
+          cursor: pointer !important;
+          -webkit-tap-highlight-color: transparent;
+          transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+        }
+        #wc-mobile-quest-auto:active {
+          transform: scale(0.94) !important;
+        }
+        #wc-mobile-quest-auto svg {
+          width: 11px !important;
+          height: 11px !important;
+          stroke: currentColor !important;
+          fill: none !important;
+          stroke-width: 2.1 !important;
+          stroke-linecap: round !important;
+          stroke-linejoin: round !important;
+        }
+        #wc-mobile-quest-auto.active {
+          background: linear-gradient(180deg, #7f64c4 0%, #6548ad 100%) !important;
+          border-color: #543898 !important;
+          color: #fffdf8 !important;
+          box-shadow: 0 2px 8px rgba(101, 72, 173, 0.34) !important;
         }
         #wc-mobile-quest-toggle {
           display: inline-flex !important;
           align-items: center !important;
-          gap: 3px !important;
-          padding: 2px 7px !important;
+          justify-content: center !important;
+          padding: 3px 7px !important;
           border-radius: 999px !important;
           border: 1px solid rgba(186, 160, 120, 0.48) !important;
-          background: rgba(255, 255, 255, 0.78) !important;
+          background: rgba(255, 255, 255, 0.80) !important;
           color: #6b5030 !important;
           font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
           font-size: 10.5px !important;
           font-weight: 700 !important;
-          letter-spacing: 0 !important;
+          line-height: 1.1 !important;
           cursor: pointer !important;
+          -webkit-tap-highlight-color: transparent;
         }
         #btn-quest-bar.wc-mob-collapsed .wc-qs-entry:not(:first-child),
         #btn-quest-bar.wc-mob-collapsed .wc-qs-detail,
@@ -123,101 +171,63 @@
           color: #463a60 !important;
         }
 
-        /* ── 4. 하단 엄지 전용 5버튼 모바일 액션 독 (#wc-mobile-dock) ── */
-        #wc-mobile-dock {
-          position: fixed !important;
-          left: 50% !important;
-          bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
-          transform: translateX(-50%) !important;
-          z-index: 44 !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: space-between !important;
-          gap: 5px !important;
-          width: min(412px, calc(100vw - 18px)) !important;
-          padding: 6px 7px !important;
-          border-radius: 20px !important;
-          background: linear-gradient(180deg, rgba(255, 253, 250, 0.95) 0%, rgba(245, 239, 253, 0.94) 100%) !important;
-          border: 1.5px solid rgba(196, 174, 218, 0.72) !important;
-          box-shadow:
-            0 10px 28px rgba(28, 20, 52, 0.28),
-            inset 0 1px 0 rgba(255, 255, 255, 0.96) !important;
-          backdrop-filter: blur(12px) !important;
-          -webkit-backdrop-filter: blur(12px) !important;
-          box-sizing: border-box !important;
-          transition: opacity 0.2s ease, transform 0.2s ease !important;
+        /* ── 4. 인접 대상 위 무배경 글씨 + 얇은 밑줄 상호작용 링크 (#wc-world-interact-link) ── */
+        @keyframes wcWilFloat {
+          0%, 100% { transform: translate(-50%, -100%) translateY(0px); }
+          50% { transform: translate(-50%, -100%) translateY(-3px); }
         }
-        #wc-mobile-dock .wcmd-btn {
-          flex: 1 1 0 !important;
-          min-width: 0 !important;
-          display: flex !important;
-          flex-direction: column !important;
+        #wc-world-interact-link {
+          position: fixed !important;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -100%);
+          z-index: 44 !important;
+          display: inline-flex !important;
           align-items: center !important;
           justify-content: center !important;
-          gap: 3px !important;
-          padding: 7px 3px 6px !important;
-          border-radius: 13px !important;
-          border: 1px solid transparent !important;
+          min-height: 44px !important;
+          padding: 10px 14px !important;
+          border: none !important;
+          border-radius: 0 !important;
           background: transparent !important;
-          color: #362a52 !important;
-          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
-          font-size: 10.5px !important;
-          font-weight: 700 !important;
-          line-height: 1.1 !important;
-          white-space: nowrap !important;
+          box-shadow: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
           cursor: pointer !important;
+          pointer-events: none;
+          opacity: 0;
+          max-width: calc(100vw - 32px) !important;
           -webkit-tap-highlight-color: transparent;
-          transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease !important;
+          transition: opacity 0.16s ease !important;
         }
-        #wc-mobile-dock .wcmd-btn:active {
-          transform: scale(0.93) !important;
-          background: rgba(162, 140, 214, 0.18) !important;
+        #wc-world-interact-link.show {
+          opacity: 1 !important;
+          pointer-events: auto !important;
+          animation: wcWilFloat 2.6s ease-in-out infinite;
         }
-        #wc-mobile-dock .wcmd-btn svg {
-          width: 19px !important;
-          height: 19px !important;
-          stroke: currentColor !important;
-          fill: none !important;
-          stroke-width: 1.9 !important;
-          stroke-linecap: round !important;
-          stroke-linejoin: round !important;
+        #wc-world-interact-link:active .wc-wil-text {
+          color: #ffe8a8 !important;
+          border-bottom-color: #ffe8a8 !important;
         }
-        #wc-mobile-dock .wcmd-btn.auto-active {
-          background: linear-gradient(180deg, #efe8ff 0%, #dfd2fb 100%) !important;
-          border-color: rgba(142, 114, 206, 0.78) !important;
-          color: #4b3185 !important;
-        }
-        #wc-mobile-dock .wcmd-btn.primary-interact {
-          background: linear-gradient(180deg, #fff6df 0%, #ffe8b8 100%) !important;
-          border-color: rgba(226, 178, 92, 0.78) !important;
-          color: #6b4616 !important;
-        }
-        #wc-mobile-dock .wcmd-btn.primary-interact.ready {
-          background: linear-gradient(180deg, #ffe29a 0%, #f5be5c 100%) !important;
-          border-color: #d6932c !important;
-          color: #4a2d08 !important;
-          box-shadow: 0 0 0 2px rgba(245, 190, 92, 0.38), 0 4px 12px rgba(196, 134, 34, 0.34) !important;
-        }
-        #wc-mobile-dock .wcmd-btn.seri-btn {
-          background: linear-gradient(180deg, #fff2f6 0%, #ffe0ea 100%) !important;
-          border-color: rgba(236, 164, 184, 0.75) !important;
-          color: #7d364b !important;
-        }
-        #wc-mobile-dock .wcmd-btn.seri-btn svg {
-          fill: #ea7896 !important;
-          stroke: #cf5c7a !important;
-          stroke-width: 1.1 !important;
-        }
-
-        /* 대화창·세리랑 놀기·메뉴·모달 열릴 땐 하단 독 자동 숨김 */
-        body:has(#dialogue-box.open) #wc-mobile-dock,
-        body:has(#seri-care-bar.open) #wc-mobile-dock,
-        body:has(#rpg-menu-drawer.open) #wc-mobile-dock,
-        body:has(.modal-backdrop.open) #wc-mobile-dock,
-        body:has(.modal.open) #wc-mobile-dock {
-          opacity: 0 !important;
-          pointer-events: none !important;
-          transform: translateX(-50%) translateY(16px) !important;
+        #wc-world-interact-link .wc-wil-text {
+          display: inline-block !important;
+          padding: 0 3px 3px !important;
+          border-bottom: 1.6px solid rgba(255, 232, 168, 0.94) !important;
+          color: #fffdf6 !important;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
+          font-size: 13.5px !important;
+          font-weight: 700 !important;
+          letter-spacing: 0.02em !important;
+          line-height: 1.25 !important;
+          white-space: nowrap !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+          max-width: calc(100vw - 64px) !important;
+          text-shadow:
+            0 1px 3px rgba(12, 7, 26, 0.98),
+            0 2px 10px rgba(12, 7, 26, 0.88),
+            0 0 14px rgba(255, 232, 174, 0.36) !important;
+          filter: drop-shadow(0 1px 4px rgba(12, 7, 26, 0.72));
         }
 
         /* ── 5. 플로팅(숨김) 조이스틱 (#wc-float-joy) ── */
@@ -263,7 +273,7 @@
         #wc-mobile-touch-hint {
           position: fixed !important;
           left: 50% !important;
-          bottom: calc(122px + env(safe-area-inset-bottom, 0px)) !important;
+          bottom: calc(20px + env(safe-area-inset-bottom, 0px)) !important;
           transform: translateX(-50%) !important;
           z-index: 41 !important;
           display: inline-flex !important;
@@ -291,6 +301,9 @@
           width: min(260px, calc(100vw - 20px)) !important;
           max-height: calc(100vh - 88px - env(safe-area-inset-top, 0px)) !important;
         }
+        #rpg-menu-drawer #btn-drawer-seri-mobile {
+          display: flex !important;
+        }
         #citymap-modal .modal-card,
         #worldmap-modal .modal-card,
         #notebook-modal .modal-card {
@@ -313,8 +326,20 @@
     return window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
   }
 
+  function getGame() {
+    return window.gameInstance || window.game || null;
+  }
+
+  function isTitleVisible() {
+    const ts = document.getElementById('title-screen');
+    return !!(ts && ts.style.display !== 'none' && getComputedStyle(ts).display !== 'none');
+  }
+
   function isOverlayBlocking() {
+    const g = getGame();
     return !!(
+      isTitleVisible() ||
+      (g && (g.dialogueState || g.synthOpen)) ||
       document.querySelector('#dialogue-box.open') ||
       document.querySelector('.modal-backdrop.open') ||
       document.querySelector('.modal.open') ||
@@ -323,28 +348,261 @@
     );
   }
 
-  function installMobileQuestToggle() {
+  function triggerAutoMove() {
+    const g = getGame();
+    const origAuto = document.getElementById('mtp-btn-auto');
+    if (origAuto) {
+      origAuto.click();
+    } else if (g && typeof g.startAutoMove === 'function') {
+      g.startAutoMove();
+    }
+  }
+
+  function installMobileQuestHeader() {
     const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
     if (!bar) return;
     if (isMobileViewport() && !bar.dataset.wcMobInit) {
       bar.dataset.wcMobInit = '1';
       bar.classList.add('wc-mob-collapsed');
     }
-    const head = bar.querySelector('.wc-qs-head');
-    if (!head || document.getElementById('wc-mobile-quest-toggle')) return;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'wc-mobile-quest-toggle';
-    const syncText = () => {
-      btn.textContent = bar.classList.contains('wc-mob-collapsed') ? '펼치기 ▾' : '접기 ▴';
-    };
-    syncText();
-    btn.addEventListener('click', (e) => {
+
+    let head = document.getElementById('wc-mobile-quest-bar-head');
+    if (!head) {
+      head = document.createElement('div');
+      head.id = 'wc-mobile-quest-bar-head';
+      head.innerHTML = `
+        <span class="wcmq-title">QUEST</span>
+        <span class="wcmq-actions">
+          <button type="button" id="wc-mobile-quest-auto" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span id="wc-mobile-quest-auto-lbl">자동이동</span>
+          </button>
+          <button type="button" id="wc-mobile-quest-toggle">펼치기 ▾</button>
+        </span>
+      `;
+      bar.insertBefore(head, bar.firstChild);
+    }
+
+    const toggleBtn = document.getElementById('wc-mobile-quest-toggle');
+    if (toggleBtn) {
+      toggleBtn.textContent = bar.classList.contains('wc-mob-collapsed') ? '펼치기 ▾' : '접기 ▴';
+    }
+  }
+
+  // 캡처 단계에서 퀘스트 헤더의 자동이동 / 펼치기 버튼 클릭을 가로채
+  // ui_watercolor_minimal_patch.js의 bar 캡처 리스너에 막히지 않도록 보장
+  function bindMobileQuestHeaderCapture() {
+    if (window.__WC_MOB_QUEST_CAPTURE_BOUND__) return;
+    window.__WC_MOB_QUEST_CAPTURE_BOUND__ = true;
+
+    document.addEventListener('click', (e) => {
+      if (!isMobileViewport()) return;
+      const autoBtn = e.target && e.target.closest && e.target.closest('#wc-mobile-quest-auto');
+      if (autoBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        triggerAutoMove();
+        syncMobileQuestAutoState();
+        return;
+      }
+      const togBtn = e.target && e.target.closest && e.target.closest('#wc-mobile-quest-toggle');
+      if (togBtn) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
+        if (bar) {
+          bar.classList.toggle('wc-mob-collapsed');
+          togBtn.textContent = bar.classList.contains('wc-mob-collapsed') ? '펼치기 ▾' : '접기 ▴';
+        }
+      }
+    }, true);
+  }
+
+  function syncMobileQuestAutoState() {
+    const autoBtn = document.getElementById('wc-mobile-quest-auto');
+    const autoLbl = document.getElementById('wc-mobile-quest-auto-lbl');
+    if (!autoBtn || !autoLbl) return;
+    const origAuto = document.getElementById('mtp-btn-auto');
+    const g = getGame();
+    const isOn = !!(
+      (origAuto && origAuto.classList.contains('active')) ||
+      (g && g._autoMoveActive)
+    );
+    autoBtn.classList.toggle('active', isOn);
+    autoBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    autoLbl.textContent = isOn ? '이동 중' : '자동이동';
+  }
+
+  // 상단 메뉴(≡) 드로어에 '세리랑 놀기' 항목 추가 (모바일 전용)
+  function installSeriDrawerMenuItem() {
+    const drawer = document.getElementById('rpg-menu-drawer');
+    if (!drawer) return;
+
+    let btn = document.getElementById('btn-drawer-seri-mobile');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btn-drawer-seri-mobile';
+      btn.className = 'drawer-item mobile-only-drawer-item';
+      btn.innerHTML =
+        '<span class="wc-drawer-ico" aria-hidden="true">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
+        '<circle cx="7" cy="9.5" r="1.8"/><circle cx="10.5" cy="6.2" r="1.8"/><circle cx="14.8" cy="6.8" r="1.8"/><circle cx="17.8" cy="10.2" r="1.7"/>' +
+        '<path d="M7.5 16.2c0-2.4 2-4.2 4.5-4.2s4.5 1.8 4.5 4.2c0 1.6-1.2 2.6-2.8 2.6-.7 0-1.2-.2-1.7-.2s-1 .2-1.7.2c-1.6 0-2.8-1-2.8-2.6z"/>' +
+        '</svg></span><span class="wc-drawer-lbl">세리랑 놀기</span>';
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        drawer.classList.remove('open');
+        const careBar = document.getElementById('seri-care-bar');
+        if (careBar) {
+          careBar.classList.add('open');
+        } else {
+          window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', code: 'KeyF', bubbles: true }));
+        }
+      });
+    }
+
+    const grpJournal = document.getElementById('menu-grp-journal');
+    const journalBtn = document.getElementById('btn-drawer-journal');
+    if (grpJournal) {
+      if (btn.parentNode !== grpJournal) {
+        if (journalBtn && journalBtn.nextSibling) {
+          grpJournal.insertBefore(btn, journalBtn.nextSibling);
+        } else {
+          grpJournal.appendChild(btn);
+        }
+      }
+    } else if (btn.parentNode !== drawer) {
+      drawer.insertBefore(btn, drawer.firstChild);
+    }
+  }
+
+  // 인접 대상 위 무배경 글씨 + 얇은 밑줄 상호작용 링크
+  function cleanInteractLabel(raw) {
+    return String(raw || '')
+      .replace(/^[→↓↑←🌀🔒📦💎💬✨🐾]+\s*/g, '')
+      .replace(/\[E\]\s*/g, '')
+      .replace(/^[📦💎💬✨🐾]+\s*/g, '')
+      .trim();
+  }
+
+  function resolveNearbyTarget(game) {
+    if (!game) return null;
+    if (game._activeSparkleErrand) {
+      const er = game._activeSparkleErrand;
+      const wx = typeof er.targetX === 'number' ? er.targetX : (game.player ? game.player.x : 0);
+      const wy = typeof er.targetY === 'number' ? er.targetY : (game.player ? game.player.y : 0);
+      return {
+        label: `${er.targetName}에게 전하기`,
+        x: wx,
+        y: wy,
+        offsetY: 96
+      };
+    }
+    if (game._activeArchiveItem && game._activeArchiveErrand) {
+      const it = game._activeArchiveItem;
+      return {
+        label: `${game._activeArchiveErrand.itemName} 줍기`,
+        x: typeof it.x === 'number' ? it.x : (game.player ? game.player.x : 0),
+        y: typeof it.y === 'number' ? it.y : (game.player ? game.player.y : 0),
+        offsetY: 54
+      };
+    }
+    if (game._activeAskErrand) {
+      const er = game._activeAskErrand;
+      return {
+        label: `${er.targetName}의 부탁 듣기`,
+        x: typeof er.x === 'number' ? er.x : (game.player ? game.player.x : 0),
+        y: typeof er.y === 'number' ? er.y : (game.player ? game.player.y : 0),
+        offsetY: 96
+      };
+    }
+    if (game.activeClue) {
+      return {
+        label: '세리가 찾은 단서 줍기',
+        x: game.activeClue.x,
+        y: game.activeClue.y,
+        offsetY: 52
+      };
+    }
+    if (game.activeInteractable) {
+      const it = game.activeInteractable;
+      const lbl = cleanInteractLabel(it.prompt || it.label || it.name || '대화 · 입장');
+      if (!lbl) return null;
+      return {
+        label: lbl,
+        x: it.x,
+        y: it.y,
+        offsetY: it.type === 'npc' ? 104 : 88
+      };
+    }
+    return null;
+  }
+
+  function installWorldInteractLink() {
+    if (document.getElementById('wc-world-interact-link')) return;
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.id = 'wc-world-interact-link';
+    link.innerHTML = '<span class="wc-wil-text"></span>';
+    const textEl = link.querySelector('.wc-wil-text');
+
+    const fireInteract = (e) => {
+      e.preventDefault();
       e.stopPropagation();
-      bar.classList.toggle('wc-mob-collapsed');
-      syncText();
-    });
-    head.appendChild(btn);
+      const g = getGame();
+      if (g && typeof g.tryInteract === 'function') {
+        g.tryInteract();
+      } else {
+        window.dispatchEvent(new KeyboardEvent('keydown', { key: 'e', code: 'KeyE', bubbles: true }));
+      }
+    };
+
+    link.addEventListener('touchstart', (e) => {
+      e.stopPropagation();
+    }, { passive: true });
+    link.addEventListener('click', fireInteract);
+    document.body.appendChild(link);
+
+    let lastLabel = '';
+    function tick() {
+      if (isMobileViewport() && !isOverlayBlocking()) {
+        const g = getGame();
+        const tgt = resolveNearbyTarget(g);
+        if (tgt && typeof tgt.x === 'number' && typeof tgt.y === 'number') {
+          const canvas = document.getElementById('game-canvas') || (g && g.canvas);
+          if (canvas) {
+            const rect = canvas.getBoundingClientRect();
+            const cam = (g && g.camera) || { x: 0, y: 0, zoom: 1 };
+            const zoom = cam.zoom || 1;
+            const scaleX = rect.width / ((g && g.viewWidth) || rect.width || 1);
+            const scaleY = rect.height / ((g && g.viewHeight) || rect.height || 1);
+            const rawX = rect.left + (tgt.x - cam.x) * zoom * scaleX;
+            const rawY = rect.top + (tgt.y - cam.y) * zoom * scaleY - (tgt.offsetY || 90) * zoom * scaleY;
+
+            const vw = window.innerWidth || 390;
+            const vh = window.innerHeight || 844;
+            const clampedX = Math.max(84, Math.min(vw - 84, rawX));
+            const clampedY = Math.max(106, Math.min(vh - 32, rawY));
+
+            link.style.left = `${clampedX.toFixed(1)}px`;
+            link.style.top = `${clampedY.toFixed(1)}px`;
+            if (tgt.label !== lastLabel) {
+              lastLabel = tgt.label;
+              textEl.textContent = tgt.label;
+            }
+            link.classList.add('show');
+          }
+        } else {
+          link.classList.remove('show');
+        }
+      } else {
+        link.classList.remove('show');
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
 
   function installFloatingJoystick() {
@@ -368,7 +626,7 @@
     function setVirtualKey(key, pressed) {
       if (held[key] === pressed) return;
       held[key] = pressed;
-      const g = window.game;
+      const g = getGame();
       if (g && g.keys) {
         g.keys[key] = pressed;
       }
@@ -390,7 +648,7 @@
     function isCanvasTouch(target) {
       if (!target) return false;
       if (target.tagName === 'CANVAS') return true;
-      return !target.closest('#hud-top-left, #hud-top-right, #wc-mobile-dock, #dialogue-box, #seri-care-bar, #rpg-menu-drawer, .modal-card, button, a, input, select');
+      return !target.closest('#hud-top-left, #hud-top-right, #wc-world-interact-link, #dialogue-box, #seri-care-bar, #rpg-menu-drawer, .modal-card, button, a, input, select');
     }
 
     window.addEventListener('touchstart', (e) => {
@@ -471,109 +729,43 @@
     window.addEventListener('blur', releaseAll);
   }
 
-  function installMobileDock() {
-    if (document.getElementById('wc-mobile-dock')) return;
-    const dock = document.createElement('nav');
-    dock.id = 'wc-mobile-dock';
-    dock.setAttribute('aria-label', '모바일 조작 바');
-    dock.innerHTML = `
-      <button type="button" class="wcmd-btn" data-mact="auto" id="wcmd-auto-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-        <span id="wcmd-auto-lbl">자동이동</span>
-      </button>
-      <button type="button" class="wcmd-btn primary-interact" data-mact="interact" id="wcmd-interact-btn">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span>대화·입장</span>
-      </button>
-      <button type="button" class="wcmd-btn seri-btn" data-mact="seri">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.8" cy="9.2" r="2.0"/><circle cx="10.4" cy="5.8" r="2.0"/><circle cx="15.0" cy="6.4" r="2.0"/><circle cx="18.2" cy="10.0" r="1.9"/><path d="M7.2 16.0c0-2.6 2.2-4.5 5.0-4.5s5.0 1.9 5.0 4.5c0 1.8-1.4 2.9-3.1 2.9-.8 0-1.4-.3-1.9-.3s-1.1.3-1.9.3c-1.7 0-3.1-1.1-3.1-2.9z"/></svg>
-        <span>세리랑 놀기</span>
-      </button>
-      <button type="button" class="wcmd-btn" data-mact="map">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-        <span>지도</span>
-      </button>
-      <button type="button" class="wcmd-btn" data-mact="notebook">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>수첩</span>
-      </button>
-    `;
-
-    dock.addEventListener('click', (e) => {
-      const btn = e.target.closest('.wcmd-btn');
-      if (!btn) return;
-      const act = btn.dataset.mact;
-      if (act === 'auto') {
-        const origAuto = document.getElementById('mtp-btn-auto');
-        if (origAuto) origAuto.click();
-      } else if (act === 'interact') {
-        const origE = document.getElementById('mtp-btn-e');
-        if (origE) origE.click();
-        else window.dispatchEvent(new KeyboardEvent('keydown', { key: 'e', code: 'KeyE', bubbles: true }));
-      } else if (act === 'seri') {
-        const bar = document.getElementById('seri-care-bar');
-        if (bar) bar.classList.toggle('open');
-        else window.dispatchEvent(new KeyboardEvent('keydown', { key: 'f', code: 'KeyF', bubbles: true }));
-      } else if (act === 'map') {
-        const mm = document.getElementById('minimap-canvas') || document.getElementById('hud-minimap-wrap');
-        if (mm) mm.click();
-        else {
-          const wm = document.getElementById('btn-world-map');
-          if (wm) wm.click();
-        }
-      } else if (act === 'notebook') {
-        const nb = document.getElementById('btn-notebook') || document.querySelector('[data-open-modal="notebook-modal"]');
-        if (nb) nb.click();
-        else {
-          const modal = document.getElementById('notebook-modal');
-          if (modal) modal.classList.add('open');
-        }
-      }
-    });
-
-    document.body.appendChild(dock);
-
-    setInterval(() => {
-      if (!isMobileViewport()) return;
-      const origAuto = document.getElementById('mtp-btn-auto');
-      const autoBtn = document.getElementById('wcmd-auto-btn');
-      const autoLbl = document.getElementById('wcmd-auto-lbl');
-      if (origAuto && autoBtn && autoLbl) {
-        const isOn = origAuto.classList.contains('active');
-        autoBtn.classList.toggle('auto-active', isOn);
-        autoLbl.textContent = isOn ? '이동 중' : '자동이동';
-      }
-      const origE = document.getElementById('mtp-btn-e');
-      const iBtn = document.getElementById('wcmd-interact-btn');
-      if (origE && iBtn) {
-        iBtn.classList.toggle('ready', origE.classList.contains('ready'));
-      }
-    }, 200);
-  }
-
   function showOneTimeTouchHint() {
     if (!isMobileViewport()) return;
     try {
-      if (sessionStorage.getItem('wc_mob_hint_shown')) return;
-      sessionStorage.setItem('wc_mob_hint_shown', '1');
+      if (sessionStorage.getItem('wc_mob_hint_shown_v3')) return;
+      sessionStorage.setItem('wc_mob_hint_shown_v3', '1');
     } catch (_) {}
     const hint = document.createElement('div');
     hint.id = 'wc-mobile-touch-hint';
-    hint.textContent = '화면을 꾹 끌어 조이스틱 이동 · 톡 탭하면 그곳으로 이동';
+    hint.textContent = '화면을 탭해 이동 · 가까워진 글씨를 눌러 대화';
     document.body.appendChild(hint);
-    setTimeout(() => hint.classList.add('show'), 500);
+    setTimeout(() => hint.classList.add('show'), 600);
     setTimeout(() => hint.classList.remove('show'), 4600);
     setTimeout(() => hint.remove(), 5200);
   }
 
   function boot() {
     injectMobileStyles();
-    installMobileDock();
+    bindMobileQuestHeaderCapture();
+    installMobileQuestHeader();
+    installSeriDrawerMenuItem();
+    installWorldInteractLink();
     installFloatingJoystick();
-    installMobileQuestToggle();
     showOneTimeTouchHint();
-    setTimeout(installMobileQuestToggle, 800);
-    setTimeout(installMobileQuestToggle, 2000);
+
+    setTimeout(() => {
+      installMobileQuestHeader();
+      installSeriDrawerMenuItem();
+    }, 650);
+    setTimeout(() => {
+      installMobileQuestHeader();
+      installSeriDrawerMenuItem();
+    }, 1600);
+
+    setInterval(() => {
+      if (!isMobileViewport()) return;
+      syncMobileQuestAutoState();
+    }, 220);
   }
 
   if (document.readyState === 'loading') {

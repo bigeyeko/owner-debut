@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="styles_v2.css?v=25" />
+  <link rel="stylesheet" href="styles_v2.css?v=26" />
 </head>
 <body>
   <div id="game-container">
@@ -38,7 +38,10 @@
         <div class="ts-glow"></div>
       </div>
       <div class="ts-art" aria-hidden="true">
-        <img class="ts-art-img" src="assets/title_cover.jpg?v=2" alt="" />
+        <picture>
+          <source media="(max-width: 820px) and (orientation: portrait), (max-width: 560px)" srcset="assets/title_cover_mobile.jpg?v=1" />
+          <img class="ts-art-img" src="assets/title_cover.jpg?v=2" alt="" />
+        </picture>
       </div>
       <div class="ts-petals" aria-hidden="true"></div>
 
@@ -347,8 +350,8 @@
   <script src="engine/ui_watercolor_minimal_patch.js?v=22"></script>
   <script src="data/music_theory_choices.js?v=1"></script>
   <script src="engine/music_theory_patch.js?v=3"></script>
-  <script src="engine/run_sprint_patch.js?v=1"></script>
+  <script src="engine/run_sprint_patch.js?v=2"></script>
   <script src="engine/city_transit_gates_patch.js?v=4"></script>
-  <script src="engine/mobile_opt_patch.js?v=2"></script>
+  <script src="engine/mobile_opt_patch.js?v=3"></script>
 </body>
 </html>

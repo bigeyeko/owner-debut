@@ -1,6 +1,6 @@
 // 《우리 주인 데뷔시키기》 달리기(Sprint) 기능 패치
 // - PC: Shift(누르는 동안 달리기) / R(달리기 토글) / 우측 하단 달리기 버튼
-// - 모바일: 엄지 닿는 위치의 달리기 토글 버튼
+// - 모바일(<= 768px): 달리기 모드 비활성화 & 버튼 숨김 (쾌적한 기본 이동 속도 적용)
 // - 세리(강아지)도 주인이 달릴 때 함께 신나게 뛰어옴 + 발밑 미세 먼지 입자 연출
 (function attachRunSprintPatch() {
   'use strict';
@@ -8,8 +8,10 @@
   window.__WC_RUN_SPRINT_INSTALLED__ = true;
 
   const WALK_SPEED = 275; // 기본 걷기 속도 (기존 245에서 살짝 쾌적하게 상향)
+  const MOBILE_WALK_SPEED = 325; // 모바일은 달리기 모드 없이 쾌적한 기본 이동 속도 사용
   const RUN_SPEED = 505;  // 달리기 속도 (~1.84배)
   const SERI_WALK_SPEED = 225;
+  const SERI_MOBILE_SPEED = 275;
   const SERI_RUN_SPEED = 465;
 
   let shiftHeld = false;
@@ -21,7 +23,12 @@
     runToggled = localStorage.getItem('owner_debut_run_toggle') === '1';
   } catch (_) {}
 
+  function isMobileViewport() {
+    return !!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches);
+  }
+
   function isSprinting() {
+    if (isMobileViewport()) return false;
     return !!(shiftHeld || runToggled);
   }
 
@@ -92,15 +99,10 @@
         transform: translateY(10px);
       }
 
+      /* 모바일에서는 달리기 버튼 완전 숨김 */
       @media (max-width: 768px) {
         #wc-run-btn {
-          right: 12px;
-          bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-          padding: 7px 12px;
-          font-size: 11.5px;
-        }
-        #wc-run-btn .wc-run-key {
-          display: none;
+          display: none !important;
         }
       }
     `;
@@ -117,6 +119,7 @@
     btn.innerHTML = '<span class="wc-run-icon">🏃</span><span class="wc-run-lbl">걷기</span><span class="wc-run-key">Shift·R</span>';
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (isMobileViewport()) return;
       runToggled = !runToggled;
       try { localStorage.setItem('owner_debut_run_toggle', runToggled ? '1' : '0'); } catch (_) {}
       syncButton();
@@ -132,6 +135,10 @@
   function syncButton() {
     const btn = document.getElementById('wc-run-btn');
     if (!btn) return;
+    if (isMobileViewport()) {
+      btn.style.display = 'none';
+      return;
+    }
     const title = document.getElementById('title-screen');
     if (title && title.style.display !== 'none') {
       btn.style.display = 'none';
@@ -153,6 +160,7 @@
 
   function bindKeys() {
     window.addEventListener('keydown', (e) => {
+      if (isMobileViewport()) return;
       if (e.key === 'Shift') {
         shiftHeld = true;
         syncButton();
@@ -196,14 +204,15 @@
     game.update = function (dt) {
       syncButton();
 
-      const sprint = isSprinting();
+      const mobile = isMobileViewport();
+      const sprint = !mobile && isSprinting();
       const prevPx = this.player.x;
       const prevPy = this.player.y;
       const prevPhase = this.player.walkPhase;
       const prevSx = this.seri.x;
       const prevSy = this.seri.y;
 
-      this.player.speed = sprint ? RUN_SPEED : WALK_SPEED;
+      this.player.speed = mobile ? MOBILE_WALK_SPEED : (sprint ? RUN_SPEED : WALK_SPEED);
       origUpdate(dt);
 
       const movedDist = Math.hypot(this.player.x - prevPx, this.player.y - prevPy);
@@ -246,7 +255,8 @@
         const sdy = (this.player.y + 18) - prevSy;
         const sDist = Math.hypot(sdx, sdy);
         if (sDist > 18) {
-          const step = Math.min(sDist, SERI_WALK_SPEED * dt);
+          const seriSpd = mobile ? SERI_MOBILE_SPEED : SERI_WALK_SPEED;
+          const step = Math.min(sDist, seriSpd * dt);
           this.seri.x = prevSx + (sdx / sDist) * step;
           this.seri.y = prevSy + (sdy / sDist) * step;
         }
