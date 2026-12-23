@@ -633,18 +633,56 @@ class MusicWalkGame {
   }
 
   openRecordsModal() {
+    if (!document.getElementById('records-archive-style')) {
+      const st = document.createElement('style');
+      st.id = 'records-archive-style';
+      st.textContent = `
+        #records-list .rec-archive-card { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+        #records-list .rec-cover-wrap { position: relative; width: 74px; height: 74px; flex: 0 0 74px; border-radius: 8px; overflow: hidden;
+          background: radial-gradient(circle at 50% 50%, #2e2438 0%, #17121f 70%); border: 1px solid rgba(212, 175, 106, 0.45);
+          display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22); }
+        #records-list .rec-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        #records-list .rec-cover-fb { font-size: 26px; opacity: 0.72; }
+        #records-list .rec-info { flex: 1; min-width: 0; }
+        #records-list .rec-credit { margin-top: 6px; font-size: 10.5px; opacity: 0.78; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+        #records-list .rec-yt-link { color: inherit; text-decoration: underline; font-weight: 600; }
+      `;
+      document.head.appendChild(st);
+    }
     const list = document.getElementById('records-list');
-    list.innerHTML = window.GAME_RECORDS.map((r) => `
-      <div class="town-card playable" style="cursor:pointer" data-rec-id="${r.id}">
-        <div class="town-card-top">
-          <span style="color:#ffd98e;font-weight:700">${r.townCode}</span>
-          <span>▶ 듣기</span>
+    list.innerHTML = window.GAME_RECORDS.map((r) => {
+      const thumbUrl = r.youtubeId ? `https://i.ytimg.com/vi/${encodeURIComponent(r.youtubeId)}/hqdefault.jpg` : '';
+      const ytUrl = r.youtubeId ? `https://music.youtube.com/watch?v=${encodeURIComponent(r.youtubeId)}` : '';
+      return `
+      <div class="town-card playable rec-archive-card" data-rec-id="${r.id}">
+        <div class="rec-cover-wrap">
+          ${thumbUrl
+            ? `<img class="rec-cover-img" src="${thumbUrl}" alt="${r.title} 공식 커버" loading="lazy" referrerpolicy="no-referrer">`
+            : '<span class="rec-cover-fb">💿</span>'}
         </div>
-        <h3>${r.title}</h3>
-        <p style="color:#f6c873;font-size:11px;margin-bottom:4px">${r.artist}</p>
-        <p>${r.year}</p>
+        <div class="rec-info">
+          <div class="town-card-top">
+            <span style="color:#ffd98e;font-weight:700">${r.townCode}</span>
+            <span>▶ 듣기</span>
+          </div>
+          <h3>${r.title}</h3>
+          <p style="color:#f6c873;font-size:11px;margin-bottom:3px">${r.artist} · ${r.year}</p>
+          <div class="rec-credit">
+            <span>출처: YouTube Music 공식 아트워크</span>
+            ${ytUrl ? `<a class="rec-yt-link" href="${ytUrl}" target="_blank" rel="noopener">원곡 보기 ↗</a>` : ''}
+          </div>
+        </div>
       </div>
-    `).join('');
+    `;
+    }).join('');
+    list.querySelectorAll('.rec-cover-img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.replaceWith(Object.assign(document.createElement('span'), { className: 'rec-cover-fb', textContent: '💿' }));
+      });
+    });
+    list.querySelectorAll('.rec-yt-link').forEach((a) => {
+      a.addEventListener('click', (ev) => ev.stopPropagation());
+    });
     list.querySelectorAll('[data-rec-id]').forEach((el) => {
       el.addEventListener('click', () => {
         const rec = window.GAME_RECORDS.find((r) => r.id === el.dataset.recId);

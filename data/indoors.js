@@ -35,7 +35,7 @@
     { code: 'C6', city: 'electric_c6', door: { x: 2496, y: 860 }, img: 'bg_afterhours_c6_pub.webp', name: '런던 소호 록 펍', sub: '붉은 가죽 소파 · 바 카운터 · 작은 무대', light: 'cozy-night', color: '#e06d53',
       look: '(앰프를 끈 밴드들이 맥주잔을 들고 모이는 펍. 무대는 작아도 이야기는 길다.)', seri: '🐾 (세리가 바 카운터 아래 발판에 턱을 괸다)' },
     { code: 'C7', city: 'global_c7', door: { x: 450, y: 760 }, img: 'bg_afterhours_c7_dub.webp', name: '킹스턴 덥 스튜디오', sub: '믹싱 데스크 · 스피커 벽 · 셔터 창', light: 'golden-afternoon', color: '#e89f3c',
-      look: '(믹싱 데스크 위 페이더들이 반쯤 내려가 있다. 소리를 빼는 것도 연주라는 걸 이 방은 안다.)', seri: '🐾 (세리가 낮게 울리는 스피커 앞에서 고개를 갸웃한다)' },
+      look: '(믹싱 데스크의 페이더들이 반쯤 내려가 있다. 트랙을 덜어 내 여백을 만드는 것도 연주이자 믹싱이라는 걸 보여 주는 작업실이다.)', seri: '🐾 (세리가 낮게 울리는 스피커 앞에서 고개를 갸웃한다)' },
     { code: 'C8', city: 'light_c8', door: { x: 1776, y: 1680 }, img: 'bg_afterhours_c8_synth.webp', name: '클링클랑 신스 공방', sub: '모듈러 신스 · 패치 케이블 · 작업대', light: 'cozy-night', color: '#7b6fd6',
       look: '(패치 케이블이 덩굴처럼 늘어진 공방. 같은 음이 조금씩 다른 색으로 돌아온다.)', seri: '🐾 (세리가 늘어진 케이블 끝을 앞발로 톡 건드린다)' },
     { code: 'C9', city: 'hiphop_c9', door: { x: 1752, y: 430 }, img: 'bg_afterhours_c9_hiphop.webp', name: '1520 세지윅 렉룸', sub: '턴테이블 두 대 · 체크무늬 바닥 · 크레이트', light: 'cozy-night', color: '#d65a31',
@@ -181,7 +181,7 @@
       id: 'c10_to_epilogue', type: 'door', x: 1860, y: 2200, radius: 130,
       transitKind: 'portal', unlockFlag: 'epilogueUnlocked',
       lockedPrompt: '🔒 [E] 굳게 닫힌 빛의 문',
-      openPrompt: '🌀 [E] 해방된 현실 귀환의 문 (D13 · 첫 무대)',
+      openPrompt: '🌀 [E] 열린 현실 귀환의 문 (D13 · 첫 무대)',
       prompt: '🔒 [E] 굳게 닫힌 빛의 문',
       action: 'dialogue', dialogueId: 'c10_epilogue_gate', highlightColor: '#fff3b0'
     });

@@ -150,7 +150,7 @@
         it.transitKind = 'bus';
         it.unlockFlag = 'c3_doorOpen';
         it.lockedPrompt = '🔒 [E] 잠긴 뉴욕 장거리 버스 정류장';
-        it.openPrompt = '🚌 [E] 해방된 장거리 버스 정류장 (4장 · 레코드 시장행)';
+        it.openPrompt = '🚌 [E] 열린 장거리 버스 정류장 (4장 · 레코드 시장행)';
         it.prompt = it.lockedPrompt;
         delete it.showIf;
       }
@@ -227,20 +227,20 @@
         { speaker: MILES, portrait: 'npc', text: '소니가 보냈나 보네. 거기 피아노 옆에 서 봐. 요즘 재즈 클럽 가 보면 다들 1초마다 코드가 바뀌는 비밥만 불어 대잖아. 솔직히 숨 막히지 않아?' },
         { speaker: '{player}', portrait: 'heroine', text: '아… 아까 소니 씨도 비슷한 고민을 하셨어요! 코드가 너무 빨리 바뀌면 따라가기에 바빠서 멜로디가 숨 쉴 틈이 없겠네요.' },
         { speaker: MILES, portrait: 'npc', recordId: 'so_what', text: '그래서 오늘 녹음에선 복잡한 코드 진행을 다 걷어냈어. 곡 전체에 딱 두 가지 분위기(음계)만 길게 깔아 두고, 연주자들한테도 녹음 당일에야 스케치만 나눠 줬지.' },
-        { speaker: EVANS, portrait: 'npc', recordId: 'so_what', text: '(따뜻하고 맑은 두 화음이 툭, 툭 떨어지고 긴 여백이 열린다.) 이렇게 한 가지 음계 위에 오래 머물며 자유롭게 그리는 방식을 ‘모달 재즈’라고 불러요. 복잡함을 덜어내니 오히려 누구나 편안하게 빠져들죠.' },
-        { speaker: MILES, portrait: 'npc', text: '악보 보지 마. 방금 빌이 깔아 준 두 화음 뒤에, 네 음만 솔직하게 대답해 봐.' },
+        { speaker: EVANS, portrait: 'npc', recordId: 'so_what', text: '(맑고 넓은 두 개의 코드(Dm11 · E♭m11 계열)가 조용히 울리고 긴 여백이 열린다.) 이렇게 한 가지 음계 위에 오래 머물며 자유롭게 그리는 방식을 ‘모달 재즈’라고 불러요. 복잡함을 덜어내니 오히려 누구나 편안하게 빠져들죠.' },
+        { speaker: MILES, portrait: 'npc', text: '악보 보지 마. 방금 빌이 짚어 준 두 개의 코드 뒤에, 네 음만 솔직하게 대답해 봐.' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'so_what', text: '(역사상 가장 많이 팔린 재즈 앨범 《Kind of Blue》의 비밀이 바로 ‘복잡함을 비워 낸 여백’이었구나! 내 「안녕, 파랑」의 첫 즉흥, 어느 방향으로 대답할까?)', munan: true, choices: [
           { label: '위로 한 걸음 올라가는 대답', next: 'c3_jam_done', setFlag: 'bar_c3=위로 올라가는 첫 즉흥', sound: 'c3_motive_up' },
           { label: '아래로 차분히 내려오는 대답', next: 'c3_jam_done', setFlag: 'bar_c3=아래로 내려오는 첫 즉흥', sound: 'c3_motive_down' }
         ] }
       ],
       c3_jam_done: [
-        { speaker: EVANS, portrait: 'npc', text: '(피아노가 방금 친 마지막 음을 살짝 받아 두 화음으로 부드럽게 감싼다.) 좋네요. 지금 그 음.' },
+        { speaker: EVANS, portrait: 'npc', text: '(피아노가 방금 친 마지막 음을 받아 두 개의 코드로 부드럽게 감싼다.) 좋네요. 지금 그 음.' },
         { speaker: MILES, portrait: 'npc', text: '(트럼펫을 다시 들며 짧게 고개를 까딱한다.) 됐어. 그대로 가져가.' },
         { speaker: '세리', portrait: 'seri', text: '(꼬리를 좌우로 두 번 흔들더니 주인 무릎에 코를 톡 댄다. ♪)' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'so_what', text: '(미리 다 적어 두지 않아도 괜찮구나. 방금 들은 음에 귀 기울여 대답하는 순간, 그게 곧 내 마디가 된다.)', onShow: 'barGained:c3', setFlag: 'c3_doorOpen', addNote: '「안녕, 파랑」 소절 3: 1959년 《Kind of Blue》 〈So What〉 세션에서 모달 재즈의 여백 위에 얹어 본 첫 즉흥 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 3장 모던 재즈 이야기가 정리됐어! 이제 재즈의 깊은 즉흥을 품고, 1960년대 미국 전역의 라디오와 음반 시장을 뒤흔든 디트로이트·멤피스 소울의 도시로 가 볼 차례야.)', onShow: 'studyUnlocked:study_c3_modal_miles' },
-        { speaker: '{player}', portrait: 'heroine', text: '(아까 잠겨 있던 남쪽 뉴욕 장거리 버스 정류장의 빗장이 풀렸어! 거리로 나가 버스를 타고 4장 「레코드 시장」으로 출발하자.)', onShow: 'toast:🔓 뉴욕 장거리 버스 정류장이 해방되었어요! (🚌 4장 · 레코드 시장행)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(아까 잠겨 있던 남쪽 뉴욕 장거리 버스 정류장의 빗장이 풀렸어! 거리로 나가 버스를 타고 4장 「레코드 시장」으로 출발하자.)', onShow: 'toast:🔓 뉴욕 장거리 버스 정류장이 열렸어요! (🚌 4장 · 레코드 시장행)' }
       ],
       c3_miles_after: [
         { speaker: EVANS, portrait: 'npc', recordId: 'so_what', text: '(건반 위에 손가락을 얹은 채 잔잔하게 웃는다.) 언제든 다시 맞춰 봐요.' }
@@ -252,7 +252,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(아직 1959년 뉴욕의 이야기를 다 못 들었어. 다리 위 소니 롤린스, 반지하 클럽의 짐 홀, 합주실의 마일스·빌 에반스를 모두 만나고 나면 이 정류장이 열릴 것 같아.)' }
       ],
       c3_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 장거리 버스 정류장 앞에서 디트로이트·멤피스행 버스 문이 열리자 꼬리를 붕붕 흔든다. 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 장거리 버스 정류장 앞에서 디트로이트·멤피스행 버스 문이 열리자 꼬리를 붕붕 흔든다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(재즈 클럽의 밤을 지나, 이제는 온 나라 사람들이 함께 따라 부른 소울 음악의 심장부로! 4장 「레코드 시장」행 장거리 버스에 탈까?)', choices: [
           { label: '🚌 장거리 버스에 타기 (4장 · 레코드 시장)', next: 'c3_leave_go' },
           { label: '3장 뉴욕을 조금 더 둘러보기', next: 'c3_leave_stay' }
@@ -292,7 +292,7 @@
       transitKind: 'train',
       unlockFlag: 'c4_doorOpen',
       lockedPrompt: '🔒 [E] 닫힌 교외 완행 기차역 개찰구',
-      openPrompt: '🚂 [E] 해방된 교외 완행 기차역 (5장 · 바람언덕행)',
+      openPrompt: '🚂 [E] 열린 교외 완행 기차역 (5장 · 바람언덕행)',
       dialogueId: 'c4_gate', color: '#c3f0ca'
     });
 
@@ -382,11 +382,11 @@
         ] }
       ],
       c4_jam_done: [
-        { speaker: MARVIN, portrait: 'npc', text: '(헤드폰 한쪽을 살짝 떼며 고개를 끄덕인다. 부스 밖 상인 몇 명도 방금 멜로디를 작게 흥얼거린다.) 좋아요. 그 줄, 귀에 딱 남네요.' },
+        { speaker: MARVIN, portrait: 'npc', text: '(헤드폰 한쪽을 살짝 떼며 고개를 끄덕인다. 부스 밖 상인 몇 명도 방금 멜로디를 작게 흥얼거린다.) 좋아요. 방금 부른 후렴 멜로디, 귀에 딱 남네요.' },
         { speaker: '세리', portrait: 'seri', text: '(사람들이 따라 부르자 자기도 한 번 작게 컹! 해 보지만 아무도 안 따라 한다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'whats_going_on', text: '(혼자 방에서 끝나는 노래가 아니라, 옆 사람도 한 줄쯤 얹을 수 있는 자리가 생겼다.)', onShow: 'barGained:c4', setFlag: 'c4_doorOpen', addNote: '「안녕, 파랑」 소절 4: 마빈 게이의 1971년 〈What\'s Going On〉 더블 보컬 현장에서 만든 함께 부르는 후렴 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 4장 소울·모타운·스택스·스티비 원더 이야기가 다 모였어! 거대한 음반사 공장을 넘어 “내 이야기를 내 말로 쓰고 부른다”는 흐름— 이제 그 솔직한 가사가 태어난 포크와 싱어송라이터의 언덕으로 갈 차례야.)', onShow: 'studyUnlocked:study_c4_soul_marvin' },
-        { speaker: '{player}', portrait: 'heroine', text: '(철커덕— 남쪽 교외 완행 기차역 개찰구가 열렸어! 완행 열차를 타고 5장 「바람언덕」으로 출발하자.)', onShow: 'toast:🔓 교외 완행 기차역이 해방되었어요! (🚂 5장 · 바람언덕행)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(철커덕— 남쪽 교외 완행 기차역 개찰구가 열렸어! 완행 열차를 타고 5장 「바람언덕」으로 출발하자.)', onShow: 'toast:🔓 교외 완행 기차역이 열렸어요! (🚂 5장 · 바람언덕행)' }
       ],
       c4_marvin_after: [
         { speaker: MARVIN, portrait: 'npc', recordId: 'whats_going_on', text: '(테이프가 천천히 돌아가는 소리에 맞춰 손가락을 두드린다.)' }
@@ -398,7 +398,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(마빈 게이, 오티스 레딩, 스티비 원더와 함께 4장의 후렴 소절을 완성하면 개찰구가 열릴 거야.)' }
       ],
       c4_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 교외 완행 기차역 승강장에서 풀냄새가 실린 바람을 맡고 꼬리를 흔든다. 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 교외 완행 기차역 승강장에서 풀냄새가 실린 바람을 맡고 꼬리를 흔든다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(후렴은 만들었으니 이제 내 진심을 담은 가사를 찾을 차례! 5장 「바람언덕」행 완행 기차에 탈까?)', choices: [
           { label: '🚂 완행 기차에 타기 (5장 · 바람언덕)', next: 'c4_leave_go' },
           { label: '4장 레코드 시장을 조금 더 둘러보기', next: 'c4_leave_stay' }
@@ -439,7 +439,7 @@
       transitKind: 'airport',
       unlockFlag: 'c5_doorOpen',
       lockedPrompt: '🔒 [E] 잠긴 대서양 횡단 공항 탑승구',
-      openPrompt: '✈️ [E] 해방된 대서양 횡단 공항 (6장 · 1967 런던행)',
+      openPrompt: '✈️ [E] 열린 대서양 횡단 공항 (6장 · 1967 런던행)',
       dialogueId: 'c5_gate', color: '#f4a261'
     });
 
@@ -519,7 +519,7 @@
         { speaker: '세리', portrait: 'seri', text: '(자기 이야기가 들어간 줄 알았는지 귀를 쫑긋 세우고 빙글 한 바퀴 돈다! 🐾)' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'its_too_late', text: '(거창한 말보다 내가 매일 보는 작은 풍경 하나, 고맙다는 솔직한 말 한 줄이 노래를 움직인다.)', onShow: 'barGained:c5', setFlag: 'c5_doorOpen', addNote: '「안녕, 파랑」 소절 5: 캐럴 킹의 《Tapestry》 피아노 옆에서 처음으로 직접 적은 내 가사 한 줄.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 5장 포크·싱어송라이터 이야기가 정리됐어! 통기타와 피아노에 내 가사까지 얹었으니, 이제는 대서양을 건너 전깃불과 앰프가 터지는 1967년 런던 록 무대에 직접 올라가 볼 차례야!)', onShow: 'studyUnlocked:study_c5_singer_songwriter' },
-        { speaker: '{player}', portrait: 'heroine', text: '(딩동— 남쪽 대서양 횡단 공항 탑승구의 불빛이 켜지며 문이 해방됐어! 비행기를 타고 6장 「전깃불거리 (1967 런던)」로 출발하자.)', onShow: 'toast:🔓 대서양 횡단 공항 탑승구가 해방되었어요! (✈️ 6장 · 1967 런던행)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(딩동— 남쪽 대서양 횡단 공항 탑승구의 불빛이 켜지며 문이 열렸어! 비행기를 타고 6장 「전깃불거리 (1967 런던)」로 출발하자.)', onShow: 'toast:🔓 대서양 횡단 공항 탑승구가 열렸어요! (✈️ 6장 · 1967 런던행)' }
       ],
       c5_carole_after: [
         { speaker: CAROLE, portrait: 'npc', recordId: 'its_too_late', text: '또 한 줄 떠올랐어요? 천천히 적어요.' }
@@ -531,7 +531,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(캐럴 킹, 우디 거스리, 조니 미첼과 함께 내 첫 가사 한 줄을 완성하고 나면 탑승구가 열릴 거야.)' }
       ],
       c5_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 대서양 횡단 공항 탑승구 앞에서 런던행 비행기를 바라보며 꼬리를 흔든다. 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 대서양 횡단 공항 탑승구 앞에서 런던행 비행기를 바라보며 꼬리를 흔든다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(내 가사도 생겼으니, 이제 대서양 건너 비틀스와 지미 헨드릭스의 도시 1967년 런던으로! 비행기에 탑승할까?)', choices: [
           { label: '✈️ 런던행 비행기 탑승하기 (6장 · 전깃불거리)', next: 'c5_leave_go' },
           { label: '5장 바람언덕을 조금 더 둘러보기', next: 'c5_leave_stay' }
@@ -575,7 +575,7 @@
       transitKind: 'ferry',
       unlockFlag: 'c6_doorOpen',
       lockedPrompt: '🔒 [E] 닫힌 런던 항구 여객선 부두',
-      openPrompt: '⛴️ [E] 해방된 런던 항구 부두 (7장 · 리듬 교역항행)',
+      openPrompt: '⛴️ [E] 열린 런던 항구 부두 (7장 · 리듬 교역항행)',
       dialogueId: 'c6_gate', color: '#e89f3c'
     });
 
@@ -668,7 +668,7 @@
         { speaker: '세리', portrait: 'seri', text: '(그제야 깡총 뛰어올라 주인 손등에 코를 톡— 톡— 대고 꼬리를 세차게 흔든다! ♪)' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'purple_haze', text: '(안 틀리려고 움츠리는 것보다, 흔들려도 끝까지 밀고 가는 마디가 훨씬 크구나. 손이 다시 따뜻해졌어.)', onShow: 'barGained:c6', setFlag: 'c6_doorOpen', addNote: '「안녕, 파랑」 소절 6: 지미 헨드릭스(〈Purple Haze〉)의 앰프 옆 무대에서 실패를 딛고 끝까지 쳐 낸 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 6장 록·비틀스·지미 헨드릭스 이야기가 정리됐어! 고마워, 세리야. 록의 뜨거운 폭풍을 끝까지 버텨 냈으니, 이제는 런던 항구에서 배를 타고 자메이카와 서아프리카의 리듬이 모이는 바다 건너 교역항으로 가 볼 차례야.)', onShow: 'studyUnlocked:study_c6_rock_hendrix' },
-        { speaker: '{player}', portrait: 'heroine', text: '(뱃고동 소리와 함께 닫혀 있던 런던 항구 여객선 부두가 해방됐어! 여객선을 타고 7장 「리듬 교역항」으로 떠나자.)', onShow: 'toast:🔓 런던 항구 여객선 부두가 해방되었어요! (⛴️ 7장 · 리듬 교역항행)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(뱃고동 소리와 함께 닫혀 있던 런던 항구 여객선 부두가 열렸어! 여객선을 타고 7장 「리듬 교역항」으로 떠나자.)', onShow: 'toast:🔓 런던 항구 여객선 부두가 열렸어요! (⛴️ 7장 · 리듬 교역항행)' }
       ],
       c6_hendrix_after: [
         { speaker: HENDRIX, portrait: 'npc', recordId: 'purple_haze', text: '(앰프 옆에 기대어 기타 줄을 가볍게 튕기며 엄지를 척 들어 보인다.)' }
@@ -680,7 +680,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(아직 런던 무대의 고비를 넘지 못했어. 비틀스·존 레논을 만나고 지미 헨드릭스 무대에서 끝까지 쳐 내면 이 부두가 열릴 거야.)' }
       ],
       c6_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 런던 항구 부두에서 따뜻한 남쪽 바닷바람 냄새를 맡고 앞장선다. 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 런던 항구 부두에서 따뜻한 남쪽 바닷바람 냄새를 맡고 앞장선다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(흔들려도 끝까지 쳐 낸 밤을 지나, 이제 미국·영국 밖에서 전 세계 리듬을 바꾼 항구로! 7장 「리듬 교역항」행 여객선에 오를까?)', choices: [
           { label: '⛴️ 여객선에 승선하기 (7장 · 리듬 교역항)', next: 'c6_leave_go' },
           { label: '6장 전깃불거리를 조금 더 둘러보기', next: 'c6_leave_stay' }
@@ -720,7 +720,7 @@
       transitKind: 'airport',
       unlockFlag: 'c7_doorOpen',
       lockedPrompt: '🔒 [E] 잠긴 국제공항 탑승 게이트',
-      openPrompt: '✈️ [E] 해방된 국제공항 탑승구 (8장 · 빛의 공방행)',
+      openPrompt: '✈️ [E] 열린 국제공항 탑승구 (8장 · 빛의 공방행)',
       dialogueId: 'c7_gate', color: '#7b6fd6'
     });
 
@@ -739,16 +739,16 @@
 
       // ② 킹 터비 첫 만남 · 자메이카 사운드 시스템과 ‘덥(Dub)’(리믹스의 시초)
       c7_tubby_1: [
-        { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '(〈King Tubby Meets Rockers Uptown〉을 믹싱하며 음량 조절 막대(페이더)를 과감히 툭 내린다. 보컬과 드럼이 사라지고 베이스와 쇠 용수철 메아리만 크게 남는다.)' },
+        { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '(〈King Tubby Meets Rockers Uptown〉을 믹싱하며 믹싱 콘솔의 페이더를 과감하게 툭 내린다. 보컬과 드럼이 사라지고 베이스와 쇠 용수철 메아리만 크게 남는다.)' },
         { speaker: TUBBY, portrait: 'npc', text: '어, 구경 왔어요? 강아지도 저음 잘 듣네. 자메이카 킹스턴 거리에선 왜 이렇게 집채만 한 스피커를 트럭에 싣고 다니는지 알아요?' },
         { speaker: '{player}', portrait: 'heroine', text: '글쎄요… 야외 파티를 크게 열려고 그러는 건가요?' },
         { speaker: TUBBY, portrait: 'npc', text: '맞아요! 비싼 라이브 밴드를 부르기 어려운 동네 사람들이 길거리에서 다 같이 춤추려고 거대한 스피커— ‘사운드 시스템’— 을 만들었죠. 근데 어느 날 내가 실수로 레코드에서 보컬을 빼고 반주만 틀었는데, 사람들이 오히려 더 열광하는 거예요!' },
-        { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '그래서 고민했죠. “믹싱 기계를 악기처럼 연주해서, 노래에서 소리를 과감히 빼고 메아리를 넣으면 완전히 새로운 곡이 되지 않을까?” 이게 바로 ‘덥(Dub)’, 오늘날 전 세계 음악가들이 쓰는 ‘리믹스’의 시초예요! 이쪽 막대 한번 내려 볼래요?' },
+        { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '그래서 고민했죠. “믹싱 기계를 악기처럼 연주해서, 노래에서 소리를 과감히 빼고 메아리를 넣으면 완전히 새로운 곡이 되지 않을까?” 이게 바로 ‘덥(Dub)’, 오늘날 전 세계 음악가들이 쓰는 ‘리믹스’의 시초예요! 이쪽 페이더 한번 내려 볼래요?' },
         { speaker: '{player}', portrait: 'heroine', text: '(페이더를 툭 내렸다!) 우와… 보컬이랑 기타를 뺐는데 방이 갑자기 두 배로 넓어진 것 같아요!' },
         { speaker: TUBBY, portrait: 'npc', text: '재밌죠? 뭘 더 넣을지보다 뭘 뺄지 고르는 게 진짜 프로듀싱이에요. 부두 쪽에 펠라랑 밥도 와 있어요. 그쪽 리듬도 듣고 오면 뭘 비울지 딱 감이 올 거예요.', setFlag: 'c7_metTubby', addNote: '7장(킹 터비): 자메이카 사운드 시스템 문화에서 태어나, 소리를 빼고 메아리를 더해 현대 리믹스의 시초가 된 ‘덥(Dub)’을 체험했다.' }
       ],
       c7_tubby_wait: [
-        { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '부두 쪽 펠라랑 밥 보고 왔어요? 듣고 오면 여기서 같이 막대 내려 봐요.' }
+        { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '부두 쪽 펠라랑 밥 보고 왔어요? 듣고 오면 여기서 같이 페이더 내려 봐요.' }
       ],
 
       // ③ 펠라 쿠티 · 아프로비트와 폴리리듬(서로 양보하며 겹치는 리듬)
@@ -759,7 +759,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '우와, 악기가 열 개도 넘게 같이 치는데 하나도 안 시끄럽고 최면처럼 빨려 들어와요! 이게 무슨 장르예요?' },
         { speaker: FELA, portrait: 'npc', recordId: 'water_no_get_enemy', text: '내가 만든 ‘아프로비트(Afrobeat)’예요! 미국 유학 시절 재즈랑 제임스 브라운의 펑크(Funk)를 들으며 고민했죠. “우리 서아프리카 전통 타악기 리듬이랑 이걸 합치면 어떨까?”' },
         { speaker: FELA, portrait: 'npc', text: '비결은 간단해요. 악기마다 서로 다른 박자 주기를 돌리지만, 남이 칠 땐 자기 칸을 딱 비워 줘요. 그렇게 여러 리듬이 부딪치지 않고 톱니바퀴처럼 맞물리는 걸 ‘폴리리듬(복합 리듬)’이라고 하죠. 나는 이 리듬에 독재 정권을 향한 시민들의 목소리까지 담아 노래했어요.' },
-        { speaker: '{player}', portrait: 'heroine', text: '(혼자 다 짊어지고 꽉 채우지 않아도, 서로 빈칸을 양보하면 열 개의 악기가 하나의 거대한 파도가 되는구나!)', setFlag: 'c7_metFela', onShow: 'studyUnlocked:study_c7_afrobeat', addNote: '7장(펠라 쿠티): 서아프리카 전통 리듬과 재즈·펑크를 결합한 ‘아프로비트’와, 악기들이 서로 빈칸을 양보하며 맞물리는 폴리리듬을 배웠다.' },
+        { speaker: '{player}', portrait: 'heroine', text: '(혼자 다 짊어지고 꽉 채우지 않아도, 서로 쉬는 박을 양보하면 열 개의 악기가 하나의 거대한 파도가 되는구나!)', setFlag: 'c7_metFela', onShow: 'studyUnlocked:study_c7_afrobeat', addNote: '7장(펠라 쿠티): 서아프리카 전통 리듬과 재즈·펑크를 결합한 ‘아프로비트’와, 악기들이 서로 빈칸을 양보하며 맞물리는 폴리리듬을 배웠다.' },
         { speaker: '{player}', portrait: 'heroine', text: '감사합니다! (이제 부두 끝 밥 말리 씨 쪽으로 가 보자.)' }
       ],
       c7_fela_after: [
@@ -795,7 +795,7 @@
         { speaker: '세리', portrait: 'seri', text: '(쉼표 자리마다 꼬리를 바닥에 한 번씩 툭— ♪)' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'king_tubby_rockers', text: '(1장의 쉼표가 호흡을 고르는 자리였다면, 7장의 쉼표와 드롭은 리듬의 강약으로 몸을 흔드는 자리구나.)', onShow: 'barGained:c7', setFlag: 'c7_doorOpen', addNote: '「안녕, 파랑」 소절 7: 킹 터비의 덥 믹싱에서 소리를 덜어내 공간을 연 쉼표와 드롭.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 7장 레게·덥·아프로비트 이야기가 정리됐어! 킹 터비의 믹싱 데스크가 소리를 자유자재로 다루기 시작하면서, 이제는 아예 전기로 세상에 없던 소리를 빚어내는 전자음악의 시대가 열려.)', onShow: 'studyUnlocked:study_c7_reggae_dub' },
-        { speaker: '{player}', portrait: 'heroine', text: '(딩동— 닫혀 있던 남쪽 국제공항 탑승 게이트가 해방됐어! 비행기를 타고 8장 「빛의 공방」으로 떠나자.)', onShow: 'toast:🔓 국제공항 탑승 게이트가 해방되었어요! (✈️ 8장 · 빛의 공방행)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(딩동— 닫혀 있던 남쪽 국제공항 탑승 게이트가 열렸어! 비행기를 타고 8장 「빛의 공방」으로 떠나자.)', onShow: 'toast:🔓 국제공항 탑승 게이트가 열렸어요! (✈️ 8장 · 빛의 공방행)' }
       ],
       c7_tubby_after: [
         { speaker: TUBBY, portrait: 'npc', recordId: 'king_tubby_rockers', text: '(스프링 리버브의 긴 울림에 맞춰 고개를 천천히 끄덕인다.)' }
@@ -807,7 +807,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(킹 터비, 펠라 쿠티, 밥 말리와 함께 7장의 쉼표와 드롭 소절을 완성하면 탑승 게이트가 열릴 거야.)' }
       ],
       c7_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 국제공항 탑승구 앞에서 푸른 불빛이 반짝이는 비행기를 향해 꼬리를 흔든다. 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 국제공항 탑승구 앞에서 푸른 불빛이 반짝이는 비행기를 향해 꼬리를 흔든다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(믹싱으로 소리를 비우는 법을 익혔으니, 이제 전기로 새 음색을 빚는 8장 「빛의 공방」으로! 비행기에 탑승할까?)', choices: [
           { label: '✈️ 비행기 탑승하기 (8장 · 빛의 공방)', next: 'c7_leave_go' },
           { label: '7장 리듬 교역항을 조금 더 둘러보기', next: 'c7_leave_stay' }
@@ -847,7 +847,7 @@
       transitKind: 'subway',
       unlockFlag: 'c8_doorOpen',
       lockedPrompt: '🔒 [E] 닫힌 브롱크스행 지하철 개찰구',
-      openPrompt: '🚇 [E] 해방된 브롱크스 지하철역 (9장 · 비트 야드행)',
+      openPrompt: '🚇 [E] 열린 브롱크스 지하철역 (9장 · 비트 야드행)',
       dialogueId: 'c8_gate', color: '#d65a31'
     });
 
@@ -884,7 +884,7 @@
         { speaker: WENDY, portrait: 'npc', text: '그래서 모두가 아는 따뜻한 바흐의 클래식 곡을 이 신시사이저로 연주해 앨범을 냈어요. 이 선 하나만 옆 칸에 옮겨 꽂고 ‘도’를 눌러 볼래요?' },
         { speaker: '{player}', portrait: 'heroine', text: '(케이블을 한 칸 옮겨 꽂고 같은 ‘도’ 음을 눌렀다. 날카롭던 소리가 갑자기 따뜻한 플루트처럼 부드러워진다!)' },
         { speaker: '세리', portrait: 'seri', text: '(소리가 부드러워지자 귀를 쫑긋 세우고 꼬리를 흔든다. ♪)' },
-        { speaker: WENDY, portrait: 'npc', text: '어때요? 같은 음표라도 전기를 어떻게 다듬느냐에 따라 세상에 없던 따뜻한 온도를 만들 수 있어요. ‘신시사이저도 진짜 악기’라는 걸 증명해 낸 순간이죠.', setFlag: 'c8_metWendy', onShow: 'studyUnlocked:study_c8_tape_synth', addNote: '8장(웬디): 차가운 실험실 기계로 여겨지던 무그 신시사이저로 따뜻한 음색을 빚어내며, ‘소리 색깔 설계’의 시대를 연 웬디 카를로스의 고민을 들었다.' },
+        { speaker: WENDY, portrait: 'npc', text: '어때요? 같은 음표라도 필터와 배음을 어떻게 다듬느냐에 따라 훨씬 따뜻하고 풍부한 음색을 만들 수 있어요. ‘신시사이저도 진짜 악기’라는 걸 증명해 낸 순간이죠.', setFlag: 'c8_metWendy', onShow: 'studyUnlocked:study_c8_tape_synth', addNote: '8장(웬디): 차가운 실험실 기계로 여겨지던 무그 신시사이저로 따뜻한 음색을 빚어내며, ‘소리 색깔 설계’의 시대를 연 웬디 카를로스의 고민을 들었다.' },
         { speaker: '{player}', portrait: 'heroine', text: '감사합니다! (이제 야간 데크에서 노래하는 도나 서머 씨한테 가 보자.)' }
       ],
       c8_wendy_after: [
@@ -907,11 +907,11 @@
         ] }
       ],
       c8_jam_done: [
-        { speaker: DONNA, portrait: 'npc', text: '(마이크 너머로 환하게 웃으며 손을 흔든다.) 지금 그 숨, 아주 예뻤어요!' },
+        { speaker: DONNA, portrait: 'npc', text: '(마이크 너머로 환하게 웃으며 손을 흔든다.) 방금 뻗은 호흡, 리듬 위에서 아주 자연스럽게 들렸어요!' },
         { speaker: '세리', portrait: 'seri', text: '(신시사이저 불빛이 깜빡일 때마다 눈을 천천히 깜빡이며 숨을 맞춘다. ♪)' },
-        { speaker: '{player}', portrait: 'heroine', recordId: 'i_feel_love', text: '(차가운 기계 소리라도, 내 호흡을 얹으면 금세 사람 온도가 스며드는구나. 이제 노트북 메트로놈도 덜 무서울 것 같아.)', onShow: 'barGained:c8', setFlag: 'c8_doorOpen', addNote: '「안녕, 파랑」 소절 8: 도나 서머·조르조 모로더의 〈I Feel Love〉 신스 시퀀서 위에서 숨으로 길이를 정한 마디.' },
+        { speaker: '{player}', portrait: 'heroine', recordId: 'i_feel_love', text: '(차가운 기계 소리라도, 내 호흡과 강약을 얹으면 금세 살아 있는 연주처럼 들리는구나. 이제 노트북 메트로놈도 덜 무서울 것 같아.)', onShow: 'barGained:c8', setFlag: 'c8_doorOpen', addNote: '「안녕, 파랑」 소절 8: 도나 서머·조르조 모로더의 〈I Feel Love〉 신스 시퀀서 위에서 숨으로 길이를 정한 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 8장 전자음악·신시사이저·EDM 탄생 이야기가 정리됐어! 화려한 디스코 클럽이 불타오르던 바로 그 시절, 뉴욕 북쪽 브롱크스 거리에선 또 다른 혁명— 턴테이블과 힙합이 태어나고 있었어.)', onShow: 'studyUnlocked:study_c8_disco_edm' },
-        { speaker: '{player}', portrait: 'heroine', text: '(철커덕— 닫혀 있던 남쪽 브롱크스행 지하철 개찰구가 해방됐어! 지하철을 타고 9장 「비트 야드」로 출발하자.)', onShow: 'toast:🔓 브롱크스행 지하철역 개찰구가 해방되었어요! (🚇 9장 · 비트 야드행)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(철커덕— 닫혀 있던 남쪽 브롱크스행 지하철 개찰구가 열렸어! 지하철을 타고 9장 「비트 야드」로 출발하자.)', onShow: 'toast:🔓 브롱크스행 지하철역 개찰구가 열렸어요! (🚇 9장 · 비트 야드행)' }
       ],
       c8_donna_after: [
         { speaker: DONNA, portrait: 'npc', recordId: 'i_feel_love', text: '(일정한 전자 박자 위로 가볍게 허밍을 얹는다.)' }
@@ -923,7 +923,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(델리아, 웬디, 도나 서머와 함께 8장의 전자 박자 소절을 완성하면 개찰구가 열릴 거야.)' }
       ],
       c8_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 브롱크스 지하철역 승강장에서 힘찬 드럼 리듬이 울려 오자 꼬리를 쫑긋 세운다. 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 브롱크스 지하철역 승강장에서 힘찬 드럼 리듬이 울려 오자 꼬리를 쫑긋 세운다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(디스코와 전자 박자를 지나, 이제 1973년 브롱크스의 블록 파티로! 9장 「비트 야드」행 지하철에 탈까?)', choices: [
           { label: '🚇 지하철에 탑승하기 (9장 · 비트 야드)', next: 'c8_leave_go' },
           { label: '8장 빛의 공방을 조금 더 둘러보기', next: 'c8_leave_stay' }
@@ -963,7 +963,7 @@
       transitKind: 'airport',
       unlockFlag: 'c9_doorOpen',
       lockedPrompt: '🔒 [E] 잠긴 LA행 대륙횡단 공항 게이트',
-      openPrompt: '✈️ [E] 해방된 LA행 대륙횡단 공항 (10장 · 별빛 방송도시행)',
+      openPrompt: '✈️ [E] 열린 LA행 대륙횡단 공항 (10장 · 별빛 방송도시행)',
       dialogueId: 'c9_gate', color: '#5688e8'
     });
 
@@ -1031,7 +1031,7 @@
         { speaker: '세리', portrait: 'seri', text: '(드럼 구간이 딱 이어지는 순간 앞발을 한 번 폴짝! 🐾)' },
         { speaker: '{player}', portrait: 'heroine', recordId: 'rappers_delight', text: '(지금까지 걸어온 아홉 마을의 소리가 내 노래 안에서 하나로 이어지기 시작한다.)', onShow: 'barGained:c9', setFlag: 'c9_doorOpen', addNote: '「안녕, 파랑」 소절 9: 1973년 브롱크스 DJ 쿨 허크의 두 턴테이블 ‘브레이크’ 이어 붙이기에 맞춰 만든 루프 마디.' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 9장 힙합·샘플링·제이 딜라 이야기가 정리됐어! 이제 블루스·재즈·소울·록·전자음악·힙합까지 모든 장르가 하나로 합쳐지는 1980년대 서부 LA의 팝 스튜디오로 갈 차례야.)', onShow: 'studyUnlocked:study_c9_hiphop_origin' },
-        { speaker: '{player}', portrait: 'heroine', text: '(딩동— 닫혀 있던 LA행 대륙횡단 공항 게이트가 해방됐어! 비행기를 타고 마지막 마을, 10장 「별빛 방송도시」로 떠나자.)', onShow: 'toast:🔓 LA행 대륙횡단 공항 게이트가 해방되었어요! (✈️ 10장 · 별빛 방송도시행)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(딩동— 닫혀 있던 LA행 대륙횡단 공항 게이트가 열렸어! 비행기를 타고 마지막 마을, 10장 「별빛 방송도시」로 떠나자.)', onShow: 'toast:🔓 LA행 대륙횡단 공항 게이트가 열렸어요! (✈️ 10장 · 별빛 방송도시행)' }
       ],
       c9_herc_after: [
         { speaker: HERC, portrait: 'npc', recordId: 'rappers_delight', text: '(크로스페이더를 좌우로 밀며 고개를 끄덕인다.) 멋진 파티였어요!' }
@@ -1043,7 +1043,7 @@
         { speaker: '{player}', portrait: 'heroine', text: '(DJ 쿨 허크, 제이 딜라, 실비아 로빈슨과 함께 9장의 브레이크 소절을 완성하면 탑승 게이트가 열릴 거야.)' }
       ],
       c9_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 LA행 대륙횡단 공항 게이트 앞에서 꼬리를 힘차게 흔든다. 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 LA행 대륙횡단 공항 게이트 앞에서 꼬리를 힘차게 흔든다. 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(이제 딱 한 마디 남았어! 동부 뉴욕에서 서부 LA로— 마지막 10장 「별빛 방송도시」행 비행기에 탑승할까?)', choices: [
           { label: '✈️ LA행 비행기 탑승하기 (10장 · 별빛 방송도시)', next: 'c9_leave_go' },
           { label: '9장 비트 야드를 조금 더 둘러보기', next: 'c9_leave_stay' }
@@ -1142,7 +1142,7 @@
         { speaker: QUINCY, portrait: 'npc', text: '남쪽 문이 열렸어요. 이제 진짜 당신의 무대로 갈 시간이에요.' },
         { speaker: MJ, portrait: 'npc', text: '(모자 챙을 살짝 내리며 손을 흔든다.) 멋진 데뷔 무대 만들어요!' },
         { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 10장 현대 팝·마이클 잭슨·프린스 이야기까지 다 모였어!)', onShow: 'studyUnlocked:study_c10_pop_mj_prince' },
-        { speaker: '{player}', portrait: 'heroine', text: '(쏴아— 굳게 닫혀 있던 남쪽 끝 빛의 문이 활짝 해방됐어! 이제 진짜 내 데뷔 무대가 기다리는 현실로 돌아가자, 세리야!)', onShow: 'toast:🔓 현실 귀환의 문이 해방되었어요! (🌀 D13 · 첫 데뷔 무대)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(쏴아— 굳게 닫혀 있던 남쪽 끝 빛의 문이 활짝 열렸어! 이제 진짜 내 데뷔 무대가 기다리는 현실로 돌아가자, 세리야!)', onShow: 'toast:🔓 현실 귀환의 문이 열렸어요! (🌀 D13 · 첫 데뷔 무대)' }
       ],
       c10_mj_after: [
         { speaker: QUINCY, portrait: 'npc', text: '이제 진짜 무대로 갈 시간이에요. 남쪽 끝 현실로 돌아가는 문이 열려 있어요.' },
@@ -1152,10 +1152,10 @@
       ],
       c10_epilogue_locked: [
         { speaker: '{player}', portrait: 'heroine', text: '(남쪽 끝 빛의 문이 굳게 닫혀 있다. 문틈 너머로 어렴풋이 익숙한 작업실과 커피 향이 스쳐 지나가.)' },
-        { speaker: '{player}', portrait: 'heroine', text: '(옥상 무대의 프린스, 야외 무대의 마이클·퀸시와 함께 「안녕, 파랑」의 마지막 마디를 완성하면 이 문이 해방될 거야.)' }
+        { speaker: '{player}', portrait: 'heroine', text: '(옥상 무대의 프린스, 야외 무대의 마이클·퀸시와 함께 「안녕, 파랑」의 마지막 마디를 완성하면 이 문이 열릴 거야.)' }
       ],
       c10_epilogue_leave: [
-        { speaker: '세리', portrait: 'seri', text: '(해방된 빛의 문 앞에서 익숙한 작업실 냄새를 맡고 꼬리를 힘차게 흔든다! 🐾)' },
+        { speaker: '세리', portrait: 'seri', text: '(열린 빛의 문 앞에서 익숙한 작업실 냄새를 맡고 꼬리를 힘차게 흔든다! 🐾)' },
         { speaker: '{player}', portrait: 'heroine', text: '(10개의 마을을 지나 완성한 「안녕, 파랑」. 이제 현실의 첫 데뷔 무대로 돌아갈까?)', choices: [
           { label: '🌀 현실로 돌아가기 (D13 · 첫 데뷔 무대)', next: 'c10_epilogue_go' },
           { label: '10장 별빛 방송도시를 조금 더 둘러보기', next: 'c10_epilogue_stay' }

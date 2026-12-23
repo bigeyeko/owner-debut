@@ -336,7 +336,7 @@
       it.action = 'dialogue'; it.dialogueId = 'c1_gate';
       it.transitKind = 'train'; it.unlockFlag = 'c1_doorOpen';
       it.lockedPrompt = '🔒 [E] 잠긴 미시시피 기차역 개찰구';
-      it.openPrompt = '🚂 [E] 해방된 미시시피 기차역 (2장 · 푸른 항구행)';
+      it.openPrompt = '🚂 [E] 열린 미시시피 기차역 (2장 · 푸른 항구행)';
       it.prompt = it.lockedPrompt; delete it.showIf;
     }
   });
@@ -379,7 +379,7 @@
       { speaker: '{player}', portrait: 'heroine', text: '(그래서 사람들이 베시 스미스를 ‘블루스의 여제’라고 부르는구나. 마이크도 없던 시절, 압도적인 목소리로 시골 노동요를 전국적인 인기 음악으로 끌어올린 가수!)' },
       { speaker: BESSIE, portrait: 'npc', text: '근데 얘야, 나한테 요즘 고민이 하나 있어. 목소리가 크다고 다 좋은 블루스가 아니거든. 감정이 듣는 사람 가슴에 콱 박히게 하려면 어떻게 해야 할까?', choices: [
         { label: '빈틈없이 반주를 꽉 채워 화려하게 들려준다', next: 'c1_bessie_1_a' },
-        { label: '노래 뒤에 숨 돌릴 빈칸을 남겨 여운을 준다', next: 'c1_bessie_1_b' }
+        { label: '노래 뒤에 쉼표와 여백을 남겨 여운을 준다', next: 'c1_bessie_1_b' }
       ] }
     ],
     c1_bessie_1_a: [
@@ -399,13 +399,13 @@
       { speaker: BESSIE, portrait: 'npc', text: '사람이 하소연할 때도 진짜 속상한 말은 두 번씩 되뇌잖아? 그래서 한 줄 부르고 나면 뒤에 자연스럽게 쉼표가 생겨. 바로 그 쉼표 자리에 피아노나 코넷이 “맞아, 그렇지” 하고 짧게 대답해 주는 거야. 이게 12마디 블루스의 AAB 형식이야.' },
       { speaker: '{player}', portrait: 'heroine', text: '아! 노래가 먼저 말 걸고, 쉬는 틈에 악기가 대답하는 거군요! 그런데 아까 음을 살짝 아래로 미끄러뜨려 부르시던 건 왜 그렇게 슬프게 들려요?' },
       { speaker: BESSIE, portrait: 'npc', text: '하하, 귀가 밝네! 반듯한 동요처럼 딱딱 맞춰 부르면 남 얘기 같잖아. 음을 살짝 반음쯤 아래로 끌어내려 한숨 쉬듯 불러야 진짜 사람 속마음처럼 들리거든. 사람들이 그걸 ‘블루노트’라고 부르더라고.' },
-      { speaker: '{player}', portrait: 'heroine', text: '(와… 같은 말 두 번 뒤 결론(AAB 구조), 빈칸에 악기가 대답하는 주고받기(콜 앤 리스폰스), 애절하게 살짝 낮추는 음(블루노트)! 리뷰에서 ‘무난하다’고 했던 내 노래는 숨 쉴 빈칸 없이 꽉 채우기만 했구나.)', setFlag: 'c1_bessie1', addNote: '1장(2/3): 베시 스미스에게 블루스의 AAB 반복 구조, 빈칸에 대답하는 콜 앤 리스폰스, 애절한 블루노트를 배웠다.' },
+      { speaker: '{player}', portrait: 'heroine', text: '(와… 같은 말 두 번 뒤 결론(AAB 구조), 쉼표 자리에 악기가 대답하는 주고받기(콜 앤 리스폰스), 애절하게 살짝 낮추는 음(블루노트)! 리뷰에서 ‘무난하다’고 했던 내 노래는 숨 쉴 빈칸 없이 꽉 채우기만 했구나.)', setFlag: 'c1_bessie1', addNote: '1장(2/3): 베시 스미스에게 블루스의 AAB 반복 구조, 빈칸에 대답하는 콜 앤 리스폰스, 애절한 블루노트를 배웠다.' },
       { speaker: BESSIE, portrait: 'npc', text: '이해했으면 이제 진짜로 〈St. Louis Blues〉 한 소절 맞춰 보자. 준비되면 바로 말 걸어!' }
     ],
 
     // 1-4 베시 스미스 3단계: 합주 & 소절 획득
     c1_bessie_jam: [
-      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '(베시가 〈St. Louis Blues〉 첫 줄을 깊게 부르고, 노래 끝 빈칸에서 주인을 돌아본다.)' },
+      { speaker: BESSIE, portrait: 'npc', recordId: 'st_louis_blues', text: '(베시가 〈St. Louis Blues〉 첫 줄을 깊게 부르고, 노래 끝 쉼표 자리에서 주인을 돌아본다.)' },
       { speaker: BESSIE, portrait: 'npc', text: '자, 이번엔 네 차례야. 내가 쉬는 틈에 대답해 봐. 얼마나 숨을 고르고 들어올래?' },
       { speaker: '{player}', portrait: 'heroine', text: '(노래와 대답 사이의 쉼표 구간. 얼마나 쉬었다가 피아노로 대답할까?)', munan: true, choices: [
         { label: '반 박 쉬고 재빠르게 맞장구치기', next: 'c1_bessie_jam_done', setFlag: 'bar_c1=반 박 쉬고 대답', sound: 'c1_rest_half' },
@@ -514,7 +514,7 @@
       { speaker: '{player}', portrait: 'heroine', text: '(베시의 블루스, 로제타의 가스펠과 전기 기타, 빅 마마의 R&B까지… 1장의 뿌리가 머릿속에서 하나로 이어졌다!)' },
       { speaker: '{player}', portrait: 'heroine', text: '(그때 동쪽에서 묵직한 기적 소리와 함께 경쾌한 코넷 소리가 울려 퍼진다. 베시의 〈St. Louis Blues〉에서 호흡을 맞추던 남부 항구 도시 뉴올리언스의 소리!)' },
       { speaker: '{player}', portrait: 'heroine', text: '(아까까지 굳게 잠겨 있던 동쪽 「미시시피 기차역 개찰구」의 자물쇠가 딸깍 풀리며 열렸다! 이제 남부 블루스의 뿌리가 재즈로 피어난 2장 항구로 갈 수 있어.)' },
-      { speaker: '세리', portrait: 'seri', text: '(귀를 쫑긋 세우더니, 해방된 동쪽 기차역 쪽으로 꼬리를 흔들며 앞장선다! 🐾)', setFlag: 'c1_doorOpen', onShow: 'toast:🔓 미시시피 기차역 개찰구가 해방되었어요! 동쪽 기차역으로 가서 2장 열차에 탑승하세요.', addNote: '1장 완료: 블루스·가스펠·R&B의 뿌리를 모두 익혔다. 미시시피 기차역 개찰구가 해방되어 2장 푸른 항구행 열차를 탈 수 있다.' }
+      { speaker: '세리', portrait: 'seri', text: '(귀를 쫑긋 세우더니, 열린 동쪽 기차역 쪽으로 꼬리를 흔들며 앞장선다! 🐾)', setFlag: 'c1_doorOpen', onShow: 'toast:🔓 미시시피 기차역 개찰구가 열렸어요! 동쪽 기차역으로 가서 2장 열차에 탑승하세요.', addNote: '1장 완료: 블루스·가스펠·R&B의 뿌리를 모두 익혔다. 미시시피 기차역 개찰구가 열려 2장 푸른 항구행 열차를 탈 수 있다.' }
     ],
     c1_gate_locked: [
       { speaker: '{player}', portrait: 'heroine', text: '(동쪽 끝 「미시시피 기차역 개찰구」… 묵직한 자물쇠가 채워져 있어서 안 열리네. 대체 어디로 가는 기차역이지?)' },
@@ -524,7 +524,7 @@
 
     // 1-11 떠나기 확인 선택지
     c1_leave: [
-      { speaker: '세리', portrait: 'seri', text: '(해방된 미시시피 기차역 승강장 앞에서 꼬리를 붕붕 흔든다. 🐾)' },
+      { speaker: '세리', portrait: 'seri', text: '(열린 미시시피 기차역 승강장 앞에서 꼬리를 붕붕 흔든다. 🐾)' },
       { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 1장 블루스·가스펠·R&B 내용이 다 정리됐어. 남부 항구로 내려가는 2장 「푸른 항구」행 기차에 지금 탑승할까?)', choices: [
         { label: '🚂 기차 타고 2장 「푸른 항구 (재즈·스윙)」 출발하기', next: 'c1_leave_go' },
         { label: '1장을 조금 더 둘러보기', next: 'c1_leave_stay' }
@@ -586,7 +586,7 @@
       it.action = 'dialogue'; it.dialogueId = 'c2_gate';
       it.transitKind = 'ferry'; it.unlockFlag = 'c2_doorOpen';
       it.lockedPrompt = '🔒 [E] 닫힌 뉴올리언스 여객선 부두';
-      it.openPrompt = '⛴️ [E] 해방된 여객선 부두 (3장 · 1959 뉴욕행)';
+      it.openPrompt = '⛴️ [E] 열린 여객선 부두 (3장 · 1959 뉴욕행)';
       it.prompt = it.lockedPrompt; delete it.showIf;
     }
   });
@@ -692,8 +692,8 @@
     // 2-7 2장 완료 → 3장 여객선 부두 해방
     c2_unlock_c3: [
       { speaker: '{player}', portrait: 'heroine', text: '(뉴올리언스 솔로 혁명, 대공황기 스윙 빅밴드, 그리고 재즈 보컬의 두 거장까지— 2장의 이야기가 모두 모였다!)' },
-      { speaker: '{player}', portrait: 'heroine', text: '(그 순간 항구 동쪽에서 긴 뱃고동이 울린다! 아까까지 쇠사슬이 걸려 있던 「뉴올리언스 여객선 부두」가 해방되어, 북부 뉴욕으로 올라가는 여객선 문이 열렸어!)' },
-      { speaker: '세리', portrait: 'seri', text: '(내 이름이 적힌 악보 냄새를 킁킁 맡더니, 해방된 여객선 부두를 향해 신나게 꼬리를 흔든다! 🐾)', setFlag: 'c2_doorOpen', onShow: 'toast:🔓 뉴올리언스 여객선 부두가 해방되었어요! 동쪽 부두로 가서 3장 뉴욕행 배에 오르세요.', addNote: '2장 완료: 뉴올리언스 여객선 부두가 해방되어 재즈의 다음 수도인 3장 1959 뉴욕으로 떠날 수 있게 되었다.' }
+      { speaker: '{player}', portrait: 'heroine', text: '(그 순간 항구 동쪽에서 긴 뱃고동이 울린다! 아까까지 쇠사슬이 걸려 있던 「뉴올리언스 여객선 부두」가 열려, 북부 뉴욕으로 올라가는 여객선 문이 열렸어!)' },
+      { speaker: '세리', portrait: 'seri', text: '(내 이름이 적힌 악보 냄새를 킁킁 맡더니, 열린 여객선 부두를 향해 신나게 꼬리를 흔든다! 🐾)', setFlag: 'c2_doorOpen', onShow: 'toast:🔓 뉴올리언스 여객선 부두가 열렸어요! 동쪽 부두로 가서 3장 뉴욕행 배에 오르세요.', addNote: '2장 완료: 뉴올리언스 여객선 부두가 열려 재즈의 다음 수도인 3장 1959 뉴욕으로 떠날 수 있게 되었다.' }
     ],
     c2_gate_locked: [
       { speaker: '{player}', portrait: 'heroine', text: '(동쪽 끝 「뉴올리언스 여객선 부두」… 출항 금지 쇠사슬이 굳게 걸려 있네. 어디로 떠나는 배일까?)' },
@@ -703,7 +703,7 @@
 
     // 2-8 떠나기 확인 선택지
     c2_leave: [
-      { speaker: '세리', portrait: 'seri', text: '(해방된 여객선 부두 앞에서 바닷바람을 맞으며 꼬리를 흔든다. 🐾)' },
+      { speaker: '세리', portrait: 'seri', text: '(열린 여객선 부두 앞에서 바닷바람을 맞으며 꼬리를 흔든다. 🐾)' },
       { speaker: '{player}', portrait: 'heroine', text: '(수첩의 [🎓 음악사 공부] 탭에 2장 재즈·스윙 이야기가 쌓였어. 이제 재즈가 춤 음악에서 ‘듣는 예술’로 진화한 3장 「즉흥의 정원 (1959 뉴욕)」행 여객선에 승선할까?)', choices: [
         { label: '⛴️ 여객선 타고 3장 「즉흥의 정원 (1959 뉴욕)」 출발하기', next: 'c2_leave_go' },
         { label: '2장을 조금 더 둘러보기', next: 'c2_leave_stay' }

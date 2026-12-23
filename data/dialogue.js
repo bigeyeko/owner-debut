@@ -46,7 +46,7 @@ window.GAME_DIALOGUES = {
     { speaker: '마일스 데이비스 & 빌 에반스', portrait: 'npc', text: '소리를 덜 낸다는 건 화성 진행을 어느 박에 짚을지 고르는 거야. {player}의 허밍 아래 반주 화음을 정박에 짚을지, 엇박(쉼표 뒤)에 넣을지 골라 봐.', choices: [{ label: 'A. 정박(온비트) 컴핑', action: 'playSonnyTake2', next: 'c3_miles_done' }, { label: 'B. 엇박(오프비트) 컴핑', action: 'playSonnyTake1', next: 'c3_miles_done' }] }
   ],
   c3_miles_done: [
-    { speaker: '빌 에반스', portrait: 'npc', text: '좋아요, 그 빈칸 덕분에 선율이 훨씬 또렷하게 들리네요.', addNote: 'C3 뉴욕 합주실(1959): 마일스·빌 에반스와 화음 위치 선택.' }
+    { speaker: '빌 에반스', portrait: 'npc', text: '좋아요, 그 쉼표와 여백 덕분에 선율이 훨씬 또렷하게 들리네요.', addNote: 'C3 뉴욕 합주실(1959): 마일스·빌 에반스와 화음 위치 선택.' }
   ],
   c3_coltrane: [
     { speaker: '존 콜트레인', portrait: 'npc', text: '화성 진행이 빠르게 바뀌어도 도달할 타겟음(마지막 목표음) 하나만 정하면 길을 잃지 않아요.', addNote: 'C3 뉴욕 합주실 조정실: 존 콜트레인과 타겟음(목표음) 연습.' }
@@ -98,7 +98,7 @@ window.GAME_DIALOGUES = {
     { speaker: '지미 헨드릭스 (1967 회고 문)', portrait: 'npc', text: '무대 전에 어긋났던 기타 톤과 강약을 직접 골라 봐. 결과와 상관없이 끝까지 친 한 마디는 네 거야.', addNote: 'C6 지하 공연장: 헨드릭스와 음색 선택 및 끝까지 친 한 마디(S6) 보관.' }
   ],
   c7_tubby: [
-    { speaker: '킹 터비 & 어거스터스 파블로', portrait: 'npc', text: '페이더를 내려 소리를 빼면 오히려 쉼표와 공간감이 살아나지. Black Ark의 페리 스튜디오와는 별도 공간이니 둘 다 들러 봐.', addNote: 'C7 킹스턴 터비 믹스실: 소리를 덜어내는 쉼표와 드롭의 공간감(S7) 체득.' }
+    { speaker: '킹 터비 & 어거스터스 파블로', portrait: 'npc', text: '페이더를 내려 특정 트랙을 비우면 오히려 쉼표와 공간감이 살아나지. Black Ark의 페리 스튜디오와는 별도 공간이니 둘 다 들러 봐.', addNote: 'C7 킹스턴 터비 믹스실: 소리를 덜어내는 쉼표와 드롭의 공간감(S7) 체득.' }
   ],
   c7_fela: [
     { speaker: '펠라 쿠티 & 토니 앨런 (1975 라고스)', portrait: 'npc', text: '아트 블레이키의 드럼 응답을 기억하지? 여기선 한 파트만 되살려도 충분해.', addNote: 'C7 라고스 합주 문: 펠라 쿠티·토니 앨런과 리듬 응답 회수.' }

@@ -219,6 +219,28 @@
         background: #fef3c7; color: #78350f; font-size: 12px; font-weight: 700; cursor: pointer;
       }
       .nb-study-play:hover { background: #fde68a; }
+      .nb-archive-box {
+        margin-top: 10px; padding: 10px 11px; border-radius: 11px;
+        background: rgba(248, 243, 232, 0.88); border: 1px solid rgba(182, 152, 108, 0.38);
+      }
+      .nb-archive-kicker {
+        font-size: 11px; font-weight: 800; color: #7e5a28; margin-bottom: 8px; letter-spacing: 0.02em;
+      }
+      .nb-archive-strip {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;
+      }
+      .nb-archive-card {
+        display: flex; flex-direction: column; border-radius: 9px; overflow: hidden;
+        background: #ffffff; border: 1px solid rgba(176, 152, 118, 0.35); text-decoration: none; color: inherit;
+        transition: transform .14s ease, border-color .14s ease;
+      }
+      .nb-archive-card:hover { transform: translateY(-1px); border-color: rgba(154, 116, 62, 0.68); }
+      .nb-archive-thumb {
+        width: 100%; height: 88px; object-fit: cover; display: block; background: #261f33;
+      }
+      .nb-archive-meta { padding: 7px 8px; }
+      .nb-archive-ttl { font-size: 11.5px; font-weight: 700; color: #2b233d; line-height: 1.35; }
+      .nb-archive-credit { font-size: 10px; color: #74668c; margin-top: 3px; line-height: 1.35; }
       .dlg-nav-controls {
         position: absolute; top: 10px; right: 14px; z-index: 6;
         display: flex; align-items: center; gap: 6px;
@@ -602,14 +624,36 @@
       if (activeNbTab === 'study') {
         const grouped = [];
         const map = new Map();
+        const archivePool = Array.isArray(window.HISTORY_ARCHIVE) ? window.HISTORY_ARCHIVE : [];
+        const wmThumb = (file) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file)}?width=480`;
+        const wmPage = (file) => `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file)}`;
+        const pickStudyArchives = (card) => {
+          const m = String(card.id || '').match(/^study_([cx]\d+)/i);
+          const chCode = m ? m[1].toUpperCase() : '';
+          const hay = `${card.title || ''} ${card.artist || ''} ${card.summary || ''}`.toLowerCase();
+          const scored = archivePool
+            .filter((it) => it && it.wikiFile && (!chCode || it.chapter === chCode))
+            .map((it) => {
+              let score = 0;
+              (it.keywords || []).forEach((kw) => {
+                if (kw && hay.includes(String(kw).toLowerCase())) score += 3;
+              });
+              if (it.title && hay.includes(it.title.split(' ')[0].toLowerCase())) score += 1;
+              return { it, score };
+            })
+            .sort((a, b) => b.score - a.score);
+          const hits = scored.filter((x) => x.score > 0).slice(0, 2).map((x) => x.it);
+          return hits.length ? hits : scored.slice(0, 2).map((x) => x.it);
+        };
         studyCards.forEach((c) => {
-          const key = `${c.chapter} · ${c.chapterTitle}`;
+          const key = c.chapterTitle ? `${c.chapter} · ${c.chapterTitle}` : c.chapter;
           if (!map.has(key)) { map.set(key, []); grouped.push([key, map.get(key)]); }
           map.get(key).push(c);
         });
         const groupsHtml = grouped.map(([grpTitle, cards]) => {
           const items = cards.map((c) => {
             const unlocked = !!(c.unlockFlag && f[c.unlockFlag]);
+            const metaLine = c.era || c.artist || '';
             if (!unlocked) {
               return `
                 <div class="nb-study-card locked">
@@ -618,7 +662,7 @@
                       <span class="nb-node hollow" aria-hidden="true">◇</span>
                       <div>
                         <div class="nb-study-title">${escNb(c.title)}</div>
-                        <div class="nb-study-sub">${escNb(c.era)} · 해당 아티스트와의 인연을 마치면 기록이 열립니다</div>
+                        <div class="nb-study-sub">${escNb(metaLine)} · 해당 아티스트와의 인연을 마치면 기록이 열립니다</div>
                       </div>
                     </div>
                     <span class="nb-joke-toggle">미해금</span>
@@ -628,14 +672,43 @@
             }
             const secsHtml = (c.sections || []).map((s) => `
               <div class="nb-study-sec">
-                <div class="nb-study-sec-q">${escNb(s.q)}</div>
-                <div class="nb-study-sec-a">${escNb(s.a)}</div>
+                <div class="nb-study-sec-q">${escNb(s.q || s.heading || '')}</div>
+                <div class="nb-study-sec-a">${escNb(s.a || s.body || '')}</div>
               </div>
             `).join('');
-            const termsHtml = (c.terms || []).length ? `<div class="nb-study-terms">${c.terms.map((t) => `<span class="nb-study-term"><b>${escNb(t.term)}</b> · ${escNb(t.plain)}</span>`).join('')}</div>` : '';
+            const termsHtml = (c.terms || []).length ? `<div class="nb-study-terms">${c.terms.map((t) => `<span class="nb-study-term"><b>${escNb(t.term || t.name || '')}</b> · ${escNb(t.plain || t.easy || '')}</span>`).join('')}</div>` : '';
             const nextHtml = c.nextLink ? `<div class="nb-study-next"><b>다음 시대로의 연결</b> — ${escNb(c.nextLink)}</div>` : '';
             const rec = c.recordId && Array.isArray(window.GAME_RECORDS) ? window.GAME_RECORDS.find((r) => r.id === c.recordId) : null;
             const playHtml = rec ? `<button type="button" class="nb-study-play" data-study-play="${escNb(rec.id)}">▶ 원곡 감상 · ${escNb(rec.title)}</button>` : '';
+            const archiveCards = [];
+            if (rec && rec.youtubeId) {
+              archiveCards.push(`
+                <a class="nb-archive-card" href="https://music.youtube.com/watch?v=${encodeURIComponent(rec.youtubeId)}" target="_blank" rel="noopener" data-stop-card="1">
+                  <img class="nb-archive-thumb" src="https://i.ytimg.com/vi/${encodeURIComponent(rec.youtubeId)}/hqdefault.jpg" alt="${escNb(rec.title)} 공식 커버" loading="lazy" referrerpolicy="no-referrer">
+                  <div class="nb-archive-meta">
+                    <div class="nb-archive-ttl">💿 ${escNb(rec.title)} (${escNb(rec.year)})</div>
+                    <div class="nb-archive-credit">출처: YouTube Music 공식 아트워크 ↗</div>
+                  </div>
+                </a>
+              `);
+            }
+            pickStudyArchives(c).forEach((it) => {
+              archiveCards.push(`
+                <a class="nb-archive-card" href="${wmPage(it.wikiFile)}" target="_blank" rel="noopener" data-stop-card="1">
+                  <img class="nb-archive-thumb" src="${wmThumb(it.wikiFile)}" alt="${escNb(it.title)}" loading="lazy" referrerpolicy="no-referrer">
+                  <div class="nb-archive-meta">
+                    <div class="nb-archive-ttl">📷 ${escNb(it.title)}</div>
+                    <div class="nb-archive-credit">${escNb(it.imageCredit || 'Wikimedia Commons')} ↗</div>
+                  </div>
+                </a>
+              `);
+            });
+            const archiveHtml = archiveCards.length ? `
+              <div class="nb-archive-box">
+                <div class="nb-archive-kicker">🏛️ 실제 음악사 아카이브 자료 (클릭해 원본 출처 보기)</div>
+                <div class="nb-archive-strip">${archiveCards.join('')}</div>
+              </div>
+            ` : '';
             return `
               <div class="nb-study-card" data-study-card="${escNb(c.id)}">
                 <div class="nb-study-head">
@@ -643,7 +716,7 @@
                     <span class="nb-node" aria-hidden="true">✦</span>
                     <div>
                       <div class="nb-study-title">${escNb(c.title)}</div>
-                      <div class="nb-study-sub">${escNb(c.era)} · ${escNb(c.summary)}</div>
+                      <div class="nb-study-sub">${escNb(metaLine)} · ${escNb(c.summary)}</div>
                     </div>
                   </div>
                   <span class="nb-joke-toggle">펼치기 ▾</span>
@@ -651,6 +724,7 @@
                 <div class="nb-study-body">
                   ${secsHtml}
                   ${termsHtml}
+                  ${archiveHtml}
                   ${nextHtml}
                   ${playHtml}
                 </div>
@@ -770,6 +844,14 @@
           const open = card.classList.toggle('open');
           const tg = card.querySelector('.nb-joke-toggle');
           if (tg) tg.textContent = open ? '접기 ▴' : '펼치기 ▾';
+        });
+      });
+      list.querySelectorAll('[data-stop-card="1"]').forEach((link) => {
+        link.addEventListener('click', (e) => e.stopPropagation());
+      });
+      list.querySelectorAll('.nb-archive-thumb').forEach((img) => {
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
         });
       });
       list.querySelectorAll('[data-study-play]').forEach((btn) => {

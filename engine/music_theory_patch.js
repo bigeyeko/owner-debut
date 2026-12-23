@@ -512,6 +512,188 @@
           });
           break;
         }
+
+        // ── Subquests C5 ~ X2 (16 new comparison demos) ──
+        case 'sq_c5_strum':
+          for (let i = 0; i < 8; i++) {
+            const chord = i < 4 ? [55, 60, 64, 67] : [53, 57, 60, 65];
+            this._pianoChord(ctx, bus, chord, t0 + i * 0.24, 0.16, 0.14);
+          }
+          [67, 69, 67, 64, 65, 64, 62].forEach((m, i) => {
+            this._tone(ctx, bus, { freq: this._midi(m), start: t0 + 0.08 + i * 0.26, dur: 0.22, type: 'sine', gain: 0.2, attack: 0.02, filterFreq: 2400 });
+          });
+          break;
+        case 'sq_c5_rubato':
+          this._pianoChord(ctx, bus, [48, 55, 62, 64], t0, 1.1, 0.14);
+          this._tone(ctx, bus, { freq: this._midi(67), start: t0 + 0.16, dur: 0.48, type: 'sine', gain: 0.21, attack: 0.06, release: 0.2 });
+          this._tone(ctx, bus, { freq: this._midi(64), start: t0 + 0.78, dur: 0.35, type: 'sine', gain: 0.19, attack: 0.04, release: 0.18 });
+          this._pianoChord(ctx, bus, [53, 60, 64, 69], t0 + 1.28, 1.15, 0.14);
+          this._tone(ctx, bus, { freq: this._midi(65), start: t0 + 1.42, dur: 0.85, type: 'sine', gain: 0.21, attack: 0.07, release: 0.28 });
+          break;
+
+        case 'sq_c6_double': {
+          const dist = this._makeDistortion(ctx, 32);
+          dist.connect(bus);
+          [52, 52, 55, 57, 55, 52].forEach((m, i) => {
+            const st = t0 + i * 0.32;
+            this._tone(ctx, dist, { freq: this._midi(m), start: st, dur: 0.24, type: 'sawtooth', gain: 0.15, filterFreq: 2200, detune: -7 });
+            this._tone(ctx, dist, { freq: this._midi(m), start: st + 0.018, dur: 0.24, type: 'sawtooth', gain: 0.15, filterFreq: 2350, detune: 8 });
+            this._tone(ctx, dist, { freq: this._midi(m + 7), start: st + 0.008, dur: 0.24, type: 'sawtooth', gain: 0.11, filterFreq: 2100 });
+          });
+          break;
+        }
+        case 'sq_c6_pan': {
+          const panL = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+          const panR = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+          const leftBus = panL ? (panL.pan.setValueAtTime(-0.72, ctx.currentTime), panL.connect(bus), panL) : bus;
+          const rightBus = panR ? (panR.pan.setValueAtTime(0.72, ctx.currentTime), panR.connect(bus), panR) : bus;
+          [64, 67, 69, 67, 64, 62].forEach((m, i) => {
+            this._tone(ctx, leftBus, { freq: this._midi(m), start: t0 + i * 0.32, dur: 0.16, type: 'sawtooth', gain: 0.16, attack: 0.008, filterFreq: 2800 });
+          });
+          this._pianoChord(ctx, rightBus, [52, 59, 62, 66], t0 + 0.1, 1.0, 0.17);
+          this._pianoChord(ctx, rightBus, [55, 62, 64, 69], t0 + 1.15, 1.1, 0.17);
+          break;
+        }
+
+        case 'sq_c7_snare': {
+          const spring = this._makeDelayBus(ctx, bus, 0.19, 0.62, 2100);
+          this._tone(ctx, bus, { freq: this._midi(38), start: t0, dur: 0.8, type: 'sine', gain: 0.34, filterFreq: 280 });
+          this._tone(ctx, bus, { freq: this._midi(41), start: t0 + 0.9, dur: 0.9, type: 'sine', gain: 0.32, filterFreq: 280 });
+          this._noiseHit(ctx, spring, t0 + 0.32, 0.14, 1500, 0.3);
+          this._tone(ctx, spring, { freq: this._midi(74), start: t0 + 0.32, dur: 0.08, type: 'triangle', gain: 0.12, filterFreq: 2600 });
+          totalSec = 3.0;
+          break;
+        }
+        case 'sq_c7_vocal': {
+          const vDelay = this._makeDelayBus(ctx, bus, 0.3, 0.52, 1650);
+          this._tone(ctx, bus, { freq: this._midi(38), start: t0, dur: 1.9, type: 'sine', gain: 0.25, filterFreq: 260 });
+          this._tone(ctx, bus, { freq: this._midi(65), start: t0 + 0.08, dur: 0.32, type: 'sine', gain: 0.22, attack: 0.03 });
+          this._tone(ctx, bus, { freq: this._midi(69), start: t0 + 0.44, dur: 0.32, type: 'sine', gain: 0.22, attack: 0.03 });
+          // 마지막 음절만 딜레이 버스로 스로우!
+          this._tone(ctx, vDelay, { freq: this._midi(72), start: t0 + 0.82, dur: 0.36, type: 'sine', gain: 0.23, attack: 0.03 });
+          totalSec = 3.0;
+          break;
+        }
+
+        case 'sq_c8_splice':
+          [60, 67, 72, 67, 63, 67, 70, 67, 60, 72].forEach((m, i) => {
+            this._tone(ctx, bus, { freq: this._midi(m), start: t0 + i * 0.19, dur: 0.07, type: 'square', gain: 0.14, attack: 0.003, release: 0.025, filterFreq: 2800 });
+          });
+          break;
+        case 'sq_c8_filter': {
+          const osc = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
+          const env = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc2.type = 'sawtooth';
+          osc.frequency.setValueAtTime(this._midi(60), t0);
+          osc2.frequency.setValueAtTime(this._midi(67), t0);
+          osc2.detune.setValueAtTime(6, t0);
+          flt.type = 'lowpass';
+          flt.Q.setValueAtTime(4.2, t0);
+          flt.frequency.setValueAtTime(240, t0);
+          flt.frequency.exponentialRampToValueAtTime(3200, t0 + 1.35);
+          flt.frequency.exponentialRampToValueAtTime(420, t0 + 2.2);
+          env.gain.setValueAtTime(0.0001, t0);
+          env.gain.linearRampToValueAtTime(0.2, t0 + 0.15);
+          env.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.35);
+          osc.connect(flt);
+          osc2.connect(flt);
+          flt.connect(env);
+          env.connect(bus);
+          osc.start(t0);
+          osc2.start(t0);
+          osc.stop(t0 + 2.4);
+          osc2.stop(t0 + 2.4);
+          break;
+        }
+
+        case 'sq_c9_backcue':
+          for (let i = 0; i < 8; i++) {
+            const bt = t0 + i * 0.24;
+            this._noiseHit(ctx, bus, bt, 0.04, 5200, 0.12);
+            if (i === 0 || i === 3 || i === 4 || i === 7) this._kick(ctx, bus, bt, 0.44);
+            if (i === 2 || i === 6) this._noiseHit(ctx, bus, bt, 0.12, 1300, 0.26);
+          }
+          break;
+        case 'sq_c9_stoptime':
+          for (let i = 0; i < 8; i++) {
+            if (i === 5 || i === 6) continue; // 의도적 스톱 타임 정지!
+            const bt = t0 + i * 0.25;
+            if (i === 0 || i === 3 || i === 7) this._kick(ctx, bus, bt, i === 7 ? 0.54 : 0.42);
+            if (i === 2 || i === 4) this._noiseHit(ctx, bus, bt, 0.12, 1350, 0.25);
+          }
+          // 스톱 타임 빈 자리에 보컬/MC 강조 음
+          this._tone(ctx, bus, { freq: this._midi(69), start: t0 + 1.28, dur: 0.26, type: 'triangle', gain: 0.24, attack: 0.015 });
+          break;
+
+        case 'sq_c10_eqsplit':
+          for (let i = 0; i < 8; i++) {
+            const bt = t0 + i * 0.24;
+            if (i % 2 === 0) this._kick(ctx, bus, bt, 0.4);
+            else this._noiseHit(ctx, bus, bt, 0.1, 1800, 0.22);
+            this._tone(ctx, bus, { freq: this._midi(i < 4 ? 41 : 43), start: bt, dur: 0.18, type: 'sine', gain: 0.28, filterFreq: 340 });
+          }
+          this._pianoChord(ctx, bus, [69, 72, 76, 79], t0, 1.85, 0.13); // 고음역 패드 분리
+          break;
+        case 'sq_c10_nobass_cut':
+          for (let i = 0; i < 8; i++) {
+            const bt = t0 + i * 0.24;
+            if (i % 2 === 0) this._kick(ctx, bus, bt, 0.36);
+            else this._noiseHit(ctx, bus, bt, 0.11, 2100, 0.24);
+          }
+          // 베이스 없이 날카로운 상부 신스 + 보컬 리드만!
+          [69, 72, 74, 72, 69, 76].forEach((m, i) => {
+            this._tone(ctx, bus, { freq: this._midi(m), start: t0 + 0.08 + i * 0.28, dur: 0.2, type: 'sawtooth', gain: 0.17, attack: 0.008, filterFreq: 3200 });
+          });
+          break;
+
+        case 'sq_x1_glide': {
+          // 탄푸라 드론
+          this._tone(ctx, bus, { freq: this._midi(50), start: t0, dur: 2.3, type: 'triangle', gain: 0.18, attack: 0.1, filterFreq: 900 });
+          this._tone(ctx, bus, { freq: this._midi(57), start: t0, dur: 2.3, type: 'sine', gain: 0.12, attack: 0.12, filterFreq: 1100 });
+          // 미분음 글리산도(Meend)
+          const lead = ctx.createOscillator();
+          const env = ctx.createGain();
+          lead.type = 'sine';
+          lead.frequency.setValueAtTime(this._midi(62), t0 + 0.15);
+          lead.frequency.exponentialRampToValueAtTime(this._midi(66.2), t0 + 0.85);
+          lead.frequency.exponentialRampToValueAtTime(this._midi(69), t0 + 1.45);
+          lead.frequency.exponentialRampToValueAtTime(this._midi(64), t0 + 2.05);
+          env.gain.setValueAtTime(0.0001, t0 + 0.15);
+          env.gain.linearRampToValueAtTime(0.24, t0 + 0.35);
+          env.gain.exponentialRampToValueAtTime(0.0001, t0 + 2.3);
+          lead.connect(env);
+          env.connect(bus);
+          lead.start(t0 + 0.15);
+          lead.stop(t0 + 2.35);
+          break;
+        }
+        case 'sq_x1_tala':
+          this._tone(ctx, bus, { freq: this._midi(50), start: t0, dur: 2.2, type: 'triangle', gain: 0.15, attack: 0.08, filterFreq: 850 });
+          [0, 0.28, 0.56, 0.78, 1.0, 1.22, 1.44, 1.72].forEach((off, idx) => {
+            const isSam = idx === 0 || idx === 7;
+            this._tone(ctx, bus, { freq: this._midi(isSam ? 62 : 69), start: t0 + off, dur: 0.12, type: 'triangle', gain: isSam ? 0.3 : 0.17, attack: 0.005, filterFreq: isSam ? 1800 : 2400 });
+          });
+          break;
+
+        case 'sq_x2_penta':
+          this._pianoChord(ctx, bus, [45, 52, 57, 64], t0, 1.9, 0.14);
+          [69, 72, 74, 76, 79, 76, 74, 69].forEach((m, i) => {
+            this._tone(ctx, bus, { freq: this._midi(m), start: t0 + 0.08 + i * 0.24, dur: 0.22, type: 'triangle', gain: 0.21, attack: 0.015, filterFreq: 2400 });
+          });
+          break;
+        case 'sq_x2_rhythm':
+          for (let i = 0; i < 8; i++) {
+            const bt = t0 + i * 0.22;
+            if (i % 2 === 0) this._kick(ctx, bus, bt, 0.36);
+            else this._noiseHit(ctx, bus, bt, 0.08, 2400, 0.18);
+          }
+          [69, 69, 72, 69, 74, 72, 69, 76, 74, 72, 69].forEach((m, i) => {
+            this._tone(ctx, bus, { freq: this._midi(m), start: t0 + i * 0.145, dur: 0.09, type: 'sawtooth', gain: 0.16, attack: 0.005, filterFreq: 2600 });
+          });
+          break;
         default:
           this._pianoChord(ctx, bus, [60, 64, 67, 71], t0, 1.2, 0.18);
           break;

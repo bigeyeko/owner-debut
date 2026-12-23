@@ -75,9 +75,15 @@
         background: #faf6ee; border: 1.5px solid #d6c3a5; color: #2b2338; font-size: 12.5px; line-height: 1.55;
         box-shadow: 0 4px 12px rgba(43, 35, 56, 0.08); }
       #story-ref-card.open { display: block; animation: storyFade 0.2s ease; }
+      #story-ref-card .ref-layout { display: flex; gap: 12px; align-items: flex-start; }
+      #story-ref-card .ref-cover-wrap { width: 72px; height: 72px; flex: 0 0 72px; border-radius: 9px; overflow: hidden;
+        background: #231b30; border: 1px solid #cdb894; display: flex; align-items: center; justify-content: center; }
+      #story-ref-card .ref-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      #story-ref-card .ref-body { flex: 1; min-width: 0; }
       #story-ref-card .ref-meta { font-size: 11px; font-weight: 700; color: #9a5b13; margin-bottom: 4px; }
       #story-ref-card .ref-title { font-size: 14px; font-weight: 800; color: #1f172a; margin-bottom: 6px; }
       #story-ref-card .ref-point { color: #3f364a; margin-bottom: 8px; }
+      #story-ref-card .ref-credit { font-size: 10.5px; color: #7a6b88; margin-top: 6px; }
       #story-ref-card .ref-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
       #story-ref-card .ref-link { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 8px;
         background: #ffffff; color: #3b2d54; text-decoration: none; font-size: 12px; font-weight: 600;
@@ -591,16 +597,33 @@
       const cuesHtml = (rec.cues || []).map((c, idx) =>
         `<button type="button" class="ref-link" data-cue-idx="${idx}">⏭ ${c.label}</button>`
       ).join('');
-      const ytMusicUrl = `https://music.youtube.com/watch?v=${rec.youtubeId}`;
+      const ytMusicUrl = `https://music.youtube.com/watch?v=${encodeURIComponent(rec.youtubeId)}`;
+      const thumbUrl = rec.youtubeId ? `https://i.ytimg.com/vi/${encodeURIComponent(rec.youtubeId)}/hqdefault.jpg` : '';
       refCard.innerHTML = `
-        <div class="ref-meta">${rec.townCode} · ${rec.townName} · ${rec.year}</div>
-        <div class="ref-title">${rec.artist} — ${rec.title}</div>
-        <div class="ref-point">💡 <b>청취 포인트:</b> ${rec.point}</div>
-        <div class="ref-links">
-          ${cuesHtml}
-          <a class="ref-link" href="${ytMusicUrl}" target="_blank" rel="noopener">🎵 YouTube Music 열기</a>
+        <div class="ref-layout">
+          <div class="ref-cover-wrap">
+            ${thumbUrl
+              ? `<img class="ref-cover-img" src="${thumbUrl}" alt="${rec.title} 공식 커버" loading="lazy" referrerpolicy="no-referrer">`
+              : '<span style="font-size:24px">💿</span>'}
+          </div>
+          <div class="ref-body">
+            <div class="ref-meta">${rec.townCode} · ${rec.townName} · ${rec.year}</div>
+            <div class="ref-title">${rec.artist} — ${rec.title}</div>
+            <div class="ref-point">💡 <b>청취 포인트:</b> ${rec.point}</div>
+            <div class="ref-links">
+              ${cuesHtml}
+              <a class="ref-link" href="${ytMusicUrl}" target="_blank" rel="noopener">🎵 YouTube Music 열기</a>
+            </div>
+            <div class="ref-credit">출처: YouTube Music 공식 아트워크 · 실제 발매 음원</div>
+          </div>
         </div>
       `;
+      const refImg = refCard.querySelector('.ref-cover-img');
+      if (refImg) {
+        refImg.addEventListener('error', () => {
+          refImg.replaceWith(Object.assign(document.createElement('span'), { style: 'font-size:24px', textContent: '💿' }));
+        });
+      }
       refCard.querySelectorAll('[data-cue-idx]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
           e.stopPropagation();

@@ -343,8 +343,18 @@
         gap: 16px;
         align-items: center;
       }
-      #codex-modal .codex-detail.show { display: flex !important; }
+      #codex-modal .codex-detail.show { display: flex !important; flex-wrap: wrap; align-items: flex-start; }
       #codex-modal .codex-detail img { max-height: 170px; max-width: 150px; object-fit: contain; }
+      #codex-modal .codex-detail .cx-detail-main { flex: 1; min-width: 220px; }
+      #codex-modal .codex-detail .cx-real-archive { flex: 0 0 212px; max-width: 230px; padding: 10px 11px; border-radius: 8px;
+        background: rgba(247, 241, 229, 0.92); border: 1px solid rgba(176, 144, 96, 0.45); }
+      #codex-modal .codex-detail .cx-real-kicker { font-size: 10.5px; font-weight: 700; color: #8c6634; letter-spacing: 0.03em; margin-bottom: 6px; }
+      #codex-modal .codex-detail .cx-real-frame { width: 100%; height: 148px; border-radius: 6px; overflow: hidden; background: rgba(42, 33, 64, 0.08);
+        display: flex; align-items: center; justify-content: center; margin-bottom: 6px; border: 1px solid rgba(176, 144, 96, 0.28); }
+      #codex-modal .codex-detail .cx-real-frame img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: center 20%; display: block; }
+      #codex-modal .codex-detail .cx-real-empty { padding: 10px; text-align: center; font-size: 11px; line-height: 1.5; color: #6e6088; }
+      #codex-modal .codex-detail .cx-real-credit { font-size: 10.5px; line-height: 1.45; color: #5b4d78; }
+      #codex-modal .codex-detail .cx-real-link { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700; color: #6b4fa8; text-decoration: underline; }
       #codex-modal .codex-detail h3 { color: #2a2140 !important; font-size: 17px; margin-bottom: 6px; }
       #codex-modal .codex-detail p { font-size: 12.8px; color: #3f3558 !important; line-height: 1.62; margin-bottom: 4px; }
       #codex-modal .codex-detail .k { color: #8c6634 !important; margin-right: 6px; font-weight: 700; }
@@ -471,6 +481,38 @@
       showDetail();
     }
 
+    function findRealArchiveMedia(artist) {
+      const nm = String(artist && artist.name || '').replace(/\([^)]*\)/g, '').trim().toLowerCase();
+      if (!nm) return null;
+      const pool = Array.isArray(window.HISTORY_ARCHIVE) ? window.HISTORY_ARCHIVE : [];
+      const photoHit = pool.find((it) => {
+        if (!it || !it.wikiFile) return false;
+        const kws = (it.keywords || []).map((k) => String(k).toLowerCase());
+        return kws.some((k) => k === nm || (k.length >= 2 && nm.includes(k))) || String(it.title || '').toLowerCase().includes(nm);
+      });
+      if (photoHit) {
+        return {
+          kicker: photoHit.category === 'photo' ? '📷 실제 역사 사진 아카이브' : '🏛️ 관련 실제 아카이브 자료',
+          imgUrl: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photoHit.wikiFile)}?width=480`,
+          credit: photoHit.imageCredit || 'Wikimedia Commons (아카이브 원본)',
+          pageUrl: `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(photoHit.wikiFile)}`,
+          linkLabel: 'Wikimedia 원본 보기 ↗'
+        };
+      }
+      const recs = Array.isArray(window.GAME_RECORDS) ? window.GAME_RECORDS : [];
+      const recHit = recs.find((r) => r && r.youtubeId && String(r.artist || '').toLowerCase().includes(nm));
+      if (recHit) {
+        return {
+          kicker: '💿 실제 발매 음반 아트워크',
+          imgUrl: `https://i.ytimg.com/vi/${encodeURIComponent(recHit.youtubeId)}/hqdefault.jpg`,
+          credit: `${recHit.title} (${recHit.year}) · 출처: YouTube Music 공식 아트워크`,
+          pageUrl: `https://music.youtube.com/watch?v=${encodeURIComponent(recHit.youtubeId)}`,
+          linkLabel: 'YouTube Music 원곡 보기 ↗'
+        };
+      }
+      return null;
+    }
+
     function showDetail() {
       const box = modal.querySelector('#codex-detail');
       if (!box) return;
@@ -479,16 +521,38 @@
       const pick = game.artistMet[a.id];
       const src = artSrc(a.id);
       const where = window.PlayerText ? window.PlayerText.chapterCity(a.chapter) : cityName(a.chapter);
+      const archive = findRealArchiveMedia(a);
+      const archiveHtml = archive ? `
+        <div class="cx-real-archive">
+          <div class="cx-real-kicker">${esc(archive.kicker)}</div>
+          <div class="cx-real-frame"><img class="cx-real-img" src="${esc(archive.imgUrl)}" alt="${esc(a.name)} 실제 자료" loading="lazy" referrerpolicy="no-referrer"></div>
+          <div class="cx-real-credit">${esc(archive.credit)}</div>
+          <a class="cx-real-link" href="${esc(archive.pageUrl)}" target="_blank" rel="noopener">${esc(archive.linkLabel)}</a>
+        </div>
+      ` : `
+        <div class="cx-real-archive">
+          <div class="cx-real-kicker">📷 실제 아카이브 자료</div>
+          <div class="cx-real-frame"><div class="cx-real-empty">저작권 확인된 공개 사진이 아직 등록되지 않았어요.<br/>임의 생성 이미지로 대체하지 않습니다.</div></div>
+          <div class="cx-real-credit">왼쪽 초상화는 게임용 일러스트입니다.</div>
+        </div>
+      `;
       box.innerHTML = `
         ${src ? `<img src="${esc(src)}" alt="" style="${pick ? '' : 'filter:brightness(0) opacity(.45)'}">` : ''}
-        <div>
+        <div class="cx-detail-main">
           <h3>${esc(a.name)} ${pick ? '<span style="font-size:12px;color:#ffd98e">✓ 만남</span>' : '<span style="font-size:12px;color:#a9a294">아직 못 만났어요</span>'}</h3>
           <p><span class="k">만나는 곳</span>${esc(where)}${a.era ? ` · ${esc(a.era)}` : ''}</p>
           <p><span class="k">작품</span>${esc(a.work)}</p>
           <p><span class="k">특징</span>${esc(a.trait)}</p>
           ${pick && (pick === 'A' || pick === 'B') ? `<p><span class="k">내 선택</span>${esc(pick === 'A' ? a.choiceA : a.choiceB)} → ${esc(pick === 'A' ? a.resultA : a.resultB)}</p>` : ''}
           ${pick ? `<p><span class="k">한마디</span>"${esc(a.line)}"${a.lineAuthored ? ' ✎' : ''}</p>` : ''}
-        </div>`;
+        </div>
+        ${archiveHtml}`;
+      const realImg = box.querySelector('.cx-real-img');
+      if (realImg) {
+        realImg.addEventListener('error', () => {
+          realImg.replaceWith(Object.assign(document.createElement('div'), { className: 'cx-real-empty', textContent: '원본 이미지를 불러오지 못했어요. 아래 출처 링크에서 확인해 보세요.' }));
+        });
+      }
       box.classList.add('show');
     }
 
