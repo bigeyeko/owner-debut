@@ -995,12 +995,29 @@
     game._mtChoicePatchInstalled = true;
     injectStyles();
 
-    // 저장된 학습 기록을 game.flags에 복원
+    function applyChoiceSetFlag(g, expr) {
+      if (!expr || !g || !g.flags) return;
+      const eq = expr.indexOf('=');
+      if (eq < 0) g.flags[expr] = true;
+      else g.flags[expr.slice(0, eq)] = expr.slice(eq + 1);
+    }
+
+    // 저장된 학습 기록을 game.flags에 복원 (이전에 선택지 setFlag가 누락된 소절 플래그도 자동 복구)
     const saved = loadLearnedMap();
     Object.entries(saved).forEach(([did, info]) => {
       if (game.flags) {
         game.flags['theory_' + did] = true;
         game.flags['theory_choice_' + did] = info.optionIdx;
+        const lines = window.GAME_DIALOGUES && window.GAME_DIALOGUES[did];
+        if (Array.isArray(lines)) {
+          const choiceLine = lines.find((l) => l && Array.isArray(l.choices));
+          const picked = choiceLine && choiceLine.choices[info.optionIdx];
+          if (picked && picked.setFlag) {
+            const eq = picked.setFlag.indexOf('=');
+            const key = eq < 0 ? picked.setFlag : picked.setFlag.slice(0, eq);
+            if (!game.flags[key]) applyChoiceSetFlag(game, picked.setFlag);
+          }
+        }
       }
     });
 
@@ -1039,6 +1056,8 @@
           fallbackBtn.textContent = ch.label;
           fallbackBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
+            if (ch.setFlag) applyChoiceSetFlag(this, ch.setFlag);
+            if (ch.sound && typeof this.playStorySound === 'function') this.playStorySound(ch.sound);
             this.openDialogue(ch.next);
           });
           wrap.appendChild(fallbackBtn);
@@ -1112,6 +1131,10 @@
           if (ev && ev.target && ev.target.closest && ev.target.closest('.mt-mini-btn, .mt-theory-drawer')) return;
           if (ev) ev.stopPropagation();
           window.musicTheoryAudio.stop();
+
+          // 기존 선택지 플래그(bar_c1 등 소절/퀘스트 진행 플래그) 및 효과음 실행
+          if (ch.setFlag) applyChoiceSetFlag(this, ch.setFlag);
+          if (ch.sound && typeof this.playStorySound === 'function') this.playStorySound(ch.sound);
 
           // 기존 특수 액션 실행 (예: 소니 테이크 재생)
           if (ch.action === 'playSonnyTake1' && window.gameSynth) window.gameSynth.playSonnyTake(1);

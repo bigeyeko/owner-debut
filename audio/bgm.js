@@ -1,5 +1,6 @@
 // 사용자 오리지널 음원 5곡 기반 BGM & 시네마틱 오디오 매니저
-// Music games/game/assets/audio/ 폴더에 음원을 넣으면 씬과 시네마틱 이벤트에 맞춰 자동 재생·덕킹됩니다.
+// Music games/game/assets/audio/ 폴더에 음원을 넣으면 씬과 시네마틱 이벤트에 맞춰 재생·덕킹됩니다.
+// 기본값은 꺼짐(OFF)이며, 사용자가 직접 BGM을 켰을 때만 재생됩니다.
 
 window.GAME_BGM_TRACKS = [
   {
@@ -52,7 +53,10 @@ class BgmManager {
     this.audio.loop = true;
     const savedVol = parseFloat(safeStorageGet('owner_debut_bgm_vol'));
     this.baseVolume = Number.isFinite(savedVol) ? Math.max(0, Math.min(1, savedVol)) : 0.42;
-    this.isMuted = safeStorageGet('owner_debut_bgm_muted') === '1';
+    // 기본값 OFF: 사용자가 직접 켠 경우(owner_debut_bgm_opt_in === '1')에만 재생
+    this.isMuted = safeStorageGet('owner_debut_bgm_opt_in') !== '1';
+    this._userPaused = this.isMuted;
+    this._pendingTrack = null;
     this.audio.volume = this.isMuted ? 0 : this.baseVolume;
     this.currentTrack = null;
     this.isPlaying = false;
@@ -66,15 +70,23 @@ class BgmManager {
     if (this.currentTrack && this.currentTrack.id === track.id && this.isPlaying) return;
 
     this.currentTrack = track;
+    this._pendingTrack = trackId;
     this.audio.loop = loop;
     this.audio.src = encodeURI(track.file);
     this.audio.volume = this.isMuted ? 0 : this.baseVolume;
+
+    if (this.isMuted || this.baseVolume <= 0.001) {
+      this.isPlaying = false;
+      if (this.onChange) this.onChange(track, false, '');
+      return;
+    }
 
     const promise = this.audio.play();
     if (promise && typeof promise.then === 'function') {
       promise
         .then(() => {
           this.isPlaying = true;
+          this._pendingTrack = null;
           if (this.onChange) this.onChange(track, true, '');
         })
         .catch(() => {
@@ -104,9 +116,13 @@ class BgmManager {
     safeStorageSet('owner_debut_bgm_vol', String(v));
     if (v > 0 && this.isMuted) {
       this.isMuted = false;
+      this._userPaused = false;
+      safeStorageSet('owner_debut_bgm_opt_in', '1');
       safeStorageSet('owner_debut_bgm_muted', '0');
     } else if (v === 0 && !this.isMuted) {
       this.isMuted = true;
+      this._userPaused = true;
+      safeStorageSet('owner_debut_bgm_opt_in', '0');
       safeStorageSet('owner_debut_bgm_muted', '1');
     }
     this.audio.volume = this.isMuted ? 0 : this.baseVolume;
@@ -120,19 +136,25 @@ class BgmManager {
 
   togglePlay() {
     if (!this.currentTrack) {
+      this.isMuted = false;
+      this._userPaused = false;
+      safeStorageSet('owner_debut_bgm_opt_in', '1');
+      safeStorageSet('owner_debut_bgm_muted', '0');
       this.playTrack('main_blue');
       return;
     }
     if (this.isPlaying) {
       this.audio.pause();
       this.isPlaying = false;
+      this._userPaused = true;
+      safeStorageSet('owner_debut_bgm_opt_in', '0');
       if (this.onChange) this.onChange(this.currentTrack, false, '배경음악을 껐어요.');
     } else {
-      if (this.isMuted) {
-        this.isMuted = false;
-        safeStorageSet('owner_debut_bgm_muted', '0');
-        this.audio.volume = this.baseVolume || 0.42;
-      }
+      this.isMuted = false;
+      this._userPaused = false;
+      safeStorageSet('owner_debut_bgm_opt_in', '1');
+      safeStorageSet('owner_debut_bgm_muted', '0');
+      this.audio.volume = this.baseVolume || 0.42;
       this.audio.play().then(() => {
         this.isPlaying = true;
         if (this.onChange) this.onChange(this.currentTrack, true, '배경음악을 켰어요.');
@@ -143,11 +165,15 @@ class BgmManager {
   toggleMute() {
     if (!this.currentTrack) {
       this.isMuted = false;
+      this._userPaused = false;
+      safeStorageSet('owner_debut_bgm_opt_in', '1');
       safeStorageSet('owner_debut_bgm_muted', '0');
       this.playTrack('main_blue');
       return;
     }
     this.isMuted = !this.isMuted;
+    this._userPaused = this.isMuted;
+    safeStorageSet('owner_debut_bgm_opt_in', this.isMuted ? '0' : '1');
     safeStorageSet('owner_debut_bgm_muted', this.isMuted ? '1' : '0');
     if (this.isMuted) {
       this.audio.volume = 0;

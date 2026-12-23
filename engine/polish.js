@@ -552,16 +552,32 @@
 
     bgm.togglePlay = function () {
       const p = players[cur];
-      if (!this.currentTrack) { this.playTrack('main_blue'); return; }
+      if (!this.currentTrack) {
+        this.isMuted = false;
+        this._userPaused = false;
+        try {
+          localStorage.setItem('owner_debut_bgm_opt_in', '1');
+          localStorage.setItem('owner_debut_bgm_muted', '0');
+        } catch (e) {}
+        if (this.baseVolume <= 0.001) this.baseVolume = 0.42;
+        syncAudioSession();
+        this.playTrack('main_blue');
+        return;
+      }
       if (this.isPlaying) {
         p.pause();
         this.isPlaying = false;
         this._userPaused = true;
+        try { localStorage.setItem('owner_debut_bgm_opt_in', '0'); } catch (e) {}
         syncAudioSession();
         if (this.onChange) this.onChange(this.currentTrack, false, '일시정지');
       } else {
         this.isMuted = false;
         this._userPaused = false;
+        try {
+          localStorage.setItem('owner_debut_bgm_opt_in', '1');
+          localStorage.setItem('owner_debut_bgm_muted', '0');
+        } catch (e) {}
         p.muted = false;
         if (this.baseVolume <= 0.001) this.baseVolume = 0.42;
         syncAudioSession();
@@ -584,13 +600,19 @@
       if (clamped <= 0.001) {
         this.isMuted = true;
         this._userPaused = true;
-        try { localStorage.setItem('owner_debut_bgm_muted', '1'); } catch (e) {}
+        try {
+          localStorage.setItem('owner_debut_bgm_opt_in', '0');
+          localStorage.setItem('owner_debut_bgm_muted', '1');
+        } catch (e) {}
         players.forEach((p) => { p.muted = true; if (!p.paused) p.pause(); });
         this.isPlaying = false;
       } else {
         this.isMuted = false;
         this._userPaused = false;
-        try { localStorage.setItem('owner_debut_bgm_muted', '0'); } catch (e) {}
+        try {
+          localStorage.setItem('owner_debut_bgm_opt_in', '1');
+          localStorage.setItem('owner_debut_bgm_muted', '0');
+        } catch (e) {}
         players.forEach((p) => { p.muted = false; p.volume = clamped; });
         const p = players[cur];
         if (p && p.paused && p.src) {
@@ -605,7 +627,10 @@
 
     bgm.toggleMute = function () {
       this.isMuted = !this.isMuted;
-      try { localStorage.setItem('owner_debut_bgm_muted', this.isMuted ? '1' : '0'); } catch (e) {}
+      try {
+        localStorage.setItem('owner_debut_bgm_opt_in', this.isMuted ? '0' : '1');
+        localStorage.setItem('owner_debut_bgm_muted', this.isMuted ? '1' : '0');
+      } catch (e) {}
       if (this.isMuted) {
         // iOS Safari는 audio.volume 변경을 무시하므로 반드시 muted=true + pause() 호출
         this._userPaused = true;

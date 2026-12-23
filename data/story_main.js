@@ -383,10 +383,10 @@
       ] }
     ],
     c1_bessie_1_a: [
-      { speaker: BESSIE, portrait: 'npc', text: '하하, 처음엔 다 그렇게 생각하지! 근데 진짜 그런지 한번 네가 피아노 쳐 보면서 직접 느껴 볼래? 숨 고르고 다시 말 걸어 줘.', setFlag: 'c1_bessie_step1', onShow: 'studyUnlocked:study_c1_blues_origin', addNote: '1장(1/3): 베시 스미스에게 블루스가 남부 흑인 노동자들의 설움에서 시작해 1920년대 레코드로 대유행한 배경과, 마이크 없던 시절의 녹음 방식을 들었다.' }
+      { speaker: BESSIE, portrait: 'npc', text: '하하, 처음엔 다 그렇게 생각하지! 근데 진짜 그런지 오른쪽 피아노 앞에 앉아서 직접 쳐 보면서 느껴 볼래? 준비되면 피아노 앞에 앉거나 다시 말 걸어 줘.', setFlag: 'c1_bessie_step1', onShow: 'studyUnlocked:study_c1_blues_origin', addNote: '1장(1/3): 베시 스미스에게 블루스가 남부 흑인 노동자들의 설움에서 시작해 1920년대 레코드로 대유행한 배경과, 마이크 없던 시절의 녹음 방식을 들었다.' }
     ],
     c1_bessie_1_b: [
-      { speaker: BESSIE, portrait: 'npc', text: '오호, 눈치가 빠른데? 맞아, 여운이 있어야 듣는 사람도 자기 얘기를 떠올리지. 자, 이번엔 피아노 앞에 앉아서 직접 맞춰 보자! 준비되면 다시 말 걸어 줘.', setFlag: 'c1_bessie_step1', onShow: 'studyUnlocked:study_c1_blues_origin', addNote: '1장(1/3): 베시 스미스에게 블루스가 남부 흑인 노동자들의 설움에서 시작해 1920년대 레코드로 대유행한 배경과, 마이크 없던 시절의 녹음 방식을 들었다.' }
+      { speaker: BESSIE, portrait: 'npc', text: '오호, 눈치가 빠른데? 맞아, 여운이 있어야 듣는 사람도 자기 얘기를 떠올리지. 자, 이번엔 오른쪽 피아노 앞에 앉아서 직접 맞춰 보자! 준비되면 피아노 앞에 앉거나 다시 말 걸어 줘.', setFlag: 'c1_bessie_step1', onShow: 'studyUnlocked:study_c1_blues_origin', addNote: '1장(1/3): 베시 스미스에게 블루스가 남부 흑인 노동자들의 설움에서 시작해 1920년대 레코드로 대유행한 배경과, 마이크 없던 시절의 녹음 방식을 들었다.' }
     ],
 
     // 1-3 베시 스미스 2단계: 블루스 구조(같은 말 두 번+결론) · 주고받기 · 블루노트 고민
@@ -833,7 +833,11 @@
       from: 'roots_d01', door: { x: 820, y: 1460 },
       title: '천막 녹음 무대', subtitle: '1장 · 1920년대 · 마이크 없던 시절의 녹음실',
       exitLabel: '뿌리의 교차로로 나가기', light: 'golden-afternoon',
-      items: [{ id: 'c1r_bessie', type: 'npc', x: 560, y: 585, radius: 120, prompt: '[E] 베시 스미스', action: 'dialogue', dialogueId: 'd01_singer', highlightColor: '#ffd27d' }],
+      items: [
+        { id: 'c1r_bessie', type: 'npc', x: 560, y: 585, radius: 120, prompt: '[E] 베시 스미스', action: 'dialogue', dialogueId: 'd01_singer', highlightColor: '#ffd27d' },
+        { id: 'c1r_piano_story', type: 'instrument', x: 1115, y: 635, radius: 140, prompt: '🎹 [E] 업라이트 피아노에 앉기 (베시와 맞추기)', action: 'dialogue', dialogueId: 'd01_singer', showIf: 'c1_bessie_step1', hideIf: 'bar_c1', highlightColor: '#ffd27d' },
+        { id: 'c1r_piano_free', type: 'instrument', x: 1115, y: 635, radius: 140, prompt: '🎹 [E] 업라이트 피아노 치기', action: 'synth', synthMode: 'free', showIf: 'bar_c1', highlightColor: '#ffd27d' }
+      ],
       npcs: bessie ? [bessie] : []
     });
     const church = room('c1_small_church', {
