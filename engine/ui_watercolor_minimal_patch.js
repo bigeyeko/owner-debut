@@ -3203,24 +3203,28 @@
 
     function resolvePartnerSprite(line) {
       if (!line) return '';
-      if (line.portrait === 'seri') return '';
+      if (line.portrait === 'seri' || line.portrait === 'heroine') return '';
+      if (typeof game._resolveMotionPortrait === 'function') {
+        return game._resolveMotionPortrait(line) || '';
+      }
       const spk = String(line.speaker || '').replace(/[✎♪♫]/g, '').trim();
-      if (/이큐현|대표님/.test(spk)) return 'assets/npcs/CAM001.png?v=2';
+      if (/^(〈|\[|🌙|🍕|🎄|😂|🎁|안내$|내레이션$|한국 대중음악의 기록)/.test(spk)) return '';
+      if (/이큐현|이규현|대표님/.test(spk)) return 'assets/npcs/CAM001.png?v=2';
       const cfg = window.MOTION_SPRITES || {};
+      const sc = game.currentScene;
+      if (sc && Array.isArray(sc.npcs) && spk) {
+        const hit = sc.npcs.find((n) => n.name && (spk === n.name.trim() || (!n.name.includes('&') && spk.includes(n.name.trim()))));
+        if (hit) {
+          if (cfg.npcs && cfg.npcs[hit.id] && cfg.npcs[hit.id].src) return cfg.npcs[hit.id].src;
+          return `assets/npcs/${hit.id}.png`;
+        }
+      }
       const talker = game._motionTalker;
       if (talker) {
         if (talker === game.cameoState) return 'assets/npcs/CAM001.png?v=2';
         if (talker.id) {
           if (cfg.npcs && cfg.npcs[talker.id] && cfg.npcs[talker.id].src) return cfg.npcs[talker.id].src;
           return `assets/npcs/${talker.id}.png`;
-        }
-      }
-      const sc = game.currentScene;
-      if (sc && Array.isArray(sc.npcs) && spk) {
-        const hit = sc.npcs.find((n) => n.name && (spk === n.name || spk.includes(n.name) || n.name.includes(spk)));
-        if (hit) {
-          if (cfg.npcs && cfg.npcs[hit.id] && cfg.npcs[hit.id].src) return cfg.npcs[hit.id].src;
-          return `assets/npcs/${hit.id}.png`;
         }
       }
       if (game._motionArtist && cfg.artists && cfg.artists[game._motionArtist]) {
