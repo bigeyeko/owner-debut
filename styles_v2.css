@@ -49,9 +49,9 @@
   font-weight: normal; font-style: normal; font-display: swap;
 }
 :root {
-  --ui-font: 'HeirofLight', 'Gowun Batang', serif;
+  --ui-font: 'Pretendard', 'NEXON Lv2 Gothic', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
   --dialogue-font: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
-  --choice-font: 'HeirofLight', 'NEXON Lv2 Gothic', serif;
+  --choice-font: 'Pretendard', 'NEXON Lv2 Gothic', sans-serif;
   --poetic-font: 'HeirofLight', 'Gowun Batang', serif;
   --seri-font: 'OmuDaye', 'Pretendard', sans-serif;
   --ink: #3b3352;

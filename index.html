@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="styles_v2.css?v=24" />
+  <link rel="stylesheet" href="styles_v2.css?v=25" />
 </head>
 <body>
   <div id="game-container">
@@ -129,7 +129,7 @@
             <path d="M9.5 7.5h5M9.5 11h4"/>
           </svg>
         </button>
-        <button id="btn-wardrobe" class="rpg-medal-btn" title="옷장 · 스타일">
+        <button id="btn-wardrobe" class="rpg-medal-btn" title="옷장">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="17" rx="2"/>
             <line x1="12" y1="3" x2="12" y2="15.5"/>
@@ -260,22 +260,19 @@
       </div>
     </div>
 
-    <!-- 옷장 / 거울 모달 -->
+    <!-- 드레스룸 모달 -->
     <div id="wardrobe-modal" class="modal-backdrop">
       <div class="modal-card">
         <div class="modal-header">
-          <h2>👗 거울 & 옷장 (헤어 · 의상 선택)</h2>
+          <h2>드레스룸</h2>
           <button class="hud-btn close-modal-btn">닫기</button>
         </div>
-        <p style="font-size:13px;color:#d7cfbe;margin-bottom:14px;">
-          공통 소지품(은색 카시오 시계 · 크림/연분홍 운동화 · 검정 가죽 플랩 크로스백)은 모든 의상에서 항상 유지됩니다.
-        </p>
         <div style="margin-bottom:16px;">
-          <h3 style="font-size:14px;color:#ffd98e;margin-bottom:8px;">헤어 스타일</h3>
+          <h3 style="font-size:14px;color:#ffd98e;margin-bottom:8px;">헤어</h3>
           <div id="wardrobe-hair-list" class="town-grid"></div>
         </div>
         <div>
-          <h3 style="font-size:14px;color:#ffd98e;margin-bottom:8px;">의상 스타일</h3>
+          <h3 style="font-size:14px;color:#ffd98e;margin-bottom:8px;">의상</h3>
           <div id="wardrobe-outfit-list" class="town-grid"></div>
         </div>
       </div>
@@ -333,7 +330,7 @@
   <script src="data/eqhyun_jokes.js?v=1"></script>
   <script src="data/cameo_random.js?v=2"></script>
   <script src="data/story_quests.js?v=2"></script>
-  <script src="engine/motion_patch.js?v=17"></script>
+  <script src="engine/motion_patch.js?v=18"></script>
   <script src="engine/codex_ui.js?v=7"></script>
   <script src="engine/polish.js?v=8"></script>
   <script src="engine/story_patch.js?v=11"></script>
@@ -347,7 +344,7 @@
   <script src="engine/bye_blue_player.js?v=1"></script>
   <script src="data/christmas_duet_scores.js?v=1"></script>
   <script src="engine/christmas_bonus_patch.js?v=7"></script>
-  <script src="engine/ui_watercolor_minimal_patch.js?v=20"></script>
+  <script src="engine/ui_watercolor_minimal_patch.js?v=21"></script>
   <script src="engine/mobile_opt_patch.js?v=2"></script>
 </body>
 </html>

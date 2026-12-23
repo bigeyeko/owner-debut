@@ -2005,52 +2005,38 @@
 
       /* ════════════════ 8. 실제 드레스룸 옷장 (#wardrobe-modal) ════════════════ */
       #wardrobe-modal .modal-card {
-        width: min(1040px, 95vw) !important;
-        height: min(680px, 88vh) !important;
+        width: min(1060px, 95vw) !important;
+        height: min(670px, 88vh) !important;
         max-height: 90vh !important;
         padding: 0 !important;
-        border-radius: 18px !important;
-        border: 2px solid #5c3a21 !important;
+        border-radius: 16px !important;
+        border: 3px solid #5a381e !important;
         background:
-          linear-gradient(90deg, rgba(28, 18, 10, 0.08) 0%, rgba(28, 18, 10, 0.16) 46%, rgba(44, 28, 16, 0.42) 100%),
+          linear-gradient(90deg, rgba(24, 15, 8, 0.04) 0%, rgba(24, 15, 8, 0.08) 44%, rgba(34, 20, 10, 0.36) 100%),
           url('assets/wardrobe_bg.png?v=1') center / cover no-repeat !important;
         box-shadow:
-          0 28px 72px rgba(18, 10, 6, 0.65),
-          inset 0 0 0 4px rgba(242, 214, 168, 0.28) !important;
+          0 28px 72px rgba(14, 8, 4, 0.68),
+          inset 0 0 0 1px rgba(240, 212, 158, 0.42) !important;
         overflow: hidden !important;
         display: flex !important;
         flex-direction: column !important;
       }
       .wc-dr-wrap {
         display: grid;
-        grid-template-columns: minmax(290px, 0.92fr) minmax(340px, 1.18fr);
+        grid-template-columns: minmax(280px, 0.88fr) minmax(380px, 1.22fr);
         flex: 1;
         min-height: 0;
         height: 100%;
       }
+      /* 왼쪽: 햇살 드는 원목 전신거울 앞 무대 */
       .wc-dr-stage {
         position: relative;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: flex-end;
-        padding: 20px 18px 20px;
+        padding: 18px 18px 20px;
         overflow: hidden;
-      }
-      .wc-dr-stage-badge {
-        position: absolute;
-        top: 16px;
-        left: 16px;
-        padding: 5px 12px;
-        border-radius: 4px;
-        background: rgba(251, 245, 232, 0.92);
-        border: 1px solid rgba(128, 92, 56, 0.54);
-        box-shadow: 0 4px 12px rgba(34, 21, 10, 0.22);
-        font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
-        font-size: 12px;
-        font-weight: 700;
-        color: #3a2617;
-        letter-spacing: 0.04em;
       }
       .wc-dr-figure-wrap {
         position: relative;
@@ -2065,20 +2051,20 @@
       .wc-dr-shadow {
         position: absolute;
         bottom: 6px;
-        width: 150px;
-        height: 26px;
+        width: 156px;
+        height: 24px;
         border-radius: 50%;
-        background: radial-gradient(ellipse at center, rgba(36, 22, 12, 0.42) 0%, rgba(36, 22, 12, 0) 72%);
+        background: radial-gradient(ellipse at center, rgba(36, 20, 10, 0.40) 0%, rgba(36, 20, 10, 0) 72%);
         pointer-events: none;
       }
       .wc-dr-hero {
         position: relative;
         z-index: 2;
-        max-height: min(470px, 58vh);
-        max-width: 88%;
+        max-height: min(490px, 62vh);
+        max-width: 90%;
         object-fit: contain;
         object-position: bottom center;
-        filter: drop-shadow(0 12px 22px rgba(26, 16, 8, 0.36));
+        filter: drop-shadow(0 12px 22px rgba(26, 15, 7, 0.34));
         transition: opacity 0.2s ease, transform 0.24s cubic-bezier(.22, 1, .36, 1);
       }
       .wc-dr-hero.swap {
@@ -2088,73 +2074,80 @@
       .wc-dr-plaque {
         position: relative;
         z-index: 3;
-        width: min(320px, 92%);
-        padding: 10px 14px;
-        border-radius: 6px;
-        background: linear-gradient(180deg, rgba(251, 245, 232, 0.94) 0%, rgba(242, 231, 209, 0.92) 100%);
-        border: 1px solid rgba(128, 92, 56, 0.56);
-        box-shadow: 0 6px 18px rgba(34, 21, 10, 0.26), inset 0 1px 0 rgba(255, 252, 244, 0.85);
+        width: min(290px, 90%);
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(44, 28, 16, 0.80);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(232, 198, 140, 0.48);
+        box-shadow: 0 8px 20px rgba(22, 12, 6, 0.34);
         text-align: center;
       }
       .wc-dr-plaque-title {
         font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
-        font-size: 14.5px;
+        font-size: 13.5px;
         font-weight: 700;
-        color: #352315;
-        margin-bottom: 2px;
+        color: #fff8eb;
+        margin-bottom: 1px;
       }
       .wc-dr-plaque-sub {
         font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
-        font-size: 11.5px;
-        color: #7c5632;
+        font-size: 11px;
+        color: #e4c89a;
         word-break: keep-all;
       }
 
+      /* 오른쪽: 반투명 원목 옷장 캐비닛 & 행거 랙 */
       .wc-dr-panel {
         display: flex;
         flex-direction: column;
         min-height: 0;
         margin: 14px 14px 14px 4px;
-        padding: 16px 18px 16px;
+        padding: 16px 18px 14px;
         border-radius: 12px;
-        background: linear-gradient(180deg, rgba(251, 245, 233, 0.95) 0%, rgba(244, 234, 214, 0.94) 100%);
-        border: 1.5px solid rgba(118, 82, 48, 0.62);
-        box-shadow: 0 10px 30px rgba(24, 14, 6, 0.34), inset 0 1px 0 rgba(255, 252, 244, 0.85);
-        color: #352315;
+        background: linear-gradient(180deg, rgba(50, 32, 19, 0.78) 0%, rgba(36, 22, 13, 0.86) 100%);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1.5px solid rgba(214, 176, 120, 0.44);
+        box-shadow:
+          0 14px 36px rgba(16, 9, 4, 0.44),
+          inset 0 1px 0 rgba(255, 232, 192, 0.18),
+          inset 0 0 28px rgba(18, 10, 4, 0.32);
+        color: #fdf6e8;
       }
       .wc-dr-head {
         display: flex;
         align-items: center;
         justify-content: space-between;
         padding-bottom: 10px;
-        margin-bottom: 10px;
-        border-bottom: 1px solid rgba(142, 104, 66, 0.32);
+        margin-bottom: 12px;
+        border-bottom: 1px solid rgba(226, 192, 138, 0.26);
       }
       .wc-dr-head h2 {
         margin: 0 !important;
         font-family: 'HeirofLight', 'Gowun Batang', serif !important;
-        font-size: 19px !important;
+        font-size: 20px !important;
         font-weight: 700 !important;
-        color: #352315 !important;
+        letter-spacing: 0.04em;
+        color: #fff6e5 !important;
+        text-shadow: 0 2px 6px rgba(18, 10, 4, 0.45);
       }
       .wc-dr-close {
-        padding: 5px 13px;
-        border-radius: 5px;
-        border: 1px solid rgba(128, 92, 56, 0.55);
-        background: rgba(255, 251, 242, 0.92);
-        color: #4a311d;
+        padding: 5px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(226, 192, 138, 0.46);
+        background: rgba(255, 246, 228, 0.12);
+        color: #fff4df;
         font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12px;
         font-weight: 700;
         cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease;
       }
-      .wc-dr-close:hover { background: #efe0c2; }
-      .wc-dr-note {
-        font-size: 11.5px;
-        color: #6e523a;
-        margin: 0 0 12px;
-        line-height: 1.45;
-        word-break: keep-all;
+      .wc-dr-close:hover {
+        background: rgba(232, 196, 136, 0.26);
+        border-color: rgba(242, 210, 158, 0.8);
       }
       .wc-dr-scroll {
         flex: 1;
@@ -2162,26 +2155,47 @@
         overflow-y: auto;
         padding-right: 4px;
       }
+      .wc-dr-scroll::-webkit-scrollbar { width: 5px; }
+      .wc-dr-scroll::-webkit-scrollbar-thumb { background: rgba(226, 192, 138, 0.34); border-radius: 99px; }
+      .wc-dr-sec-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 9px;
+      }
       .wc-dr-sec-title {
         font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
-        font-size: 13px;
+        font-size: 12px;
         font-weight: 700;
-        color: #7c5229;
-        letter-spacing: 0.04em;
-        margin: 0 0 7px;
+        color: #e6c998;
+        letter-spacing: 0.08em;
+        flex-shrink: 0;
+      }
+      /* 옷장 황동 행거 봉 디테일 */
+      .wc-dr-rod {
+        flex: 1;
+        height: 4px;
+        border-radius: 99px;
+        background: linear-gradient(180deg, #f0d8a8 0%, #b88b4c 55%, #7c5829 100%);
+        box-shadow: 0 2px 4px rgba(12, 6, 2, 0.45);
+      }
+      .wc-dr-shelf-line {
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(226, 192, 138, 0.36) 0%, rgba(226, 192, 138, 0.06) 100%);
       }
       .wc-dr-hair-row {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 7px;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
       }
       .wc-dr-hair-btn {
-        padding: 8px 9px;
-        border-radius: 7px;
-        border: 1px solid rgba(142, 104, 66, 0.38);
-        background: rgba(255, 252, 246, 0.88);
-        color: #3a2617;
+        padding: 8px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(226, 192, 138, 0.28);
+        background: rgba(255, 248, 234, 0.09);
+        color: #f6ead4;
         font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
         font-size: 12px;
         font-weight: 700;
@@ -2191,81 +2205,99 @@
         transition: all 0.15s ease;
       }
       .wc-dr-hair-btn:hover {
-        background: #fffaf0;
-        border-color: #9f6f36;
+        background: rgba(255, 244, 222, 0.18);
+        border-color: rgba(240, 208, 152, 0.62);
       }
       .wc-dr-hair-btn.is-disabled {
-        opacity: 0.44;
+        opacity: 0.38;
         cursor: not-allowed !important;
         text-decoration: line-through;
-        filter: grayscale(0.4);
       }
       .wc-dr-hair-btn.active {
-        background: #efe0c2;
-        border: 1.5px solid #9f6f36;
-        color: #2b1a0e;
-        box-shadow: 0 3px 8px rgba(72, 46, 20, 0.14);
+        background: linear-gradient(180deg, #f5e6c8 0%, #e5cca0 100%);
+        border-color: #f6dfb2;
+        color: #321e0f;
+        box-shadow: 0 4px 12px rgba(14, 8, 3, 0.32);
       }
+      /* 행거에 걸린 의상 그리드 */
       .wc-dr-outfit-grid {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 9px;
+        padding-top: 2px;
       }
       .wc-dr-outfit-card {
+        position: relative;
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 9px;
-        padding: 8px 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(142, 104, 66, 0.36);
-        background: rgba(255, 252, 246, 0.88);
-        text-align: left;
+        gap: 5px;
+        padding: 18px 8px 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(226, 192, 138, 0.24);
+        background: linear-gradient(180deg, rgba(255, 248, 236, 0.11) 0%, rgba(28, 17, 9, 0.26) 100%);
+        text-align: center;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
       }
       .wc-dr-outfit-card:hover {
-        background: #fffaf0;
-        border-color: #9f6f36;
-        transform: translateY(-1px);
+        background: linear-gradient(180deg, rgba(255, 248, 236, 0.20) 0%, rgba(42, 26, 14, 0.32) 100%);
+        border-color: rgba(240, 208, 152, 0.62);
+        transform: translateY(-2px);
       }
       .wc-dr-outfit-card.active {
-        background: #efe0c2;
-        border: 1.5px solid #9f6f36;
-        box-shadow: 0 4px 12px rgba(72, 46, 20, 0.16);
+        background: linear-gradient(180deg, rgba(252, 242, 222, 0.94) 0%, rgba(238, 220, 186, 0.92) 100%);
+        border: 1.5px solid #f4d69c;
+        box-shadow: 0 6px 18px rgba(16, 8, 2, 0.38);
+      }
+      .wc-dr-hanger {
+        position: absolute;
+        top: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 26px;
+        height: 12px;
+        color: rgba(232, 198, 140, 0.68);
+        pointer-events: none;
+      }
+      .wc-dr-outfit-card.active .wc-dr-hanger {
+        color: #9e6e32;
+      }
+      .wc-dr-worn-dot {
+        position: absolute;
+        top: 7px;
+        right: 8px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #b87c2c;
+        box-shadow: 0 0 0 2px rgba(255, 248, 232, 0.85);
       }
       .wc-dr-outfit-thumb {
-        width: 46px;
-        height: 68px;
+        width: 76px;
+        height: 108px;
         object-fit: contain;
         object-position: bottom center;
         flex-shrink: 0;
-        filter: drop-shadow(0 3px 6px rgba(34, 21, 10, 0.22));
-      }
-      .wc-dr-outfit-info {
-        min-width: 0;
-        flex: 1;
+        filter: drop-shadow(0 5px 10px rgba(14, 8, 3, 0.34));
       }
       .wc-dr-outfit-name {
         font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif;
-        font-size: 12.5px;
+        font-size: 11.8px;
         font-weight: 700;
-        color: #352315;
-        line-height: 1.35;
+        color: #fdf5e6;
+        line-height: 1.32;
         word-break: keep-all;
-        margin-bottom: 3px;
       }
-      .wc-dr-outfit-desc {
-        font-size: 11px;
-        color: #6b5038;
-        line-height: 1.4;
-        word-break: keep-all;
+      .wc-dr-outfit-card.active .wc-dr-outfit-name {
+        color: #321e0f;
       }
       @media (max-width: 780px) {
         .wc-dr-wrap { grid-template-columns: 1fr; }
-        .wc-dr-stage { padding: 12px; min-height: 220px; }
-        .wc-dr-hero { max-height: 190px; }
+        .wc-dr-stage { padding: 12px; min-height: 210px; }
+        .wc-dr-hero { max-height: 185px; }
         .wc-dr-panel { margin: 0 10px 10px; }
-        .wc-dr-outfit-grid { grid-template-columns: 1fr; }
+        .wc-dr-outfit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
       @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
@@ -3033,7 +3065,7 @@
 
     const RPG_LABELS = {
       'btn-drawer-journal': '여정의 수첩',
-      'btn-drawer-wardrobe-mobile': '옷장 · 스타일',
+      'btn-drawer-wardrobe-mobile': '옷장',
       'btn-worldmap': 'World Map (M)',
       'btn-records': 'LP 턴테이블',
       'btn-artists': '거장들의 기록',
@@ -3668,7 +3700,7 @@
         svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5A2.5 2.5 0 0 1 22 22V5.5z"/><path d="M16 3v6l1.75-1.3L19.5 9V3"/></svg>'
       },
       'btn-wardrobe': {
-        tip: '옷장 · 스타일',
+        tip: '옷장',
         svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5a2 2 0 1 0-2-2"/><path d="M12 6.5v1.8L4.2 13a1.5 1.5 0 0 0 .8 2.8h14a1.5 1.5 0 0 0 .8-2.8L12 8.3"/><path d="M7.5 15.8v4.2h9v-4.2"/></svg>'
       },
       'btn-hud-worldmap': {
@@ -3767,12 +3799,12 @@
       const supported = getSupportedHairs(id);
       const effHair = resolveEffectiveHair(id, hairId);
       const urls = [];
-      urls.push(`assets/outfits/${id}@${effHair}.png?v=5`);
+      urls.push(`assets/outfits/${id}@${effHair}.png?v=6`);
       supported.forEach((h) => {
-        if (h !== effHair) urls.push(`assets/outfits/${id}@${h}.png?v=5`);
+        if (h !== effHair) urls.push(`assets/outfits/${id}@${h}.png?v=6`);
       });
-      urls.push(`assets/outfits/${id}.png?v=5`);
-      urls.push('assets/sprite_heroine.png?v=4');
+      urls.push(`assets/outfits/${id}.png?v=6`);
+      urls.push('assets/sprite_heroine.png?v=5');
       return urls;
     }
 
@@ -3785,6 +3817,8 @@
       imgEl.src = urls[0];
     }
 
+    const HANGER_SVG = '<svg class="wc-dr-hanger" viewBox="0 0 36 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 5.2a2.2 2.2 0 1 0-1.9-3.2"/><path d="M18 5.2v1.6L4.5 14h27L18 6.8"/></svg>';
+
     game.openWardrobeModal = function () {
       const spec = window.GAME_CHARACTER_SPEC && window.GAME_CHARACTER_SPEC.heroine;
       if (!spec) return;
@@ -3795,10 +3829,9 @@
         card.innerHTML = `
           <div class="wc-dr-wrap">
             <div class="wc-dr-stage">
-              <div class="wc-dr-stage-badge">✦ 전신 거울 미리보기</div>
               <div class="wc-dr-figure-wrap">
                 <div class="wc-dr-shadow"></div>
-                <img id="wc-dr-hero" class="wc-dr-hero" alt="스타일 미리보기" />
+                <img id="wc-dr-hero" class="wc-dr-hero" alt="착용 모습" />
               </div>
               <div class="wc-dr-plaque">
                 <div class="wc-dr-plaque-title" id="wc-dr-plaque-title"></div>
@@ -3807,14 +3840,13 @@
             </div>
             <div class="wc-dr-panel">
               <div class="wc-dr-head">
-                <h2>드레스룸 · 스타일</h2>
+                <h2>드레스룸</h2>
                 <button type="button" class="wc-dr-close" id="wc-dr-close">닫기</button>
               </div>
-              <p class="wc-dr-note">헤어와 의상을 고를 때마다 왼쪽 전신 거울에서 바로 모습을 확인할 수 있어요. (은색 카시오 시계 · 크림 운동화 · 블랙 크로스백은 기본 유지)</p>
               <div class="wc-dr-scroll">
-                <div class="wc-dr-sec-title">헤어 스타일</div>
+                <div class="wc-dr-sec-head"><span class="wc-dr-sec-title">헤어</span><span class="wc-dr-shelf-line"></span></div>
                 <div class="wc-dr-hair-row" id="wc-dr-hair-row"></div>
-                <div class="wc-dr-sec-title">의상 스타일</div>
+                <div class="wc-dr-sec-head"><span class="wc-dr-sec-title">의상</span><span class="wc-dr-rod"></span></div>
                 <div class="wc-dr-outfit-grid" id="wc-dr-outfit-grid"></div>
               </div>
             </div>
@@ -3836,7 +3868,7 @@
         const curHair = spec.hairOptions.find((h) => h.id === effHairId) || spec.hairOptions[0];
         const curOutfit = spec.outfitOptions.find((o) => o.id === this.selectedOutfit) || spec.outfitOptions[0];
         if (plaqueTitle) plaqueTitle.textContent = curOutfit ? curOutfit.label : '';
-        if (plaqueSub) plaqueSub.textContent = curHair ? `헤어 · ${curHair.label}` : '';
+        if (plaqueSub) plaqueSub.textContent = curHair ? curHair.label : '';
         if (heroImg) {
           if (animate) {
             heroImg.classList.add('swap');
@@ -3856,18 +3888,20 @@
         if (this.selectedHair !== effHairId) this.selectedHair = effHairId;
         hairRow.innerHTML = spec.hairOptions.map((h) => {
           const ok = supportedHairs.includes(h.id);
-          return `<button type="button" class="wc-dr-hair-btn ${effHairId === h.id ? 'active' : ''} ${ok ? '' : 'is-disabled'}" data-hair="${h.id}" ${ok ? '' : 'disabled title="이 의상에는 아직 준비되지 않은 헤어예요"'}>${h.label}${ok ? '' : ' (미지원)'}</button>`;
+          return `<button type="button" class="wc-dr-hair-btn ${effHairId === h.id ? 'active' : ''} ${ok ? '' : 'is-disabled'}" data-hair="${h.id}" ${ok ? '' : 'disabled'}>${h.label}</button>`;
         }).join('');
 
-        outfitGrid.innerHTML = spec.outfitOptions.map((o) => `
-          <button type="button" class="wc-dr-outfit-card ${this.selectedOutfit === o.id ? 'active' : ''}" data-outfit="${o.id}">
+        outfitGrid.innerHTML = spec.outfitOptions.map((o) => {
+          const isAct = this.selectedOutfit === o.id;
+          return `
+          <button type="button" class="wc-dr-outfit-card ${isAct ? 'active' : ''}" data-outfit="${o.id}">
+            ${HANGER_SVG}
+            ${isAct ? '<span class="wc-dr-worn-dot" aria-hidden="true"></span>' : ''}
             <img class="wc-dr-outfit-thumb" data-thumb-outfit="${o.id}" alt="" />
-            <div class="wc-dr-outfit-info">
-              <div class="wc-dr-outfit-name">${o.label}</div>
-              <div class="wc-dr-outfit-desc">${o.desc || ''}</div>
-            </div>
+            <div class="wc-dr-outfit-name">${o.label}</div>
           </button>
-        `).join('');
+        `;
+        }).join('');
 
         outfitGrid.querySelectorAll('[data-thumb-outfit]').forEach((im) => {
           setImgWithFallback(im, resolvePreviewUrls(im.dataset.thumbOutfit, this.selectedHair));

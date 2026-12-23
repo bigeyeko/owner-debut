@@ -533,21 +533,33 @@
       if (line.portrait === 'heroine') {
         // 주인공 대화창 초상화는 항상 햇살 프로필 사진(portrait_heroine.png) 유지
       } else if (line.portrait !== 'seri') {
-        let im = (this._motionArtist && imgs['artist:' + this._motionArtist]) || talkerImage(this, this._motionTalker);
-        if (!im && line.speaker) {
+        let im = null;
+        // 1순위: 현재 대사의 화자 이름(line.speaker)에 맞는 초상화를 먼저 찾음 (2인 이상 대화에서 화자가 바뀔 때 초상화 불일치 방지)
+        if (line.speaker) {
           const cleanSpk = String(line.speaker).replace(/[✎♪♫]/g, '').trim();
-          if (this.currentScene && this.currentScene.npcs) {
-            const byName = this.currentScene.npcs.find((n) => n.name && (cleanSpk === n.name || cleanSpk.includes(n.name) || n.name.includes(cleanSpk)));
-            if (byName && imgs['npc:' + byName.id]) im = imgs['npc:' + byName.id];
+          if (cleanSpk && this.currentScene && this.currentScene.npcs) {
+            const exactNpc = this.currentScene.npcs.find((n) => n.name && cleanSpk === n.name.trim() && imgs['npc:' + n.id]);
+            const partialNpc = exactNpc || this.currentScene.npcs.find((n) => n.name && (cleanSpk.includes(n.name.trim()) || n.name.trim().includes(cleanSpk)) && imgs['npc:' + n.id]);
+            if (partialNpc) im = imgs['npc:' + partialNpc.id];
           }
-          if (!im && Array.isArray(window.GAME_ARTISTS_408)) {
-            const art = window.GAME_ARTISTS_408.find((a) => a.name && (cleanSpk === a.name || cleanSpk.includes(a.name)));
-            if (art && imgs['artist:' + art.id]) im = imgs['artist:' + art.id];
+          if (!im && cleanSpk && Array.isArray(window.GAME_ARTISTS_408)) {
+            const exactArt = window.GAME_ARTISTS_408.find((a) => a.name && cleanSpk === a.name.trim() && imgs['artist:' + a.id]);
+            const partialArt = exactArt || window.GAME_ARTISTS_408.find((a) => a.name && a.name.trim().length >= 2 && cleanSpk.includes(a.name.trim()) && imgs['artist:' + a.id]);
+            if (partialArt) im = imgs['artist:' + partialArt.id];
           }
+          if (!im && /루이 암스트롱|루이/.test(cleanSpk)) im = imgs['npc:npc_c2_louis'] || imgs['artist:NPC007'];
+          if (!im && /릴 하딘/.test(cleanSpk)) im = imgs['npc:npc_c2_lil'] || imgs['artist:NPC008'];
           if (!im && /엘링턴/.test(cleanSpk)) im = imgs['artist:NPC006'] || imgs['npc:npc_c2_ellington'];
           if (!im && /스트레이혼/.test(cleanSpk)) im = imgs['artist:S001'];
           if (!im && /소니 롤린스/.test(cleanSpk)) im = imgs['artist:NPC363'] || imgs['npc:npc_sonny_static'];
           if (!im && /짐 홀/.test(cleanSpk)) im = imgs['artist:NPC367'] || imgs['npc:npc_jim_hall_static'];
+          if (!im && /이큐현/.test(cleanSpk)) im = imgs['npc:CAM001'];
+          if (!im && /레지널드|엘튼 존/.test(cleanSpk)) im = imgs['npc:npc_p0_reggie'] || imgs['artist:S008'];
+          if (!im && /버니 토핀/.test(cleanSpk)) im = imgs['artist:S009'];
+        }
+        // 2순위: 화자 이름으로 못 찾았을 때만 말을 건 상대(_motionArtist / _motionTalker)로 폴백
+        if (!im) {
+          im = (this._motionArtist && imgs['artist:' + this._motionArtist]) || talkerImage(this, this._motionTalker);
         }
         if (im) { src = im.src; alt = line.speaker || ''; }
       }
