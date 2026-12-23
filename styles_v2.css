@@ -305,10 +305,10 @@ button, input, select, textarea { font-family: var(--ui-font); }
     box-sizing: border-box;
   }
   #title-screen .ts-art {
-    background-image: url("assets/title_cover_mobile.jpg?v=1");
-    background-position: center 44%;
+    background-image: url("assets/title_cover_mobile.jpg?v=3");
+    background-position: center 46%;
   }
-  .ts-art-img { object-position: center 44%; }
+  .ts-art-img { object-position: center 46%; }
   #title-screen .ts-art::after {
     content: ''; position: absolute; inset: 0; z-index: 1;
     background: linear-gradient(180deg, rgba(24, 18, 52, 0.44) 0%, rgba(24, 18, 52, 0.14) 26%, rgba(24, 18, 52, 0.0) 46%, rgba(24, 18, 52, 0.04) 74%, rgba(20, 14, 42, 0.72) 100%);
