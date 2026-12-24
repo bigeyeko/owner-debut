@@ -1,8 +1,10 @@
 // 《우리 주인 데뷔시키기》 모바일 전용 UI/UX 최적화 패치 (engine/mobile_opt_patch.js)
-// - 시안 F (하단 완전 제로 HUD):
+// - 시안 F (하단 완전 제로 HUD) + 퀘스트 1안 (순수 빛글씨 1줄 · 버튼 0개):
 //   1) 하단 고정 버튼 독(#wc-mobile-dock) 완전 제거 → 화면 하단 100% 개방
 //   2) 상호작용 대상 인접 시 대상 바로 위에 배경 없는 글씨 + 얇은 밑줄(#wc-world-interact-link)만 표시, 탭하면 대화·입장
-//   3) 자동이동 버튼(#wc-mobile-quest-auto)을 좌측 상단 퀘스트 카드 헤더에 통합
+//   3) 좌측 상단 퀘스트: 박스·알약 버튼 완전 제거, 지역명 바로 아래 밝은 빛글씨 1줄만 표시
+//      - 한 번 탭: 자동이동 ON/OFF 토글 (켜지면 금빛 글씨 + 얇은 금빛 밑줄 + '이동 중')
+//      - 길게 누르기: 여정의 수첩 열기
 //   4) 세리랑 놀기(#btn-drawer-seri-mobile)를 상단 메뉴(≡) 드로어에 통합 (캔버스 위 세리 직접 탭도 유지)
 //   5) 플로팅(숨김) 조이스틱 + 톡 탭 이동 병행 유지
 //   6) 데스크톱(769px 이상) 레이아웃은 일절 건드리지 않음
@@ -19,19 +21,18 @@
     style.id = STYLE_ID;
     style.textContent = `
       #wc-mobile-touch-hint,
-      #wc-mobile-quest-bar-head,
       #wc-world-interact-link,
       #wc-float-joy {
         display: none;
       }
 
-      @media (max-width: 768px) {
+      @media (max-width: 768px), (max-height: 520px) and (orientation: landscape) {
         /* ── 1. 상단 좌/우 HUD: 지역명 잘림 완전 해소 + iOS 안전 영역 ── */
         #hud-top-left {
           top: calc(8px + env(safe-area-inset-top, 0px)) !important;
           left: 10px !important;
-          max-width: calc(100vw - 118px) !important;
-          gap: 6px !important;
+          max-width: calc(100vw - 108px) !important;
+          gap: 3px !important;
         }
         #game-container .region-title {
           font-size: clamp(15px, 4.3vw, 18.5px) !important;
@@ -53,122 +54,138 @@
         #wc-interact-bar,
         #wc-mobile-dock,
         #hud-minimap-wrap,
-        .rpg-minimap-block,
+        .rpg-minimap-block .minimap-row,
         #nav-landmark-box,
         #hud-zoom-ctrl {
           display: none !important;
         }
+        #hud-top-left #minimap-wrap {
+          display: block !important;
+          width: auto !important;
+          max-width: calc(100vw - 108px) !important;
+          margin-top: 2px !important;
+        }
 
-        /* ── 3. 퀘스트 카드: 접이식 크림 미니 카드 + 자동이동 버튼 내장 ── */
-        #btn-quest-bar,
-        .quest-status-bar {
+        /* ── 3. 퀘스트 1안: 순수 빛글씨 1줄 (박스·알약 버튼 0개, 1탭 자동이동) ── */
+        #hud-top-left #btn-quest-bar.quest-status-bar {
           position: relative !important;
-          width: min(268px, calc(100vw - 24px)) !important;
+          width: auto !important;
+          max-width: calc(100vw - 108px) !important;
           min-height: 0 !important;
           max-height: none !important;
-          margin-top: 4px !important;
-          padding: 7px 10px 8px !important;
-          background: linear-gradient(180deg, rgba(255, 252, 246, 0.92) 0%, rgba(248, 242, 252, 0.90) 100%) !important;
+          margin-top: 2px !important;
+          padding: 2px 0 4px 2px !important;
+          background: transparent !important;
           background-image: none !important;
-          border: 1.5px solid rgba(196, 170, 130, 0.72) !important;
-          border-radius: 13px !important;
-          box-shadow: 0 6px 18px rgba(34, 24, 54, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
-          backdrop-filter: blur(8px) !important;
-          -webkit-backdrop-filter: blur(8px) !important;
+          border: none !important;
+          border-radius: 0 !important;
+          box-shadow: none !important;
+          backdrop-filter: none !important;
+          -webkit-backdrop-filter: none !important;
+          filter: none !important;
+          overflow: visible !important;
+          cursor: pointer !important;
+          -webkit-tap-highlight-color: transparent;
+          touch-action: manipulation;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-head,
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-caret,
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-entry:not(:first-child),
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-detail,
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-open-nb {
+          display: none !important;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar #wc-quest-scroll-list {
+          display: inline-flex !important;
+          flex-direction: row !important;
+          align-items: center !important;
+          width: auto !important;
+          max-width: 100% !important;
+          gap: 0 !important;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-entry:first-child {
+          display: inline-flex !important;
+          max-width: 100% !important;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-item.main {
+          display: inline-flex !important;
+          align-items: center !important;
+          gap: 5px !important;
+          max-width: 100% !important;
+          padding: 3px 2px 3px 0 !important;
+          border-radius: 0 !important;
+          border-bottom: 1.3px solid transparent !important;
+          background: transparent !important;
+          color: #fffdf6 !important;
+          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
+          font-size: 12.5px !important;
+          font-weight: 700 !important;
+          line-height: 1.3 !important;
+          letter-spacing: 0.01em !important;
+          text-shadow:
+            0 1px 3px rgba(10, 6, 22, 0.98),
+            0 2px 10px rgba(10, 6, 22, 0.92),
+            0 0 2px rgba(10, 6, 22, 0.95) !important;
+          transition: color 0.16s ease, border-color 0.16s ease, opacity 0.12s ease !important;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-item.main:hover {
+          background: transparent !important;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar:active .wc-qs-item.main {
+          opacity: 0.78 !important;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-item.main .wc-qs-mark {
+          color: #f6dc9c !important;
+          font-size: 12.5px !important;
+          line-height: 1.2 !important;
+          flex-shrink: 0 !important;
+          text-shadow:
+            0 1px 3px rgba(10, 6, 22, 0.98),
+            0 0 8px rgba(246, 220, 156, 0.72) !important;
+        }
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-label {
+          flex: 0 1 auto !important;
+          min-width: 0 !important;
+          white-space: nowrap !important;
           overflow: hidden !important;
+          text-overflow: ellipsis !important;
         }
-        #btn-quest-bar .wc-qs-head {
-          display: none !important;
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-main-text {
+          color: inherit !important;
+          text-decoration: none !important;
         }
-        #wc-mobile-quest-bar-head {
-          display: flex !important;
-          align-items: center !important;
-          justify-content: space-between !important;
-          gap: 6px !important;
-          width: 100% !important;
-          padding-bottom: 5px !important;
-          margin-bottom: 4px !important;
-          border-bottom: 1px solid rgba(186, 160, 120, 0.30) !important;
+        #hud-top-left #btn-quest-bar.quest-status-bar .wc-qs-item.main::after {
+          content: '›';
+          color: rgba(255, 244, 214, 0.85);
+          font-size: 13px;
+          font-weight: 700;
+          line-height: 1;
+          margin-left: 1px;
+          flex-shrink: 0;
         }
-        #wc-mobile-quest-bar-head .wcmq-title {
-          font-family: 'Cormorant Garamond', 'HeirofLight', serif !important;
-          font-size: 10.5px !important;
-          font-weight: 700 !important;
-          letter-spacing: 0.18em !important;
-          color: #82623a !important;
-          text-transform: uppercase !important;
+
+        /* 자동이동 ON 상태: 금빛 글씨 + 얇은 금빛 밑줄 + ➤ 아이콘 */
+        #hud-top-left #btn-quest-bar.quest-status-bar.wc-auto-on .wc-qs-item.main {
+          color: #ffe8a8 !important;
+          border-bottom-color: rgba(255, 232, 168, 0.92) !important;
+          text-shadow:
+            0 1px 3px rgba(10, 6, 22, 0.98),
+            0 2px 10px rgba(10, 6, 22, 0.92),
+            0 0 12px rgba(255, 232, 168, 0.42) !important;
         }
-        #wc-mobile-quest-bar-head .wcmq-actions {
-          display: inline-flex !important;
-          align-items: center !important;
-          gap: 4px !important;
+        #hud-top-left #btn-quest-bar.quest-status-bar.wc-auto-on .wc-qs-item.main .wc-qs-mark {
+          font-size: 0 !important;
         }
-        #wc-mobile-quest-auto {
-          display: inline-flex !important;
-          align-items: center !important;
-          gap: 4px !important;
-          padding: 3px 8px !important;
-          border-radius: 999px !important;
-          border: 1px solid rgba(146, 118, 206, 0.55) !important;
-          background: linear-gradient(180deg, #f6f1ff 0%, #ebe1ff 100%) !important;
-          color: #4b3185 !important;
-          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
-          font-size: 10.5px !important;
-          font-weight: 700 !important;
-          line-height: 1.1 !important;
-          cursor: pointer !important;
-          -webkit-tap-highlight-color: transparent;
-          transition: transform 0.12s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+        #hud-top-left #btn-quest-bar.quest-status-bar.wc-auto-on .wc-qs-item.main .wc-qs-mark::before {
+          content: '➤';
+          font-size: 11px;
+          color: #ffe8a8;
         }
-        #wc-mobile-quest-auto:active {
-          transform: scale(0.94) !important;
-        }
-        #wc-mobile-quest-auto svg {
-          width: 11px !important;
-          height: 11px !important;
-          stroke: currentColor !important;
-          fill: none !important;
-          stroke-width: 2.1 !important;
-          stroke-linecap: round !important;
-          stroke-linejoin: round !important;
-        }
-        #wc-mobile-quest-auto.active {
-          background: linear-gradient(180deg, #7f64c4 0%, #6548ad 100%) !important;
-          border-color: #543898 !important;
-          color: #fffdf8 !important;
-          box-shadow: 0 2px 8px rgba(101, 72, 173, 0.34) !important;
-        }
-        #wc-mobile-quest-toggle {
-          display: inline-flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          padding: 3px 7px !important;
-          border-radius: 999px !important;
-          border: 1px solid rgba(186, 160, 120, 0.48) !important;
-          background: rgba(255, 255, 255, 0.80) !important;
-          color: #6b5030 !important;
-          font-family: 'NEXON Lv2 Gothic', 'Pretendard', sans-serif !important;
-          font-size: 10.5px !important;
-          font-weight: 700 !important;
-          line-height: 1.1 !important;
-          cursor: pointer !important;
-          -webkit-tap-highlight-color: transparent;
-        }
-        #btn-quest-bar.wc-mob-collapsed .wc-qs-entry:not(:first-child),
-        #btn-quest-bar.wc-mob-collapsed .wc-qs-detail,
-        #btn-quest-bar.wc-mob-collapsed .wc-qs-open-nb {
-          display: none !important;
-        }
-        #btn-quest-bar .wc-qs-item {
-          font-size: 12px !important;
-          line-height: 1.38 !important;
-          padding: 2px 2px !important;
-          color: #2b2140 !important;
-        }
-        #btn-quest-bar .wc-qs-detail {
-          font-size: 11.5px !important;
-          line-height: 1.45 !important;
-          color: #463a60 !important;
+        #hud-top-left #btn-quest-bar.quest-status-bar.wc-auto-on .wc-qs-item.main::after {
+          content: '· 이동 중';
+          color: #ffe8a8;
+          font-size: 11px;
+          margin-left: 4px;
         }
 
         /* ── 4. 인접 대상 위 무배경 글씨 + 얇은 밑줄 상호작용 링크 (#wc-world-interact-link) ── */
@@ -323,7 +340,11 @@
   }
 
   function isMobileViewport() {
-    return window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+    return !!(
+      window.matchMedia &&
+      (window.matchMedia('(max-width: 768px)').matches ||
+        window.matchMedia('(max-height: 520px) and (orientation: landscape)').matches)
+    );
   }
 
   function getGame() {
@@ -358,79 +379,69 @@
     }
   }
 
-  function installMobileQuestHeader() {
-    const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
-    if (!bar) return;
-    if (isMobileViewport() && !bar.dataset.wcMobInit) {
-      bar.dataset.wcMobInit = '1';
-      bar.classList.add('wc-mob-collapsed');
-    }
-
-    let head = document.getElementById('wc-mobile-quest-bar-head');
-    if (!head) {
-      head = document.createElement('div');
-      head.id = 'wc-mobile-quest-bar-head';
-      head.innerHTML = `
-        <span class="wcmq-title">QUEST</span>
-        <span class="wcmq-actions">
-          <button type="button" id="wc-mobile-quest-auto" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-            <span id="wc-mobile-quest-auto-lbl">자동이동</span>
-          </button>
-          <button type="button" id="wc-mobile-quest-toggle">펼치기 ▾</button>
-        </span>
-      `;
-      bar.insertBefore(head, bar.firstChild);
-    }
-
-    const toggleBtn = document.getElementById('wc-mobile-quest-toggle');
-    if (toggleBtn) {
-      toggleBtn.textContent = bar.classList.contains('wc-mob-collapsed') ? '펼치기 ▾' : '접기 ▴';
-    }
-  }
-
-  // 캡처 단계에서 퀘스트 헤더의 자동이동 / 펼치기 버튼 클릭을 가로채
-  // ui_watercolor_minimal_patch.js의 bar 캡처 리스너에 막히지 않도록 보장
-  function bindMobileQuestHeaderCapture() {
+  // 모바일 퀘스트 1안:
+  // - 한 번 탭: 자동이동 ON/OFF 토글
+  // - 길게 누르기(480ms): 여정의 수첩 열기
+  function bindMobileQuestTapAndLongPress() {
     if (window.__WC_MOB_QUEST_CAPTURE_BOUND__) return;
     window.__WC_MOB_QUEST_CAPTURE_BOUND__ = true;
 
+    let pressTimer = null;
+    let longPressed = false;
+
+    const clearPress = () => {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
+      }
+    };
+
+    document.addEventListener('touchstart', (e) => {
+      if (!isMobileViewport()) return;
+      const bar = e.target && e.target.closest && e.target.closest('#btn-quest-bar, .quest-status-bar');
+      if (!bar) return;
+      longPressed = false;
+      clearPress();
+      pressTimer = setTimeout(() => {
+        longPressed = true;
+        pressTimer = null;
+        const g = getGame();
+        if (g && typeof g.openNotebookModal === 'function') {
+          g.openNotebookModal('story');
+        }
+      }, 480);
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', clearPress, { passive: true, capture: true });
+    document.addEventListener('touchcancel', clearPress, { passive: true, capture: true });
+    document.addEventListener('touchend', clearPress, { passive: true, capture: true });
+
     document.addEventListener('click', (e) => {
       if (!isMobileViewport()) return;
-      const autoBtn = e.target && e.target.closest && e.target.closest('#wc-mobile-quest-auto');
-      if (autoBtn) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        triggerAutoMove();
-        syncMobileQuestAutoState();
+      const bar = e.target && e.target.closest && e.target.closest('#btn-quest-bar, .quest-status-bar');
+      if (!bar) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (longPressed) {
+        longPressed = false;
         return;
       }
-      const togBtn = e.target && e.target.closest && e.target.closest('#wc-mobile-quest-toggle');
-      if (togBtn) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
-        if (bar) {
-          bar.classList.toggle('wc-mob-collapsed');
-          togBtn.textContent = bar.classList.contains('wc-mob-collapsed') ? '펼치기 ▾' : '접기 ▴';
-        }
-      }
+      triggerAutoMove();
+      syncMobileQuestAutoState();
     }, true);
   }
 
   function syncMobileQuestAutoState() {
-    const autoBtn = document.getElementById('wc-mobile-quest-auto');
-    const autoLbl = document.getElementById('wc-mobile-quest-auto-lbl');
-    if (!autoBtn || !autoLbl) return;
+    const bar = document.getElementById('btn-quest-bar') || document.querySelector('.quest-status-bar');
+    if (!bar) return;
     const origAuto = document.getElementById('mtp-btn-auto');
     const g = getGame();
     const isOn = !!(
       (origAuto && origAuto.classList.contains('active')) ||
       (g && g._autoMoveActive)
     );
-    autoBtn.classList.toggle('active', isOn);
-    autoBtn.setAttribute('aria-pressed', isOn ? 'true' : 'false');
-    autoLbl.textContent = isOn ? '이동 중' : '자동이동';
+    bar.classList.toggle('wc-auto-on', isOn);
+    bar.setAttribute('aria-pressed', isOn ? 'true' : 'false');
   }
 
   // 상단 메뉴(≡) 드로어에 '세리랑 놀기' 항목 추가 (모바일 전용)
@@ -732,12 +743,12 @@
   function showOneTimeTouchHint() {
     if (!isMobileViewport()) return;
     try {
-      if (sessionStorage.getItem('wc_mob_hint_shown_v3')) return;
-      sessionStorage.setItem('wc_mob_hint_shown_v3', '1');
+      if (sessionStorage.getItem('wc_mob_hint_shown_v4')) return;
+      sessionStorage.setItem('wc_mob_hint_shown_v4', '1');
     } catch (_) {}
     const hint = document.createElement('div');
     hint.id = 'wc-mobile-touch-hint';
-    hint.textContent = '화면을 탭해 이동 · 가까워진 글씨를 눌러 대화';
+    hint.textContent = '퀘스트 글씨를 탭하면 자동이동 · 가까워진 글씨로 대화';
     document.body.appendChild(hint);
     setTimeout(() => hint.classList.add('show'), 600);
     setTimeout(() => hint.classList.remove('show'), 4600);
@@ -746,20 +757,19 @@
 
   function boot() {
     injectMobileStyles();
-    bindMobileQuestHeaderCapture();
-    installMobileQuestHeader();
+    bindMobileQuestTapAndLongPress();
     installSeriDrawerMenuItem();
     installWorldInteractLink();
     installFloatingJoystick();
     showOneTimeTouchHint();
 
     setTimeout(() => {
-      installMobileQuestHeader();
       installSeriDrawerMenuItem();
+      syncMobileQuestAutoState();
     }, 650);
     setTimeout(() => {
-      installMobileQuestHeader();
       installSeriDrawerMenuItem();
+      syncMobileQuestAutoState();
     }, 1600);
 
     setInterval(() => {
