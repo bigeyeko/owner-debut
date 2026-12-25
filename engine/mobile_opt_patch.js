@@ -22,7 +22,8 @@
     style.textContent = `
       #wc-mobile-touch-hint,
       #wc-world-interact-link,
-      #wc-float-joy {
+      #wc-float-joy,
+      #wc-mob-nb-close {
         display: none;
       }
 
@@ -322,14 +323,152 @@
           display: flex !important;
         }
         #citymap-modal .modal-card,
-        #worldmap-modal .modal-card,
-        #notebook-modal .modal-card {
+        #worldmap-modal .modal-card {
           width: calc(100vw - 16px) !important;
           max-width: calc(100vw - 16px) !important;
           max-height: calc(100vh - 24px - env(safe-area-inset-top, 0px)) !important;
           padding: 16px 14px !important;
           border-radius: 16px !important;
           overflow-y: auto !important;
+        }
+        /* 여정의 수첩(#notebook-modal): 모바일 세로 배치 + 상단 아이콘 탭 1줄 정렬 + 닫기 버튼 */
+        #notebook-modal .modal-card {
+          width: calc(100vw - 20px) !important;
+          max-width: calc(100vw - 20px) !important;
+          height: calc(100dvh - 36px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important;
+          max-height: 88dvh !important;
+          padding: 0 !important;
+          border-radius: 0 !important;
+          background: transparent !important;
+          border: none !important;
+          box-shadow: none !important;
+          overflow: visible !important;
+          display: flex !important;
+          flex-direction: column !important;
+        }
+        #notebook-modal .wc-book-shell {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: stretch !important;
+          width: 100% !important;
+          height: 100% !important;
+          min-height: 0 !important;
+          gap: 8px !important;
+        }
+        #notebook-modal .wc-bookmark-rail {
+          position: static !important;
+          top: auto !important;
+          right: auto !important;
+          order: -1 !important;
+          display: flex !important;
+          flex-direction: row !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 6px !important;
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          flex-shrink: 0 !important;
+        }
+        #notebook-modal .wc-jtab {
+          flex: 1 1 0 !important;
+          width: auto !important;
+          min-width: 0 !important;
+          height: 44px !important;
+          padding: 0 4px !important;
+          border-radius: 10px !important;
+          border: 1px solid rgba(182, 152, 108, 0.56) !important;
+          transform: none !important;
+        }
+        #notebook-modal .wc-jtab.active {
+          transform: translateY(-2px) !important;
+        }
+        #notebook-modal .wc-jtab .jt-img {
+          width: 26px !important;
+          height: 26px !important;
+        }
+        #notebook-modal .wc-jtab[data-tooltip]::after {
+          display: none !important;
+        }
+        #notebook-modal .wc-book-frame {
+          flex: 1 1 auto !important;
+          width: 100% !important;
+          height: auto !important;
+          min-width: 0 !important;
+          min-height: 0 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          grid-template-columns: none !important;
+          padding: 16px 15px 14px !important;
+          box-sizing: border-box !important;
+          background: linear-gradient(160deg, #fcf9ff, #f5f0fb) !important;
+          border: 1px solid rgba(182, 152, 108, 0.55) !important;
+          border-radius: 14px !important;
+          overflow: hidden !important;
+        }
+        #notebook-modal .wc-book-left {
+          display: none !important;
+        }
+        #notebook-modal .wc-jpage-right {
+          flex: 1 1 auto !important;
+          width: 100% !important;
+          min-width: 0 !important;
+          min-height: 0 !important;
+          padding: 0 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          overflow: hidden !important;
+        }
+        #notebook-modal .wc-j-right-head {
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+          gap: 8px !important;
+          padding: 0 0 10px !important;
+          margin-bottom: 10px !important;
+          flex-shrink: 0 !important;
+        }
+        #notebook-modal .wc-j-right-title {
+          font-size: 16.5px !important;
+          white-space: nowrap !important;
+        }
+        #notebook-modal .wc-j-right-note {
+          font-size: 11px !important;
+          flex: 1 1 auto !important;
+          text-align: right !important;
+          overflow: hidden !important;
+          text-overflow: ellipsis !important;
+          white-space: nowrap !important;
+        }
+        #wc-mob-nb-close {
+          display: inline-flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          width: 30px !important;
+          height: 30px !important;
+          margin-left: 4px !important;
+          padding: 0 !important;
+          border-radius: 50% !important;
+          border: 1px solid rgba(176, 150, 114, 0.45) !important;
+          background: rgba(255, 253, 248, 0.90) !important;
+          color: #463a62 !important;
+          flex-shrink: 0 !important;
+          cursor: pointer !important;
+        }
+        #wc-mob-nb-close svg {
+          width: 15px !important;
+          height: 15px !important;
+          stroke: currentColor !important;
+          stroke-width: 2 !important;
+          stroke-linecap: round !important;
+          fill: none !important;
+        }
+        #notebook-modal #notebook-list {
+          flex: 1 1 auto !important;
+          width: 100% !important;
+          min-height: 0 !important;
+          overflow-y: auto !important;
+          -webkit-overflow-scrolling: touch !important;
         }
         #seri-care-bar {
           bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
@@ -755,20 +894,42 @@
     setTimeout(() => hint.remove(), 5200);
   }
 
+  // 모바일 여정의 수첩 우측 상단 닫기(✕) 버튼 추가
+  function installMobileNotebookCloseBtn() {
+    const head = document.querySelector('#notebook-modal .wc-j-right-head');
+    if (!head || document.getElementById('wc-mob-nb-close')) return;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'wc-mob-nb-close';
+    btn.setAttribute('aria-label', '닫기');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const nb = document.getElementById('notebook-modal');
+      if (nb) nb.classList.remove('open');
+      if (window.gameTurntable) try { window.gameTurntable.stop(); } catch (_) {}
+    });
+    head.appendChild(btn);
+  }
+
   function boot() {
     injectMobileStyles();
     bindMobileQuestTapAndLongPress();
     installSeriDrawerMenuItem();
+    installMobileNotebookCloseBtn();
     installWorldInteractLink();
     installFloatingJoystick();
     showOneTimeTouchHint();
 
     setTimeout(() => {
       installSeriDrawerMenuItem();
+      installMobileNotebookCloseBtn();
       syncMobileQuestAutoState();
     }, 650);
     setTimeout(() => {
       installSeriDrawerMenuItem();
+      installMobileNotebookCloseBtn();
       syncMobileQuestAutoState();
     }, 1600);
 
