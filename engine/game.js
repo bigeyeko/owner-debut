@@ -15,6 +15,8 @@ class MusicWalkGame {
     this.notes = ['D00: 늦은 밤 작업실. 세리가 노트북 쪽을 유심히 보고 있다.'];
     this.currentScene = null;
     this.sceneImages = {};
+    this._sceneImageSrc = {};
+    this._sceneImageLoading = {};
     this.portraitHeroine = null;
     this.portraitSeri = null;
     this.portraitHeroineSrc = null;
@@ -122,13 +124,51 @@ class MusicWalkGame {
     return Math.max(base, cover);
   }
 
+  ensureSceneImage(sc, attempt = 0) {
+    if (!sc || !sc.bgImage) return;
+    const id = sc.id;
+    const targetSrc = sc.bgImage;
+    const existing = this.sceneImages[id];
+    if (existing && existing.complete && existing.naturalWidth > 0 && this._sceneImageSrc[id] === targetSrc) {
+      return;
+    }
+    if (attempt === 0 && this._sceneImageLoading[id] === targetSrc) return;
+    this._sceneImageLoading[id] = targetSrc;
+
+    const baseSrc = targetSrc.split('?')[0];
+    let loadUrl = targetSrc;
+    if (attempt === 1) {
+      loadUrl = targetSrc + (targetSrc.includes('?') ? '&' : '?') + 'retry=1';
+    } else if (attempt === 2) {
+      loadUrl = baseSrc;
+    } else if (attempt >= 3) {
+      loadUrl = baseSrc + '?retry=' + attempt + '&t=' + Date.now();
+    }
+
+    const img = new Image();
+    try { img.decoding = 'async'; img.fetchPriority = 'high'; } catch (e) {}
+    img.onload = () => {
+      if (img.naturalWidth > 0) {
+        this.sceneImages[id] = img;
+        this._sceneImageSrc[id] = targetSrc;
+      }
+      if (this._sceneImageLoading[id] === targetSrc) delete this._sceneImageLoading[id];
+    };
+    img.onerror = () => {
+      if (this._sceneImageLoading[id] === targetSrc) delete this._sceneImageLoading[id];
+      if (attempt < 3) {
+        const delay = attempt === 0 ? 450 : (attempt === 1 ? 1100 : 2200);
+        setTimeout(() => this.ensureSceneImage(sc, attempt + 1), delay);
+      }
+    };
+    img.src = loadUrl;
+  }
+
   preloadAssets() {
-    Object.values(window.GAME_SCENES).forEach((sc) => {
-      if (!sc.bgImage) return;
-      const img = new Image();
-      img.onload = () => { this.sceneImages[sc.id] = img; };
-      img.src = sc.bgImage;
-    });
+    // 첫 진입 시 12개 4K 도시 맵을 한꺼번에 내려받아 사파리 연결/메모리가 막히는 문제 방지
+    // 시작 방(studio_d00)만 미리 로드하고, 각 도시 맵은 진입 시 우선순위 높게 온디맨드 로드
+    const firstSc = window.GAME_SCENES && window.GAME_SCENES.studio_d00;
+    if (firstSc) this.ensureSceneImage(firstSc);
     const loadCharImg = (src, assign) => {
       const img = new Image();
       img.onload = () => {
@@ -363,9 +403,12 @@ class MusicWalkGame {
   }
 
   loadScene(sceneId, customSpawn = null, withFade = true) {
+    const preSc = window.GAME_SCENES && window.GAME_SCENES[sceneId];
+    if (preSc) this.ensureSceneImage(preSc);
     const apply = () => {
       const sc = window.GAME_SCENES[sceneId];
       this.currentScene = sc;
+      this.ensureSceneImage(sc);
       const sp = customSpawn || sc.spawn;
       this.player.x = sp.x;
       this.player.y = sp.y;
@@ -1634,7 +1677,9 @@ class MusicWalkGame {
 
     // 1. 배경판 (12개 도시 실맵 2.5배 확대 + 일본 애니 햇살 색감 보정 자동 적용)
     const bg = this.sceneImages[sc.id];
-    if (bg) {
+    const bgReady = !!(bg && bg.complete && bg.naturalWidth > 0);
+    if (!bgReady && sc.bgImage) this.ensureSceneImage(sc);
+    if (bgReady) {
       ctx.save();
       if (sc.animeGrade) {
         ctx.filter = 'brightness(1.08) contrast(0.93) saturate(1.05)';
@@ -1788,7 +1833,7 @@ class MusicWalkGame {
     mctx.clearRect(0, 0, mw, mh);
 
     const bg = this.sceneImages[sc.id];
-    if (bg) {
+    if (bg && bg.complete && bg.naturalWidth > 0) {
       mctx.save();
       mctx.globalAlpha = 0.55;
       mctx.drawImage(bg, 0, 0, mw, mh);

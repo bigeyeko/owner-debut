@@ -844,13 +844,10 @@
     injectNavStyles();
     applyTownDefs();
 
-    Object.keys(HD_TOWNS).forEach((id) => {
-      const sc = window.GAME_SCENES && window.GAME_SCENES[id];
-      if (!sc || !sc.bgImage) return;
-      const im = new Image();
-      im.onload = () => { game.sceneImages[id] = im; };
-      im.src = sc.bgImage;
-    });
+    // 현재 열려 있는 씬만 최신 bgBust 경로로 즉시 로드 (12개 4K 맵 동시 과부하 프리로드 제거)
+    if (game.currentScene && typeof game.ensureSceneImage === 'function') {
+      game.ensureSceneImage(game.currentScene);
+    }
 
     game._pinnedNavId = null;
     let lastNavSignature = '';
