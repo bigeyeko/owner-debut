@@ -1351,12 +1351,14 @@
         canvas.addEventListener('gesturechange', blockSafariGesture, { passive: false });
 
         canvas.addEventListener('pointerdown', (e) => {
-          const isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen' || window.innerWidth <= 760;
-          if (!isTouchLike) return;
-          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          const isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (isTouchLike) {
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          }
 
           // 두 손가락이 닿는 즉시 이동 취소하고 핀치 줌 모드 전환
-          if (activePointers.size >= 2) {
+          if (isTouchLike && activePointers.size >= 2) {
             isPinching = true;
             touchGoal = null;
             draggingId = null;
@@ -1515,8 +1517,8 @@
             isDragging = false;
           }
         };
-        canvas.addEventListener('pointerup', endDrag, { passive: true });
-        canvas.addEventListener('pointercancel', endDrag, { passive: true });
+        window.addEventListener('pointerup', endDrag, { passive: true });
+        window.addEventListener('pointercancel', endDrag, { passive: true });
       }
 
       // 키보드 직접 입력·장면 전환·대화 시작 시 터치 목적지 자동 해제
